@@ -56,13 +56,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $tr = preg_replace('/[^A-Za-z0-9-]/', '', (string)($_POST['tracking'] ?? ''));
     if (strlen($tr) < 6) $msg = 'Wpisz numer przesyłki.';
     else {
-      $d['shipping'] = ['carrier' => $car, 'tracking' => $tr, 'at' => date('c')];
+      $d['shipping'] = ['carrier' => $car, 'tracking' => $tr, 'at' => date('c')]; $d['log'][] = ['at' => date('c'), 'm' => "Paczka wysłana: $car $tr"];
       db()->prepare("UPDATE orders SET status='shipped', data=? WHERE no=?")->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
       $ok = send_mail($o['email'], "Twoja paczka jest w drodze – $no", tpl('wyslane', ['no' => $no, 'first' => $first, 'carrier' => $car, 'tracking' => $tr, 'trackUrl' => CARRIERS[$car] . rawurlencode($tr)]), [], cfg('mail_archive') ?: null);
       $o['status'] = 'shipped'; $msg = $ok ? "Wysłano mail do klienta ($car, $tr)." : 'Status zapisany, ale mail się nie wysłał – sprawdź pocztę na serwerze.';
     }
+  } elseif (($_POST['a'] ?? '') === 'stage' && in_array($_POST['s'] ?? '', ['design', 'production'], true)) {
+    $sg = $_POST['s']; $d['stage'] = $sg; $d['log'][] = ['at' => date('c'), 'm' => $sg === 'design' ? 'Pracownia przygotowuje projekt' : 'Zamówienie w produkcji'];
+    if ($sg === 'production') $d['shipBy'] = $d['shipBy'] ?? ship_by();
+    db()->prepare('UPDATE orders SET data=? WHERE no=?')->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
+    $ok = true; if ($sg === 'production' && !empty($_POST['mail'])) $ok = send_mail($o['email'], "Zaczynamy produkcję – zamówienie $no", tpl('produkcja', ['no' => $no, 'first' => $first, 'shipBy' => $d['shipBy'], 'orderUrl' => order_url($o)]), [], cfg('mail_archive') ?: null);
+    $msg = ($sg === 'design' ? 'Krok: przygotowujemy projekt (klient widzi to w koncie).' : 'Krok: w produkcji.') . ($sg === 'production' && !empty($_POST['mail']) ? ($ok ? ' Wysłano mail do klienta.' : ' Mail się nie wysłał.') : '');
+  } elseif (($_POST['a'] ?? '') === 'proof') {
+    $f = $_FILES['img'] ?? null; $types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+    $mime = $f && is_uploaded_file($f['tmp_name']) ? (mime_content_type($f['tmp_name']) ?: '') : '';
+    if (!$f || $f['error'] !== UPLOAD_ERR_OK || !isset($types[$mime])) $msg = 'Wybierz obraz projektu (JPG, PNG lub WebP – zrzut ekranu albo eksport z programu).';
+    elseif ($f['size'] > 15 * 1048576) $msg = 'Plik za duży – maks. 15 MB (wystarczy JPG ok. 2000 px).';
+    else {
+      $v = count($d['proofs'] ?? []) + 1; @mkdir(proof_dir($no), 0750, true);
+      move_uploaded_file($f['tmp_name'], proof_dir($no) . "/v$v." . $types[$mime]);
+      $note = mb_substr(trim((string)($_POST['note'] ?? '')), 0, 1000);
+      $d['proofs'][] = ['at' => date('c'), 'note' => $note]; $d['stage'] = 'proof';
+      $d['log'][] = ['at' => date('c'), 'm' => "Projekt do akceptacji – wersja $v"];
+      db()->prepare('UPDATE orders SET data=? WHERE no=?')->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
+      $img = rtrim((string)cfg('base_url', 'https://aiprints.pl/'), '/') . '/api/account.php?a=img&no=' . rawurlencode($no) . '&t=' . $o['token'] . "&v=$v";
+      $ok = send_mail($o['email'], "Twój projekt jest gotowy – zamówienie $no", tpl('projekt', ['no' => $no, 'first' => $first, 'proofImg' => $img, 'orderUrl' => order_url($o)]), [], cfg('mail_archive') ?: null);
+      $msg = $ok ? "Projekt (wersja $v) wysłany klientowi do akceptacji." : 'Projekt zapisany w koncie klienta, ale mail się nie wysłał – sprawdź pocztę na serwerze.';
+    }
   } elseif (($_POST['a'] ?? '') === 'ready') {
-    $d['shipping'] = ['carrier' => 'Odbiór w pracowni', 'tracking' => '', 'at' => date('c')];
+    $d['shipping'] = ['carrier' => 'Odbiór w pracowni', 'tracking' => '', 'at' => date('c')]; $d['log'][] = ['at' => date('c'), 'm' => 'Gotowe do odbioru w pracowni'];
     db()->prepare("UPDATE orders SET status='ready', data=? WHERE no=?")->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
     $ok = send_mail($o['email'], "Zamówienie $no gotowe do odbioru", tpl('odbior', ['no' => $no, 'first' => $first]), [], cfg('mail_archive') ?: null);
     $o['status'] = 'ready'; $msg = $ok ? 'Wysłano mail „Gotowe do odbioru”.' : 'Status zapisany, ale mail się nie wysłał.';
@@ -90,6 +112,26 @@ $pickup = (float)($d['ship'] ?? 1) == 0 && str_contains((string)($d['shipName'] 
 <?php foreach ($uploaded as $n => $sz): ?><a class="f" href="<?= $esc($self . '&u=' . rawurlencode($n)) ?>">⬇ <?= $esc($n) ?> <span class="m"><?= number_format($sz / 1048576, 1, ',', ' ') ?> MB</span></a><?php endforeach; ?>
 <?php else: ?><p class="m">Jeszcze brak. Klient dostał w mailu link „Prześlij pliki” – gdy coś wyśle, przyjdzie mail na kontakt@.</p><?php endif; ?>
 <p class="m">Link dla klienta (gdyby zgubił maila): <?= $esc(rtrim((string)cfg('base_url', 'https://aiprints.pl/'), '/') . '/pliki?no=' . rawurlencode($no) . '&t=' . $o['token']) ?></p></div>
+<?php if (!in_array($o['status'], ['pending', 'expired', 'failed'], true)): $sg = (string)($d['stage'] ?? 'paid'); $SG = ['paid' => 'opłacone – czeka na pracownię', 'design' => 'przygotowujemy projekt', 'proof' => 'projekt czeka na akceptację klienta', 'fix' => 'klient prosi o poprawkę', 'production' => 'w produkcji']; ?>
+<div class="c"><h2>Kroki zamówienia <span class="st"><?= $esc(in_array($o['status'], ['shipped', 'ready'], true) ? $ST[$o['status']] : ($SG[$sg] ?? $sg)) ?></span></h2>
+<p class="m">Klient widzi kroki w koncie (aiprints.pl/konto, logowanie kodem z maila) i w linku z maila: <a href="<?= $esc(order_url($o)) ?>" target="_blank">podgląd jak klient</a></p>
+<?php foreach ((array)($d['proofs'] ?? []) as $i => $p): $dc = $p['decision'] ?? null; ?>
+<div style="display:flex;gap:12px;align-items:flex-start;margin:10px 0"><a href="<?= $esc('account.php?a=img&no=' . rawurlencode($no) . '&t=' . $o['token'] . '&v=' . ($i + 1)) ?>" target="_blank"><img src="<?= $esc('account.php?a=img&no=' . rawurlencode($no) . '&t=' . $o['token'] . '&v=' . ($i + 1)) ?>" style="width:96px;height:72px;object-fit:cover;border-radius:10px;border:1px solid #e4e2de"></a>
+<div><b>Wersja <?= $i + 1 ?></b> <span class="m"><?= $esc(date('d.m H:i', strtotime($p['at']))) ?></span><?= $p['note'] ? '<br><span class="m">Notatka: ' . $esc($p['note']) . '</span>' : '' ?><br>
+<?= $dc ? ($dc['ok'] ? '<b style="color:#1f6b46">✓ zaakceptowany</b> ' : '<b style="color:#b3261e">✎ poprawka:</b> „' . nl2br($esc($dc['note'])) . '” ') . '<span class="m">' . $esc(date('d.m H:i', strtotime($dc['at']))) . '</span>' : '<span class="m">czeka na decyzję klienta</span>' ?></div></div>
+<?php endforeach; ?>
+<form method="post" action="<?= $esc($self) ?>" enctype="multipart/form-data" style="margin-top:12px;display:grid;gap:8px;background:#f7f7f6;border-radius:14px;padding:14px"><input type="hidden" name="a" value="proof">
+<b><?= empty($d['proofs']) ? 'Wyślij projekt do akceptacji' : 'Wyślij nową wersję projektu' ?></b>
+<input type="file" name="img" accept="image/jpeg,image/png,image/webp" required>
+<input name="note" placeholder="Krótka notatka dla klienta (opcjonalnie), np. „Czcionka pisana, data pod zdjęciem”">
+<button>Wyślij projekt klientowi (mail + konto)</button>
+<span class="m">Obraz JPG/PNG (zrzut ekranu lub eksport z programu). Klient dostanie mail z podglądem i przyciskiem „Akceptuję / poprawka” – odpowiedź przyjdzie na kontakt@.</span></form>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<form method="post" action="<?= $esc($self) ?>"><input type="hidden" name="a" value="stage"><input type="hidden" name="s" value="design"><button style="background:#fff;color:#141210;border:1px solid #d6d3ce">Przygotowujemy projekt</button></form>
+<form method="post" action="<?= $esc($self) ?>"><input type="hidden" name="a" value="stage"><input type="hidden" name="s" value="production"><input type="hidden" name="mail" value="1"><button style="background:#fff;color:#141210;border:1px solid #d6d3ce">W produkcji (+ mail do klienta)</button></form></div>
+<?php if (!empty($d['log'])): ?><details style="margin-top:12px"><summary class="m">Historia (<?= count($d['log']) ?>)</summary><ul class="m"><?php foreach (array_reverse($d['log']) as $l): ?><li><?= $esc(date('d.m H:i', strtotime($l['at'])) . ' – ' . $l['m']) ?></li><?php endforeach; ?></ul></details><?php endif; ?>
+</div>
+<?php endif; ?>
 <?php if ($o['status'] !== 'pending'): ?>
 <div class="c"><h2>Wysyłka</h2>
 <?php if (!empty($d['shipping']['tracking'])): ?><p class="m">Wysłano: <?= $esc($d['shipping']['carrier'] . ' ' . $d['shipping']['tracking']) ?> (<?= $esc(date('d.m.Y H:i', strtotime($d['shipping']['at']))) ?>). Możesz poprawić numer i wysłać mail ponownie.</p><?php endif; ?>

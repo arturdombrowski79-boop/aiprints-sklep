@@ -1,22 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
+import cat from '../data/catalog.json';
+// miniatury produktów do listy zamówień (slug → zdjęcie)
+const IMG = Object.fromEntries(cat.products.map((p) => [p.slug, p.card || p.img || '']));
 ---
 <Base title="Moje konto" description="Zamówienia, projekty do akceptacji i śledzenie przesyłek w AiPrints.pl. Logowanie bez hasła – link na e-mail." canonical="konto" active="konto">
-  <section class="max-w-[1360px] mx-auto px-5 md:px-10 pt-10 min-h-[70vh]">
+  <section data-img={JSON.stringify(IMG)} id="kontoRoot" class="max-w-[1360px] mx-auto px-5 md:px-10 pt-10 min-h-[70vh]">
     <!-- logowanie bez hasła -->
     <div id="login" class="hidden max-w-[520px] mx-auto pt-10">
       <h1 class="hd text-[56px] md:text-[80px]">Zaloguj się<br />bez hasła</h1>
-      <p class="text-ink/65 mt-5 leading-relaxed">Podaj e-mail z zamówienia. Wyślemy Ci link i 6-cyfrowy kod – nie musisz pamiętać żadnego hasła, a my żadnego nie przechowujemy.</p>
+      <p class="text-ink/65 mt-5 leading-relaxed">Podaj e-mail, którego użyłeś przy zamówieniu. Wyślemy Ci 6-cyfrowy kod – nie musisz pamiętać żadnego hasła, a my żadnego nie przechowujemy.</p>
       <form id="lf" class="mt-8 grid gap-3">
         <input id="lem" type="email" aria-label="Twój e-mail" required placeholder="twoj@email.pl" class="inp text-[17px] py-4" autocomplete="email" />
-        <button class="btn btn-ink">Wyślij link do logowania</button>
+        <button id="lbtn" class="btn btn-ink">Wyślij kod</button>
       </form>
       <div id="sent" class="hidden mt-8 rounded-[28px] bg-white border border-line p-7">
         <span class="w-12 h-12 rounded-full bg-paper grid place-items-center text-[22px]">✉</span>
         <b class="block text-[18px] mt-4">Sprawdź skrzynkę</b>
-        <p class="text-ink/65 text-[14.5px] mt-1">Wysłaliśmy link na <b id="sentTo" class="text-ink"></b>. Link działa 15 minut. Możesz też wpisać kod z wiadomości:</p>
+        <p class="text-ink/65 text-[14.5px] mt-1">Jeśli <b id="sentTo" class="text-ink"></b> ma u nas zamówienie, za chwilę dostaniesz kod (działa 10 minut). Wpisz go tutaj:</p>
         <div class="flex gap-2 mt-5" id="code">{[0, 1, 2, 3, 4, 5].map(() => <input maxlength="1" inputmode="numeric" class="inp w-12 h-14 text-center text-[22px] font-semibold p-0" />)}</div>
-        <button id="demoIn" class="mt-6 text-[13.5px] underline">Tryb demo: zaloguj bez e-maila</button>
+        <p id="cErr" class="hidden text-[#c8102e] text-[13.5px] mt-3"></p><p class="text-[13px] text-mute mt-5">Nie przyszedł? Sprawdź spam albo <button id="again2" class="underline">wyślij ponownie</button>. Zamówienie możesz też otworzyć linkiem z maila z potwierdzeniem.</p>
       </div>
     </div>
 
@@ -27,103 +30,102 @@ import Base from '../layouts/Base.astro';
         <nav class="mt-6 grid gap-1 text-[15px]">
           <a href="#zamowienia" data-nav="zamowienia" class="nv flex justify-between rounded-xl px-3 py-2.5 hover:bg-black/[.04]">Zamówienia <span id="nO" class="text-mute"></span></a>
           <a href="#akceptacja" data-nav="akceptacja" class="nv flex justify-between rounded-xl px-3 py-2.5 hover:bg-black/[.04]">Do akceptacji <span id="nA" class="min-w-6 h-6 px-2 rounded-full bg-acc text-white text-[12px] font-bold grid place-items-center"></span></a>
-          <a href="#dane" data-nav="dane" class="nv rounded-xl px-3 py-2.5 hover:bg-black/[.04]">Adresy i faktura</a>
-          <button id="out" class="text-left rounded-xl px-3 py-2.5 hover:bg-black/[.04] text-mute mt-4">↪ Wyloguj</button>
+                    <button id="out" class="text-left rounded-xl px-3 py-2.5 hover:bg-black/[.04] text-mute mt-4">↪ Wyloguj</button>
         </nav>
       </aside>
       <div id="view"></div>
     </div>
   </section>
   <script>
-    import { addRaw, zl } from '../scripts/cart.js';
+    import { zl } from '../scripts/cart.js';
     import { toast } from '../scripts/common.js';
     const $ = (i) => document.getElementById(i);
-    const KEY = 'aiprints-orders';
-    // zamówienia nieopłacone (płatność przerwana w Stripe) nie są pokazywane
-    const all = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
-    const get = () => all().filter((o) => !o.pending);
-    const put = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { } };
-    const sess = () => { try { return localStorage.getItem('aiprints-session'); } catch (e) { return null; } };
-    const STEPS = ['Opłacone', 'Projekt zaakceptowany', 'W produkcji', 'Wysłane', 'Doręczone'];
+    const IMG = JSON.parse($('kontoRoot').dataset.img || '{}');
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const api = async (a, body, q = '') => { const r = await fetch(`api/account.php?a=${a}${q}`, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin' } : { cache: 'no-store', credentials: 'same-origin' }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Coś poszło nie tak – spróbuj za chwilę.'); return j; };
     const d = (iso) => new Date(iso).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
-    function seed() {
-      if (get().length) return;
-      put([
-        { no: 'AP-26017', demo: true, date: new Date(Date.now() - 864e5).toISOString(), items: [{ title: 'Kryształ 3D ze zdjęciem', lines: ['M', '„Anna i Tomek · 2026”'], img: 'img/f/krysztal-para-sq.jpg', qty: 1, price: 289 }, { title: 'Koperta na pieniądze z grawerem', lines: ['„Ania”'], img: 'img/f/koperta-drewniana-sq.jpg', qty: 2, price: 35 }], sub: 359, ship: 0, total: 359, pay: 'blik', delivery: 'InPost Paczkomat 24/7', status: 0, proof: 'img/f/krysztal-para.jpg' },
-        { no: 'AP-25988', demo: true, date: new Date(Date.now() - 12 * 864e5).toISOString(), items: [{ title: 'Deska do krojenia z grawerem', lines: ['buk', '„Kuchnia Babci Basi”'], img: 'img/hf/deska-do-krojenia-sq.jpg', qty: 1, price: 79 }], sub: 79, ship: 15.99, total: 94.99, pay: 'card', delivery: 'InPost Paczkomat 24/7', status: 4, tracking: '6200 1234 5678 9012' },
-      ]);
+    let ME = null, ORD = [];
+    // zamówienie z linku w mailu (bez logowania): ?no=…&t=…
+    const qs = new URLSearchParams(location.search); const LINK = qs.get('no') && qs.get('t') ? { no: qs.get('no'), t: qs.get('t') } : null;
+    // kroki widoczne dla klienta
+    function steps(o) {
+      const S = o.pers ? [['paid', 'Opłacone'], ['design', 'Przygotowujemy projekt'], ['proof', 'Twoja akceptacja'], ['production', 'W produkcji'], ['out', o.shipName.includes('Odbiór') ? 'Do odbioru' : 'Wysłane']] : [['paid', 'Opłacone'], ['production', 'Przygotowujemy'], ['out', o.shipName.includes('Odbiór') ? 'Do odbioru' : 'Wysłane']];
+      const map = { paid: 0, design: 1, fix: 1, proof: 2, production: o.pers ? 3 : 1, shipped: S.length - 1, ready: S.length - 1, delivered: S.length - 1 };
+      return { S, at: map[o.stage] ?? 0 };
     }
+    const label = (o) => ({ paid: o.pers ? 'Przygotowujemy projekt' : 'Opłacone', design: 'Przygotowujemy projekt', fix: 'Poprawiamy projekt', proof: 'Czeka na Twoją akceptację', production: 'W produkcji', shipped: 'Wysłane', ready: 'Gotowe do odbioru', delivered: 'Doręczone' })[o.stage] || 'W realizacji';
+    const pill = (o) => o.stage === 'proof' ? '<span class="rounded-full bg-acc/10 text-acc px-3 py-1 text-[12px] font-semibold">Czeka na Twoją akceptację</span>' : `<span class="rounded-full bg-paper2 px-3 py-1 text-[12px] font-semibold">${label(o)}</span>`;
+    const thumb = (i) => IMG[i.slug] ? `<img src="${IMG[i.slug]}" alt="" class="w-16 h-16 rounded-2xl object-cover border-2 border-white bg-paper2">` : `<span class="w-16 h-16 rounded-2xl border-2 border-white bg-paper2 grid place-items-center text-mute">✦</span>`;
     function nav(r) { document.querySelectorAll('.nv').forEach((a) => a.classList.toggle('bg-black/[.05]', a.dataset.nav === r || (r === 'zamowienie' && a.dataset.nav === 'zamowienia'))); }
-    function counts() { const O = get().filter((o) => !o.cust); $('nO').textContent = O.length; const a = O.filter((o) => o.status === 0).length; $('nA').textContent = a; $('nA').style.display = a ? '' : 'none'; }
-    const pill = (o) => o.status === 0 ? '<span class="rounded-full bg-acc/10 text-acc px-3 py-1 text-[12px] font-semibold">Czeka na Twoją akceptację</span>' : `<span class="rounded-full bg-paper2 px-3 py-1 text-[12px] font-semibold">${STEPS[o.status]}</span>`;
+    function counts() { $('nO').textContent = ORD.length; const a = ORD.filter((o) => o.stage === 'proof').length; $('nA').textContent = a; $('nA').style.display = a ? '' : 'none'; }
     function list(onlyProof) {
-      const O = get().filter((o) => !o.cust && (!onlyProof || o.status === 0));
-      $('view').innerHTML = `<h1 class="hd text-[48px] md:text-[64px]">${onlyProof ? 'Do akceptacji' : 'Zamówienia'}</h1>` + (O.length ? `<div class="grid gap-3 mt-8">${O.map((o) => `<a href="#zamowienie/${o.no}" class="rounded-[26px] bg-white border border-line p-5 flex items-center gap-5 hover:border-ink/40 transition"><div class="flex -space-x-4">${o.items.slice(0, 3).map((i) => `<img src="${i.img}" class="w-16 h-16 rounded-2xl object-cover border-2 border-white bg-paper2">`).join('')}</div><div class="flex-1 min-w-0"><b class="block">#${o.no}${o.demo ? ' <span class="text-mute font-normal text-[12px]">(przykład)</span>' : ''}</b><span class="text-[13px] text-mute">${d(o.date)} · ${o.items.length} ${o.items.length === 1 ? 'produkt' : 'produkty'}</span></div>${pill(o)}<b class="hidden sm:block w-24 text-right">${zl(o.total)}</b></a>`).join('')}</div>` : `<p class="text-mute mt-6">Nie ma tu nic do zrobienia. ✓</p>`);
+      const O = ORD.filter((o) => !onlyProof || o.stage === 'proof');
+      $('view').innerHTML = `<h1 class="hd text-[48px] md:text-[64px]">${onlyProof ? 'Do akceptacji' : 'Zamówienia'}</h1>` + (O.length ? `<div class="grid gap-3 mt-8">${O.map((o) => `<a href="#zamowienie/${o.no}" class="rounded-[26px] bg-white border border-line p-5 flex items-center gap-5 hover:border-ink/40 transition"><div class="flex -space-x-4">${o.items.slice(0, 3).map(thumb).join('')}</div><div class="flex-1 min-w-0"><b class="block">${o.no}</b><span class="text-[13px] text-mute">${d(o.date)} · ${o.items.length} ${o.items.length === 1 ? 'produkt' : 'produkty'}</span></div>${pill(o)}<b class="hidden sm:block w-24 text-right">${zl(o.total)}</b></a>`).join('')}</div>` : `<p class="text-mute mt-6">${onlyProof ? 'Nie ma tu nic do zrobienia. ✓' : 'Nie widzimy opłaconych zamówień na ten adres. Jeśli zamawiałeś z innego maila – zaloguj się nim.'}</p>`);
     }
     function order(no) {
-      const O = get(), o = O.find((x) => x.no === no); if (!o) return list();
-      const st = o.status;
+      const o = ORD.find((x) => x.no === no); if (!o) return list();
+      const { S, at } = steps(o); const P = o.proofs[o.proofs.length - 1];
+      const trackUrl = o.shipping && o.shipping.tracking ? ({ InPost: 'https://inpost.pl/sledzenie-przesylek?number=', DPD: 'https://tracktrace.dpd.com.pl/parcelDetails?typ=1&p1=', DHL: 'https://www.dhl.com/pl-pl/home/sledzenie.html?tracking-id=', GLS: 'https://gls-group.com/PL/pl/sledzenie-paczek?match=' })[o.shipping.carrier] : '';
       $('view').innerHTML = `
-      <a href="#zamowienia" class="text-[13.5px] text-mute">← Zamówienia</a>
-      <div class="flex flex-wrap items-end justify-between gap-4 mt-3"><h1 class="hd text-[48px] md:text-[64px]">#${o.no}</h1><span class="text-mute text-[14px] pb-2">${d(o.date)}</span></div>
+      ${ME ? '<a href="#zamowienia" class="text-[13.5px] text-mute">← Zamówienia</a>' : '<a href="konto.html" class="text-[13.5px] text-mute underline">Zaloguj się, żeby zobaczyć wszystkie zamówienia</a>'}
+      <div class="flex flex-wrap items-end justify-between gap-4 mt-3"><h1 class="hd text-[44px] md:text-[60px]">${o.no}</h1><span class="text-mute text-[14px] pb-2">${d(o.date)}</span></div>
       <div class="grid xl:grid-cols-[1.4fr_1fr] gap-5 mt-8">
         <div class="grid gap-5 content-start">
-          ${st === 0 && !o.proof ? `<div class="rounded-[28px] bg-white border border-line p-6 md:p-7"><div class="flex items-center gap-3"><i class="w-2.5 h-2.5 rounded-full bg-ye"></i><b class="text-[18px]">Przygotowujemy Twój projekt</b></div><p class="text-ink/65 text-[14.5px] mt-2">Pokażemy go tutaj i wyślemy e-mail w ciągu 2 dni roboczych. Nic nie produkujemy bez Twojej akceptacji.</p>${o.fix ? `<p class="text-[13.5px] mt-3 rounded-2xl bg-paper px-4 py-3">Twoje uwagi: „${o.fix}”</p>` : ''}</div>` : ''}${st === 0 && o.proof ? `<div class="rounded-[28px] bg-white border-2 border-acc/40 p-6 md:p-7">
+          ${o.stage === 'proof' && P ? `<div class="rounded-[28px] bg-white border-2 border-acc/40 p-6 md:p-7">
             <div class="flex items-center gap-3"><i class="w-2.5 h-2.5 rounded-full bg-acc"></i><b class="text-[18px]">Projekt czeka na Twoją akceptację</b></div>
             <p class="text-ink/65 text-[14.5px] mt-2">Sprawdź pisownię, daty i kadrowanie. Produkcję zaczynamy dopiero po akceptacji – poprawki są bezpłatne.</p>
-            <div class="relative mt-5 rounded-[20px] overflow-hidden bg-paper2" style="aspect-ratio:4/3"><img src="${o.proof || o.items[0].img}" class="absolute inset-0 w-full h-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[11.5px] font-semibold">Wizualizacja · wersja ${o.proofV || 1}</span></div>
+            ${P.note ? `<p class="text-[14px] mt-3 rounded-2xl bg-paper px-4 py-3">Od pracowni: ${esc(P.note)}</p>` : ''}
+            <a href="${P.img}" target="_blank" class="relative block mt-5 rounded-[20px] overflow-hidden bg-paper2"><img src="${P.img}" alt="Projekt do akceptacji" class="w-full h-auto"><span class="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[11.5px] font-semibold">Wersja ${P.v} · kliknij, aby powiększyć</span></a>
             <div class="flex flex-wrap gap-3 mt-5"><button id="acc" class="btn btn-ink flex-1">✓ Akceptuję projekt</button><button id="fix" class="btn btn-out flex-1">Poproś o poprawkę</button></div>
-            <div id="fixBox" class="hidden mt-4 grid gap-3"><textarea id="fixT" rows="3" class="inp" placeholder="Co zmienić? np. większa czcionka, inna data"></textarea><button id="fixS" class="btn btn-ink">Wyślij uwagi</button></div>
+            <div id="fixBox" class="hidden mt-4 grid gap-3"><textarea id="fixT" rows="3" class="inp" placeholder="Co zmienić? np. większa czcionka, inna data, przesunąć zdjęcie"></textarea><button id="fixS" class="btn btn-ink">Wyślij uwagi do pracowni</button></div>
           </div>` : ''}
+          ${['paid', 'design', 'fix'].includes(o.stage) && o.pers ? `<div class="rounded-[28px] bg-white border border-line p-6 md:p-7"><div class="flex items-center gap-3"><i class="w-2.5 h-2.5 rounded-full bg-ye"></i><b class="text-[18px]">${o.stage === 'fix' ? 'Poprawiamy projekt według Twoich uwag' : 'Przygotowujemy Twój projekt'}</b></div><p class="text-ink/65 text-[14.5px] mt-2">Pokażemy go tutaj i wyślemy e-mail. Nic nie produkujemy bez Twojej akceptacji.</p>${P && P.decision && !P.decision.ok ? `<p class="text-[13.5px] mt-3 rounded-2xl bg-paper px-4 py-3">Twoje uwagi: „${esc(P.decision.note)}”</p>` : ''}<p class="text-[13.5px] mt-3"><a href="${o.upload}" class="underline">Dodaj zdjęcia lub pliki do zamówienia →</a></p></div>` : ''}
           <div class="rounded-[28px] bg-white border border-line p-6 md:p-7">
             <b class="hd text-[32px]">Status</b>
-            <div class="flex items-start mt-6">${STEPS.map((s, i) => `<div class="flex-1 relative text-center">${i ? `<span class="absolute right-1/2 top-[9px] w-full h-[3px] ${i <= st ? 'bg-emerald-600' : 'bg-line'}"></span>` : ''}<span class="relative z-10 mx-auto block w-[21px] h-[21px] rounded-full border-[3px] border-white ${i <= st ? 'bg-emerald-600' : i === st + 1 ? 'bg-acc' : 'bg-line'} shadow"></span><span class="block text-[12px] mt-2 leading-tight ${i <= st ? 'font-semibold' : 'text-mute'}">${s}</span></div>`).join('')}</div>
-            <p class="text-[13.5px] text-mute mt-6">${st === 0 ? 'Czekamy na akceptację projektu.' : st < 3 ? 'Numer przesyłki wyślemy SMS-em i mailem, gdy paczka wyjedzie z pracowni.' : `Numer przesyłki: <b class="text-ink">${o.tracking || '—'}</b> · ${o.delivery}`}</p>
+            <div class="flex items-start mt-6">${S.map((s, i) => `<div class="flex-1 relative text-center">${i ? `<span class="absolute right-1/2 top-[9px] w-full h-[3px] ${i <= at ? 'bg-emerald-600' : 'bg-line'}"></span>` : ''}<span class="relative z-10 mx-auto block w-[21px] h-[21px] rounded-full border-[3px] border-white ${i < at || (i === at && i === S.length - 1) ? 'bg-emerald-600' : i === at ? 'bg-acc' : 'bg-line'} shadow"></span><span class="block text-[10.5px] sm:text-[12px] mt-2 px-0.5 leading-tight break-words ${i <= at ? 'font-semibold' : 'text-mute'}">${s[1]}</span></div>`).join('')}</div>
+            <p class="text-[13.5px] text-mute mt-6">${o.stage === 'shipped' && o.shipping ? `Paczka wysłana: <b class="text-ink">${esc(o.shipping.carrier)} ${esc(o.shipping.tracking)}</b>${trackUrl ? ` · <a href="${trackUrl}${encodeURIComponent(o.shipping.tracking)}" target="_blank" rel="noopener" class="underline text-ink">śledź przesyłkę</a>` : ''}` : o.stage === 'ready' ? 'Gotowe – zapraszamy po odbiór: <b class="text-ink">Chorzów, ul. Okrężna 98B</b>, pn–pt 9–17.' : o.stage === 'production' ? `W produkcji${o.shipBy ? ` – planowana wysyłka ok. <b class="text-ink">${esc(o.shipBy)}</b>` : ''}. Numer przesyłki wyślemy mailem, gdy paczka wyjedzie.` : 'Numer przesyłki wyślemy mailem, gdy paczka wyjedzie z pracowni.'}</p>
+            ${o.log.length ? `<details class="mt-4 text-[13px] text-mute"><summary class="cursor-pointer">Historia zamówienia</summary><ul class="mt-2 grid gap-1">${o.log.slice().reverse().map((l) => `<li>${new Date(l.at).toLocaleString('pl-PL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} – ${esc(l.m)}</li>`).join('')}</ul></details>` : ''}
           </div>
-          <div class="flex flex-wrap gap-3"><button id="again" class="btn btn-out h-12">↻ Zamów ponownie</button><button id="inv" class="btn btn-out h-12">⎙ Faktura PDF</button><a href="kontakt.html" class="btn btn-out h-12">Pomoc</a><a href="zwroty-i-reklamacje.html?nr=${encodeURIComponent(o.no)}&em=${encodeURIComponent(o.email || '')}#odstap" class="btn btn-out h-12">Odstąp od umowy</a></div>
+          <div class="flex flex-wrap gap-3"><a href="${o.upload}" class="btn btn-out h-12">⇪ Prześlij pliki</a><a href="kontakt.html" class="btn btn-out h-12">Pomoc</a><a href="zwroty-i-reklamacje.html?nr=${encodeURIComponent(o.no)}#odstap" class="btn btn-out h-12">Odstąp od umowy</a></div>
         </div>
         <div class="rounded-[28px] bg-white border border-line p-6 md:p-7 self-start">
           <b class="hd text-[32px]">Podsumowanie</b>
-          <div class="mt-5 grid gap-4">${o.items.map((i) => `<div class="flex gap-4 items-center"><span class="relative"><img src="${i.img}" class="w-16 h-16 rounded-2xl object-cover bg-paper2"><span class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-ink text-white text-[11px] font-bold grid place-items-center">${i.qty}</span></span><span class="flex-1 min-w-0"><b class="block text-[14.5px] font-medium">${i.title}</b><span class="text-[12.5px] text-mute">${(i.lines || []).join(' · ')}</span></span><b class="text-[14.5px]">${zl(i.price * i.qty)}</b></div>`).join('')}</div>
-          <div class="border-t border-line mt-6 pt-4 grid gap-1.5 text-[14.5px]"><div class="flex justify-between text-mute"><span>Produkty</span><span>${zl(o.sub)}</span></div><div class="flex justify-between text-mute"><span>Dostawa</span><span>${o.ship ? zl(o.ship) : '0 zł'}</span></div></div>
+          <div class="mt-5 grid gap-4">${o.items.map((i) => `<div class="flex gap-4 items-center"><span class="relative">${thumb(i)}<span class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-ink text-white text-[11px] font-bold grid place-items-center">${i.qty}</span></span><span class="flex-1 min-w-0"><a href="${esc(i.slug)}.html" class="block text-[14.5px] font-medium hover:underline">${esc(i.title)}</a><span class="text-[12.5px] text-mute">${esc((i.lines || []).join(' · '))}${i.text ? ` · „${esc(i.text)}”` : ''}</span></span><b class="text-[14.5px]">${zl(i.price * i.qty)}</b></div>`).join('')}</div>
+          <div class="border-t border-line mt-6 pt-4 grid gap-1.5 text-[14.5px]"><div class="flex justify-between text-mute"><span>Produkty</span><span>${zl(o.sub)}</span></div>${o.disc ? `<div class="flex justify-between text-mute"><span>Rabat</span><span>−${zl(o.disc)}</span></div>` : ''}<div class="flex justify-between text-mute"><span>Dostawa</span><span>${o.ship ? zl(o.ship) : '0 zł'}</span></div></div>
           <div class="flex justify-between items-baseline border-t border-line mt-4 pt-4"><b>Razem</b><b class="text-[30px] tracking-tight">${zl(o.total)}</b></div>
-          <p class="text-[13px] text-mute mt-3">${({ blik: 'BLIK', card: 'Karta', p24: 'Przelewy24', wallet: 'Apple Pay / Google Pay' })[o.pay] || 'Płatność online'} · ${o.delivery}</p>
+          <p class="text-[13px] text-mute mt-3">Zapłacono online · ${esc(o.shipName)}${o.locker ? ' ' + esc(o.locker) : ''}</p>
         </div>
       </div>`;
-      const save = (fn) => { const A = all(); const x = A.find((y) => y.no === no); fn(x); put(A); counts(); order(no); };
-      $('acc') && ($('acc').onclick = () => save((x) => { x.status = 2; x.fix = null; (x.log ||= []).push({ t: new Date().toISOString(), m: 'Klient zaakceptował projekt' }); toast('Dziękujemy! Projekt przekazany do produkcji'); }));
+      const decide = async (ok, note) => { try { const j = await api('decide', { no: o.no, t: o.t, ok, note }); ORD = ORD.map((x) => x.no === o.no ? j.order : x); counts(); order(o.no); toast(ok ? 'Dziękujemy! Projekt przekazany do produkcji ✓' : 'Uwagi wysłane – przygotujemy nową wersję'); } catch (e) { toast(e.message); } };
+      $('acc') && ($('acc').onclick = () => decide(true, ''));
       $('fix') && ($('fix').onclick = () => $('fixBox').classList.toggle('hidden'));
-      $('fixS') && ($('fixS').onclick = () => save((x) => { x.fix = $('fixT').value.trim() || 'Proszę o poprawkę'; x.proof = null; (x.log ||= []).push({ t: new Date().toISOString(), m: 'Klient poprosił o poprawkę: ' + x.fix }); toast('Uwagi wysłane – nowa wersja projektu w ciągu 2 dni roboczych'); }));
-      $('again').onclick = () => addRaw(o.items.map((i) => ({ ...i, boxable: true })));
-      $('inv').onclick = () => toast('Faktura będzie dostępna po podłączeniu systemu płatności');
+      $('fixS') && ($('fixS').onclick = () => { const v = $('fixT').value.trim(); if (!v) return toast('Napisz, co zmienić'); decide(false, v); });
       nav('zamowienie');
     }
-    function dane() {
-      $('view').innerHTML = `<h1 class="hd text-[48px] md:text-[64px]">Adresy i faktura</h1><div class="grid md:grid-cols-2 gap-4 mt-8"><div class="rounded-[26px] bg-white border border-line p-6"><b>Adres dostawy</b><p class="text-mute text-[14px] mt-2">Zapiszemy go przy pierwszym zamówieniu.</p></div><div class="rounded-[26px] bg-white border border-line p-6"><b>Dane do faktury</b><p class="text-mute text-[14px] mt-2">Dla firm, wspólnot i spółdzielni: NIP i adres. Stałym klientom dajemy przelew z terminem.</p></div></div>`;
-    }
-    // statusy z serwera (wysyłka, odbiór) dla zamówień złożonych w tej przeglądarce
-    let synced = false;
-    async function sync() {
-      if (synced) return; synced = true; const A = all(); let ch = false;
-      await Promise.all(A.filter((o) => o.t && !o.demo).map(async (o) => { try {
-        const j = await (await fetch(`api/order.php?no=${encodeURIComponent(o.no)}&t=${encodeURIComponent(o.t)}`, { cache: 'no-store' })).json();
-        if (j.shipping && (j.status === 'shipped' || j.status === 'ready')) { if (o.status < 3) { o.status = 3; ch = true; } o.tracking = j.shipping.tracking || ''; o.delivery = j.status === 'ready' ? 'Gotowe do odbioru w pracowni (Chorzów, ul. Okrężna 98B)' : j.shipping.carrier; ch = true; }
-      } catch (e) { } }));
-      if (ch) { put(A); route(); }
-    }
-    function route() { sync();
-      const s = sess(); $('login').classList.toggle('hidden', !!s); $('acct').classList.toggle('hidden', !s); if (!s) return;
-      if (!/aiprints\.pl$/.test(location.hostname)) seed(); counts(); $('who').textContent = s;
+    function route() {
       const [r, id] = location.hash.slice(1).split('/');
-      if (r === 'zamowienie') order(id); else if (r === 'akceptacja') { list(true); nav(r); } else if (r === 'dane') { dane(); nav(r); } else { list(); nav('zamowienia'); }
+      const logged = !!ME; const viaLink = !logged && LINK && ORD.length;
+      $('login').classList.toggle('hidden', logged || viaLink); $('acct').classList.toggle('hidden', !(logged || viaLink)); if (!logged && !viaLink) return;
+      document.querySelector('#acct aside').classList.toggle('hidden', !logged);
+      $('acct').classList.toggle('lg:grid-cols-[240px_1fr]', logged);
+      if (logged) { counts(); $('who').textContent = ME; }
+      if (r === 'zamowienie') order(id); else if (viaLink) order(ORD[0].no); else if (r === 'akceptacja') { list(true); nav(r); } else { list(); nav('zamowienia'); }
       scrollTo(0, 0);
     }
-    $('lf').onsubmit = (e) => { e.preventDefault(); $('sentTo').textContent = $('lem').value; $('sent').classList.remove('hidden'); $('lf').classList.add('hidden'); $('code').querySelector('input').focus(); };
-    const login = () => { try { localStorage.setItem('aiprints-session', $('lem').value || 'demo@aiprints.pl'); } catch (e) { } route(); toast('Zalogowano ✓'); };
-    $('demoIn').onclick = login;
+    async function load() {
+      try { const j = await api('me'); ME = j.email; ORD = j.orders || []; } catch (e) { ME = null; }
+      if (!ME && LINK) { try { const j = await api('order', null, `&no=${encodeURIComponent(LINK.no)}&t=${encodeURIComponent(LINK.t)}`); ORD = [j.order]; } catch (e) { toast(e.message); } }
+      else if (ME && LINK && !ORD.find((o) => o.no === LINK.no)) { try { const j = await api('order', null, `&no=${encodeURIComponent(LINK.no)}&t=${encodeURIComponent(LINK.t)}`); ORD.unshift(j.order); } catch (e) { } }
+      route();
+    }
+    let EM = '';
+    const send = async () => { EM = $('lem').value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(EM)) return toast('Podaj poprawny e-mail'); $('lbtn').disabled = true; try { await api('code', { email: EM }); $('sentTo').textContent = EM; $('sent').classList.remove('hidden'); $('lf').classList.add('hidden'); ci[0].focus(); } catch (e) { toast(e.message); } $('lbtn').disabled = false; };
+    $('lf').onsubmit = (e) => { e.preventDefault(); send(); };
+    $('again2').onclick = () => { $('sent').classList.add('hidden'); $('lf').classList.remove('hidden'); ci.forEach((x) => x.value = ''); };
     const ci = [...$('code').querySelectorAll('input')];
-    ci.forEach((x, i) => x.oninput = () => { x.value = x.value.replace(/\D/g, ''); if (x.value && ci[i + 1]) ci[i + 1].focus(); if (ci.every((y) => y.value)) login(); });
-    $('out').onclick = () => { try { localStorage.removeItem('aiprints-session'); } catch (e) { } route(); };
-    addEventListener('hashchange', route); route();
+    const verify = async () => { $('cErr').classList.add('hidden'); try { await api('verify', { email: EM, code: ci.map((x) => x.value).join('') }); toast('Zalogowano ✓'); await load(); } catch (e) { $('cErr').textContent = e.message; $('cErr').classList.remove('hidden'); ci.forEach((x) => x.value = ''); ci[0].focus(); } };
+    ci.forEach((x, i) => { x.oninput = () => { x.value = x.value.replace(/\D/g, '').slice(-1); if (x.value && ci[i + 1]) ci[i + 1].focus(); if (ci.every((y) => y.value)) verify(); }; x.onkeydown = (e) => { if (e.key === 'Backspace' && !x.value && ci[i - 1]) ci[i - 1].focus(); }; x.onpaste = (e) => { const t = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6); if (t.length === 6) { e.preventDefault(); t.split('').forEach((c, k) => ci[k].value = c); verify(); } }; });
+    $('out').onclick = async () => { try { await api('logout', {}); } catch (e) { } ME = null; ORD = []; location.hash = ''; route(); };
+    addEventListener('hashchange', route); load();
   </script>
 </Base>

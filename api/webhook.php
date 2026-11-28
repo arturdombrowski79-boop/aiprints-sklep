@@ -28,7 +28,7 @@ foreach ($d['items'] as $it) {
     '{{item.pers}}' => $it['pers'] ? '<span style="font-size:12.5px;color:#7a5600">✎ Wykonany na Twoje zamówienie (personalizacja, Twoje pliki lub wymiary) – bez prawa odstąpienia (art. 38 ust. 1 pkt 3 u.p.k.)</span>' : '<span style="font-size:12.5px;color:#1f6b46">↺ Bez personalizacji – 14 dni na odstąpienie od umowy</span>'];
 }
 $wd = function (int $n) { $t = time(); while ($n > 0) { $t += 86400; if ((int)date('N', $t) < 6) $n--; } return date('d.m.Y', $t); };
-$vars = ['no' => $no, 'first' => explode(' ', trim($o['name'] ?: 'Kliencie'))[0], 'date' => date('d.m.Y', strtotime($o['created'])), 'pay' => 'online',
+$vars = ['no' => $no, 'orderUrl' => order_url($o), 'first' => explode(' ', trim($o['name'] ?: 'Kliencie'))[0], 'date' => date('d.m.Y', strtotime($o['created'])), 'pay' => 'online',
   'delivery' => $d['shipName'] . ($d['locker'] ? ' ' . $d['locker'] : ''), 'ship' => zl($d['ship']), 'disc' => zl($d['disc']), 'total' => zl($d['total']), 'address' => $d['address'] ?? ($d['locker'] ? 'Paczkomat ' . $d['locker'] : 'Chorzów, ul. Okrężna 98B'),
   'proofBy' => $wd(2), 'lead' => '5–10 dni roboczych', 'breakNote' => cfg('break_note', ''), 'items' => $items, 'show_disc' => $d['disc'] > 0, 'show_ret' => $anyRet, 'show_brk' => (bool)cfg('break_note', ''), 'show_prs' => $anyPers, 'show_fil' => $anyFiles && !$anyPers, 'show_gen' => !$anyPers && !$anyFiles, 'show_upl' => $anyFiles, 'upload' => rtrim((string)cfg('base_url', 'https://aiprints.pl/'), '/') . '/pliki?no=' . rawurlencode($no) . '&t=' . $o['token']];
 $files = ['Regulamin-AiPrints.pdf' => API . '/../docs/regulamin-aiprints.pdf'];

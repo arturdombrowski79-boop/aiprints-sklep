@@ -146,3 +146,48 @@ function stats_key(): string {
   $sec = (string)(cfg('panel_secret') ?: cfg('stripe_webhook') ?: cfg('stripe_secret'));
   return $sec === '' ? bin2hex(random_bytes(16)) : substr(hash_hmac('sha256', 'stats|v1', $sec), 0, 32);
 }
+
+// ——— konto klienta (api/account.php) i kroki zamówienia (panel.php) ———
+function acct_tables(): void {
+  $db = db();
+  $db->exec('CREATE TABLE IF NOT EXISTS login_codes (email TEXT PRIMARY KEY, h TEXT, exp INTEGER, tries INTEGER)');
+  $db->exec('CREATE TABLE IF NOT EXISTS sessions (h TEXT PRIMARY KEY, email TEXT, exp INTEGER)');
+}
+function acct_email(): ?string {
+  $t = (string)($_COOKIE['ap_s'] ?? ''); if (strlen($t) < 40) return null;
+  acct_tables(); $st = db()->prepare('SELECT email, exp FROM sessions WHERE h=?'); $st->execute([hash('sha256', $t)]); $s = $st->fetch();
+  return ($s && $s['exp'] > time()) ? $s['email'] : null;
+}
+// zamówienie dla klienta: token z maila albo sesja tego samego e-maila; nieopłacone niewidoczne
+function acct_order(string $no, string $t, bool $session): ?array {
+  if (!preg_match('/^AP-\d{6}-[A-Z0-9]{4}$/', $no)) return null;
+  $st = db()->prepare('SELECT * FROM orders WHERE no=?'); $st->execute([$no]); $o = $st->fetch();
+  if (!$o || in_array($o['status'], ['pending', 'expired', 'failed'], true)) return null;
+  if ($t !== '' && hash_equals((string)$o['token'], $t)) return $o;
+  if ($session && ($e = acct_email()) && mb_strtolower((string)$o['email']) === $e) return $o;
+  return null;
+}
+function order_url(array $o): string {
+  return rtrim((string)cfg('base_url', 'https://aiprints.pl/'), '/') . '/konto?no=' . rawurlencode($o['no']) . '&t=' . $o['token'] . '#zamowienie/' . $o['no'];
+}
+function proof_dir(string $no): string { return API . "/data/files/$no/proof"; }
+function proof_file(string $no, int $v): ?string { $g = glob(proof_dir($no) . "/v$v.*") ?: []; return $g[0] ?? null; }
+function ship_by(): string { // planowana wysyłka: 5–10 dni roboczych od dziś
+  $d = new DateTime(); $n = 0; $out = [];
+  while (count($out) < 2) { $d->modify('+1 day'); if ((int)$d->format('N') < 6) { $n++; if ($n === 5 || $n === 10) $out[] = $d->format('j.m'); } }
+  return $out[0] . '–' . $out[1];
+}
+// widok zamówienia dla klienta: kroki, projekt do akceptacji, przesyłka (bez danych wewnętrznych)
+function order_view(array $o): array {
+  $d = json_decode((string)$o['data'], true) ?: [];
+  $pers = false; foreach ((array)($d['items'] ?? []) as $it) if (!empty($it['pers'])) $pers = true;
+  $stage = match ($o['status']) { 'shipped' => 'shipped', 'ready' => 'ready', 'delivered' => 'delivered', default => (string)($d['stage'] ?? 'paid') };
+  $base = rtrim((string)cfg('base_url', 'https://aiprints.pl/'), '/');
+  $proofs = []; foreach ((array)($d['proofs'] ?? []) as $i => $p) $proofs[] = ['v' => $i + 1, 'at' => $p['at'] ?? '', 'note' => $p['note'] ?? '', 'img' => $base . '/api/account.php?a=img&no=' . rawurlencode($o['no']) . '&t=' . $o['token'] . '&v=' . ($i + 1), 'decision' => $p['decision'] ?? null];
+  return ['no' => $o['no'], 't' => $o['token'], 'date' => $o['created'], 'status' => $o['status'], 'stage' => $stage, 'pers' => $pers,
+    'items' => array_map(fn($i) => ['slug' => $i['slug'] ?? '', 'title' => $i['title'], 'qty' => (int)$i['qty'], 'price' => (float)$i['price'], 'lines' => (array)($i['lines'] ?? []), 'text' => (string)($i['text'] ?? '')], (array)($d['items'] ?? [])),
+    'sub' => (float)($d['sub'] ?? 0), 'disc' => (float)($d['disc'] ?? 0), 'ship' => (float)($d['ship'] ?? 0), 'shipName' => (string)($d['shipName'] ?? ''), 'locker' => (string)($d['locker'] ?? ''), 'total' => (float)$o['total'],
+    'shipping' => $d['shipping'] ?? null, 'proofs' => $proofs, 'shipBy' => (string)($d['shipBy'] ?? ''),
+    'log' => array_map(fn($l) => ['at' => $l['at'], 'm' => $l['m']], array_slice((array)($d['log'] ?? []), -20)),
+    'upload' => $base . '/pliki?no=' . rawurlencode($o['no']) . '&t=' . $o['token']];
+}

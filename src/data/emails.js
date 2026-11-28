@@ -43,19 +43,26 @@ ${box(`<b>Co dalej?</b><br>${(d.__tpl || d.items.some((i) => i.pers)) ? blk(d, '
 ${d.__tpl ? blk(d, 'UPL', `<p style="font-size:14px"><b>Pliki do zamówienia:</b> zdjęcia i pliki do druku prześlesz (albo dodasz kolejne) tutaj – bez limitu liczby, do 2 GB na plik:</p>${btn(d.upload, 'Prześlij pliki')}`) : ''}<p style="font-size:14px"><b>Adres dostawy:</b> ${esc(d.address)}<br><b>Dokument sprzedaży:</b> ${d.nip ? 'faktura VAT na NIP ' + esc(d.nip) : 'faktura / dowód zakupu e-mailem'}</p>
 ${d.__tpl || d.items.some((i) => !i.pers) ? blk(d, 'RET', `<p style="font-size:14px"><b>Odstąpienie od umowy:</b> produkty oznaczone ↺ możesz zwrócić w ciągu 14 dni od odbioru bez podania przyczyny – przyciskiem <a href="https://aiprints.pl/zwroty-i-reklamacje?nr=${d.no}#odstap" style="color:#121110">Odstąp od umowy tutaj</a>, mailem lub na formularzu z załącznika.</p>`) : ''}
 <p style="font-size:14px"><b>Reklamacje</b> przysługują przy wszystkich produktach, także personalizowanych: reklamacje@aiprints.pl. W załączniku przesyłamy regulamin w wersji obowiązującej w dniu zamówienia.</p>
-${btn(`https://aiprints.pl/konto#zamowienie/${d.no}`, 'Zobacz zamówienie')}`,
+${btn(d.orderUrl, 'Zobacz zamówienie')}`,
+  },
+  kod: {
+    name: 'Kod logowania do konta', when: 'gdy klient loguje się w /konto (e-mail z zamówienia)',
+    subject: (d) => `Kod logowania: ${d.code} – AiPrints.pl`,
+    body: (d) => `<h1 style="font-size:24px;margin:10px 0 8px">Twój kod logowania</h1><p>Wpisz ten kod na stronie <b>Moje konto</b>, żeby zobaczyć swoje zamówienia, projekty do akceptacji i przesyłki:</p>
+<p style="font-size:38px;font-weight:700;letter-spacing:.22em;margin:18px 0;color:#121110">${esc(d.code)}</p>
+<p style="font-size:13.5px;color:#5c6064">Kod działa 10 minut. Jeśli to nie Ty próbujesz się zalogować – zignoruj tę wiadomość, nikt nie dostanie dostępu bez kodu z Twojej skrzynki. Nie mamy haseł, więc nie ma czego wykraść.</p>`,
   },
   projekt: {
     name: 'Projekt do akceptacji', when: 'gdy wgrasz podgląd w panelu',
     subject: (d) => `Twój projekt jest gotowy – zamówienie ${d.no}`,
     body: (d) => `<h1 style="font-size:24px;margin:10px 0 8px">Sprawdź swój projekt</h1><p>Przygotowaliśmy podgląd do zamówienia <b>${d.no}</b>. Sprawdź pisownię, daty i kadrowanie – grawer i druk wykonamy dokładnie według tego, co zaakceptujesz.</p>
 <img src="${d.proofImg}" alt="Podgląd projektu" width="536" style="width:100%;border-radius:16px;margin:10px 0">
-${btn(`https://aiprints.pl/konto#zamowienie/${d.no}`, 'Akceptuję albo zgłaszam poprawkę')}<p style="font-size:13.5px;color:#5c6064">Poprawki przed akceptacją są bezpłatne. Jeśli nie odpiszesz w ciągu 3 dni roboczych, przypomnimy się – produkcji bez akceptacji nie zaczynamy.</p>`,
+${btn(d.orderUrl, 'Akceptuję albo zgłaszam poprawkę')}<p style="font-size:13.5px;color:#5c6064">Poprawki przed akceptacją są bezpłatne. Jeśli nie odpiszesz w ciągu 3 dni roboczych, przypomnimy się – produkcji bez akceptacji nie zaczynamy.</p>`,
   },
   produkcja: {
     name: 'Projekt zaakceptowany – w produkcji', when: 'po akceptacji klienta',
     subject: (d) => `Zaczynamy produkcję – zamówienie ${d.no}`,
-    body: (d) => `<h1 style="font-size:24px;margin:10px 0 8px">Projekt zaakceptowany ✓</h1><p>Dziękujemy! Zamówienie <b>${d.no}</b> trafiło do pracowni. Planowana wysyłka: <b>${d.shipBy}</b>. Numer przesyłki wyślemy, gdy paczka wyjedzie.</p>`,
+    body: (d) => `<h1 style="font-size:24px;margin:10px 0 8px">Projekt zaakceptowany ✓</h1><p>Dziękujemy! Zamówienie <b>${d.no}</b> trafiło do pracowni. Planowana wysyłka: <b>${d.shipBy}</b>. Numer przesyłki wyślemy, gdy paczka wyjedzie.</p>${btn(d.orderUrl, 'Zobacz zamówienie')}`,
   },
   wyslane: {
     name: 'Paczka wysłana (tracking)', when: 'po nadaniu w Apaczce',
@@ -97,6 +104,7 @@ export const SAMPLE = {
   breakNote: 'Pracownia ma przerwę 21.12–7.01. Zamówienia z tego okresu realizujemy od 8 stycznia.',
   items: [{ title: 'Etui na telefon z Twoim zdjęciem (druk UV)', lines: ['projekt z kreatora', 'Pudrowy róż'], qty: 1, price: 59, pers: true }, { title: 'Tumbler 20 oz – Brick Red', lines: ['bez graweru'], qty: 1, price: 79, pers: false }],
   proofImg: 'https://aiprints.pl/img/hf/etui-telefon-uv-1.jpg', carrier: 'InPost', tracking: '620123456789012345678901', upload: 'https://aiprints.pl/pliki?no=AP-26042&t=abc', trackUrl: 'https://inpost.pl/sledzenie-przesylek?number=620123456789012345678901',
+  orderUrl: 'https://aiprints.pl/konto?no=AP-261128-7F3K&t=abc#zamowienie/AP-261128-7F3K', code: '482915',
   invoice: 'FV 42/11/2026', ksef: '—', reviewUrl: 'https://aiprints.pl/opinia?t=…', scope: 'Tumbler 20 oz – Brick Red', rma: 'R-2611-07', answerBy: '7.12.2026',
 };
 
