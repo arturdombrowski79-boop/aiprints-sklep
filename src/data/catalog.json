@@ -5810,7 +5810,7 @@
 },
 {
 "k": "15×21",
-"p": 3.0
+"p": 2.8
 },
 {
 "k": "20×30",
@@ -6005,16 +6005,16 @@
 "cat": "odbitki-zdjec",
 "sub": "Odbitki i powiększenia",
 "variants": "papier fotograficzny Epson (błyszczący, satynowy, matowy) lub matowy ImPrime, przycięte do formatu",
-"priceText": "od 29 zł",
-"price": 29.0,
+"priceText": "od 24 zł",
+"price": 24.0,
 "tiers": [
 {
 "k": "30×40",
-"p": 29.0
+"p": 24.0
 },
 {
 "k": "30×45",
-"p": 32.0
+"p": 27.0
 },
 {
 "k": "40×50",
