@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148mm" height="205mm" viewBox="-10 -10 148 205">
+<!-- lampka-owal-pleksi5mm: pleksi 5 mm. CZERWONY = cięcie (CO2), NIEBIESKI = pole graweru (grawer od TYŁU, lustrzane odbicie), szary = opis (nie wycinać) -->
+<path d="M 17.5 175 L 17.5 165 L 0 165 L 0 40 A 40 40 0 0 1 40 0 L 88 0 A 40 40 0 0 1 128 40 L 128 165 L 110.5 165 L 110.5 175 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<rect x="8" y="8" width="112" height="145" rx="4" fill="none" stroke="#0000ff" stroke-width="0.1" stroke-dasharray="2 1"/>
+<text x="64.0" y="187" font-family="Arial" font-size="4" text-anchor="middle" fill="#888">owal: plyta 128x165, stopka 93x10 do szczeliny 95x5</text>
+</svg>

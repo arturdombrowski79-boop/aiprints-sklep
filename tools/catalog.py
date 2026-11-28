@@ -155,7 +155,7 @@ for p in prods:
     if ('F500' in m and p['slug']!='zdjecie-nagrobne-porcelana') or p['slug'] in ('koszulki-absolwent','tumbler-uv-kolor','etui-telefon-uv'): a.append(NADRUK)
     if p['slug'] in ('zegar-scienny-zdjecie','fotoblok-mdf-zdjecie','podkladki-pod-kubek-zdjecie','zdjecie-na-kamieniu','zawieszka-zapachowa-auto'): a.append('prezenty-ze-zdjeciem')
     if p['slug'] in ('worek-na-kapcie-imie','kubek-dziecko-nietlukacy'): a.append('szkoly-i-przedszkola')
-    if p['slug'] in ('statuetka-akrylowa-zdjecie','zawieszka-zapachowa-auto'): a.append('dla-firm')
+    if p['slug'] in ('statuetka-akrylowa-zdjecie','zawieszka-zapachowa-auto','lampka-led-grawer'): a.append('dla-firm')
     if p['slug']=='kubek-z-nadrukiem': a.append('prezenty-ze-zdjeciem')
     if re.search('P9500|D1000|fine art',m+p['slug']): a.append('dla-fotografow')
     if re.search('Latex|Summa',m): a.append('druk-wielkoformatowy')
@@ -164,7 +164,7 @@ for p in prods:
     if NADRUK in p['also']: p['alsoSub']={NADRUK:nsub(p['slug'])}
     if p['slug'] in ('zegar-scienny-zdjecie','fotoblok-mdf-zdjecie','kubek-z-nadrukiem','podkladki-pod-kubek-zdjecie','zdjecie-na-kamieniu','zawieszka-zapachowa-auto'): p.setdefault('alsoSub',{})['prezenty-ze-zdjeciem']='Prezenty ze zdjęciem'
     if p['slug'] in ('worek-na-kapcie-imie','kubek-dziecko-nietlukacy'): p.setdefault('alsoSub',{})['szkoly-i-przedszkola']='Dyplomy i odzież'
-    if p['slug'] in ('statuetka-akrylowa-zdjecie','zawieszka-zapachowa-auto'): p.setdefault('alsoSub',{})['dla-firm']='Upominki z logo'
+    if p['slug'] in ('statuetka-akrylowa-zdjecie','zawieszka-zapachowa-auto','lampka-led-grawer'): p.setdefault('alsoSub',{})['dla-firm']='Upominki z logo'
 # ——— rodzaj produktu: decyduje o polach, dodatkach prezentowych, zwrotach i tekstach „co dalej” ———
 # gift  – prezent personalizowany (tekst/zdjęcie), podgląd do akceptacji, pudełko i kartka
 # files – usługa z plików klienta (odbitki, druk fine art, banery, folie z gotowej grafiki), wiele i duże pliki

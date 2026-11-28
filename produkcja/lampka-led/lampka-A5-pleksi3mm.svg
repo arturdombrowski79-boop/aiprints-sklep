@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168mm" height="250mm" viewBox="-10 -10 168 250">
+<!-- lampka-A5-pleksi3mm: pleksi 3 mm. CZERWONY = cięcie (CO2), NIEBIESKI = pole graweru (grawer od TYŁU, lustrzane odbicie), szary = opis (nie wycinać) -->
+<path d="M 5.0 220 L 5.0 210 L 0 210 L 0 10 A 10 10 0 0 1 10 0 L 138 0 A 10 10 0 0 1 148 10 L 148 210 L 143.0 210 L 143.0 220 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>
+<rect x="8" y="8" width="132" height="190" rx="4" fill="none" stroke="#0000ff" stroke-width="0.1" stroke-dasharray="2 1"/>
+<text x="74.0" y="232" font-family="Arial" font-size="4" text-anchor="middle" fill="#888">A5: 148x210 – szczelina ok. 3,2 mm, DLUGOSC SZCZELINY ZMIERZYC i poprawic stopke (teraz 138)</text>
+</svg>
