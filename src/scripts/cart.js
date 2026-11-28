@@ -100,7 +100,7 @@ function renderCo() {
 }
 // tryb produkcyjny: serwer PHP na LH.pl + Stripe Checkout. Bez serwera (podgląd) – symulacja płatności.
 let LIVE = null, SERVER = false, TEST = false;
-async function live() { if (LIVE !== null) return LIVE; try { const r = await fetch('api/ping.php', { cache: 'no-store' }); const j = await r.json(); SERVER = !!(j && j.ok); LIVE = !!(j && j.ok && j.stripe); TEST = !!(j && j.test); } catch (e) { LIVE = false; } return LIVE; }
+async function live() { if (LIVE !== null) return LIVE; try { const r = await fetch('api/ping.php', { cache: 'no-store' }); const j = await r.json(); SERVER = !!(j && j.ok); LIVE = !!(j && j.ok && j.stripe); TEST = !!(j && j.test); } catch (e) { /* na aiprints.pl nigdy nie pokazujemy płatności demo – przy błędzie sprawdzenia i tak idziemy do Stripe (serwer sam zgłosi błąd) */ const prod = !/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname); SERVER = prod; LIVE = prod; } return LIVE; }
 async function goStripe(em) {
   window.ev && ev('pay');
   const att = {}; for (const [ix, i] of S.items.entries()) { if (i.design) att[ix] = { design: await idbGet(i.design) }; if (i.files) att[ix] = { ...(att[ix] || {}), files: await idbGet(i.files) }; }
