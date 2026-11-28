@@ -12,7 +12,7 @@ const FONTS = [
 const COLORS = ['#121110', '#ffffff', '#d1196f', '#00a6dd', '#ffd23f', '#c8102e', '#e8641e', '#1f4d3a', '#3aa655', '#1f2a44', '#7b3fa0', '#8a6a3b', '#c9a24f', '#9aa0a6'];
 const QUICK = ['Twoje imię', 'Najlepsza Mama', 'Najlepszy Tata', 'Babcia & Dziadek', 'Wszystkiego najlepszego!', 'Team', '2026'];
 
-let el, cfg, S, cv, mockImg, view, area, assets, hist = [], fut = [], lock = false, saveT, P = 0, QT = [];
+let el, cfg, S, cv, mockImg, view, area, assets, hist = [], fut = [], lock = false, saveT, P = 0, QT = [], OPTS = [];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const side = () => cfg.sides[S.side];
@@ -20,12 +20,13 @@ const mono = () => cfg.mode !== 'print';
 const KEY = () => 'aiprints-cr-' + el.dataset.slug;
 
 export async function openCreator() {
-  el = $('cr'); cfg = JSON.parse(el.dataset.cfg); P = +el.dataset.price || 0; QT = JSON.parse(el.dataset.q || '[]');
+  el = $('cr'); cfg = JSON.parse(el.dataset.cfg); P = +el.dataset.price || 0; QT = JSON.parse(el.dataset.q || '[]'); OPTS = JSON.parse(el.dataset.opts || '[]');
   if (!S) {
     let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY())); } catch (e) { }
     S = saved || { side: 0, color: cfg.colors ? cfg.colors[0][1] : null, size: cfg.sizes ? cfg.sizes[1] : null, qty: 1, sides: {} };
     S.side = 0;
   }
+  if (OPTS.length > 1 && !OPTS.some((o) => o.k === S.opt)) S.opt = OPTS[0].k;
   el.classList.add('on'); document.body.style.overflow = 'hidden';
   if (!cv) await init();
   await loadSide();
@@ -160,11 +161,12 @@ function tab(k) {
       <ul class="text-[12.5px] text-mute mt-4 grid gap-1.5"><li>• Logo najlepiej jako SVG lub PNG z przezroczystym tłem.</li><li>• Białe tło usuniesz jednym kliknięciem po zaznaczeniu obrazu.</li><li>• Pokażemy ostrzeżenie, jeśli zdjęcie ma za małą rozdzielczość do druku.</li>${mono() ? '<li>• Grawer jest jednokolorowy – zdjęcia zamieniamy na odcienie.</li>' : ''}</ul></div>`,
     emoji: () => `<div class="crsec"><h3>Emotki</h3><div class="crgrid">${Object.entries(assets.emoji).map(([k, b]) => `<button data-emo="${k}" aria-label="${k.replace(/-/g, ' ')}"><svg viewBox="0 0 32 32">${b}</svg></button>`).join('')}</div></div>`,
     grafiki: () => `<div class="crsec"><h3>Grafiki</h3><div class="crgrid">${Object.entries(assets.clip).map(([k, b]) => `<button data-clip="${k}" aria-label="${k.replace(/-fill|-/g, ' ')}"><svg viewBox="0 0 ${assets.clipW} ${assets.clipH}" fill="#121110">${b}</svg></button>`).join('')}</div><p class="text-[12.5px] text-mute mt-3">Kolor grafiki zmienisz po zaznaczeniu.</p></div>`,
-    produkt: () => `<div class="crsec">${cfg.colors ? `<h3>Kolor produktu</h3><div class="flex flex-wrap gap-2.5">${cfg.colors.map(([n, h]) => `<button class="crsw" style="background:${h}" data-col="${h}" aria-label="${n}" title="${n}" aria-pressed="${h === S.color}"></button>`).join('')}</div><p class="text-[13px] mt-2"><b id="pColN">${(cfg.colors.find((c) => c[1] === S.color) || [''])[0]}</b></p>` : ''}
+    produkt: () => `<div class="crsec">${OPTS.length > 1 ? `<h3>Wariant</h3><div class="flex flex-col gap-2 mb-6">${OPTS.map((o) => `<button class="crchip text-left !h-auto !whitespace-normal !py-2.5 leading-snug ${o.k === S.opt ? '!bg-ink !text-white !border-ink' : ''}" data-opt="${o.k}" aria-pressed="${o.k === S.opt}">${o.k} · ${zl(o.p)}</button>`).join('')}<p class="text-[12.5px] text-mute">Podgląd pokazujemy na jednym kształcie – projekt dopasujemy do wybranego wariantu i wyślemy do akceptacji.</p></div>` : ''}${cfg.colors ? `<h3>Kolor produktu</h3><div class="flex flex-wrap gap-2.5">${cfg.colors.map(([n, h]) => `<button class="crsw" style="background:${h}" data-col="${h}" aria-label="${n}" title="${n}" aria-pressed="${h === S.color}"></button>`).join('')}</div><p class="text-[13px] mt-2"><b id="pColN">${(cfg.colors.find((c) => c[1] === S.color) || [''])[0]}</b></p>` : ''}
       ${cfg.sides.length > 1 ? `<h3 class="mt-6">Strona</h3><div class="flex gap-2">${cfg.sides.map((s, i) => `<button class="crchip" data-side="${i}" aria-pressed="${i === S.side}">${s.name}${s.extra ? ` (+${s.extra} zł)` : ''}</button>`).join('')}</div>` : ''}
-      <h3 class="mt-6">Pole nadruku</h3><p class="text-[13.5px] text-mute">${side().mm[0] / 10} × ${side().mm[1] / 10} cm · ${cfg.mode === 'print' ? 'druk w pełnym kolorze' : cfg.mode === 'frost' ? 'grawer w szkle' : 'grawer laserowy'}</p></div>`,
+      <h3 class="mt-6">Pole nadruku</h3><p class="text-[13.5px] text-mute">${side().mm[0] / 10} × ${side().mm[1] / 10} cm · ${cfg.mode === 'print' ? 'druk w pełnym kolorze' : cfg.mode === 'frost' ? (cfg.what || 'grawer w szkle') : 'grawer laserowy'}</p></div>`,
   };
   p.innerHTML = H[k]();
+  p.querySelectorAll('[data-opt]').forEach((b) => b.onclick = () => { S.opt = b.dataset.opt; price(); persist(); tab('produkt'); });
   p.querySelector('#pAddT') && (p.querySelector('#pAddT').onclick = () => addText());
   p.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => addText(b.dataset.q));
   p.querySelector('#pUp') && (p.querySelector('#pUp').onclick = () => $('crFile').click());
@@ -256,7 +258,7 @@ function sides() {
 async function go(i) { if (i === S.side) return; S.sides[side().id] = cv.toObject(['kind']); S.side = i; cv.discardActiveObject(); await loadSide(); if (!$('crPanel').classList.contains('hidden')) { const t = el.querySelector('[data-tab][aria-pressed=true]'); t && tab(t.dataset.tab); } }
 function qty(n) { S.qty = Math.max(1, Math.min(999, n)); $('crQty').value = S.qty; price(); persist(); }
 const used = () => cfg.sides.filter((s) => (s.id === side().id ? cv.getObjects().length : S.sides[s.id]?.objects?.length));
-function unit() { const u = used(); let b = P; QT.forEach((t) => { if (S.qty >= t.q) b = t.p; }); return b + (u.length > 1 ? u.reduce((a, s) => a + (s.extra || 0), 0) : 0); }
+function unit() { const u = used(); let b = (OPTS.find((o) => o.k === S.opt) || { p: P }).p; QT.forEach((t) => { if (S.qty >= t.q) b = t.p; }); return b + (u.length > 1 ? u.reduce((a, s) => a + (s.extra || 0), 0) : 0); }
 function price() { const u = unit(); $('crPrice').textContent = zl(u * S.qty); $('crPriceNote').textContent = S.qty > 1 ? `${zl(u)} / szt.` : used().length > 1 ? 'nadruk z dwóch stron' : 'z VAT'; }
 
 // ——— do koszyka ———
@@ -271,8 +273,8 @@ async function addToCart() {
     for (const s of u) design.previews[s.id] = await renderPreview(cfg, design, s.id, 900);
     await saveDesign(design);
     const thumb = await renderPreview(cfg, design, u[0].id, 360);
-    const lines = [design.colorName, design.size && 'rozmiar ' + design.size, 'projekt z kreatora: ' + u.map((s) => s.name.toLowerCase()).join(' + ')].filter(Boolean);
-    addRaw([{ title: el.dataset.name, slug: el.dataset.slug, sides: u.map((s) => s.id), lines, img: thumb, qty: S.qty, price: unit(), design: id, pers: true }]);
+    const lines = [OPTS.length > 1 && S.opt, design.colorName, design.size && 'rozmiar ' + design.size, 'projekt z kreatora: ' + u.map((s) => s.name.toLowerCase()).join(' + ')].filter(Boolean);
+    addRaw([{ title: el.dataset.name, slug: el.dataset.slug, ...(OPTS.length > 1 ? { opt: S.opt } : {}), sides: u.map((s) => s.id), lines, img: thumb, qty: S.qty, price: unit(), design: id, pers: true }]);
     closeCreator(); toast('Dodano do koszyka – projekt zobaczysz jeszcze do akceptacji');
   } catch (e) { console.error(e); toast('Nie udało się zapisać projektu. Spróbuj mniejszego pliku.'); }
   b.disabled = false; b.textContent = 'Dodaj do koszyka';

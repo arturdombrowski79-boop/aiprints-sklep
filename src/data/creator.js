@@ -60,6 +60,8 @@ export const CREATOR = {
   'deska-do-krojenia': { mode: 'laser', ink: '#4a2a12', sides: [{ id: 'front', name: 'Deska', img: 'img/hf/deska-do-krojenia-1.jpg', area: [36, 30, 28, 42], mm: [180, 200] }] },
   'naszyjnik-grawer': { mode: 'laser', ink: '#4b3510', zoom: 3.2, sides: [{ id: 'front', name: 'Zawieszka', img: 'img/hf/naszyjnik-grawer-1.jpg', area: [59, 49.5, 11, 14.5], mm: [20, 20], clip: 'circle' }] },
   'karafka-grawer': { mode: 'frost', zoom: 2.2, sides: [{ id: 'front', name: 'Karafka', img: 'img/hf/karafka-grawer-1.jpg', area: [44, 58, 14, 18], mm: [70, 68] }] },
+  // 28.11: lampka LED – pleksi 5 mm na podstawce, grawer od tyłu świeci ciepło (tryb frost + ciepły kolor); pole 124×164 mm na płycie 140×190
+  'lampka-led-grawer': { mode: 'frost', ink: '#ffd9a3', what: 'grawer na pleksi – świeci ciepłym światłem', sides: [{ id: 'front', name: 'Pleksi', img: 'img/mk/lampka-led.webp', area: [37.1, 16.7, 28.3, 50], mm: [124, 164] }] },
   'numer-domu': { mode: 'print', defColor: '#ffffff', sides: [{ id: 'front', name: 'Tabliczka', img: 'img/hf/numer-domu-1.jpg', area: [26, 35, 31, 27], mm: [300, 195] }] },
 };
 
