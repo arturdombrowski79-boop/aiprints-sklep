@@ -110,7 +110,7 @@
 {
 "slug": "odbitki-zdjec",
 "name": "Odbitki i wydruki zdjęć",
-"lead": "Zdjęcia z telefonu i aparatu od 10×15 do 50×70 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,20 zł, gotowe zwykle w 24 h.",
+"lead": "Zdjęcia z telefonu i aparatu od 10×15 do 70×100 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,20 zł, gotowe zwykle w 24 h.",
 "color": "#5a4636",
 "subs": [
 "Odbitki i powiększenia",
@@ -6001,7 +6001,7 @@
 },
 {
 "slug": "powiekszenia-zdjec",
-"name": "Powiększenia zdjęć 30×40–50×70",
+"name": "Powiększenia zdjęć 30×40–70×100",
 "cat": "odbitki-zdjec",
 "sub": "Odbitki i powiększenia",
 "variants": "papier fotograficzny Epson (błyszczący, satynowy, matowy) lub matowy ImPrime, przycięte do formatu",
@@ -6013,6 +6013,10 @@
 "p": 29.0
 },
 {
+"k": "30×45",
+"p": 32.0
+},
+{
 "k": "40×50",
 "p": 39.0
 },
@@ -6021,8 +6025,24 @@
 "p": 49.0
 },
 {
+"k": "50×60",
+"p": 59.0
+},
+{
 "k": "50×70",
 "p": 69.0
+},
+{
+"k": "60×80",
+"p": 89.0
+},
+{
+"k": "60×90",
+"p": 99.0
+},
+{
+"k": "70×100",
+"p": 119.0
 }
 ],
 "machine": "Epson SureColor P9500",
