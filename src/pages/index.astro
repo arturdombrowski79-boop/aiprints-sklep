@@ -264,7 +264,7 @@ const materials = [['Drewno bukowe', 'url(img/hf/deska-do-krojenia-1.jpg) 30% 60
       f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&playsinline=1&rel=0';
       f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
       f.className = 'absolute inset-0 w-full h-full border-0';
-      const w = document.createElement('div'); w.className = 'relative rounded-[22px] overflow-hidden aspect-[9/16] bg-black'; w.appendChild(f); b.replaceWith(w);
+      const w = document.createElement('div'); w.className = 'relative shrink-0 snap-start w-[180px] sm:w-[210px] rounded-[22px] overflow-hidden aspect-[9/16] bg-black'; w.appendChild(f); b.replaceWith(w);
     }));
   </script>
 </Base>
