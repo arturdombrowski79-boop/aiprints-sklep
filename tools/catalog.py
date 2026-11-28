@@ -10,7 +10,8 @@ CATS=[
  ('wspolnoty-i-spoldzielnie','Wspólnoty i spółdzielnie','Tablice przy wejściu, regulaminy, numeracja lokali i tabliczki na skrzynki – w jednym stylu dla wszystkich budynków zarządcy.','#3d5a4f'),
  ('salony-beauty','Salony beauty','Szyldy z lustra, bony podarunkowe, stojaki QR i komplet oznakowania gabinetu.','#a06a7a'),
  ('druk-wielkoformatowy','Druk wielkoformatowy i folie','Banery, siatki, folie, naklejki po obrysie, oklejanie witryn i aut oraz litery z plotera. Drukujemy na HP Latex 375, tniemy na Summa S3.','#1f3b57'),
- ('dla-fotografow','Fine art i fotografia','Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i Canson – Epson P9500, edycje Digigraphie®, odbitki DryLab, powiększenia, oprawa i retusz starych zdjęć.','#3b3a36'),
+ ('odbitki-zdjec','Odbitki i wydruki zdjęć','Zdjęcia z telefonu i aparatu od 10×15 do 50×70 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,20 zł, gotowe zwykle w 24 h.','#5a4636'),
+ ('dla-fotografow','Fine art i Digigraphie®','Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i Canson – Epson P9500, 12 tuszów, soft proof na EIZO, edycje certyfikowane Digigraphie®.','#3b3a36'),
  ('koszulki-kubki-gadzety','Koszulki, kubki i gadżety z nadrukiem','Koszulki i bluzy z logo lub imieniem, kubki, poduszki, torby i gadżety ze zdjęciem. Zaprojektuj sam w kreatorze albo przyślij zdjęcie lub logo – przygotujemy projekt do akceptacji.','#3d3a55'),
  ('szkoly-i-przedszkola','Szkoły i przedszkola','Od grafiki na drzwiach i banerów na ogrodzenie po plakaty grup, naklejki na okna i tabliczki sal. Projekt w cenie.','#2f6b4f'),
  ('cmentarz-i-pogrzeb','Pamięć i pogrzeb','Zdjęcia nagrobne na porcelanie, tabliczki na krzyż z pleksi, klepsydry i obrazki pamiątkowe. Pilne zamówienia wykonujemy w 24 h.','#3a3a3a'),
@@ -19,6 +20,9 @@ CATS=[
 ]
 # 28.11: jedna kategoria „Koszulki, kubki i gadżety z nadrukiem” (zamiast „Sublimacja” – klient szuka produktu, nie technologii)
 NADRUK='koszulki-kubki-gadzety'
+# 28.11: zwykłe odbitki (D1000) i powiększenia (P9500, papiery Epson/ImPrime) osobno od fine art/Digigraphie
+ODB={'odbitki-polaroid','magnesy-zdjecia'}
+PAPERS={'odbitki-drylab':['Błyszczący','Satynowy (luster)','Matowy'],'powiekszenia-zdjec':['Epson błyszczący','Epson satynowy','Epson matowy','ImPrime matowy']}
 NSUBS=['Koszulki i odzież','Kubki','Tekstylia do domu','Gadżety']
 def nsub(sl):
     if sl.startswith('mis-') or sl.startswith('podkladk'): return 'Gadżety'
@@ -86,7 +90,10 @@ for r in sorted(rows,key=lambda r:(r['kategoria']!='Wspólnoty i spółdzielnie'
     if sl=='pieczatki-firmowe': sub='Pieczątki'
     if cat=='szkoly-i-przedszkola': sub='Wejście i ogrodzenie' if re.search('drzwi|rekrutacja|urzedowa',sl) else 'Dyplomy i odzież' if re.search('dyplom|koszulk',sl) else 'Sale i korytarze'
     if cat=='cmentarz-i-pogrzeb': sub='Na pogrzeb' if re.search('klepsydr|portret|obrazki|podziekowania|szarfa',sl) else 'Pamiątki' if re.search('krysztal|pupil',sl) else 'Na cmentarz'
-    if cat=='dla-fotografow': sub='Odbitki i powiększenia' if re.search('odbitk|powieksz|kalendarz|retusz',sl) else 'Fine art'
+    if cat=='dla-fotografow' and re.search('odbitk|powieksz|kalendarz-scienny-zdj|retusz',sl): cat='odbitki-zdjec'
+    if sl in ODB: cat='odbitki-zdjec'
+    if cat=='odbitki-zdjec': sub='Odbitki i powiększenia' if re.search('odbitki-drylab|powieksz',sl) else 'Ze zdjęć'
+    if cat=='dla-fotografow': sub='Fine art'
     if cat=='koszulki-kubki-gadzety': sub=nsub(sl)
     if cat=='wspolnoty-i-spoldzielnie' and re.search('ppoz|alarmow',sl): sub='Ppoż. i bezpieczeństwo'
     if sl=='montaz-oznakowania': sub='Montaż'
@@ -157,7 +164,9 @@ for p in prods:
     if p['slug'] in ('worek-na-kapcie-imie','kubek-dziecko-nietlukacy'): a.append('szkoly-i-przedszkola')
     if p['slug'] in ('statuetka-akrylowa-zdjecie','zawieszka-zapachowa-auto','lampka-led-grawer'): a.append('dla-firm')
     if p['slug']=='kubek-z-nadrukiem': a.append('prezenty-ze-zdjeciem')
-    if re.search('P9500|D1000|fine art',m+p['slug']): a.append('dla-fotografow')
+    if re.search('P9500|fine art',m+p['slug']) and p['cat']!='odbitki-zdjec' and p['slug'] not in ODB: a.append('dla-fotografow')
+    if p['slug'] in ODB: a.append('prezenty-ze-zdjeciem')
+    if p['slug'] in PAPERS: p['papers']=PAPERS[p['slug']]
     if re.search('Latex|Summa',m): a.append('druk-wielkoformatowy')
     if 'Bambu' in m: a.append('wydruki-3d')
     p['also']=[x for x in a if x!=p['cat']]

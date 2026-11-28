@@ -108,15 +108,25 @@
 "count": 53
 },
 {
+"slug": "odbitki-zdjec",
+"name": "Odbitki i wydruki zdjęć",
+"lead": "Zdjęcia z telefonu i aparatu od 10×15 do 50×70 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,20 zł, gotowe zwykle w 24 h.",
+"color": "#5a4636",
+"subs": [
+"Odbitki i powiększenia",
+"Ze zdjęć"
+],
+"count": 6
+},
+{
 "slug": "dla-fotografow",
-"name": "Fine art i fotografia",
-"lead": "Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i Canson – Epson P9500, edycje Digigraphie®, odbitki DryLab, powiększenia, oprawa i retusz starych zdjęć.",
+"name": "Fine art i Digigraphie®",
+"lead": "Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i Canson – Epson P9500, 12 tuszów, soft proof na EIZO, edycje certyfikowane Digigraphie®.",
 "color": "#3b3a36",
 "subs": [
-"Fine art",
-"Odbitki i powiększenia"
+"Fine art"
 ],
-"count": 34
+"count": 21
 },
 {
 "slug": "koszulki-kubki-gadzety",
@@ -576,8 +586,8 @@
 {
 "slug": "odbitki-polaroid",
 "name": "Zdjęcia w stylu polaroid, 24 szt.",
-"cat": "prezenty-ze-zdjeciem",
-"sub": "Prezenty ze zdjęciem",
+"cat": "odbitki-zdjec",
+"sub": "Ze zdjęć",
 "variants": "pudełko, sznurek i klipsy",
 "priceText": "59 zł",
 "price": 59.0,
@@ -595,7 +605,7 @@
 "img/hf/odbitki-polaroid-1.jpg"
 ],
 "also": [
-"dla-fotografow"
+"prezenty-ze-zdjeciem"
 ],
 "kind": "files",
 "many": "tyle zdjęć, ile odbitek",
@@ -5783,10 +5793,10 @@
 },
 {
 "slug": "odbitki-drylab",
-"name": "Odbitki fotograficzne DryLab",
-"cat": "dla-fotografow",
+"name": "Odbitki zdjęć 10×15–20×30",
+"cat": "odbitki-zdjec",
 "sub": "Odbitki i powiększenia",
-"variants": "papier błyszczący, matowy lub luster, od 1 szt., wydruk w 24 h",
+"variants": "papier fotograficzny Epson: błyszczący, satynowy (luster) lub matowy, od 1 szt., zwykle gotowe w 24 h",
 "priceText": "od 1,20 zł/szt",
 "price": 1.2,
 "tiers": [
@@ -5818,6 +5828,11 @@
 "unit": true,
 "gallery": [
 "img/hf/odbitki-drylab-1.jpg"
+],
+"papers": [
+"Błyszczący",
+"Satynowy (luster)",
+"Matowy"
 ],
 "also": [],
 "kind": "files",
@@ -5986,10 +6001,10 @@
 },
 {
 "slug": "powiekszenia-zdjec",
-"name": "Powiększenia zdjęć do 60×90",
-"cat": "dla-fotografow",
+"name": "Powiększenia zdjęć 30×40–50×70",
+"cat": "odbitki-zdjec",
 "sub": "Odbitki i powiększenia",
-"variants": "papier fotograficzny satyna lub fine art, przycięte do formatu",
+"variants": "papier fotograficzny Epson (błyszczący, satynowy, matowy) lub matowy ImPrime, przycięte do formatu",
 "priceText": "od 29 zł",
 "price": 29.0,
 "tiers": [
@@ -5998,16 +6013,16 @@
 "p": 29.0
 },
 {
+"k": "40×50",
+"p": 39.0
+},
+{
 "k": "40×60",
 "p": 49.0
 },
 {
 "k": "50×70",
 "p": 69.0
-},
-{
-"k": "60×90",
-"p": 99.0
 }
 ],
 "machine": "Epson SureColor P9500",
@@ -6021,6 +6036,12 @@
 "unit": false,
 "gallery": [
 "img/hf/powiekszenia-zdjec-1.jpg"
+],
+"papers": [
+"Epson błyszczący",
+"Epson satynowy",
+"Epson matowy",
+"ImPrime matowy"
 ],
 "also": [],
 "kind": "files",
@@ -6039,8 +6060,8 @@
 {
 "slug": "kalendarz-scienny-zdjecia",
 "name": "Kalendarz ścienny z własnych zdjęć",
-"cat": "dla-fotografow",
-"sub": "Odbitki i powiększenia",
+"cat": "odbitki-zdjec",
+"sub": "Ze zdjęć",
 "variants": "A3, 13 stron, papier 250 g, spirala, dowolny miesiąc startowy",
 "priceText": "99 zł",
 "price": 99.0,
@@ -7702,9 +7723,7 @@
 "gallery": [
 "img/hf/przypinki-buttony-1.jpg"
 ],
-"also": [
-"dla-fotografow"
-],
+"also": [],
 "kind": "b2b",
 "tags": {
 "okazja": [
@@ -8119,9 +8138,7 @@
 "gallery": [
 "img/hf/dyplomy-ukonczenia-przedszkola-1.jpg"
 ],
-"also": [
-"dla-fotografow"
-],
+"also": [],
 "kind": "b2b",
 "tags": {
 "okazja": [
@@ -8632,9 +8649,7 @@
 "gallery": [
 "img/hf/klepsydry-1.jpg"
 ],
-"also": [
-"dla-fotografow"
-],
+"also": [],
 "kind": "gift",
 "tags": {
 "okazja": [
@@ -8652,8 +8667,8 @@
 {
 "slug": "magnesy-zdjecia",
 "name": "Magnesy ze zdjęciami, 9 szt.",
-"cat": "prezenty-ze-zdjeciem",
-"sub": "Prezenty ze zdjęciem",
+"cat": "odbitki-zdjec",
+"sub": "Ze zdjęć",
 "variants": "kwadrat 6×6, pudełko",
 "priceText": "29 zł (9 szt.)",
 "price": 29.0,
@@ -8672,7 +8687,7 @@
 ],
 "also": [
 "koszulki-kubki-gadzety",
-"dla-fotografow"
+"prezenty-ze-zdjeciem"
 ],
 "alsoSub": {
 "koszulki-kubki-gadzety": "Gadżety"
@@ -9373,8 +9388,8 @@
 {
 "slug": "retusz-starych-zdjec",
 "name": "Retusz i odnowienie starych zdjęć",
-"cat": "dla-fotografow",
-"sub": "Odbitki i powiększenia",
+"cat": "odbitki-zdjec",
+"sub": "Ze zdjęć",
 "variants": "skan, usunięcie rys i plam, odtworzenie kolorów, wydruk 20×30",
 "priceText": "od 79 zł",
 "price": 79.0,
@@ -9654,9 +9669,7 @@
 "gallery": [
 "img/hf/obrazki-pamiatkowe-pogrzeb-1.jpg"
 ],
-"also": [
-"dla-fotografow"
-],
+"also": [],
 "kind": "files",
 "many": "1 zdjęcie + treść",
 "tags": {
@@ -10494,9 +10507,7 @@
 "gallery": [
 "img/hf/podziekowania-za-udzial-1.jpg"
 ],
-"also": [
-"dla-fotografow"
-],
+"also": [],
 "kind": "gift",
 "tags": {
 "okazja": [
@@ -10902,9 +10913,7 @@
 "gallery": [
 "img/hf/kalendarz-biurkowy-1.jpg"
 ],
-"also": [
-"dla-fotografow"
-],
+"also": [],
 "kind": "files",
 "many": "13 zdjęć",
 "tags": {
@@ -13240,9 +13249,7 @@
 "gallery": [
 "img/hf/zdjecia-do-dokumentow-1.jpg"
 ],
-"also": [
-"dla-fotografow"
-],
+"also": [],
 "tags": {
 "okazja": [],
 "dla": [],

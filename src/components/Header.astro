@@ -24,7 +24,7 @@ const PAGES = [
   { h: 'fotografia.html', n: 'Fotografia', d: 'Zdjęcia do dokumentów, sesje, dron', k: 'fotografia zdjecia do dokumentow sesja dron fotograf' },
   { h: 'druk-cyfrowy.html', n: 'Druk cyfrowy', d: 'Dyplomy, zaproszenia, broszury, wizytówki', k: 'druk cyfrowy wizytowki ulotki zaproszenia dyplomy broszury ksero kserowanie kopie skan skanowanie drukowanie prace dyplomowe magisterskie licencjackie' },
 ];
-const nav = [['uslugi', 'Usługi'], ['druk-wielkoformatowy', 'Druk i reklama'], ['dla-firm', 'Dla firm']];
+const nav = [['odbitki-zdjec', 'Odbitki zdjęć'], ['uslugi', 'Usługi'], ['druk-wielkoformatowy', 'Druk i reklama'], ['dla-firm', 'Dla firm']];
 const cntF = (k, v) => cat.products.filter((p) => (SEASON || p.cat !== 'na-swieta') && p.tags[k].includes(v)).length;
 const MEGA = [['okazja', 'Okazje', cat.facets.okazja], ['dla', 'Dla kogo', cat.facets.dla]];
 ---
