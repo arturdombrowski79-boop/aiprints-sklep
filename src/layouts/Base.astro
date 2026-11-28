@@ -4,7 +4,7 @@ import Footer from '../components/Footer.astro';
 import CartCheckout from '../components/CartCheckout.astro';
 import '../styles/fonts.css';
 import '../styles/global.css';
-import { GA4_ID, ADS_ID, ADS_LEAD, META_PIXEL, PROMO } from '../data/config.js';
+import { GA4_ID, ADS_ID, ADS_LEAD, ADS_BUY, META_PIXEL, PROMO } from '../data/config.js';
 const { title, description, schema = null, canonical = '', image = 'img/site/og-aiprints.jpg', active = '', noindex = false } = Astro.props;
 const site = 'https://aiprints.pl/';
 // SEO: tytuł do ~62 znaków (marka tylko gdy się mieści), opis do ~158 znaków ucięty na zdaniu lub słowie
@@ -34,7 +34,7 @@ const fitD = (d) => { d = (d || '').replace(/\s+/g, ' ').trim(); if (d.length <=
   {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   <!-- Consent Mode v2: domyślnie brak zgody; nic nie śledzi przed decyzją klienta -->
   <script is:inline define:vars={{ PU: PROMO.until }}>if (Date.now() > new Date(PU + 'T23:59:59+01:00').getTime()) document.documentElement.classList.add('promo-off');</script>
-  <script is:inline define:vars={{ GA4_ID, ADS_ID, ADS_LEAD, META_PIXEL }}>
+  <script is:inline define:vars={{ GA4_ID, ADS_ID, ADS_LEAD, ADS_BUY, META_PIXEL }}>
     window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); } window.gtag = gtag;
     gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
     window.__ids = { ga: GA4_ID, px: META_PIXEL };
@@ -48,6 +48,7 @@ const fitD = (d) => { d = (d || '').replace(/\s+/g, ' ').trim(); if (d.length <=
     // zdarzenia sklepu: działają tylko, gdy użytkownik zgodził się na marketing (fbq) / statystyki (GA4)
     window.track = function (ev, d) { d = d || {}; try {
       var k = { ViewContent: 'product', AddToCart: 'add', InitiateCheckout: 'checkout', Purchase: 'paid' }[ev]; if (k && window.ev) window.ev(k, k === 'product' || k === 'add' ? (d.ids || [])[0] : '');
+      if (ev === 'Purchase' && ADS_BUY && window.gtag && d.value > 0) gtag('event', 'conversion', { send_to: ADS_BUY, value: +d.value, currency: 'PLN', transaction_id: d.no || '' });
       if (window.fbq) fbq('track', ev, { currency: 'PLN', value: d.value, content_ids: d.ids, content_type: 'product', content_name: d.name, num_items: d.n });
       if (window.__ga) gtag('event', { ViewContent: 'view_item', AddToCart: 'add_to_cart', InitiateCheckout: 'begin_checkout', Purchase: 'purchase' }[ev] || ev, { currency: 'PLN', value: d.value, transaction_id: d.no, items: (d.ids || []).map(function (i) { return { item_id: i }; }) });
     } catch (e) {} };
