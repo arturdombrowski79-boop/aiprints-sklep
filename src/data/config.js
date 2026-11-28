@@ -21,3 +21,7 @@ export const PROMO = {
 
 // profile w mediach społecznościowych (puste = ukryte); używane w stopce, na stronie kontakt i w danych dla Google (sameAs)
 export const SOCIAL = { facebook: 'https://www.facebook.com/AIPrintsPL/', instagram: 'https://www.instagram.com/aiprints.pl/', tiktok: 'https://www.tiktok.com/@aiprints.pl', youtube: 'https://www.youtube.com/@aiprintspl' };
+
+// Opinie o pracowni w Google (wizytówka) – PRAWDZIWE dane, aktualizować ręcznie po sprawdzeniu wizytówki.
+// To ocena całej pracowni, nie produktu – nie wolno jej podawać jako oceny produktu ani w danych strukturalnych produktu.
+export const GOOGLE_RATING = { score: '5,0', count: 12, checked: '2026-11-27', url: 'https://www.google.com/maps/place/?q=place_id:ChIJxS3jtSfTFkcRKZ--r8yWHqA' };

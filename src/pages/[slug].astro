@@ -13,7 +13,7 @@ import Pakiety from '../components/Pakiety.astro';
 import FineArtCennik from '../components/FineArtCennik.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { machineText, describe, optionsOf, qtyTiers, B2B, isM2 } from '../data/copy.js';
-import { SEASON, LEAD, PREVIEW, BREAK, PROMO } from '../data/config.js';
+import { SEASON, LEAD, PREVIEW, BREAK, PROMO, GOOGLE_RATING } from '../data/config.js';
 import { PREVIEW as PV, RECIPIENTS } from '../data/preview.js';
 export function getStaticPaths() {
   return [
@@ -132,6 +132,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
           {p.price && <span class="text-[13px] text-mute">{/szt|m²|\/ 50|\(/.test(p.priceText) && !p.tiers ? p.priceText.replace(/^[^(/]*/, '').trim() : 'z VAT'}</span>}
         </div>
         {p.promo && <p class="promo-on mt-2 text-[13px] text-mute"><span class="inline-flex items-center rounded-full bg-[#c8102e] text-white text-[12px] font-semibold px-2.5 h-6 mr-2">−{p.promo.pct}% do {until}</span>Najniższa cena z 30 dni przed obniżką: {fmt(p.promo.low30)}{p.tiers || /^od/.test(p.priceText) ? ' (cena od)' : ''}</p>}
+        {GOOGLE_RATING && <a href={GOOGLE_RATING.url} target="_blank" rel="noopener" class="mt-2.5 inline-flex items-center gap-2 text-[13px] text-mute hover:text-ink transition"><span class="text-[#f5a623] tracking-[-.05em] text-[14px]">★★★★★</span><b class="text-ink font-semibold">{GOOGLE_RATING.score}</b><span>· {GOOGLE_RATING.count} opinii o pracowni w Google</span></a>}
 
         {cr && (
           <div class="mt-7 rounded-[28px] bg-white border border-line p-5">
@@ -172,7 +173,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
                 <input id="flink" type="url" placeholder="albo wklej link: Dysk Google, WeTransfer, Dropbox (opcjonalnie)" class="inp mt-2.5 w-full text-[14px]" /></div>)}
             {p.fields.includes('photo') && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Twoje zdjęcie</b>
-                <label class="mt-3 flex items-center gap-4 rounded-2xl border-2 border-dashed border-line bg-white px-5 py-5 cursor-pointer hover:border-ink transition"><input id="photo" type="file" accept="image/*" class="hidden" /><span class="w-12 h-12 rounded-full bg-paper grid place-items-center text-[20px]">↑</span><span><b class="block text-[15px] font-medium" id="photoName">Dodaj zdjęcie</b><span class="text-[12.5px] text-mute">JPG lub PNG, najlepiej powyżej 1500 px. Możesz też dosłać je mailem.</span></span></label><label class="mt-2.5 flex items-center gap-2.5 text-[13.5px] text-mute cursor-pointer"><input id="later" type="checkbox" class="w-[17px] h-[17px] accent-[#141210]" />Doślę zdjęcie mailem po złożeniu zamówienia</label></div>)}
+                <label class="mt-3 flex items-center gap-4 rounded-2xl border-2 border-dashed border-line bg-white px-5 py-5 cursor-pointer hover:border-ink transition"><input id="photo" type="file" accept="image/*" class="hidden" /><span class="w-12 h-12 rounded-full bg-paper grid place-items-center text-[20px]">↑</span><span><b class="block text-[15px] font-medium" id="photoName">Dodaj zdjęcie</b><span class="text-[12.5px] text-mute">JPG lub PNG, najlepiej powyżej 1500 px</span></span></label><label class="mt-2.5 flex items-start gap-3 rounded-2xl border border-line bg-paper px-4 py-3.5 cursor-pointer has-[:checked]:border-ink has-[:checked]:bg-white transition"><input id="later" type="checkbox" class="mt-0.5 w-[18px] h-[18px] accent-[#141210] shrink-0" /><span><b class="block text-[14.5px] font-medium">Nie masz zdjęcia pod ręką? Zamów teraz, doślesz później</b><span class="text-[12.5px] text-mute">Link do wgrania przyjdzie w mailu z potwierdzeniem – możesz też po prostu odpisać ze zdjęciem. Projekt i tak pokażemy Ci przed produkcją.</span></span></label></div>)}
             {p.fields.includes('logo') && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Logo</b>
                 <label class="mt-3 flex items-center gap-4 rounded-2xl border-2 border-dashed border-line bg-white px-5 py-4 cursor-pointer hover:border-ink transition"><input id="logo" type="file" accept=".svg,.pdf,.ai,.eps,.png,image/*" class="hidden" /><span class="w-12 h-12 rounded-full bg-paper grid place-items-center text-[20px]">◆</span><span><b class="block text-[15px] font-medium" id="logoName">Dodaj logo</b><span class="text-[12.5px] text-mute">Najlepiej SVG, PDF lub AI. Jeśli nie masz wektora – przerysujemy.</span></span></label></div>)}
