@@ -30,3 +30,10 @@ Do zrobienia:
 
 ## Przegląd wszystkich produktów (od 29.11.2026)
 Plan i lista nowych produktów z cenami do akceptacji: `docs/sesje/2026-11-28-sublimacja-laser-fineart.md` (sekcja „NA JUTRO”). Przy każdym produkcie: czy robimy, cena, zdjęcie (AI czy prawdziwe), opis.
+
+## Newsletter – gałąź `newsletter` (gotowa 28.11, czeka na Artura)
+1. Artur przez SSH (port 40022): w `api/config.php` dopisać `'WITAMY10' => 10` w `'codes'`, `'nl_code' => 'WITAMY10'`, `'mailerlite_key' => '…'` (wzór w `api/config.example.php`); `php -l config.php`.
+2. Konto MailerLite (lub Brevo) + klucz API.
+3. Claude: scalić gałąź `newsletter` do main, sprawdzić na żywo (zapis, mail, potwierdzenie, płatności).
+4. Kancelaria: treść zgody + sekcja Newsletter w polityce prywatności (i zamiana starego Prawa telekomunikacyjnego na PKE).
+5. Potem: przypomnienie o nieopłaconym zamówieniu, prawdziwe „Moje konto” (dziś to makieta), fototapety – wycena z wizualizacją, kalkulator 3D – zbieranie e-maili.
