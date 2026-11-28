@@ -1822,5 +1822,16 @@
    "img/hf/statuetka-akrylowa-zdjecie-1.jpg"
   ],
   "card": "img/hf/statuetka-akrylowa-zdjecie-1.jpg"
+ },
+ "lampka-led-grawer": {
+  "gallery": [
+   "img/hf/lampka-led-grawer-1.jpg",
+   "img/hf/lampka-led-grawer-3.jpg",
+   "img/hf/lampka-led-grawer-4.jpg",
+   "img/hf/lampka-led-grawer-5.jpg",
+   "img/hf/lampka-led-grawer-2.jpg",
+   "img/hf/lampka-led-grawer-6.jpg"
+  ],
+  "card": "img/hf/lampka-led-grawer-sq.jpg"
  }
 }
