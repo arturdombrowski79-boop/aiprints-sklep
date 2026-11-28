@@ -7012,6 +7012,64 @@
 }
 },
 {
+"slug": "lampka-led-grawer",
+"name": "Lampka LED z grawerem na pleksi",
+"cat": "prezenty-z-grawerem",
+"sub": "Grawer",
+"variants": "podświetlana statuetka: pleksi 3–5 mm z grawerem napisu, rysunku lub zdjęcia (grawer od tyłu świeci ciepłym światłem) albo z kolorowym nadrukiem UV, na bukowej podstawce LED; podziękowanie dla trenera i nauczyciela, nagroda firmowa, lampka z imieniem dla dziecka, pamiątka ślubu",
+"priceText": "od 89 zł",
+"price": 89.0,
+"tiers": [
+{
+"k": "Prostokątna 14×19 cm, na baterie",
+"p": 89.0
+},
+{
+"k": "Owalna z akumulatorem USB i włącznikiem dotykowym",
+"p": 109.0
+},
+{
+"k": "Duża A5, na baterie",
+"p": 129.0
+}
+],
+"machine": "xTool X1 (CO₂) + GoArt UV A3",
+"score": 1117.0,
+"xmas": false,
+"img": "img/hf/lampka-led-grawer-sq.jpg",
+"fields": [
+"photo",
+"logo",
+"text"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/lampka-led-grawer-1.jpg",
+"img/hf/lampka-led-grawer-3.jpg",
+"img/hf/lampka-led-grawer-4.jpg",
+"img/hf/lampka-led-grawer-5.jpg",
+"img/hf/lampka-led-grawer-2.jpg",
+"img/hf/lampka-led-grawer-6.jpg"
+],
+"also": [
+"dla-firm"
+],
+"alsoSub": {
+"dla-firm": "Upominki z logo"
+},
+"kind": "gift",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [
+"grawer",
+"imie"
+],
+"mat": []
+}
+},
+{
 "slug": "fototapeta-sala",
 "name": "Fototapeta do sali i korytarza",
 "cat": "szkoly-i-przedszkola",
@@ -13087,59 +13145,6 @@
 "mat": [
 "druk"
 ]
-}
-},
-{
-"slug": "lampka-led-grawer",
-"name": "Lampka LED z grawerem na pleksi",
-"cat": "prezenty-z-grawerem",
-"sub": "Grawer",
-"variants": "podświetlana statuetka: pleksi 3–5 mm z grawerem napisu, rysunku lub zdjęcia (grawer od tyłu świeci ciepłym światłem) albo z kolorowym nadrukiem UV, na bukowej podstawce LED; podziękowanie dla trenera i nauczyciela, nagroda firmowa, lampka z imieniem dla dziecka, pamiątka ślubu",
-"priceText": "od 89 zł",
-"price": 89.0,
-"tiers": [
-{
-"k": "Prostokątna 14×19 cm, na baterie",
-"p": 89.0
-},
-{
-"k": "Owalna z akumulatorem USB i włącznikiem dotykowym",
-"p": 109.0
-},
-{
-"k": "Duża A5, na baterie",
-"p": 129.0
-}
-],
-"machine": "xTool X1 (CO₂) + GoArt UV A3",
-"score": 117.0,
-"xmas": false,
-"img": "img/hf/lampka-led-grawer-1.jpg",
-"fields": [
-"photo",
-"logo",
-"text"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/lampka-led-grawer-1.jpg"
-],
-"also": [
-"dla-firm"
-],
-"alsoSub": {
-"dla-firm": "Upominki z logo"
-},
-"kind": "gift",
-"tags": {
-"okazja": [],
-"dla": [],
-"pers": [
-"grawer",
-"imie"
-],
-"mat": []
 }
 },
 {
