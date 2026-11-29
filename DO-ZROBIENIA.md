@@ -42,7 +42,7 @@ Plan i lista nowych produktów z cenami do akceptacji: `docs/sesje/2026-11-28-su
 - 29.11: blachy alu satynowe z Agawy (złota ×2, srebrna ×1) ZOSTAJĄ – Artur testuje zdjęcia z sublimacji (Epson F500 + prasa 60×40). Do MOPA mamy stal 304 0,3 mm (2×20 szt.) i wizytówki stalowe 0,5 mm z xTool EU-75934. Pomysł: produkt „Metalowa tabliczka QR na stolik / ladę” (stal; złota wersja po dokupieniu anodowanego alu).
 
 ## Sprzedaż – plan z 29.11.2026 (po analizie „0 koszyków”)
-Dostawa: zrobione 29.11 – Paczkomat 5 zł, darmowa od 149 zł. Merchant Center – zmienić dostawę na 5 zł / od 149 zł (czeka na zgodę Artura).
+Dostawa: zrobione 29.11 – Paczkomat 5 zł, darmowa od 149 zł. Merchant Center – dostawa 5 zł / od 149 zł ustawiona 29.11.
 
 ### Ceny vs Allegro (29.11, 30 najpopularniejszych ofert, cena bez dostawy; DO DECYZJI ARTURA)
 | Produkt | Nasza cena | Allegro: 25% / mediana / 75% | Propozycja |
