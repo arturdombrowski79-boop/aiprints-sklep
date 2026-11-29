@@ -4,6 +4,7 @@ const P = '/home/claude/aiprints-sklep/public/';
 const logo = fs.readFileSync(P+'img/logo-white.svg','utf8');
 const img = f => 'data:image/jpeg;base64,' + fs.readFileSync(P+f).toString('base64');
 const T = [
+ {id:'k0s2p02-4nU', imgs:['img/hf/kapibary-mikolaj-zawieszki-sq.jpg','img/hf/doniczka-zaba-3d-sq.jpg','img/hf/piernikowy-domek-zawieszka-sq.jpg','img/hf/wazek-gietki-3d-sq.jpg'], tag:'GOTOWE', h:'PREZENTY 3D', sub:'wysyłka 1–3 dni · Paczkomat 5 zł', badge:'od<br>12 zł'},
  {id:'XVX_SyQnSk8', imgs:['img/hf/wizytowki-metalowe-1.jpg','img/hf/krysztal-pupil-2.jpg','img/hf/medale-grawer-2.jpg','img/hf/moneta-pamiatkowa-1.jpg'], tag:'NOWOŚCI', h:'Z GRAWERA', sub:'wizytówki metalowe · kryształy · medale', badge:'od<br>29 zł'},
  {id:'TuYjdltZUFA', imgs:['img/site/pracownia/fine-art.jpg'], tag:'FINE ART', h:'DRUK GICLÉE', sub:'Hahnemühle · Epson P9500 · Digigraphie®', badge:''},
  {id:'i2XWFBcfqow', imgs:['img/hf/druk-3d-z-pliku-r1.jpg'], tag:'DRUK 3D', h:'Z TWOJEGO PLIKU', sub:'wgraj plik – cena od razu', badge:''},
@@ -37,6 +38,6 @@ const html = t => {
 };
 (async()=>{
   const b = await chromium.launch(); const p = await b.newPage({viewport:{width:1080,height:1920}});
-  for (const t of T){ await p.setContent(html(t)); await p.waitForTimeout(300); await p.screenshot({path:`${t.id}.jpg`,type:'jpeg',quality:88}); }
+  for (const t of T.filter(t=>!process.env.ONLY||t.id===process.env.ONLY)){ await p.setContent(html(t)); await p.waitForTimeout(300); await p.screenshot({path:`${t.id}.jpg`,type:'jpeg',quality:88}); }
   await b.close();
 })();

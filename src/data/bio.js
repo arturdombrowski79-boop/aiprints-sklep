@@ -2,6 +2,8 @@
 // Po każdej nowej rolce dopisz NA GÓRZE listy temat z produktami z filmu (slugi z catalog.json).
 // link: strona usługi z opisem; slugs: produkty do kupienia od razu.
 export const BIO = [
+  { t: 'Gotowe prezenty – wysyłka 1–3 dni', sub: 'kapibary, domek, żaba, mały wąż, wianek – od 12 zł', date: '29.11', link: 'gotowe-prezenty',
+    slugs: ['kapibary-mikolaj-zawieszki', 'piernikowy-domek-zawieszka', 'doniczka-zaba-3d', 'wazek-gietki-3d', 'kotek-figurka-3d', 'wianek-na-drzwi-wesolych-swiat', 'zawieszki-na-prezent-12'] },
   { t: 'Nowości z grawera', sub: 'wizytówki metalowe, kryształy, medale od 29 zł', date: '28.11', link: 'grawer-laserowy',
     slugs: ['wizytowki-metalowe', 'moneta-pamiatkowa', 'otwieracz-karta', 'zawieszka-krysztal-choinka', 'krysztal-pupil', 'krysztal-slub', 'niesmiertelnik', 'medale-grawer'] },
   { t: 'Druk 3D z Twojego pliku', sub: 'wgraj plik – cena od razu, odbiór w paczkomacie', date: '26.11', link: 'druk-3d', slugs: [] },
