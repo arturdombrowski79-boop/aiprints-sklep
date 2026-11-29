@@ -14,6 +14,19 @@
 "count": 8
 },
 {
+"slug": "gotowe-prezenty",
+"name": "Gotowe prezenty – szybka wysyłka",
+"lead": "Bez personalizacji i bez czekania na projekt: ozdoby świąteczne, figurki i gadżety z druku 3D i z drewna. Drukujemy i wycinamy od ręki – wysyłka w 1–3 dni robocze, Paczkomat 5 zł.",
+"color": "#5c4a7a",
+"subs": [
+"Dom i biurko",
+"Figurki i zabawki",
+"Ozdoby świąteczne",
+"Z drewna i lustra (laser)"
+],
+"count": 19
+},
+{
 "slug": "prezenty-ze-zdjeciem",
 "name": "Prezenty ze zdjęciem",
 "lead": "Wasze zdjęcie w szkle, na akrylu, płótnie i drewnie. Przed produkcją wysyłamy podgląd do akceptacji.",
@@ -105,7 +118,7 @@
 "subs": [
 "Na zamówienie"
 ],
-"count": 16
+"count": 30
 },
 {
 "slug": "druk-wielkoformatowy",
@@ -2418,9 +2431,7 @@
 "firma"
 ],
 "dla": [],
-"pers": [
-"logo"
-],
+"pers": [],
 "mat": []
 }
 },
@@ -3034,9 +3045,7 @@
 "firma"
 ],
 "dla": [],
-"pers": [
-"logo"
-],
+"pers": [],
 "mat": [
 "druk"
 ]
@@ -3426,9 +3435,7 @@
 "firma"
 ],
 "dla": [],
-"pers": [
-"logo"
-],
+"pers": [],
 "mat": []
 }
 },
@@ -3553,9 +3560,7 @@
 "firma"
 ],
 "dla": [],
-"pers": [
-"logo"
-],
+"pers": [],
 "mat": []
 }
 },
@@ -3675,9 +3680,7 @@
 "firma"
 ],
 "dla": [],
-"pers": [
-"logo"
-],
+"pers": [],
 "mat": []
 }
 },
@@ -4258,9 +4261,7 @@
 "firma"
 ],
 "dla": [],
-"pers": [
-"logo"
-],
+"pers": [],
 "mat": [
 "akryl"
 ]
@@ -4937,8 +4938,7 @@
 "xmas": false,
 "img": "img/hf/zawieszki-na-prezent-12-sq.jpg",
 "fields": [
-"text",
-"list"
+"note"
 ],
 "quote": false,
 "unit": false,
@@ -4946,14 +4946,17 @@
 "img/hf/zawieszki-na-prezent-12-1.jpg",
 "img/hf/zawieszki-na-prezent-12-2.jpg"
 ],
-"also": [],
-"kind": "gift",
+"alsoSub": {
+"gotowe-prezenty": "Z drewna i lustra (laser)"
+},
+"also": [
+"gotowe-prezenty"
+],
+"kind": "ready",
 "tags": {
 "okazja": [],
 "dla": [],
-"pers": [
-"imie"
-],
+"pers": [],
 "mat": []
 }
 },
@@ -4971,7 +4974,7 @@
 "xmas": false,
 "img": "img/hf/tabliczka-listy-do-mikolaja-sq.jpg",
 "fields": [
-"text"
+"note"
 ],
 "quote": false,
 "unit": false,
@@ -4979,14 +4982,17 @@
 "img/hf/tabliczka-listy-do-mikolaja-1.jpg",
 "img/hf/tabliczka-listy-do-mikolaja-2.jpg"
 ],
-"also": [],
-"kind": "gift",
+"alsoSub": {
+"gotowe-prezenty": "Z drewna i lustra (laser)"
+},
+"also": [
+"gotowe-prezenty"
+],
+"kind": "ready",
 "tags": {
 "okazja": [],
 "dla": [],
-"pers": [
-"imie"
-],
+"pers": [],
 "mat": [
 "akryl"
 ]
@@ -5023,7 +5029,7 @@
 "xmas": false,
 "img": "img/hf/wianek-na-drzwi-wesolych-swiat-sq.jpg",
 "fields": [
-"text"
+"note"
 ],
 "quote": false,
 "unit": false,
@@ -5031,14 +5037,17 @@
 "img/hf/wianek-na-drzwi-wesolych-swiat-1.jpg",
 "img/hf/wianek-na-drzwi-wesolych-swiat-2.jpg"
 ],
-"also": [],
-"kind": "gift",
+"alsoSub": {
+"gotowe-prezenty": "Z drewna i lustra (laser)"
+},
+"also": [
+"gotowe-prezenty"
+],
+"kind": "ready",
 "tags": {
 "okazja": [],
 "dla": [],
-"pers": [
-"imie"
-],
+"pers": [],
 "mat": []
 }
 },
@@ -5227,7 +5236,7 @@
 "xmas": false,
 "img": "img/hf/dekoracja-warstwowa-kwiat-sq.jpg",
 "fields": [
-"text"
+"note"
 ],
 "quote": false,
 "unit": false,
@@ -5236,14 +5245,17 @@
 "img/hf/dekoracja-warstwowa-kwiat-2.jpg",
 "img/hf/dekoracja-warstwowa-kwiat-3.jpg"
 ],
-"also": [],
-"kind": "gift",
+"alsoSub": {
+"gotowe-prezenty": "Z drewna i lustra (laser)"
+},
+"also": [
+"gotowe-prezenty"
+],
+"kind": "ready",
 "tags": {
 "okazja": [],
 "dla": [],
-"pers": [
-"imie"
-],
+"pers": [],
 "mat": [
 "drewno"
 ]
@@ -5391,9 +5403,7 @@
 "firma"
 ],
 "dla": [],
-"pers": [
-"logo"
-],
+"pers": [],
 "mat": []
 }
 },
@@ -6825,9 +6835,7 @@
 "nowy-dom"
 ],
 "dla": [],
-"pers": [
-"imie"
-],
+"pers": [],
 "mat": [
 "drewno"
 ]
@@ -6904,9 +6912,7 @@
 "dla": [
 "dziecko"
 ],
-"pers": [
-"imie"
-],
+"pers": [],
 "mat": [
 "3d"
 ]
@@ -7341,9 +7347,7 @@
 "firma"
 ],
 "dla": [],
-"pers": [
-"logo"
-],
+"pers": [],
 "mat": [
 "metal"
 ]
@@ -7382,9 +7386,7 @@
 "dla": [
 "dziecko"
 ],
-"pers": [
-"imie"
-],
+"pers": [],
 "mat": [
 "3d"
 ]
@@ -7664,9 +7666,7 @@
 "dla": [
 "dziecko"
 ],
-"pers": [
-"imie"
-],
+"pers": [],
 "mat": [
 "3d"
 ]
@@ -9001,10 +9001,7 @@
 "dla": [
 "goscie"
 ],
-"pers": [
-"grawer",
-"imie"
-],
+"pers": [],
 "mat": [
 "metal"
 ]
@@ -9126,9 +9123,7 @@
 "chrzest"
 ],
 "dla": [],
-"pers": [
-"imie"
-],
+"pers": [],
 "mat": [
 "akryl"
 ]
@@ -10937,9 +10932,7 @@
 "firma"
 ],
 "dla": [],
-"pers": [
-"logo"
-],
+"pers": [],
 "mat": [
 "druk"
 ]
@@ -11015,9 +11008,7 @@
 "dla": [
 "para"
 ],
-"pers": [
-"imie"
-],
+"pers": [],
 "mat": [
 "drewno"
 ]
@@ -11199,9 +11190,7 @@
 "firma"
 ],
 "dla": [],
-"pers": [
-"logo"
-],
+"pers": [],
 "mat": [
 "druk"
 ]
@@ -11235,9 +11224,7 @@
 "firma"
 ],
 "dla": [],
-"pers": [
-"logo"
-],
+"pers": [],
 "mat": [
 "druk"
 ]
@@ -11577,9 +11564,7 @@
 "nowy-dom"
 ],
 "dla": [],
-"pers": [
-"imie"
-],
+"pers": [],
 "mat": [
 "drewno"
 ]
@@ -11652,9 +11637,7 @@
 "chrzest"
 ],
 "dla": [],
-"pers": [
-"imie"
-],
+"pers": [],
 "mat": [
 "akryl"
 ]
@@ -11981,9 +11964,7 @@
 "firma"
 ],
 "dla": [],
-"pers": [
-"logo"
-],
+"pers": [],
 "mat": [
 "druk"
 ]
@@ -12166,14 +12147,17 @@
 "gallery": [
 "img/hf/dekoracje-lustrzane-1.jpg"
 ],
-"also": [],
+"alsoSub": {
+"gotowe-prezenty": "Z drewna i lustra (laser)"
+},
+"also": [
+"gotowe-prezenty"
+],
 "kind": "ready",
 "tags": {
 "okazja": [],
 "dla": [],
-"pers": [
-"imie"
-],
+"pers": [],
 "mat": [
 "akryl"
 ]
@@ -12290,9 +12274,7 @@
 "nowy-dom"
 ],
 "dla": [],
-"pers": [
-"imie"
-],
+"pers": [],
 "mat": [
 "drewno"
 ]
@@ -12397,9 +12379,7 @@
 "firma"
 ],
 "dla": [],
-"pers": [
-"logo"
-],
+"pers": [],
 "mat": [
 "druk"
 ]
@@ -12431,9 +12411,7 @@
 "tags": {
 "okazja": [],
 "dla": [],
-"pers": [
-"imie"
-],
+"pers": [],
 "mat": []
 }
 },
@@ -12547,6 +12525,506 @@
 ],
 "mat": [
 "akryl"
+]
+}
+},
+{
+"slug": "kapibary-mikolaj-zawieszki",
+"name": "Kapibary w czapkach Mikołaja – 2 zawieszki",
+"cat": "gotowe-prezenty",
+"sub": "Ozdoby świąteczne",
+"variants": "2 zawieszki ok. 4,5 cm, druk 3D w 5 kolorach, z pętelką na choinkę · projekt: Lukirijillas (CC0, MakerWorld)",
+"priceText": "25 zł",
+"price": 25.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 400.0,
+"xmas": true,
+"img": "img/hf/kapibary-mikolaj-zawieszki-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/kapibary-mikolaj-zawieszki-1.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"3d"
+]
+}
+},
+{
+"slug": "piernikowy-domek-zawieszka",
+"name": "Piernikowy domek – zawieszka na choinkę",
+"cat": "gotowe-prezenty",
+"sub": "Ozdoby świąteczne",
+"variants": "ok. 5 cm, druk 3D w 3 kolorach (lukier, piernik, czerwień) · projekt: Innoprint (CC0, MakerWorld)",
+"priceText": "29 zł",
+"price": 29.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 400.0,
+"xmas": true,
+"img": "img/hf/piernikowy-domek-zawieszka-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/piernikowy-domek-zawieszka-1.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"3d"
+]
+}
+},
+{
+"slug": "bombka-azurowa-3d",
+"name": "Bombka ażurowa 4 cm – druk 3D",
+"cat": "gotowe-prezenty",
+"sub": "Ozdoby świąteczne",
+"variants": "ażurowa kula ok. 4 cm, kolor do wyboru w uwagach (biały, czerwony, złoty) · projekt: Jakub Lattenberg (CC BY 4.0, MakerWorld)",
+"priceText": "15 zł",
+"price": 15.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 400.0,
+"xmas": true,
+"img": "img/hf/bombka-azurowa-3d-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/bombka-azurowa-3d-1.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "ozdoby-choinkowe-3d-4",
+"name": "Ozdoby choinkowe – komplet 4 szt. (druk 3D)",
+"cat": "gotowe-prezenty",
+"sub": "Ozdoby świąteczne",
+"variants": "płaskie ozdoby ok. 8 cm: choinka, gwiazdka, dzwonek, bałwanek, kolor w uwagach · projekt: DecoCraft3D (CC0, MakerWorld)",
+"priceText": "19 zł",
+"price": 19.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 400.0,
+"xmas": true,
+"img": "img/hf/ozdoby-choinkowe-3d-4-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/ozdoby-choinkowe-3d-4-1.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "platki-sniegu-3d-20",
+"name": "Płatki śniegu – zestaw 20 szt. (druk 3D)",
+"cat": "gotowe-prezenty",
+"sub": "Ozdoby świąteczne",
+"variants": "20 płatków różnej wielkości do 6 cm, na choinkę, okno lub prezent, biały lub perłowy · projekt: 1katkov (CC0, MakerWorld)",
+"priceText": "29 zł",
+"price": 29.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 400.0,
+"xmas": true,
+"img": "img/hf/platki-sniegu-3d-20-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/platki-sniegu-3d-20-1.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "taca-swiateczna-3d",
+"name": "Taca świąteczna na słodycze – druk 3D",
+"cat": "gotowe-prezenty",
+"sub": "Ozdoby świąteczne",
+"variants": "Ø 10 cm, z ostrokrzewem, 3 kolory · projekt: astavr (CC0, MakerWorld)",
+"priceText": "25 zł",
+"price": 25.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 400.0,
+"xmas": true,
+"img": "img/hf/taca-swiateczna-3d-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/taca-swiateczna-3d-1.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "kotek-figurka-3d",
+"name": "Mały kotek – figurka (druk 3D)",
+"cat": "gotowe-prezenty",
+"sub": "Figurki i zabawki",
+"variants": "ok. 6 cm, dwukolorowy, na biurko lub półkę · projekt: Print3DPro.pl (CC0, MakerWorld)",
+"priceText": "15 zł",
+"price": 15.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 400.0,
+"xmas": true,
+"img": "img/hf/kotek-figurka-3d-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/kotek-figurka-3d-1.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [
+"dziecko"
+],
+"pers": [],
+"mat": [
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "wazek-gietki-3d",
+"name": "Giętki wążek – zabawka (druk 3D)",
+"cat": "gotowe-prezenty",
+"sub": "Figurki i zabawki",
+"variants": "ok. 6 cm, ruchome segmenty, kolor do wyboru, nie dla dzieci do 3 lat (drobne elementy) · projekt: Amanda Roos (CC0, MakerWorld)",
+"priceText": "12 zł",
+"price": 12.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 400.0,
+"xmas": true,
+"img": "img/hf/wazek-gietki-3d-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/wazek-gietki-3d-1.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "robot-przegubowy-3d",
+"name": "Robot przegubowy – figurka (druk 3D)",
+"cat": "gotowe-prezenty",
+"sub": "Figurki i zabawki",
+"variants": "ok. 7,5 cm, ruchome ręce i nogi drukowane w całości, nie dla dzieci do 3 lat · projekt: Kroesdesign (CC BY 4.0, MakerWorld)",
+"priceText": "15 zł",
+"price": 15.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 400.0,
+"xmas": true,
+"img": "img/hf/robot-przegubowy-3d-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/robot-przegubowy-3d-1.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [
+"dziecko"
+],
+"pers": [],
+"mat": [
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "infinity-cube-3d",
+"name": "Kostka Infinity Cube – fidget (druk 3D)",
+"cat": "gotowe-prezenty",
+"sub": "Figurki i zabawki",
+"variants": "ok. 4 cm, składa się bez końca, na biurko i do rozładowania stresu · projekt: waveman (CC0, MakerWorld)",
+"priceText": "22 zł",
+"price": 22.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 400.0,
+"xmas": true,
+"img": "img/hf/infinity-cube-3d-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/infinity-cube-3d-1.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "stojak-na-telefon-3d",
+"name": "Regulowany stojak na telefon – druk 3D",
+"cat": "gotowe-prezenty",
+"sub": "Dom i biurko",
+"variants": "składany, kilka kątów nachylenia, mieści się w kieszeni · projekt: sky rider (CC0, MakerWorld)",
+"priceText": "15 zł",
+"price": 15.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 400.0,
+"xmas": true,
+"img": "img/hf/stojak-na-telefon-3d-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/stojak-na-telefon-3d-1.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"akryl",
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "doniczka-zaba-3d",
+"name": "Doniczka „Żaba” – druk 3D",
+"cat": "gotowe-prezenty",
+"sub": "Dom i biurko",
+"variants": "ok. 17 × 13 × 10 cm, na sukulenty i zioła, z PETG odpornego na wodę · projekt: Julie (CC BY 4.0, MakerWorld)",
+"priceText": "99 zł",
+"price": 99.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 400.0,
+"xmas": true,
+"img": "img/hf/doniczka-zaba-3d-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/doniczka-zaba-3d-1.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "pojemnik-na-dlugopisy-3d",
+"name": "Pleciony pojemnik na długopisy – druk 3D",
+"cat": "gotowe-prezenty",
+"sub": "Dom i biurko",
+"variants": "ok. 9 cm Ø × 9,5 cm, wzór plecionki, kolor do wyboru · projekt: JamesThePrinter (CC0, MakerWorld)",
+"priceText": "49 zł",
+"price": 49.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 400.0,
+"xmas": true,
+"img": "img/hf/pojemnik-na-dlugopisy-3d-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/pojemnik-na-dlugopisy-3d-1.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [
+"koniec-roku",
+"firma"
+],
+"dla": [
+"nauczyciel",
+"pracownik"
+],
+"pers": [],
+"mat": [
+"metal",
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "nawijak-na-kable-3d",
+"name": "Nawijak na kable i słuchawki – druk 3D",
+"cat": "gotowe-prezenty",
+"sub": "Dom i biurko",
+"variants": "ok. 15 × 8 cm, porządek w szufladzie i torbie · projekt: squinn (CC BY 4.0, MakerWorld)",
+"priceText": "25 zł",
+"price": 25.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 400.0,
+"xmas": true,
+"img": "img/hf/nawijak-na-kable-3d-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/nawijak-na-kable-3d-1.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"druk",
+"3d"
 ]
 }
 },

@@ -3,6 +3,7 @@ B=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rows=list(csv.DictReader(open(B+'/data/baza-produktow.csv',encoding='utf-8-sig'),delimiter=';'))
 CATS=[
  ('na-swieta','Na święta','Bombki z imieniem, kryształy z zimowym motywem i kalendarze 2027. Ozdoby z imieniem i zdjęciem na kolejny sezon.','#7a2e2a'),
+ ('gotowe-prezenty','Gotowe prezenty – szybka wysyłka','Bez personalizacji i bez czekania na projekt: ozdoby świąteczne, figurki i gadżety z druku 3D i z drewna. Drukujemy i wycinamy od ręki – wysyłka w 1–3 dni robocze, Paczkomat 5 zł.','#5c4a7a'),
  ('prezenty-ze-zdjeciem','Prezenty ze zdjęciem','Wasze zdjęcie w szkle, na akrylu, płótnie i drewnie. Przed produkcją wysyłamy podgląd do akceptacji.','#2f4a6b'),
  ('odbitki-zdjec','Odbitki i wydruki zdjęć','Zdjęcia z telefonu i aparatu od 10×15 do 70×100 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,20 zł, gotowe zwykle w 24 h.','#5a4636'),
  ('dla-fotografow','Fine art i Digigraphie®','Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i Canson – Epson P9500, 12 tuszów, soft proof na EIZO, edycje certyfikowane Digigraphie®.','#3b3a36'),
@@ -30,7 +31,7 @@ def nsub(sl):
     if re.search('kubek|kubk|tumbler',sl): return 'Kubki'
     if re.search('koc-|recznik|poduszk|torba|skarpet|mis-|worek',sl): return 'Tekstylia do domu'
     return 'Gadżety'
-SUB2CAT={'Na święta':'na-swieta','Pamiątki ze zdjęciem':'prezenty-ze-zdjeciem','Dla fotografów':'dla-fotografow',
+SUB2CAT={'Gotowe prezenty':'gotowe-prezenty','Na święta':'na-swieta','Pamiątki ze zdjęciem':'prezenty-ze-zdjeciem','Dla fotografów':'dla-fotografow',
  'Zwierzaki':'prezenty-z-grawerem','Dla dzieci':'prezenty-z-grawerem','Dom i dekoracje':'prezenty-z-grawerem','Zegary ścienne':'prezenty-z-grawerem',
  'Ślub i wesele':'slub-i-okazje','Komunia i chrzest':'slub-i-okazje','Pamięć':'cmentarz-i-pogrzeb',
  'Witryny i folie':'druk-wielkoformatowy','Oznakowanie pomieszczeń':'dla-firm','QR, opinie i social media':'dla-firm','Projekty i grafika':'dla-firm','Wspólnoty, szkoły, sport':'dla-firm',
@@ -95,6 +96,7 @@ for r in sorted(rows,key=lambda r:(r['kategoria']!='Wspólnoty i spółdzielnie'
     if cat=='odbitki-zdjec': sub='Odbitki i powiększenia' if re.search('odbitki-drylab|powieksz',sl) else 'Ze zdjęć'
     if cat=='dla-fotografow': sub='Fine art'
     if cat=='koszulki-kubki-gadzety': sub=nsub(sl)
+    if cat=='gotowe-prezenty': sub=r.get('uwagi') or 'Inne'
     if cat=='wspolnoty-i-spoldzielnie' and re.search('ppoz|alarmow',sl): sub='Ppoż. i bezpieczeństwo'
     if sl=='montaz-oznakowania': sub='Montaż'
     if cat=='na-swieta': sub='Bombki' if 'bombk' in r['slug'] else 'Kryształy' if 'kryszt' in r['slug'] else 'Kalendarze 2027' if 'kalend' in r['slug'] else 'Ozdoby 3D'
@@ -169,6 +171,7 @@ for p in prods:
     if p['slug'] in PAPERS: p['papers']=PAPERS[p['slug']]
     if re.search('Latex|Summa',m): a.append('druk-wielkoformatowy')
     if 'Bambu' in m: a.append('wydruki-3d')
+    if p['slug'] in ('zawieszki-na-prezent-12','wianek-na-drzwi-wesolych-swiat','dekoracja-warstwowa-kwiat','tabliczka-listy-do-mikolaja','dekoracje-lustrzane'): a.append('gotowe-prezenty'); p.setdefault('alsoSub',{})['gotowe-prezenty']='Z drewna i lustra (laser)'
     p['also']=[x for x in a if x!=p['cat']]
     if NADRUK in p['also']: p['alsoSub']={NADRUK:nsub(p['slug'])}
     if p['slug'] in ('zegar-scienny-zdjecie','fotoblok-mdf-zdjecie','kubek-z-nadrukiem','podkladki-pod-kubek-zdjecie','zdjecie-na-kamieniu','zawieszka-zapachowa-auto'): p.setdefault('alsoSub',{})['prezenty-ze-zdjeciem']='Prezenty ze zdjęciem'
@@ -179,7 +182,7 @@ for p in prods:
 # files – usługa z plików klienta (odbitki, druk fine art, banery, folie z gotowej grafiki), wiele i duże pliki
 # b2b   – oznakowanie, szyldy, druki firmowe: projekt z logo/tekstem, bez dodatków prezentowych
 # ready – gotowy towar bez personalizacji (akcesoria, gotowe znaki) – 14 dni na zwrot, dopisek opcjonalny
-KIND_READY={'mechanizm-cichy','indeksy-wskazowki','zestaw-montazowy','pchac-ciagnac','folia-dekor-kropki','dystanse','piktogram-wc','piktogramy-info',
+KIND_READY={'zawieszki-na-prezent-12','wianek-na-drzwi-wesolych-swiat','dekoracja-warstwowa-kwiat','tabliczka-listy-do-mikolaja','mechanizm-cichy','indeksy-wskazowki','zestaw-montazowy','pchac-ciagnac','folia-dekor-kropki','dystanse','piktogram-wc','piktogramy-info',
   'cyfry-zegar','dekoracje-lustrzane','smok-flexi','kliker-3d','ruchomy-szkielet','znaki-ppoz','znaki-zakazu','oznakowanie-piwnic','segregacja-odpadow',
   'instrukcja-ppoz','tablica-ogloszen','regulamin-porzadku','zegar-diy-komplet','napisy-maz-zona','topper-ihs','ihs-litery','medalik-ihs'}
 KIND_FILES={'odbitki-drylab','powiekszenia-zdjec','fine-art-druk','fine-art-bawelna','fine-art-imprime','wydruk-w-ramie','wydruk-wystawowy','digigraphie-edycja',
@@ -196,14 +199,16 @@ MANY={'fotoksiazka-a5':'24–48 zdjęć','kalendarz-scienny-zdjecia':'13 zdjęć
 for p in prods:
     s_=p['slug']
     if p.get('kind')=='service': continue
-    if s_ in KIND_READY: p['kind']='ready'; p['fields']=['note']
+    if s_ in KIND_READY or p['cat']=='gotowe-prezenty': p['kind']='ready'; p['fields']=['note']
     elif s_ in KIND_FILES or s_.startswith('fine-art-'):
         p['kind']='files'; p['fields']=['files']+(['text'] if s_ in ('obrazki-pamiatkowe-pogrzeb','kalendarz-scienny-zdjecia','kalendarz-2027-a3') else [])
     elif p.get('creator'): p['kind']='gift'
     elif p['cat'] in KIND_B2B_CATS: p['kind']='b2b'
     else: p['kind']='gift'
     if s_ in MANY: p['many']=MANY[s_]
-for p in prods: p['tags']=tag(p)
+for p in prods:
+    p['tags']=tag(p)
+    if p.get('kind')=='ready': p['tags']['pers']=[]  # gotowe – bez personalizacji
 
 # ——— historia cen (Omnibus) i promocja z src/data/config.js ———
 import datetime as _dt
@@ -242,7 +247,7 @@ if PR and PR['on'] and PR['start']<=TODAY.isoformat()<=PR['until']:
     print('promocja aktywna:',sum('promo' in p for p in prods),'produktów do',PR['until'])
 else: print('promocja nieaktywna')
 prods.sort(key=lambda p:-p['score'])
-cats=[dict(slug=s,name=n,lead=l,color=c,subs=[x for x in NSUBS if any((p['cat']==s and p['sub']==x) or p.get('alsoSub',{}).get(s)==x for p in prods)] if s==NADRUK else sorted({p['sub'] for p in prods if p['cat']==s}),count=sum(p['cat']==s or s in p.get('also',[]) for p in prods)) for s,n,l,c in CATS]
+cats=[dict(slug=s,name=n,lead=l,color=c,subs=[x for x in NSUBS if any((p['cat']==s and p['sub']==x) or p.get('alsoSub',{}).get(s)==x for p in prods)] if s==NADRUK else sorted({p['sub'] for p in prods if p['cat']==s}|{p['alsoSub'][s] for p in prods if s in p.get('alsoSub',{})}),count=sum(p['cat']==s or s in p.get('also',[]) for p in prods)) for s,n,l,c in CATS]
 json.dump(dict(cats=cats,products=prods,facets=facets()),open(B+'/src/data/catalog.json','w'),ensure_ascii=False,indent=0)
 for c in cats: print(c['slug'],c['count'],c['subs'])
 print(len(prods),'z ceną',sum(p['price'] is not None for p in prods),'ze zdjęciem',sum(bool(p['img']) for p in prods))
