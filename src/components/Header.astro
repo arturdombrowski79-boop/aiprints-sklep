@@ -8,6 +8,7 @@ const thumb = (s) => (cat.products.find((p) => p.cat === s && p.img) || {}).img 
 const PAGES = [
   { h: 'pliki/katalog-aiprints.pdf', n: 'Katalog PDF – pełna oferta i ceny', d: 'Do pobrania i wysłania mailem', k: 'katalog pdf oferta cennik ceny ulotka broszura do pobrania hurt' },
   { h: 'pliki/katalog-firmy-aiprints.pdf', n: 'Katalog dla firm PDF – ceny netto', d: 'Wspólnoty, szyldy, witryny, szkoły, salony', k: 'katalog pdf firmy b2b netto hurt wspolnoty zarzadcy oznakowanie oferta dla firm' },
+  { h: 'odbitki-zdjec.html', n: 'Odbitki zdjęć i powiększenia', d: '10×15 od 1,20 zł do 70×100 cm', k: 'odbitki odbitka zdjecia zdjec wywolanie wywolac wywolywanie wydruk wydruki zdjec drukowanie zdjec z telefonu powiekszenie powiekszenia fotografie foto 10x15 13x18 20x30 30x40 50x70 70x100' },
   { h: 'uslugi.html#wspolpraca', n: 'Współpraca dla firm i hurt', d: 'Rabaty, faktura VAT, stałe zlecenia', k: 'wspolpraca hurt hurtowo b2b firmy agencje reseller rabat faktura' },
   { h: 'kontakt.html#wycena', n: 'Wycena i kontakt', d: 'Odpowiedź w dni robocze, firmy do 24 h', k: 'kontakt wycena zapytanie telefon email whatsapp adres mapa dojazd' },
   { h: 'realizacje.html', n: 'Realizacje', d: 'Prawdziwe zdjęcia z naszych zleceń', k: 'realizacje portfolio zdjecia prace przyklady galeria' },
@@ -84,7 +85,7 @@ const MEGA = [['okazja', 'Okazje', cat.facets.okazja], ['dla', 'Dla kogo', cat.f
       <button type="button" data-mt="s" class="mt h-11 rounded-full text-[15px] font-semibold bg-white shadow" aria-selected="true">Sklep</button>
       <button type="button" data-mt="u" class="mt h-11 rounded-full text-[15px] font-semibold" aria-selected="false">Usługi</button>
     </div>
-    <div data-mp="s"><div class="grid gap-1 mt-4">
+    <div data-mp="s"><a href="odbitki-zdjec.html" class="mt-4 flex items-center justify-between rounded-2xl bg-[#efe8df] px-4 py-3.5"><span><b class="text-[16px]">Odbitki zdjęć</b><span class="block text-[13px] text-ink/65">od 1,20 zł · 10×15 do 70×100 cm</span></span><span class="font-semibold">→</span></a><div class="grid gap-1 mt-3">
       {cats.map((c) => <a href={`${c.slug}.html`} class="hd text-[34px] py-1.5 border-b border-line">{c.name}</a>)}
     </div></div>
     <div data-mp="u" class="hidden"><div class="grid gap-2 mt-4">

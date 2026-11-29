@@ -51,6 +51,10 @@ const materials = [['Drewno bukowe', 'url(img/hf/deska-do-krojenia-1.jpg) 30% 60
           <a href="sklep.html" class="group rounded-[22px] bg-ink text-white p-4 md:p-5 flex flex-col justify-between min-h-[118px]"><span class="text-[12px] text-white/60 font-semibold tracking-wide">SKLEP</span><b class="text-[17px] md:text-[19px] leading-tight font-semibold">Prezenty i produkty z personalizacją →</b></a>
           <a href="#uslugi" class="group rounded-[22px] bg-white border border-ink/15 p-4 md:p-5 flex flex-col justify-between min-h-[118px] hover:border-ink transition"><span class="text-[12px] text-mute font-semibold tracking-wide">USŁUGI PRACOWNI</span><b class="text-[17px] md:text-[19px] leading-tight font-semibold">Druk, fine art, grawer i oznakowanie ↓</b></a>
         </div>
+        <a href="odbitki-zdjec.html" class="h-in mt-3 max-w-[560px] flex items-center justify-between gap-4 rounded-2xl bg-[#efe8df] border border-[#e2d6c6] px-4 py-3.5 md:px-5 hover:border-ink transition">
+          <span class="flex items-center gap-3"><img src="img/hf/odbitki-drylab-1.jpg" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0" loading="lazy" /><span><b class="text-[16px]">Odbitki zdjęć od 1,20 zł</b><span class="block text-[13.5px] text-ink/65">10×15 do 70×100 cm · papier Epson lub ImPrime · zwykle w 24 h</span></span></span>
+          <span class="shrink-0 text-[14px] font-semibold whitespace-nowrap">Zamów →</span>
+        </a>
         <div class="h-in flex flex-wrap gap-2 mt-4 max-w-[560px]">
           {[['druk-dla-artystow', 'Fine art Digigraphie'], ['fototapeta', 'Fototapety'], ['druk-wielkoformatowy', 'Banery i naklejki'], ['grawer-laserowy', 'Grawer laserowy'], ['druk-3d', 'Druk 3D'], ['dla-firm', 'Dla firm'], ['wspolnoty-i-spoldzielnie', 'Wspólnoty']].map(([h, n]) => <a href={`${h}.html`} class="h-9 px-3.5 rounded-full border border-line bg-white/70 text-[13px] font-medium inline-flex items-center hover:border-ink transition">{n}</a>)}
         </div>

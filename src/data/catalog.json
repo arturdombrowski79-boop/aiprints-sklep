@@ -27,6 +27,17 @@
 "count": 39
 },
 {
+"slug": "odbitki-zdjec",
+"name": "Odbitki i wydruki zdjęć",
+"lead": "Zdjęcia z telefonu i aparatu od 10×15 do 70×100 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,20 zł, gotowe zwykle w 24 h.",
+"color": "#5a4636",
+"subs": [
+"Odbitki i powiększenia",
+"Ze zdjęć"
+],
+"count": 6
+},
+{
 "slug": "prezenty-z-grawerem",
 "name": "Prezenty z grawerem",
 "lead": "Imię, data albo dedykacja wypalona laserem w drewnie, szkle i stali. Na lata, nie do szuflady.",
@@ -106,17 +117,6 @@
 "Witryny i folie"
 ],
 "count": 53
-},
-{
-"slug": "odbitki-zdjec",
-"name": "Odbitki i wydruki zdjęć",
-"lead": "Zdjęcia z telefonu i aparatu od 10×15 do 70×100 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,20 zł, gotowe zwykle w 24 h.",
-"color": "#5a4636",
-"subs": [
-"Odbitki i powiększenia",
-"Ze zdjęć"
-],
-"count": 6
 },
 {
 "slug": "dla-fotografow",
