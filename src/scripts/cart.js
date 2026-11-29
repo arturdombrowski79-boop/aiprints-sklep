@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { tooBig } from '../data/ship.js';
+const FREE_FROM = 149; // darmowa dostawa od (zł) – musi się zgadzać z free w tools/api_catalog.mjs
 const $ = (id) => document.getElementById(id);
 const $$ = (s) => [...document.querySelectorAll(s)];
 export const zl = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').replace(',00', '') + ' zł';
@@ -33,7 +34,7 @@ export function renderCart() {
       `<label class="flex items-center gap-3 rounded-2xl border ${S.add[k] ? 'border-ink bg-white' : 'border-line bg-white/60'} px-4 py-3 mb-2 cursor-pointer text-[14px] transition"><input type="checkbox" data-ad="${k}" ${S.add[k] ? 'checked' : ''} class="w-[18px] h-[18px] accent-[#141210]"><span class="flex-1"><b class="font-medium">${t}</b><span class="block text-[12px] text-mute">${d}</span></span><b class="whitespace-nowrap">${p}</b></label>`).join('') +
     `<div class="flex gap-2 mt-3"><input id="code" placeholder="Kod rabatowy" value="${S.disc ? S.disc.c : ''}" class="flex-1 rounded-full border border-line bg-white px-4 py-2.5 text-[14px] outline-none focus:border-ink"><button id="codeB" class="rounded-full border border-ink px-4 text-[14px] font-medium">Użyj</button></div>`;
   const t = totals(); $('sSub').textContent = zl(t.sub); $('rDisc').classList.toggle('hidden', !S.disc); $('rDiscL').textContent = S.disc ? 'Rabat ' + S.disc.c : ''; $('sDisc').textContent = '−' + zl(t.d); $('sTot').textContent = zl(t.after);
-  const left = Math.max(0, 199 - t.after), pct = Math.min(100, t.after / 199 * 100);
+  const left = Math.max(0, FREE_FROM - t.after), pct = Math.min(100, t.after / FREE_FROM * 100);
   $('fs').innerHTML = `${left > 0 ? `Brakuje <b>${zl(left)}</b> do darmowej dostawy` : '🎉 Masz <b>darmową dostawę</b>'}<div class="h-1.5 rounded-full bg-paper2 mt-2 overflow-hidden"><div id="fsBar" class="h-full rounded-full bg-gradient-to-r from-gold to-gold2 transition-all duration-700" style="width:0"></div></div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => { const b = $('fsBar'); if (b) b.style.width = pct + '%'; }));
   $('toCo').disabled = !S.items.length; $('toCo').style.opacity = S.items.length ? 1 : .4;
@@ -69,13 +70,10 @@ export async function addItem(item, fromEl, then) {
   gsap.to(f, { left: c.left + c.width / 2 - 12, top: c.top + c.height / 2 - 12, width: 24, height: 24, borderRadius: 12, opacity: .4, duration: .85, ease: 'power3.inOut', onComplete: () => { f.remove(); renderCart(); gsap.fromTo('#cartBtn', { scale: 1.12 }, { scale: 1, duration: .5, ease: 'elastic.out(1,.4)' }); then ? then() : openCart(); } });
 }
 
-const shipVal = () => { const v = +document.querySelector('[name=d]:checked').value; return totals().after >= 199 && v > 0 ? 0 : v; };
+const shipVal = () => { const v = +document.querySelector('[name=d]:checked').value; return totals().after >= FREE_FROM && v > 0 ? 0 : v; };
 // dostawa: cena przy każdej metodzie (z darmową dostawą), paczkomat wyłączony dla dużych wydruków
 function syncShip() {
-  const free = totals().after >= 199, big = S.items.some(tooBig);
-  const only3d = S.items.length > 0 && S.items.every((i) => i.slug === 'druk-3d-z-pliku');
-  // tańszy paczkomat (9,99 zł) tylko gdy w koszyku są same wydruki 3D – wtedy zamiast zwykłego paczkomatu
-  $$('[name=d]').forEach((r) => { const lab = r.closest('label'); const hide = r.value === '9.99' ? !only3d : (r.value === '15.99' && only3d); lab.classList.toggle('hidden', hide); if (hide && r.checked) { const alt = $$('[name=d]').find((x) => x.value === (r.value === '9.99' ? '15.99' : '9.99')); if (alt) alt.checked = true; } });
+  const free = totals().after >= FREE_FROM, big = S.items.some(tooBig);
   $$('[name=d]').forEach((r) => {
     const v = +r.value, lab = r.closest('label'), pr = lab.querySelector('[data-pr]'), isL = v > 0 && /Paczkomat/.test(lab.textContent);
     pr.innerHTML = v > 0 && free ? `<s class="font-normal text-[#8792a2] mr-1.5">${zl(v)}</s>0 zł` : (v ? zl(v) : '0 zł');
@@ -93,7 +91,7 @@ function renderCo() {
   $('coItems').innerHTML = S.items.map((i) => `<div class="flex gap-3 py-3 border-b border-[#eef1f4]"><img src="${i.img}" class="w-14 h-14 rounded-lg object-cover"><div class="flex-1 text-[13.5px]"><b class="font-semibold">${i.title}</b><div class="text-[12px] text-[#697386]">${i.lines[0] || ''} · ${i.qty} szt.</div></div><b class="text-[13.5px]">${zl(i.price * i.qty)}</b></div>`).join('') +
     (S.add.box && boxable() ? `<div class="flex justify-between text-[13px] text-[#697386] pt-2"><span>Pudełko premium</span><span>${zl(ADD.box * boxable())}</span></div>` : '') + (S.add.card && boxable() ? `<div class="flex justify-between text-[13px] text-[#697386]"><span>Kartka</span><span>9 zł</span></div>` : '') + (S.add.exp ? `<div class="flex justify-between text-[13px] text-[#697386]"><span>Ekspres</span><span>19 zł</span></div>` : '');
   const s = shipVal(), tot = t.after + s;
-  $('cSub').textContent = zl(t.sub); $('cDiscR').classList.toggle('hidden', !S.disc); if ($('cDiscL')) $('cDiscL').textContent = S.disc ? 'Rabat ' + S.disc.c : ''; $('cDisc').textContent = '−' + zl(t.d); $('cShip').textContent = s ? zl(s) : (+document.querySelector('[name=d]:checked').value > 0 ? '0 zł (gratis od 199 zł)' : '0 zł'); $('cTot').textContent = zl(tot); $('payT').textContent = 'Zamawiam i płacę ' + zl(tot);
+  $('cSub').textContent = zl(t.sub); $('cDiscR').classList.toggle('hidden', !S.disc); if ($('cDiscL')) $('cDiscL').textContent = S.disc ? 'Rabat ' + S.disc.c : ''; $('cDisc').textContent = '−' + zl(t.d); $('cShip').textContent = s ? zl(s) : (+document.querySelector('[name=d]:checked').value > 0 ? '0 zł (gratis od ' + FREE_FROM + ' zł)' : '0 zł'); $('cTot').textContent = zl(tot); $('payT').textContent = 'Zamawiam i płacę ' + zl(tot);
   const P = S.items.filter((i) => i.pers !== false), G = S.items.filter((i) => i.pers === false);
   $('persBox').classList.toggle('hidden', !P.length); $('persList').textContent = P.length === S.items.length ? (P.length > 1 ? 'wszystkie produkty z tego zamówienia' : 'ten produkt') : P.map((i) => i.title).join(', ');
   $('retInfo').classList.toggle('hidden', !G.length); $('retInfo').textContent = G.length ? `Bez personalizacji: ${G.map((i) => i.title).join(', ')} – możesz odstąpić od umowy w ciągu 14 dni od odbioru, bez podania przyczyny.` : '';
