@@ -40,3 +40,28 @@ Plan i lista nowych produktów z cenami do akceptacji: `docs/sesje/2026-11-28-su
 
 - 29.11: tuby – Heykapak karton-tuba 1200×100×100 ×10 (koszyk 842,05 zł brutto; tylko kurier), Neopak tuba Ø70×550 B2 ×20 + denka ×40 (do paczkomatu, max 64 cm; koszyk 775,38 zł). Koszyki są sesyjne – przed zakupem sprawdzić, czy nie wygasły (Mikroguma, Netuno, OBI, PucharySklep, 4winner, drewnianepodstawki, opakowaniaozdobne24).
 - 29.11: blachy alu satynowe z Agawy (złota ×2, srebrna ×1) ZOSTAJĄ – Artur testuje zdjęcia z sublimacji (Epson F500 + prasa 60×40). Do MOPA mamy stal 304 0,3 mm (2×20 szt.) i wizytówki stalowe 0,5 mm z xTool EU-75934. Pomysł: produkt „Metalowa tabliczka QR na stolik / ladę” (stal; złota wersja po dokupieniu anodowanego alu).
+
+## Sprzedaż – plan z 29.11.2026 (po analizie „0 koszyków”)
+Dostawa: zrobione 29.11 – Paczkomat 5 zł, darmowa od 149 zł. Merchant Center – zmienić dostawę na 5 zł / od 149 zł (czeka na zgodę Artura).
+
+### Ceny vs Allegro (29.11, 30 najpopularniejszych ofert, cena bez dostawy; DO DECYZJI ARTURA)
+| Produkt | Nasza cena | Allegro: 25% / mediana / 75% | Propozycja |
+|---|---|---|---|
+| Kryształ 3D | 229–359 zł (−5%) | 280 / 389 / 499 | bez zmian – jesteśmy tańsi, podkreślać w reklamach |
+| Naszyjnik z grawerem | 89 zł | 55 / 75 / 120 | 69 zł |
+| Kubek magiczny ze zdjęciem | 59 zł | 25 / 40 / 50 | 45 zł |
+| Lampka LED z grawerem | od 89 zł | 75 / 79 / 83 | 79 zł (prostokątna) |
+| Mapa nieba | 99 zł | 50 / 95 / 128 | bez zmian |
+| Deska do krojenia z grawerem | 79 zł | 26 / 60 / 95 | 69 zł |
+| Puzzle ze zdjęciem | 59 zł | 36 / 56 / 70 | bez zmian |
+| Karafka z grawerem | 149 zł | 99 / 138 / 184 | bez zmian |
+| Obraz na płótnie 40×60 | 99 zł | 50 / 50 / 90 | 69 zł |
+| Fototapeta | od 79 zł/m² | 30 / 48 / 70 (dużo tanich PVC) | bez zmian – flizelina bez PVC, podkreślić różnicę |
+Wniosek: ceny w większości OK; za drogie są szybkie prezenty „na impuls” (kubek, płótno, naszyjnik). Zmiana ceny = Omnibus (price-history) – robić przez catalog/PROMO, nie ręcznie.
+
+### Gotowe prezenty – „Wysyłka w 24 h” (kind=ready, Artur robi serię i zdjęcia)
+Uniwersalny grawer, bez wgrywania zdjęć: kryształ serce „Najlepsza Babcia” / „Kochany Dziadek”, deska „Kuchnia Babci”, lampka LED „Dla Ciebie, Babciu/Dziadku”, brelok „Super Dziadek”, serce z pleksi „Kocham Cię” (Walentynki), kubek „Najlepsza Babcia na świecie”. Sekcja na stronie głównej + filtr w sklepie dopiero, gdy będą prawdziwe zdjęcia (bez zdjęć AI w gotowych!).
+
+### Kalendarz
+- Dzień Babci 21.01 / Dziadka 22.01 – przerwa 21.12–7.01 → produkcja 8–19.01. Do 20.12: kolekcja na stronie (gotowe + personalizowane, tag dla=babcia-dziadek), zdjęcia; od ~27.12 przyjmujemy zamówienia z komunikatem „wysyłka od 8 stycznia”; 2–18.01 reklamy (Meta + PMax grupa), rolka, newsletter.
+- Walentynki 14.02 – kolekcja do 15.01, reklamy 20.01–10.02.
