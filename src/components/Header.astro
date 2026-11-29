@@ -8,6 +8,13 @@ const thumb = (s) => (cat.products.find((p) => p.cat === s && p.img) || {}).img 
 const PAGES = [
   { h: 'pliki/katalog-aiprints.pdf', n: 'Katalog PDF – pełna oferta i ceny', d: 'Do pobrania i wysłania mailem', k: 'katalog pdf oferta cennik ceny ulotka broszura do pobrania hurt' },
   { h: 'pliki/katalog-firmy-aiprints.pdf', n: 'Katalog dla firm PDF – ceny netto', d: 'Wspólnoty, szyldy, witryny, szkoły, salony', k: 'katalog pdf firmy b2b netto hurt wspolnoty zarzadcy oznakowanie oferta dla firm' },
+  { h: 'sklep.html?dla=mama', n: 'Prezenty dla mamy', d: 'Grawer, zdjęcie, kryształy', k: 'prezent prezenty mamy mama mamie dzien matki dla niej' },
+  { h: 'sklep.html?dla=tata', n: 'Prezenty dla taty', d: 'Grawer, zdjęcie, gadżety', k: 'prezent prezenty taty tata tacie dzien ojca dla niego' },
+  { h: 'sklep.html?dla=babcia-dziadek', n: 'Prezenty dla babci i dziadka', d: 'Pamiątki ze zdjęciem', k: 'prezent prezenty babci dziadka dziad dzien babci dziadka' },
+  { h: 'sklep.html?dla=dziecko', n: 'Prezenty dla dziecka', d: 'Z imieniem i zdjęciem', k: 'prezent prezenty dziecka dziecko dzieci syn corka chrzest' },
+  { h: 'sklep.html?okazja=urodziny', n: 'Prezenty na urodziny', d: 'Personalizowane, z podglądem', k: 'urodziny urodzin urodzinowy prezent 18 30 40 50' },
+  { h: 'slub-i-okazje.html', n: 'Ślub, rocznica, komunia', d: 'Pamiątki i dekoracje', k: 'slub slubny wesele rocznica rocznicy komunia komunii chrzest chrzciny okazje' },
+  { h: 'fotografia.html', n: 'Fotografia i zdjęcia do dokumentów', d: 'Sesje, zdjęcia do dowodu i paszportu', k: 'fotograf fotografia sesja sesje zdjeciowa zdjecia dokument dowod paszport legitymacja biometryczne portret' },
   { h: 'odbitki-zdjec.html', n: 'Odbitki zdjęć i powiększenia', d: '10×15 od 1,20 zł do 70×100 cm', k: 'odbitki odbitka zdjecia zdjec wywolanie wywolac wywolywanie wydruk wydruki zdjec drukowanie zdjec z telefonu powiekszenie powiekszenia fotografie foto 10x15 13x18 20x30 30x40 50x70 70x100' },
   { h: 'uslugi.html#wspolpraca', n: 'Współpraca dla firm i hurt', d: 'Rabaty, faktura VAT, stałe zlecenia', k: 'wspolpraca hurt hurtowo b2b firmy agencje reseller rabat faktura' },
   { h: 'kontakt.html#wycena', n: 'Wycena i kontakt', d: 'Odpowiedź w dni robocze, firmy do 24 h', k: 'kontakt wycena zapytanie telefon email whatsapp adres mapa dojazd' },
@@ -89,7 +96,8 @@ const MEGA = [['okazja', 'Okazje', cat.facets.okazja], ['dla', 'Dla kogo', cat.f
       {cats.map((c) => <a href={`${c.slug}.html`} class="hd text-[34px] py-1.5 border-b border-line">{c.name}</a>)}
     </div></div>
     <div data-mp="u" class="hidden"><div class="grid gap-2 mt-4">
-      {[['druk-dla-artystow', 'Fine art – Digigraphie by Epson', 'Wydruki muzealne dla fotografów i artystów'], ['fototapeta', 'Fototapety na wymiar', 'Druk HP Latex, montaż na Śląsku'], ['druk-wielkoformatowy', 'Banery, folie, naklejki', 'Druk wielkoformatowy i cięcie po obrysie'], ['grawer-laserowy', 'Grawer i cięcie laserem', 'Szkło, drewno, metal, akryl'], ['druk-cyfrowy', 'Druk cyfrowy', 'Ulotki, broszury, dyplomy, kalendarze'], ['druk-3d', 'Druk 3D', 'Części, prototypy, figurki'], ['fotografia', 'Fotografia', 'Sesje, produkty, architektura'], ['dla-firm', 'Dla firm', 'Szyldy, gadżety, oznakowanie'], ['wspolnoty-i-spoldzielnie', 'Wspólnoty i spółdzielnie', 'Tablice i oznakowanie budynków'], ['szkoly-i-przedszkola', 'Szkoły i przedszkola', 'Grafiki, tabliczki, dyplomy'], ['uslugi', 'Wszystkie usługi i maszyny', 'Pełna lista tego, co robimy']].map(([h, t, d]) => <a href={`${h}.html`} class="rounded-2xl bg-white border border-line px-4 py-3"><b class="block text-[16px] font-semibold">{t}</b><span class="text-[13px] text-mute">{d}</span></a>)}
+      {[['Zdjęcia', [['odbitki-zdjec', 'Odbitki i powiększenia', '10×15 do 70×100 cm, od 1,20 zł'], ['druk-dla-artystow', 'Fine art – Digigraphie by Epson', 'Wydruki muzealne dla fotografów i artystów'], ['fotografia', 'Fotografia', 'Sesje, zdjęcia do dokumentów, produkty']]], ['Druk', [['druk-cyfrowy', 'Druk cyfrowy', 'Ulotki, wizytówki, dyplomy, ksero'], ['druk-wielkoformatowy', 'Banery, folie, naklejki', 'Druk wielkoformatowy i cięcie po obrysie'], ['fototapeta', 'Fototapety na wymiar', 'Druk HP Latex, montaż na Śląsku']]], ['Personalizacja', [['grawer-laserowy', 'Grawer i cięcie laserem', 'Szkło, drewno, metal, akryl'], ['koszulki-kubki-gadzety', 'Koszulki, kubki, gadżety', 'Nadruk ze zdjęciem lub logo'], ['druk-3d', 'Druk 3D', 'Części, prototypy, figurki']]], ['Dla instytucji', [['dla-firm', 'Dla firm', 'Szyldy, gadżety, oznakowanie'], ['wspolnoty-i-spoldzielnie', 'Wspólnoty i spółdzielnie', 'Tablice i oznakowanie budynków'], ['szkoly-i-przedszkola', 'Szkoły i przedszkola', 'Grafiki, tabliczki, dyplomy']]]].map(([g, L]) => <><p class="text-[11.5px] tracking-[.16em] uppercase text-mute font-semibold mt-3 px-1">{g}</p>{L.map(([h, t, d]) => <a href={`${h}.html`} class="rounded-2xl bg-white border border-line px-4 py-3"><b class="block text-[16px] font-semibold">{t}</b><span class="text-[13px] text-mute">{d}</span></a>)}</>)}
+      <a href="uslugi.html" class="rounded-2xl bg-ink text-white px-4 py-3 mt-2"><b class="block text-[16px] font-semibold">Wszystkie usługi i maszyny</b><span class="text-[13px] text-white/70">Pełna lista tego, co robimy</span></a>
     </div></div>
     <div class="grid grid-cols-2 gap-2 mt-6">
       {[['sklep', 'Znajdź prezent'], ['pracownia', 'Pracownia'], ['kontakt', 'Kontakt'], ['dostawa-i-platnosci', 'Dostawa'], ['realizacje', 'Realizacje'], ['zwroty-i-reklamacje', 'Reklamacje']].map(([h, t]) => <a href={`${h}.html`} class="rounded-2xl bg-white border border-line px-4 py-3.5 text-[15px] font-medium">{t}</a>)}
@@ -122,6 +130,9 @@ const MEGA = [['okazja', 'Okazje', cat.facets.okazja], ['dla', 'Dla kogo', cat.f
   let idx = [], idxP = null;
   const loadIdx = () => idxP || (idxP = fetch('search-index.json').then((r) => r.json()).then((d) => { idx = d; render($('q').value); }).catch(() => { idxP = null; }));
   const pages = JSON.parse($('spages').textContent);
+  const STOP = new Set(['z', 'ze', 'na', 'do', 'dla', 'i', 'w', 'we', 'o', 'od', 'po', 'a', 'oraz', 'cena', 'ile', 'kosztuje', 'chorzow', 'katowice', 'slask']);
+  const SYN = { dowod: 'dokument', dowodu: 'dokument', paszport: 'dokument', paszportu: 'dokument', legitymacja: 'dokument', legitymacji: 'dokument', biometryczne: 'dokument', antyrama: 'ramie', antyramy: 'ramie', rama: 'ramie', ramka: 'ramie', ramce: 'ramie', oprawa: 'ramie', laminowanie: 'laminat', zalaminowac: 'laminat', laminat: 'laminat', nekrolog: 'klepsydr', nekrologi: 'klepsydr', stempel: 'pieczat', stemple: 'pieczat', mama: 'mamy', mamie: 'mamy', tata: 'taty', tacie: 'taty', babcia: 'babci', dziadek: 'dziad', zdjecie: 'zdjec', foto: 'zdjec', fotka: 'zdjec', wywolac: 'odbitk', wywolanie: 'odbitk', odbitka: 'odbitk', szyld: 'szyld', logo: 'logo', vlepki: 'naklej', wlepki: 'naklej', rollup: 'rollup', roll: 'rollup' };
+  const SYNV = new Set(Object.values(SYN));
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
   const open = (el) => { el.classList.add('on'); document.body.style.overflow = 'hidden'; };
   const close = (el) => { el.classList.remove('on'); document.body.style.overflow = ''; };
@@ -141,9 +152,17 @@ const MEGA = [['okazja', 'Okazje', cat.facets.okazja], ['dla', 'Dla kogo', cat.f
   $('srch').onclick = (e) => { if (e.target === $('srch')) close($('srch')); };
   addEventListener('keydown', (e) => { if (e.key === 'Escape') close($('srch')); if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); os(); } });
   function render(q) {
-    const t = norm(q.trim()).split(/\s+/).filter(Boolean);
-    const r = (t.length ? idx.filter((p) => t.every((w) => norm(p.n + ' ' + p.c + ' ' + p.s.replace(/-/g, ' ')).includes(w))) : idx).slice(0, 12);
-    const pg = t.length ? pages.filter((p) => t.every((w) => norm(p.n + ' ' + p.k).includes(w))).slice(0, 4) : [];
+    // słowa bez „z, na, do, dla…”, synonimy i odmiana (klepsydra → klepsydry, pieczątka → pieczątki)
+    const t = norm(q.trim()).split(/[\s,]+/).filter((w) => w && !STOP.has(w)).map((w) => SYN[w] || w);
+    const stem = (w) => (SYNV.has(w) ? w : w.length >= 6 ? w.slice(0, Math.max(5, w.length - 3)) : w.length >= 5 ? w.slice(0, -1) : w);
+    const hit = (h, w) => h.includes(w) || h.includes(stem(w));
+    const hp = (p) => p._h || (p._h = norm(p.n + ' ' + p.c + ' ' + p.s.replace(/-/g, ' ') + ' ' + (p.k || '')));
+    let r = t.length ? idx.filter((p) => t.every((w) => hit(hp(p), w))) : idx;
+    if (t.length > 1 && !r.length) r = idx.map((p) => [p, t.filter((w) => hit(hp(p), w)).length]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+    r = r.slice(0, 12);
+    let pg = t.length ? pages.filter((p) => t.every((w) => hit(norm(p.n + ' ' + p.k), w))) : [];
+    if (t.length > 1 && !pg.length && !r.length) pg = pages.filter((p) => t.some((w) => hit(norm(p.n + ' ' + p.k), w)));
+    pg = pg.slice(0, 4);
     const ph = pg.map((p) => `<a href="${p.h}" class="flex items-center gap-4 rounded-2xl p-2.5 hover:bg-paper"><span class="w-14 h-14 rounded-xl bg-ink text-white grid place-items-center text-[20px]">→</span><span class="flex-1"><b class="block text-[15px] font-medium">${p.n}</b><span class="text-[12.5px] text-mute">${p.d || 'Strona'}</span></span></a>`).join('');
     $('qres').innerHTML = (r.length || pg.length) ? ph + r.map((p) => `<a href="${p.s}.html" class="flex items-center gap-4 rounded-2xl p-2.5 hover:bg-paper"><img src="${p.i}" alt="" class="w-14 h-14 rounded-xl object-cover bg-paper2"><span class="flex-1"><b class="block text-[15px] font-medium">${p.n}</b><span class="text-[12.5px] text-mute">${p.c}</span></span><span class="text-[13.5px] font-semibold whitespace-nowrap">${p.p}</span></a>`).join('') : `<p class="p-6 text-mute">Nie mamy tego w katalogu – <a class="underline" href="kontakt.html">napisz do nas</a>, zrobimy na zamówienie.</p>`;
   }

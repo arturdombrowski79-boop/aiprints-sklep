@@ -38,6 +38,28 @@
 "count": 6
 },
 {
+"slug": "dla-fotografow",
+"name": "Fine art i Digigraphie®",
+"lead": "Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i Canson – Epson P9500, 12 tuszów, soft proof na EIZO, edycje certyfikowane Digigraphie®.",
+"color": "#3b3a36",
+"subs": [
+"Fine art"
+],
+"count": 21
+},
+{
+"slug": "sesje-i-zdjecia",
+"name": "Fotografia i sesje",
+"lead": "Zdjęcia do dokumentów, sesje portretowe, rodzinne i plenerowe, fotografia produktowa, architektury i z drona. Termin i zakres ustalamy indywidualnie.",
+"color": "#4a4038",
+"subs": [
+"Dla firm",
+"Sesje",
+"Zdjęcia"
+],
+"count": 7
+},
+{
 "slug": "prezenty-z-grawerem",
 "name": "Prezenty z grawerem",
 "lead": "Imię, data albo dedykacja wypalona laserem w drewnie, szkle i stali. Na lata, nie do szuflady.",
@@ -63,46 +85,27 @@
 "count": 23
 },
 {
-"slug": "dla-firm",
-"name": "Dla firm",
-"lead": "Upominki z logo, szyldy, oznakowanie, witryny i druk. Faktura VAT, wycena w 24 h.",
-"color": "#2a2a2a",
+"slug": "koszulki-kubki-gadzety",
+"name": "Koszulki, kubki i gadżety z nadrukiem",
+"lead": "Koszulki i bluzy z logo lub imieniem, kubki, poduszki, torby i gadżety ze zdjęciem. Zaprojektuj sam w kreatorze albo przyślij zdjęcie lub logo – przygotujemy projekt do akceptacji.",
+"color": "#3d3a55",
 "subs": [
-"Oznakowanie pomieszczeń",
-"Pieczątki",
-"Projekty i grafika",
-"QR, opinie i social media",
-"Szkoły i kluby",
-"Upominki z logo"
+"Koszulki i odzież",
+"Kubki",
+"Tekstylia do domu",
+"Gadżety"
 ],
-"count": 37
+"count": 33
 },
 {
-"slug": "wspolnoty-i-spoldzielnie",
-"name": "Wspólnoty i spółdzielnie",
-"lead": "Tablice przy wejściu, regulaminy, numeracja lokali i tabliczki na skrzynki – w jednym stylu dla wszystkich budynków zarządcy.",
-"color": "#3d5a4f",
+"slug": "wydruki-3d",
+"name": "Druk 3D na zamówienie",
+"lead": "Części, prototypy, figurki i gadżety z PLA, PET-G, ASA, ABS, PLA-CF i TPU – z Twojego pliku albo według szkicu. Także w kilku kolorach naraz.",
+"color": "#2f5560",
 "subs": [
-"Montaż",
-"Oznakowanie",
-"Pakiety",
-"Ppoż. i bezpieczeństwo",
-"Tablice",
-"Tabliczki i numeracja"
+"Na zamówienie"
 ],
 "count": 16
-},
-{
-"slug": "salony-beauty",
-"name": "Salony beauty",
-"lead": "Szyldy z lustra, bony podarunkowe, stojaki QR i komplet oznakowania gabinetu.",
-"color": "#a06a7a",
-"subs": [
-"Druk dla salonów",
-"Oznakowanie gabinetu",
-"Szyldy i logo"
-],
-"count": 31
 },
 {
 "slug": "druk-wielkoformatowy",
@@ -119,27 +122,46 @@
 "count": 53
 },
 {
-"slug": "dla-fotografow",
-"name": "Fine art i Digigraphie®",
-"lead": "Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i Canson – Epson P9500, 12 tuszów, soft proof na EIZO, edycje certyfikowane Digigraphie®.",
-"color": "#3b3a36",
+"slug": "dla-firm",
+"name": "Dla firm",
+"lead": "Upominki z logo, szyldy, oznakowanie, witryny i druk. Faktura VAT, wycena w 24 h.",
+"color": "#2a2a2a",
 "subs": [
-"Fine art"
+"Oznakowanie pomieszczeń",
+"Pieczątki",
+"Projekty i grafika",
+"QR, opinie i social media",
+"Szkoły i kluby",
+"Upominki z logo"
 ],
-"count": 21
+"count": 37
 },
 {
-"slug": "koszulki-kubki-gadzety",
-"name": "Koszulki, kubki i gadżety z nadrukiem",
-"lead": "Koszulki i bluzy z logo lub imieniem, kubki, poduszki, torby i gadżety ze zdjęciem. Zaprojektuj sam w kreatorze albo przyślij zdjęcie lub logo – przygotujemy projekt do akceptacji.",
-"color": "#3d3a55",
+"slug": "salony-beauty",
+"name": "Salony beauty",
+"lead": "Szyldy z lustra, bony podarunkowe, stojaki QR i komplet oznakowania gabinetu.",
+"color": "#a06a7a",
 "subs": [
-"Koszulki i odzież",
-"Kubki",
-"Tekstylia do domu",
-"Gadżety"
+"Druk dla salonów",
+"Oznakowanie gabinetu",
+"Szyldy i logo"
 ],
-"count": 33
+"count": 31
+},
+{
+"slug": "wspolnoty-i-spoldzielnie",
+"name": "Wspólnoty i spółdzielnie",
+"lead": "Tablice przy wejściu, regulaminy, numeracja lokali i tabliczki na skrzynki – w jednym stylu dla wszystkich budynków zarządcy.",
+"color": "#3d5a4f",
+"subs": [
+"Montaż",
+"Oznakowanie",
+"Pakiety",
+"Ppoż. i bezpieczeństwo",
+"Tablice",
+"Tabliczki i numeracja"
+],
+"count": 16
 },
 {
 "slug": "szkoly-i-przedszkola",
@@ -164,28 +186,6 @@
 "Pamiątki"
 ],
 "count": 11
-},
-{
-"slug": "sesje-i-zdjecia",
-"name": "Fotografia i sesje",
-"lead": "Zdjęcia do dokumentów, sesje portretowe, rodzinne i plenerowe, fotografia produktowa, architektury i z drona. Termin i zakres ustalamy indywidualnie.",
-"color": "#4a4038",
-"subs": [
-"Dla firm",
-"Sesje",
-"Zdjęcia"
-],
-"count": 7
-},
-{
-"slug": "wydruki-3d",
-"name": "Druk 3D na zamówienie",
-"lead": "Części, prototypy, figurki i gadżety z PLA, PET-G, ASA, ABS, PLA-CF i TPU – z Twojego pliku albo według szkicu. Także w kilku kolorach naraz.",
-"color": "#2f5560",
-"subs": [
-"Na zamówienie"
-],
-"count": 16
 }
 ],
 "products": [
