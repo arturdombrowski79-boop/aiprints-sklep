@@ -23,7 +23,7 @@ const NOUNS = ['w krysztale', 'na drewnie', 'na banerze', 'na koszulce', 'na pap
   <div class="relative max-w-[1360px] mx-auto px-5 md:px-10 pt-[18svh] md:pt-40 pb-8 md:pb-14 min-h-[78svh] md:min-h-[82vh] flex flex-col justify-end">
     <span class="hw-in inline-flex items-center gap-2 text-[12px] md:text-[13px] font-semibold tracking-[.18em] uppercase text-white/80"><span class="w-2 h-2 rounded-full bg-[#ff3b6b] animate-pulse"></span>Prosto z pracowni w Chorzowie</span>
     <h1 class="hd text-[48px] leading-[.95] sm:text-[88px] lg:text-[110px] mt-4">
-      <span class="hw-in block">Twoje <span class="hw-rot relative inline-block align-bottom text-[#ff5c8a]" aria-live="polite"><span class="hw-w">{WORDS[0]}</span></span></span>
+      <span class="hw-in block">Twoje <span class="hw-rot relative inline-block text-[#ff5c8a]" aria-live="polite"><span class="hw-w">{WORDS[0]}</span></span></span>
       <span class="hw-in block"><span class="hw-n">{NOUNS[0]}</span>.</span>
     </h1>
     <p class="hw-in text-[16px] md:text-[19px] text-white/80 leading-relaxed mt-4 max-w-[520px]">Grawer, druk, odbitki i druk 3D na naszych maszynach. Zanim cokolwiek powstanie – pokazujemy Ci projekt.</p>
@@ -55,7 +55,8 @@ const NOUNS = ['w krysztale', 'na drewnie', 'na banerze', 'na koszulce', 'na pap
   .hw-rev { animation-direction: reverse; animation-duration: 56s; }
   .hw-rail:hover .hw-track, .hw-rail:active .hw-track { animation-play-state: paused; }
   @keyframes hwScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  .hw-rot { overflow: hidden; height: 1.02em; }
+  .hw-rot { overflow: hidden; vertical-align: top; line-height: 1; padding-bottom: .14em; margin-bottom: -.14em; }
+  .hw-rot .hw-w { line-height: 1; }
   .hw-w { display: inline-block; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s; }
   .hw-w.out { transform: translateY(-100%); opacity: 0; }
   .hw-w.pre { transform: translateY(100%); opacity: 0; transition: none; }
