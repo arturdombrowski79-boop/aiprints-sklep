@@ -65,3 +65,7 @@ Uniwersalny grawer, bez wgrywania zdjęć: kryształ serce „Najlepsza Babcia�
 ### Kalendarz
 - Dzień Babci 21.01 / Dziadka 22.01 – przerwa 21.12–7.01 → produkcja 8–19.01. Do 20.12: kolekcja na stronie (gotowe + personalizowane, tag dla=babcia-dziadek), zdjęcia; od ~27.12 przyjmujemy zamówienia z komunikatem „wysyłka od 8 stycznia”; 2–18.01 reklamy (Meta + PMax grupa), rolka, newsletter.
 - Walentynki 14.02 – kolekcja do 15.01, reklamy 20.01–10.02.
+
+### Gotowe produkty z generatorów Atomm (pomysł Artura 29.11)
+Artur generuje w Atomm (Generators / Atomm AI / AImake), wycina serię, robi zdjęcia → Claude dodaje do „Gotowe prezenty” (kind=ready). Licencja: obrazy z Artmind AI wolno używać komercyjnie (support.xtool.com/article/1918); przy każdym generatorze sprawdzić warunki w opisie (Copyright Statement Atomm 2026) i zapisać tu. Bez imion (uniwersalne napisy).
+Propozycje: Dzień Babci/Dziadka – serce „Najlepsza Babcia”, deska „Kuchnia Babci”, zawieszka „Super Dziadek”; Walentynki – serce warstwowe „Kocham Cię”, pudełko na pierścionek, lampka z sylwetką pary; cały rok – zakładki do książek (kot, liść, góry), podkładki pod kubek z mandalą (4 szt.), kwiat drewniany, ramka na zdjęcie 10×15, organizer na biurko, puzzle-sylwetka zwierzaka, kalendarz wieczny.
