@@ -8,7 +8,7 @@ for junk in ('img/bombka', 'img/f/bombka-zlota.jpg', 'img/site/pracownia-szyld.j
     p = f'{A}/{junk}'; shutil.rmtree(p, ignore_errors=True) if os.path.isdir(p) else (os.path.exists(p) and os.remove(p))
 for f in glob.glob(f'{A}/img/ph/*.svg'):
     if 'prezenty-z-grawerem' not in f: os.remove(f)
-KEEP = {'img/logo.svg', 'img/logo-mark.svg', 'img/site/apple-touch-icon.png', 'img/site/favicon-48.png', 'img/site/icon-512.png', 'img/site/og-aiprints.jpg'}
+KEEP = {'img/logo.svg', 'img/logo-mark.svg', 'img/favicon.svg', 'img/site/icon-192.png', 'img/site/icon-maskable-512.png', 'img/site/apple-touch-icon.png', 'img/site/favicon-48.png', 'img/site/icon-512.png', 'img/site/og-aiprints.jpg'}
 MIME = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml'}
 imgs = sorted(os.path.relpath(p, A) for p in glob.glob(f'{A}/img/**/*.*', recursive=True) if os.path.splitext(p)[1] in MIME)
 imgs = [p for p in imgs if p not in KEEP]
