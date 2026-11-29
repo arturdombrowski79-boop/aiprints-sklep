@@ -69,3 +69,12 @@ Uniwersalny grawer, bez wgrywania zdjęć: kryształ serce „Najlepsza Babcia�
 ### Gotowe produkty z generatorów Atomm (pomysł Artura 29.11)
 Artur generuje w Atomm (Generators / Atomm AI / AImake), wycina serię, robi zdjęcia → Claude dodaje do „Gotowe prezenty” (kind=ready). Licencja: obrazy z Artmind AI wolno używać komercyjnie (support.xtool.com/article/1918); przy każdym generatorze sprawdzić warunki w opisie (Copyright Statement Atomm 2026) i zapisać tu. Bez imion (uniwersalne napisy).
 Propozycje: Dzień Babci/Dziadka – serce „Najlepsza Babcia”, deska „Kuchnia Babci”, zawieszka „Super Dziadek”; Walentynki – serce warstwowe „Kocham Cię”, pudełko na pierścionek, lampka z sylwetką pary; cały rok – zakładki do książek (kot, liść, góry), podkładki pod kubek z mandalą (4 szt.), kwiat drewniany, ramka na zdjęcie 10×15, organizer na biurko, puzzle-sylwetka zwierzaka, kalendarz wieczny.
+
+## Kupione pakiety graficzne – do wykorzystania (stan 29.11.2026)
+Pliki do pobrania z linków w mailach (arturdombrowski79@gmail.com) – Artur ma je na komputerze; podłączyć folder, gdy będzie mógł.
+- **Fotofana – Ultimate Mega Pack** (3.06.2026, 47 USD): 2500+ cyfrowych teł/backdropów (ściany studyjne, wnętrza, plenery, tekstury). Licencja (fotofana.com/policies/terms-of-service): wolno sprzedawać wydruki i produkty fizyczne z szablonem w całości lub części; klient dostaje tylko spłaszczony JPG/PNG lub wydruk; nie wolno odsprzedawać/udostępniać plików. → kolekcja fototapet, naklejek, magnesów na lodówkę, osłon na kaloryfer (podglądy w produktach).
+- **The Migo Studio** (Kajabi): 1700 Digital Backdrops + 2× „6in1 Digital Backdrops” – licencję sprawdzić.
+- **PodFriendly** (7.06.2026, 24 USD): 2026 Ultimate Pack – 15 000+ projektów na koszulki – licencję sprawdzić (sublimacja, kubki).
+- **Vexo / vexofiles.com** (25.04.2026, 130 zł): Essentials Mega Pack – 24 paczki STL + „Commercial Use & Lifetime Updates” → gotowe prezenty z druku 3D.
+- **Hotmart**: „Mega Pack” (30.11.2025) i „STL STUDIOus” – sprawdzić zawartość i licencję.
+- Etsy MilanoCreative (2024), Freepik (subskrypcja wygasła – płatności odrzucone).
