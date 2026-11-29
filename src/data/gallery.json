@@ -1833,5 +1833,47 @@
    "img/hf/lampka-led-grawer-6.jpg"
   ],
   "card": "img/hf/lampka-led-grawer-sq.jpg"
+ },
+ "kapibary-mikolaj-zawieszki": {
+  "gallery": [
+   "img/hf/kapibary-mikolaj-zawieszki-1.jpg",
+   "img/hf/kapibary-mikolaj-zawieszki-2.jpg"
+  ],
+  "card": "img/hf/kapibary-mikolaj-zawieszki-sq.jpg"
+ },
+ "piernikowy-domek-zawieszka": {
+  "gallery": [
+   "img/hf/piernikowy-domek-zawieszka-1.jpg",
+   "img/hf/piernikowy-domek-zawieszka-2.jpg"
+  ],
+  "card": "img/hf/piernikowy-domek-zawieszka-sq.jpg"
+ },
+ "doniczka-zaba-3d": {
+  "gallery": [
+   "img/hf/doniczka-zaba-3d-1.jpg",
+   "img/hf/doniczka-zaba-3d-2.jpg"
+  ],
+  "card": "img/hf/doniczka-zaba-3d-sq.jpg"
+ },
+ "wazek-gietki-3d": {
+  "gallery": [
+   "img/hf/wazek-gietki-3d-1.jpg",
+   "img/hf/wazek-gietki-3d-2.jpg"
+  ],
+  "card": "img/hf/wazek-gietki-3d-sq.jpg"
+ },
+ "kotek-figurka-3d": {
+  "gallery": [
+   "img/hf/kotek-figurka-3d-1.jpg",
+   "img/hf/kotek-figurka-3d-2.jpg"
+  ],
+  "card": "img/hf/kotek-figurka-3d-sq.jpg"
+ },
+ "bombka-azurowa-3d": {
+  "gallery": [
+   "img/hf/bombka-azurowa-3d-1.jpg",
+   "img/hf/bombka-azurowa-3d-2.jpg"
+  ],
+  "card": "img/hf/bombka-azurowa-3d-sq.jpg"
  }
 }
