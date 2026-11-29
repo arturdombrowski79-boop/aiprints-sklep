@@ -2508,6 +2508,222 @@
 }
 },
 {
+"slug": "kapibary-mikolaj-zawieszki",
+"name": "Kapibary w czapkach Mikołaja – 2 zawieszki",
+"cat": "gotowe-prezenty",
+"sub": "Ozdoby świąteczne",
+"variants": "2 zawieszki ok. 4,5 cm, druk 3D w 5 kolorach, z pętelką na choinkę · projekt: Lukirijillas (CC0, MakerWorld)",
+"priceText": "25 zł",
+"price": 25.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 1400.0,
+"xmas": true,
+"img": "img/hf/kapibary-mikolaj-zawieszki-sq.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/kapibary-mikolaj-zawieszki-1.jpg",
+"img/hf/kapibary-mikolaj-zawieszki-2.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"3d"
+]
+}
+},
+{
+"slug": "piernikowy-domek-zawieszka",
+"name": "Piernikowy domek – zawieszka na choinkę",
+"cat": "gotowe-prezenty",
+"sub": "Ozdoby świąteczne",
+"variants": "ok. 5 cm, druk 3D w 3 kolorach (lukier, piernik, czerwień) · projekt: Innoprint (CC0, MakerWorld)",
+"priceText": "29 zł",
+"price": 29.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 1400.0,
+"xmas": true,
+"img": "img/hf/piernikowy-domek-zawieszka-sq.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/piernikowy-domek-zawieszka-1.jpg",
+"img/hf/piernikowy-domek-zawieszka-2.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"3d"
+]
+}
+},
+{
+"slug": "bombka-azurowa-3d",
+"name": "Bombka ażurowa 4 cm – druk 3D",
+"cat": "gotowe-prezenty",
+"sub": "Ozdoby świąteczne",
+"variants": "ażurowa kula ok. 4 cm, kolor do wyboru w uwagach (biały, czerwony, złoty) · projekt: Jakub Lattenberg (CC BY 4.0, MakerWorld)",
+"priceText": "15 zł",
+"price": 15.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 1400.0,
+"xmas": true,
+"img": "img/hf/bombka-azurowa-3d-sq.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/bombka-azurowa-3d-1.jpg",
+"img/hf/bombka-azurowa-3d-2.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "kotek-figurka-3d",
+"name": "Mały kotek – figurka (druk 3D)",
+"cat": "gotowe-prezenty",
+"sub": "Figurki i zabawki",
+"variants": "ok. 6 cm, dwukolorowy, na biurko lub półkę · projekt: Print3DPro.pl (CC0, MakerWorld)",
+"priceText": "15 zł",
+"price": 15.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 1400.0,
+"xmas": true,
+"img": "img/hf/kotek-figurka-3d-sq.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/kotek-figurka-3d-1.jpg",
+"img/hf/kotek-figurka-3d-2.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [
+"dziecko"
+],
+"pers": [],
+"mat": [
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "wazek-gietki-3d",
+"name": "Giętki wążek – zabawka (druk 3D)",
+"cat": "gotowe-prezenty",
+"sub": "Figurki i zabawki",
+"variants": "ok. 6 cm, ruchome segmenty, kolor do wyboru, nie dla dzieci do 3 lat (drobne elementy) · projekt: Amanda Roos (CC0, MakerWorld)",
+"priceText": "12 zł",
+"price": 12.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 1400.0,
+"xmas": true,
+"img": "img/hf/wazek-gietki-3d-sq.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/wazek-gietki-3d-1.jpg",
+"img/hf/wazek-gietki-3d-2.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "doniczka-zaba-3d",
+"name": "Doniczka „Żaba” – druk 3D",
+"cat": "gotowe-prezenty",
+"sub": "Dom i biurko",
+"variants": "ok. 17 × 13 × 10 cm, na sukulenty i zioła, z PETG odpornego na wodę · projekt: Julie (CC BY 4.0, MakerWorld)",
+"priceText": "99 zł",
+"price": 99.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 1400.0,
+"xmas": true,
+"img": "img/hf/doniczka-zaba-3d-sq.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/doniczka-zaba-3d-1.jpg",
+"img/hf/doniczka-zaba-3d-2.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"druk",
+"3d"
+]
+}
+},
+{
 "slug": "siatka-mesh",
 "name": "Siatka mesh na ogrodzenie i rusztowanie",
 "cat": "druk-wielkoformatowy",
@@ -12529,109 +12745,6 @@
 }
 },
 {
-"slug": "kapibary-mikolaj-zawieszki",
-"name": "Kapibary w czapkach Mikołaja – 2 zawieszki",
-"cat": "gotowe-prezenty",
-"sub": "Ozdoby świąteczne",
-"variants": "2 zawieszki ok. 4,5 cm, druk 3D w 5 kolorach, z pętelką na choinkę · projekt: Lukirijillas (CC0, MakerWorld)",
-"priceText": "25 zł",
-"price": 25.0,
-"tiers": null,
-"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
-"score": 400.0,
-"xmas": true,
-"img": "img/hf/kapibary-mikolaj-zawieszki-1.jpg",
-"fields": [
-"note"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/kapibary-mikolaj-zawieszki-1.jpg"
-],
-"also": [
-"wydruki-3d"
-],
-"kind": "ready",
-"tags": {
-"okazja": [],
-"dla": [],
-"pers": [],
-"mat": [
-"3d"
-]
-}
-},
-{
-"slug": "piernikowy-domek-zawieszka",
-"name": "Piernikowy domek – zawieszka na choinkę",
-"cat": "gotowe-prezenty",
-"sub": "Ozdoby świąteczne",
-"variants": "ok. 5 cm, druk 3D w 3 kolorach (lukier, piernik, czerwień) · projekt: Innoprint (CC0, MakerWorld)",
-"priceText": "29 zł",
-"price": 29.0,
-"tiers": null,
-"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
-"score": 400.0,
-"xmas": true,
-"img": "img/hf/piernikowy-domek-zawieszka-1.jpg",
-"fields": [
-"note"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/piernikowy-domek-zawieszka-1.jpg"
-],
-"also": [
-"wydruki-3d"
-],
-"kind": "ready",
-"tags": {
-"okazja": [],
-"dla": [],
-"pers": [],
-"mat": [
-"3d"
-]
-}
-},
-{
-"slug": "bombka-azurowa-3d",
-"name": "Bombka ażurowa 4 cm – druk 3D",
-"cat": "gotowe-prezenty",
-"sub": "Ozdoby świąteczne",
-"variants": "ażurowa kula ok. 4 cm, kolor do wyboru w uwagach (biały, czerwony, złoty) · projekt: Jakub Lattenberg (CC BY 4.0, MakerWorld)",
-"priceText": "15 zł",
-"price": 15.0,
-"tiers": null,
-"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
-"score": 400.0,
-"xmas": true,
-"img": "img/hf/bombka-azurowa-3d-1.jpg",
-"fields": [
-"note"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/bombka-azurowa-3d-1.jpg"
-],
-"also": [
-"wydruki-3d"
-],
-"kind": "ready",
-"tags": {
-"okazja": [],
-"dla": [],
-"pers": [],
-"mat": [
-"druk",
-"3d"
-]
-}
-},
-{
 "slug": "ozdoby-choinkowe-3d-4",
 "name": "Ozdoby choinkowe – komplet 4 szt. (druk 3D)",
 "cat": "gotowe-prezenty",
@@ -12721,78 +12834,6 @@
 "unit": false,
 "gallery": [
 "img/hf/taca-swiateczna-3d-1.jpg"
-],
-"also": [
-"wydruki-3d"
-],
-"kind": "ready",
-"tags": {
-"okazja": [],
-"dla": [],
-"pers": [],
-"mat": [
-"druk",
-"3d"
-]
-}
-},
-{
-"slug": "kotek-figurka-3d",
-"name": "Mały kotek – figurka (druk 3D)",
-"cat": "gotowe-prezenty",
-"sub": "Figurki i zabawki",
-"variants": "ok. 6 cm, dwukolorowy, na biurko lub półkę · projekt: Print3DPro.pl (CC0, MakerWorld)",
-"priceText": "15 zł",
-"price": 15.0,
-"tiers": null,
-"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
-"score": 400.0,
-"xmas": true,
-"img": "img/hf/kotek-figurka-3d-1.jpg",
-"fields": [
-"note"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/kotek-figurka-3d-1.jpg"
-],
-"also": [
-"wydruki-3d"
-],
-"kind": "ready",
-"tags": {
-"okazja": [],
-"dla": [
-"dziecko"
-],
-"pers": [],
-"mat": [
-"druk",
-"3d"
-]
-}
-},
-{
-"slug": "wazek-gietki-3d",
-"name": "Giętki wążek – zabawka (druk 3D)",
-"cat": "gotowe-prezenty",
-"sub": "Figurki i zabawki",
-"variants": "ok. 6 cm, ruchome segmenty, kolor do wyboru, nie dla dzieci do 3 lat (drobne elementy) · projekt: Amanda Roos (CC0, MakerWorld)",
-"priceText": "12 zł",
-"price": 12.0,
-"tiers": null,
-"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
-"score": 400.0,
-"xmas": true,
-"img": "img/hf/wazek-gietki-3d-1.jpg",
-"fields": [
-"note"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/wazek-gietki-3d-1.jpg"
 ],
 "also": [
 "wydruki-3d"
@@ -12911,41 +12952,6 @@
 "pers": [],
 "mat": [
 "akryl",
-"druk",
-"3d"
-]
-}
-},
-{
-"slug": "doniczka-zaba-3d",
-"name": "Doniczka „Żaba” – druk 3D",
-"cat": "gotowe-prezenty",
-"sub": "Dom i biurko",
-"variants": "ok. 17 × 13 × 10 cm, na sukulenty i zioła, z PETG odpornego na wodę · projekt: Julie (CC BY 4.0, MakerWorld)",
-"priceText": "99 zł",
-"price": 99.0,
-"tiers": null,
-"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
-"score": 400.0,
-"xmas": true,
-"img": "img/hf/doniczka-zaba-3d-1.jpg",
-"fields": [
-"note"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/doniczka-zaba-3d-1.jpg"
-],
-"also": [
-"wydruki-3d"
-],
-"kind": "ready",
-"tags": {
-"okazja": [],
-"dla": [],
-"pers": [],
-"mat": [
 "druk",
 "3d"
 ]
