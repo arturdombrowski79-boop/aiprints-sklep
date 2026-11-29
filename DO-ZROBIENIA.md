@@ -39,3 +39,4 @@ Plan i lista nowych produktów z cenami do akceptacji: `docs/sesje/2026-11-28-su
 5. Potem: przypomnienie o nieopłaconym zamówieniu, prawdziwe „Moje konto” (dziś to makieta), fototapety – wycena z wizualizacją, kalkulator 3D – zbieranie e-maili.
 
 - 29.11: tuby – Heykapak karton-tuba 1200×100×100 ×10 (koszyk 842,05 zł brutto; tylko kurier), Neopak tuba Ø70×550 B2 ×20 + denka ×40 (do paczkomatu, max 64 cm; koszyk 775,38 zł). Koszyki są sesyjne – przed zakupem sprawdzić, czy nie wygasły (Mikroguma, Netuno, OBI, PucharySklep, 4winner, drewnianepodstawki, opakowaniaozdobne24).
+- 29.11: blachy alu satynowe z Agawy (złota ×2, srebrna ×1) ZOSTAJĄ – Artur testuje zdjęcia z sublimacji (Epson F500 + prasa 60×40). Do MOPA mamy stal 304 0,3 mm (2×20 szt.) i wizytówki stalowe 0,5 mm z xTool EU-75934. Pomysł: produkt „Metalowa tabliczka QR na stolik / ladę” (stal; złota wersja po dokupieniu anodowanego alu).
