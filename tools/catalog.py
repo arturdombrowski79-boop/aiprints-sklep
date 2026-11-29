@@ -225,16 +225,19 @@ m=re.search(r'export const PROMO = \{(.*?)\n\};',CJ,re.S)
 PR=None
 if m:
     body=m.group(1); g=lambda k: re.search(k+r":\s*'([^']*)'",body).group(1)
-    PR=dict(on='on: true' in body,pct=float(re.search(r'pct:\s*([\d.]+)',body).group(1)),start=g('from'),until=g('until'),name=g('name'),slugs=json.loads(re.search(r'slugs:\s*(\[.*?\])',body,re.S).group(1)))
+    PR=dict(on='on: true' in body,pct=float(re.search(r'pct:\s*([\d.]+)',body).group(1)),start=g('from'),until=g('until'),name=g('name'),slugs=json.loads(re.search(r'slugs:\s*(\[.*?\])',body,re.S).group(1)),extra=json.loads(re.search(r'extra:\s*(\{.*?\})',body,re.S).group(1)) if re.search(r'extra:\s*\{',body) else {})
 def low30(slug,start):
     h=sorted(H.get(slug,[])); s=_dt.date.fromisoformat(start); ws=(s-_dt.timedelta(days=30)).isoformat(); st=s.isoformat()
     eff=[pr for d,pr in h if d<=ws][-1:]+[pr for d,pr in h if ws<d<=st]
     return min(eff) if eff else (h[0][1] if h else None)
 if PR and PR['on'] and PR['start']<=TODAY.isoformat()<=PR['until']:
-    k=1-PR['pct']/100
     for p in prods:
-        if p['slug'] in PR['slugs'] and base_price(p):
-            p['promo']=dict(pct=PR['pct'],k=k,until=PR['until'],name=PR['name'],low30=low30(p['slug'],PR['start']),regular=base_price(p))
+        if (p['slug'] in PR['slugs'] or p['slug'] in PR['extra']) and base_price(p):
+            pct=float(PR['extra'].get(p['slug'],PR['pct'])); k=1-pct/100
+            lo=low30(p['slug'],PR['start'])
+            # Omnibus: produkt już był w promocji −pct% przed pogłębieniem obniżki → najniższa cena z 30 dni = cena po tamtym rabacie
+            if p['slug'] in PR['slugs'] and pct>PR['pct'] and lo: lo=min(lo,round(base_price(p)*(1-PR['pct']/100),2))
+            p['promo']=dict(pct=int(pct) if pct==int(pct) else pct,k=k,until=PR['until'],name=PR['name'],low30=lo,regular=base_price(p))
             p['tags']['promo']=['5']; p['score']+=1500
     print('promocja aktywna:',sum('promo' in p for p in prods),'produktów do',PR['until'])
 else: print('promocja nieaktywna')

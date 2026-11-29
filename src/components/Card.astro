@@ -21,7 +21,7 @@ const price = p.price ? (/^od/.test(p.priceText) ? p.priceText : (p.tiers ? `od 
   <div class="pt-3.5 px-1 flex flex-col gap-1">
     <span class="min-w-0"><b class="block font-medium text-[15px] leading-snug">{p.name}</b><span class="block text-[12.5px] text-mute mt-0.5 truncate">{p.variants}</span></span>
     {promoPrice ? <>
-      <b class="promo-on font-semibold text-[15px] whitespace-nowrap tabular text-[#c8102e]">{promoPrice}</b>
+      <span class="promo-on flex items-baseline gap-2 flex-wrap"><b class="font-semibold text-[15px] whitespace-nowrap tabular text-[#c8102e]">{promoPrice}</b><s class="text-[13px] text-mute whitespace-nowrap tabular">{price}</s></span>
       <b class="promo-reg font-semibold text-[15px] whitespace-nowrap tabular">{price}</b>
       <span class="promo-on block text-[11.5px] leading-snug text-mute">Najniższa cena z 30 dni przed obniżką: {zl(p.promo.low30)}</span>
     </> : <b class="font-semibold text-[15px] whitespace-nowrap tabular">{price}</b>}

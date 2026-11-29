@@ -16,6 +16,8 @@ export const META_PIXEL = '1459923272271488';  // np. '123456789012345'
 // Uwaga: obniżka ma sens prawny dopiero, gdy produkt był wcześniej sprzedawany w cenie regularnej (min. 30 dni na żywej stronie).
 export const PROMO = {
   on: true, pct: 5, from: '2026-11-23', until: '2026-12-31', name: 'Na koniec roku −5%',
+  // 29.11 (Artur): większa obniżka dla szybkich prezentów droższych niż na Allegro – {slug: %}; reszta z listy slugs ma pct
+  extra: { "kubek-magiczny": 10, "obraz-plotno": 10, "naszyjnik-grawer": 10, "deska-do-krojenia": 10, "lampka-led-grawer": 10 },
   // 40 produktów o najwyższym zysku na godzinę pracy (data/baza-produktow.csv); bez cennika dla zarządców
   slugs: ["fine-art-druk", "krysztal-slub", "numery-stol-podstawka", "plakat-mapa-2d", "karafka-grawer", "fotopanel-aluminium", "lusterko-logo", "krysztal-zdjecie", "krysztal-pupil", "mapa-nieba", "numery-stol-lustro", "krysztal-pamiatkowy", "naszyjnik-grawer", "bransoletka-stal", "lupek-zdjecie", "jelen-sklejka", "statuetka-krysztal", "fototapeta", "puzzle-akryl-serce", "statuetka-3-kody", "tablica-nauka-imienia", "tabliczki-pomieszczenia", "odbitki-polaroid", "tablica-rejestracyjna", "napis-recepcja", "akryl-polaroid", "logo-lustro", "zestaw-higieniczny", "wc-komplet", "termos-logo", "swieca-szklo-imie", "podziekowania-rodzice", "wizytowki-lakier-3d", "wydruk-w-ramie", "wydruk-wystawowy", "portfolio-box", "kubek-magiczny", "plakat-wielkoformatowy"],
 };

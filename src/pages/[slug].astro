@@ -142,6 +142,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
         {p.variants && <p class="text-mute mt-3">{p.variants}</p>}
         <div class="flex items-baseline gap-3 mt-6">
           <b id="price" class="text-[34px] font-semibold tracking-tight" data-base={p.tiers ? p.tiers[0].p : (p.price || 0)}>{p.price ? (p.tiers ? fmt(p.tiers[0].p * K) : (/^od/.test(p.priceText) ? 'od ' + fmt(p.price * K) : fmt(p.price * K))) : 'Wycena indywidualna'}</b>
+          {p.promo && p.price && <s id="priceReg" class="promo-on text-[18px] text-mute tabular">{p.tiers ? fmt(p.tiers[0].p) : (/^od/.test(p.priceText) ? 'od ' + fmt(p.price) : fmt(p.price))}</s>}
           {p.price && <span class="text-[13px] text-mute">{/szt|m²|\/ 50|\(/.test(p.priceText) && !p.tiers ? p.priceText.replace(/^[^(/]*/, '').trim() : 'z VAT'}</span>}
         </div>
         {p.promo && <p class="promo-on mt-2 text-[13px] text-mute"><span class="inline-flex items-center rounded-full bg-[#c8102e] text-white text-[12px] font-semibold px-2.5 h-6 mr-2">−{p.promo.pct}% do {until}</span>Najniższa cena z 30 dni przed obniżką: {fmt(p.promo.low30)}{p.tiers || /^od/.test(p.priceText) ? ' (cena od)' : ''}</p>}
@@ -258,8 +259,9 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
       const r2 = (v) => Math.round(v * 100) / 100;
       const unitPrice = () => { const n = +$('qty').value || 1; let u = opt && opt.dataset.p ? +opt.dataset.p : base; qt.forEach((t) => { if (n >= t.q) u = t.p; }); const rate = r2(u * K); return M2 ? r2(rate * (area() || 1)) : rate; };
       const upd = () => { const n = Math.max(1, +$('qty').value || 1); $('qty').value = n; const u = unitPrice(); $('addP').textContent = zl(u * n);
-        if (M2) { const a = area(), rate = r2((opt && opt.dataset.p ? +opt.dataset.p : base) * K); $('mInfo').innerHTML = a ? `${dim('mw')} × ${dim('mh')} cm = <b>${String(a).replace('.', ',')} m²</b> × ${zl(rate)}/m² = <b>${zl(u)}</b>` : 'Podaj wymiary – policzymy powierzchnię i cenę. Rozliczamy min. 1 m².'; if (opt && opt.dataset.p) $('price').textContent = zl(rate) + '/m²'; return; }
-        if ((opt && opt.dataset.p) || (K === 1 && cfg.dataset.k !== '1')) $('price').textContent = zl(u); };
+        if (M2) { const a = area(), rate = r2((opt && opt.dataset.p ? +opt.dataset.p : base) * K); $('mInfo').innerHTML = a ? `${dim('mw')} × ${dim('mh')} cm = <b>${String(a).replace('.', ',')} m²</b> × ${zl(rate)}/m² = <b>${zl(u)}</b>` : 'Podaj wymiary – policzymy powierzchnię i cenę. Rozliczamy min. 1 m².'; if (opt && opt.dataset.p) { $('price').textContent = zl(rate) + '/m²'; if ($('priceReg') && K < 1) $('priceReg').textContent = zl(+opt.dataset.p) + '/m²'; } return; }
+        if ((opt && opt.dataset.p) || (K === 1 && cfg.dataset.k !== '1')) $('price').textContent = zl(u);
+        if ($('priceReg') && K < 1 && opt && opt.dataset.p) $('priceReg').textContent = zl(r2(u / K)); };
       ['mw', 'mh'].forEach((id) => { if ($(id)) $(id).addEventListener('input', upd); });
       cfg.querySelectorAll('.pap').forEach((b) => b.onclick = () => cfg.querySelectorAll('.pap').forEach((x) => x.setAttribute('aria-pressed', String(x === b))));
       cfg.querySelectorAll('.opt').forEach((b) => b.onclick = () => { opt = b; cfg.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); upd(); priceAnim('price'); });

@@ -229,7 +229,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -285,7 +285,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -349,7 +349,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -417,7 +417,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -470,7 +470,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -525,7 +525,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -575,7 +575,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -630,7 +630,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -683,7 +683,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -748,7 +748,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -804,7 +804,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -857,7 +857,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -913,11 +913,11 @@
 ]
 },
 "promo": {
-"pct": 5.0,
-"k": 0.95,
+"pct": 10,
+"k": 0.9,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
-"low30": 89.0,
+"low30": 84.55,
 "regular": 89.0
 }
 },
@@ -967,7 +967,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1025,7 +1025,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1080,7 +1080,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1132,7 +1132,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1185,7 +1185,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1236,7 +1236,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1284,7 +1284,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1331,12 +1331,71 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
 "low30": 290.0,
 "regular": 290.0
+}
+},
+{
+"slug": "deska-do-krojenia",
+"name": "Deska do krojenia z grawerem",
+"cat": "prezenty-z-grawerem",
+"sub": "Grawer",
+"variants": "buk/dąb, 2 rozmiary, imię + motyw",
+"priceText": "79 zł",
+"price": 79.0,
+"tiers": null,
+"machine": "xTool X1 (CO₂)",
+"score": 2657.0,
+"xmas": true,
+"img": "img/hf/deska-do-krojenia-sq.jpg",
+"fields": [
+"text"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/deska-do-krojenia-1.jpg",
+"img/hf/deska-do-krojenia-2.jpg"
+],
+"also": [],
+"kind": "gift",
+"tags": {
+"okazja": [
+"urodziny",
+"dzien-mamy",
+"dzien-taty",
+"dzien-babci",
+"nowy-dom"
+],
+"dla": [
+"mama",
+"tata",
+"dla-niego",
+"nauczyciel",
+"kuchnia"
+],
+"pers": [
+"grawer",
+"imie"
+],
+"mat": [
+"drewno"
+],
+"promo": [
+"5"
+]
+},
+"promo": {
+"pct": 10,
+"k": 0.9,
+"until": "2026-12-31",
+"name": "Na koniec roku −5%",
+"low30": 79.0,
+"regular": 79.0
 }
 },
 {
@@ -1381,7 +1440,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1434,7 +1493,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1492,7 +1551,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1541,7 +1600,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1597,7 +1656,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1644,11 +1703,11 @@
 ]
 },
 "promo": {
-"pct": 5.0,
-"k": 0.95,
+"pct": 10,
+"k": 0.9,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
-"low30": 59.0,
+"low30": 56.05,
 "regular": 59.0
 }
 },
@@ -1691,12 +1750,81 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
 "low30": 79.0,
 "regular": 79.0
+}
+},
+{
+"slug": "lampka-led-grawer",
+"name": "Lampka LED z grawerem na pleksi",
+"cat": "prezenty-z-grawerem",
+"sub": "Grawer",
+"variants": "podświetlana statuetka: pleksi 3–5 mm z grawerem napisu, rysunku lub zdjęcia (grawer od tyłu świeci ciepłym światłem) albo z kolorowym nadrukiem UV, na bukowej podstawce LED; podziękowanie dla trenera i nauczyciela, nagroda firmowa, lampka z imieniem dla dziecka, pamiątka ślubu",
+"priceText": "od 89 zł",
+"price": 89.0,
+"tiers": [
+{
+"k": "Prostokątna 14×19 cm, na baterie",
+"p": 89.0
+},
+{
+"k": "Owalna z akumulatorem USB i włącznikiem dotykowym",
+"p": 109.0
+},
+{
+"k": "Duża A5, na baterie",
+"p": 129.0
+}
+],
+"machine": "xTool X1 (CO₂) + GoArt UV A3",
+"score": 2617.0,
+"xmas": false,
+"img": "img/hf/lampka-led-grawer-sq.jpg",
+"fields": [
+"photo",
+"logo",
+"text"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/lampka-led-grawer-1.jpg",
+"img/hf/lampka-led-grawer-3.jpg",
+"img/hf/lampka-led-grawer-4.jpg",
+"img/hf/lampka-led-grawer-5.jpg",
+"img/hf/lampka-led-grawer-2.jpg",
+"img/hf/lampka-led-grawer-6.jpg"
+],
+"also": [
+"dla-firm"
+],
+"alsoSub": {
+"dla-firm": "Upominki z logo"
+},
+"kind": "gift",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [
+"grawer",
+"imie"
+],
+"mat": [],
+"promo": [
+"5"
+]
+},
+"promo": {
+"pct": 10,
+"k": 0.9,
+"until": "2026-12-31",
+"name": "Na koniec roku −5%",
+"low30": 89.0,
+"regular": 89.0
 }
 },
 {
@@ -1738,7 +1866,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1812,7 +1940,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1863,7 +1991,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1914,7 +2042,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -1962,7 +2090,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -2009,7 +2137,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -2058,7 +2186,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -2106,7 +2234,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -2153,7 +2281,7 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
@@ -2199,12 +2327,67 @@
 ]
 },
 "promo": {
-"pct": 5.0,
+"pct": 5,
 "k": 0.95,
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
 "low30": 249.0,
 "regular": 249.0
+}
+},
+{
+"slug": "obraz-plotno",
+"name": "Obraz na płótnie ze zdjęciem",
+"cat": "prezenty-ze-zdjeciem",
+"sub": "Prezenty ze zdjęciem",
+"variants": "30×40 do 60×90, krosno",
+"priceText": "99 zł (40×60)",
+"price": 99.0,
+"tiers": null,
+"machine": "HP Latex 375",
+"score": 2556.0,
+"xmas": true,
+"img": "img/hf/obraz-plotno-sq.jpg",
+"fields": [
+"files"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/obraz-plotno-1.jpg",
+"img/hf/obraz-plotno-2.jpg",
+"img/hf/obraz-plotno-3.jpg"
+],
+"also": [
+"druk-wielkoformatowy"
+],
+"kind": "files",
+"tags": {
+"okazja": [
+"urodziny",
+"dzien-babci"
+],
+"dla": [
+"babcia-dziadek"
+],
+"pers": [
+"zdjecie",
+"imie"
+],
+"mat": [
+"druk"
+],
+"promo": [
+"5"
+]
+},
+"promo": {
+"pct": 10,
+"k": 0.9,
+"until": "2026-12-31",
+"name": "Na koniec roku −5%",
+"low30": 99.0,
+"regular": 99.0
 }
 },
 {
@@ -4206,54 +4389,6 @@
 "logo"
 ],
 "mat": []
-}
-},
-{
-"slug": "deska-do-krojenia",
-"name": "Deska do krojenia z grawerem",
-"cat": "prezenty-z-grawerem",
-"sub": "Grawer",
-"variants": "buk/dąb, 2 rozmiary, imię + motyw",
-"priceText": "79 zł",
-"price": 79.0,
-"tiers": null,
-"machine": "xTool X1 (CO₂)",
-"score": 1157.0,
-"xmas": true,
-"img": "img/hf/deska-do-krojenia-sq.jpg",
-"fields": [
-"text"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/deska-do-krojenia-1.jpg",
-"img/hf/deska-do-krojenia-2.jpg"
-],
-"also": [],
-"kind": "gift",
-"tags": {
-"okazja": [
-"urodziny",
-"dzien-mamy",
-"dzien-taty",
-"dzien-babci",
-"nowy-dom"
-],
-"dla": [
-"mama",
-"tata",
-"dla-niego",
-"nauczyciel",
-"kuchnia"
-],
-"pers": [
-"grawer",
-"imie"
-],
-"mat": [
-"drewno"
-]
 }
 },
 {
@@ -7050,64 +7185,6 @@
 "mat": [
 "druk"
 ]
-}
-},
-{
-"slug": "lampka-led-grawer",
-"name": "Lampka LED z grawerem na pleksi",
-"cat": "prezenty-z-grawerem",
-"sub": "Grawer",
-"variants": "podświetlana statuetka: pleksi 3–5 mm z grawerem napisu, rysunku lub zdjęcia (grawer od tyłu świeci ciepłym światłem) albo z kolorowym nadrukiem UV, na bukowej podstawce LED; podziękowanie dla trenera i nauczyciela, nagroda firmowa, lampka z imieniem dla dziecka, pamiątka ślubu",
-"priceText": "od 89 zł",
-"price": 89.0,
-"tiers": [
-{
-"k": "Prostokątna 14×19 cm, na baterie",
-"p": 89.0
-},
-{
-"k": "Owalna z akumulatorem USB i włącznikiem dotykowym",
-"p": 109.0
-},
-{
-"k": "Duża A5, na baterie",
-"p": 129.0
-}
-],
-"machine": "xTool X1 (CO₂) + GoArt UV A3",
-"score": 1117.0,
-"xmas": false,
-"img": "img/hf/lampka-led-grawer-sq.jpg",
-"fields": [
-"photo",
-"logo",
-"text"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/lampka-led-grawer-1.jpg",
-"img/hf/lampka-led-grawer-3.jpg",
-"img/hf/lampka-led-grawer-4.jpg",
-"img/hf/lampka-led-grawer-5.jpg",
-"img/hf/lampka-led-grawer-2.jpg",
-"img/hf/lampka-led-grawer-6.jpg"
-],
-"also": [
-"dla-firm"
-],
-"alsoSub": {
-"dla-firm": "Upominki z logo"
-},
-"kind": "gift",
-"tags": {
-"okazja": [],
-"dla": [],
-"pers": [
-"grawer",
-"imie"
-],
-"mat": []
 }
 },
 {
@@ -10699,50 +10776,6 @@
 "pers": [
 "zdjecie",
 "logo"
-],
-"mat": [
-"druk"
-]
-}
-},
-{
-"slug": "obraz-plotno",
-"name": "Obraz na płótnie ze zdjęciem",
-"cat": "prezenty-ze-zdjeciem",
-"sub": "Prezenty ze zdjęciem",
-"variants": "30×40 do 60×90, krosno",
-"priceText": "99 zł (40×60)",
-"price": 99.0,
-"tiers": null,
-"machine": "HP Latex 375",
-"score": 1056.0,
-"xmas": true,
-"img": "img/hf/obraz-plotno-sq.jpg",
-"fields": [
-"files"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/obraz-plotno-1.jpg",
-"img/hf/obraz-plotno-2.jpg",
-"img/hf/obraz-plotno-3.jpg"
-],
-"also": [
-"druk-wielkoformatowy"
-],
-"kind": "files",
-"tags": {
-"okazja": [
-"urodziny",
-"dzien-babci"
-],
-"dla": [
-"babcia-dziadek"
-],
-"pers": [
-"zdjecie",
-"imie"
 ],
 "mat": [
 "druk"
