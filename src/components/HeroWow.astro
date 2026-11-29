@@ -1,0 +1,78 @@
+---
+// Hero „wow” (wersja próbna 29.11): prawdziwa pracownia na wideo w tle, zmieniające się słowo w haśle,
+// pod spodem dwie przesuwające się taśmy produktów z cenami. Ruch wyłączony przy prefers-reduced-motion.
+import cat from '../data/catalog.json';
+const P = cat.products;
+const by = (s) => P.find((p) => p.slug === s);
+const zl = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').replace(',00', '') + ' zł';
+const from = (p) => {
+  const t = p.priceText || ''; const k = p.promo ? p.promo.k : 1;
+  const base = p.tiers && p.tiers.length ? Math.min(...p.tiers.map((x) => x.p)) : p.price;
+  if (!base) return t;
+  const suf = (t.match(/zł(\/[^\s(]+)/) || [])[1] || '';
+  return (/^od |\/ /.test(t) || (p.tiers && p.tiers.length > 1) ? 'od ' : '') + zl(base * k) + suf;
+};
+const row1 = ['krysztal-zdjecie', 'odbitki-drylab', 'naszyjnik-grawer', 'kubek-magiczny', 'mapa-nieba', 'lampka-led-grawer', 'karafka-grawer', 'puzzle-zdjecie'].map(by).filter((p) => p && p.img);
+const row2 = ['fototapeta', 'obraz-plotno', 'deska-do-krojenia', 'wizytowki-metalowe', 'koszulka-z-nadrukiem', 'powiekszenia-zdjec', 'akryl-piosenka', 'numer-domu'].map(by).filter((p) => p && p.img);
+const WORDS = ['zdjęcie', 'imię', 'logo', 'hasło', 'wspomnienie'];
+const NOUNS = ['w krysztale', 'na drewnie', 'na banerze', 'na koszulce', 'na papierze'];
+---
+<section class="hw relative overflow-hidden bg-ink text-white">
+  <video class="absolute inset-0 w-full h-full object-cover opacity-70" autoplay muted loop playsinline preload="metadata" poster="img/site/pracownia/loop-poster.jpg" aria-hidden="true"><source src="video/pracownia-loop.mp4" type="video/mp4" /></video>
+  <span class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/85 pointer-events-none"></span>
+  <div class="relative max-w-[1360px] mx-auto px-5 md:px-10 pt-[18svh] md:pt-40 pb-8 md:pb-14 min-h-[78svh] md:min-h-[82vh] flex flex-col justify-end">
+    <span class="hw-in inline-flex items-center gap-2 text-[12px] md:text-[13px] font-semibold tracking-[.18em] uppercase text-white/80"><span class="w-2 h-2 rounded-full bg-[#ff3b6b] animate-pulse"></span>Prosto z pracowni w Chorzowie</span>
+    <h1 class="hd text-[48px] leading-[.95] sm:text-[88px] lg:text-[110px] mt-4">
+      <span class="hw-in block">Twoje <span class="hw-rot relative inline-block align-bottom text-[#ff5c8a]" aria-live="polite"><span class="hw-w">{WORDS[0]}</span></span></span>
+      <span class="hw-in block"><span class="hw-n">{NOUNS[0]}</span>.</span>
+    </h1>
+    <p class="hw-in text-[16px] md:text-[19px] text-white/80 leading-relaxed mt-4 max-w-[520px]">Grawer, druk, odbitki i druk 3D na naszych maszynach. Zanim cokolwiek powstanie – pokazujemy Ci projekt.</p>
+    <div class="hw-in grid grid-cols-2 gap-3 mt-6 max-w-[560px]">
+      <a href="sklep.html" class="rounded-[20px] bg-white text-ink p-4 flex flex-col justify-between min-h-[96px]"><span class="text-[11.5px] text-mute font-semibold tracking-wide">SKLEP</span><b class="text-[16px] md:text-[18px] leading-tight">Prezenty i produkty →</b></a>
+      <a href="#uslugi" class="rounded-[20px] bg-white/10 backdrop-blur-md border border-white/25 p-4 flex flex-col justify-between min-h-[96px]"><span class="text-[11.5px] text-white/70 font-semibold tracking-wide">USŁUGI</span><b class="text-[16px] md:text-[18px] leading-tight">Druk, grawer, fine art ↓</b></a>
+    </div>
+    <a href="odbitki-zdjec.html" class="hw-in mt-3 max-w-[560px] flex items-center justify-between gap-3 rounded-[20px] bg-white/10 backdrop-blur-md border border-white/25 px-4 py-3 transition-colors hover:bg-white/20"><span><b class="text-[15px]">Odbitki zdjęć od 1,20 zł</b><span class="block text-[12.5px] text-white/70">10×15 do 70×100 cm · zwykle w 24 h</span></span><span class="font-semibold whitespace-nowrap">Zamów →</span></a>
+  </div>
+</section>
+
+<!-- taśmy produktów -->
+<section class="hw-rails relative bg-ink pb-8 md:pb-12 -mt-px" aria-label="Przykładowe produkty">
+  {[row1, row2].map((row, i) => (
+    <div class={`hw-rail overflow-hidden ${i ? 'mt-3' : ''}`}>
+      <div class={`hw-track flex gap-3 w-max ${i ? 'hw-rev' : ''}`}>
+        {[...row, ...row].map((p, k) => (
+          <a href={`${p.slug}.html`} class="hw-card relative shrink-0 w-[150px] md:w-[210px] aspect-[4/5] rounded-[20px] overflow-hidden bg-white/5" tabindex={k >= row.length ? -1 : 0} aria-hidden={k >= row.length ? 'true' : undefined}>
+            <img src={p.img} alt={k >= row.length ? '' : p.name} loading={k < 4 ? 'eager' : 'lazy'} class="absolute inset-0 w-full h-full object-cover" />
+            <span class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></span>
+            <span class="absolute left-3 right-3 bottom-3 text-white"><b class="block text-[13px] md:text-[14px] leading-tight line-clamp-2">{p.name}</b><span class="inline-block mt-1.5 rounded-full bg-white text-ink text-[12px] font-semibold px-2.5 py-0.5">{from(p)}</span></span>
+          </a>))}
+      </div>
+    </div>))}
+</section>
+
+<style>
+  .hw-track { animation: hwScroll 48s linear infinite; }
+  .hw-rev { animation-direction: reverse; animation-duration: 56s; }
+  .hw-rail:hover .hw-track, .hw-rail:active .hw-track { animation-play-state: paused; }
+  @keyframes hwScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .hw-rot { overflow: hidden; height: 1.02em; }
+  .hw-w { display: inline-block; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s; }
+  .hw-w.out { transform: translateY(-100%); opacity: 0; }
+  .hw-w.pre { transform: translateY(100%); opacity: 0; transition: none; }
+  .hw-in { opacity: 0; transform: translateY(24px); animation: hwIn .9s cubic-bezier(.16,1,.3,1) forwards; }
+  .hw-in:nth-child(2) { animation-delay: .08s; } .hw-in:nth-child(3) { animation-delay: .16s; } .hw-in:nth-child(4) { animation-delay: .24s; } .hw-in:nth-child(5) { animation-delay: .32s; }
+  @keyframes hwIn { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .hw-track { animation: none; } .hw-in { animation: none; opacity: 1; transform: none; } .hw-rail { overflow-x: auto; } }
+</style>
+<script define:vars={{ WORDS, NOUNS }}>
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const w = document.querySelector('.hw-w'); const n = document.querySelector('.hw-n'); if (!w) return;
+    let i = 0;
+    setInterval(() => {
+      i = (i + 1) % WORDS.length;
+      w.classList.add('out');
+      setTimeout(() => { w.textContent = WORDS[i]; n.textContent = NOUNS[i]; w.classList.remove('out'); w.classList.add('pre'); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.remove('pre'))); }, 450);
+    }, 2400);
+  })();
+</script>

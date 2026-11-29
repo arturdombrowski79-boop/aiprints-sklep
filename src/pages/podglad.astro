@@ -1,0 +1,12 @@
+---
+// Strona próbna nowego hero (nie w sitemap, noindex). Po akceptacji Artura → HeroWow na stronie głównej.
+import Base from '../layouts/Base.astro';
+import HeroWow from '../components/HeroWow.astro';
+---
+<Base title="Podgląd – nowa strona główna | AiPrints.pl" description="Wersja próbna" noindex>
+  <HeroWow />
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 py-14 text-center">
+    <p class="text-mute text-[15px]">Wersja próbna nowego początku strony głównej. Dalej byłaby strona jak obecnie: „Czego szukasz?”, usługi, filmy, realizacje…</p>
+    <a href="/" class="btn btn-ink mt-6 inline-flex">Porównaj z obecną stroną →</a>
+  </section>
+</Base>
