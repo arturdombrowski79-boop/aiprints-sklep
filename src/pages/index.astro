@@ -43,16 +43,16 @@ const materials = [['Drewno bukowe', 'url(img/hf/deska-do-krojenia-1.jpg) 30% 60
 
   <!-- HERO -->
   <section class="relative overflow-hidden">
-        <div class="relative max-w-[1360px] mx-auto px-5 md:px-10 pt-14 md:pt-20 pb-20 md:pb-28 grid lg:grid-cols-[1.02fr_1fr] gap-14 items-center">
+        <div class="relative max-w-[1360px] mx-auto px-5 md:px-10 pt-6 md:pt-20 pb-12 md:pb-28 grid lg:grid-cols-[1.02fr_1fr] gap-10 md:gap-14 items-center">
       <div>
-        <h1 class="hd text-[64px] sm:text-[88px] lg:text-[96px]"><span class="h-in block">Twój pomysł,</span><span class="h-in block">nasza <em class="text-acc">pracownia</em>.</span></h1>
-        <p class="h-in text-[18.5px] text-ink/70 leading-relaxed mt-8 max-w-[520px]">Prezenty z grawerem i zdjęciem, druk cyfrowy i wielkoformatowy, fine art, druk 3D, pieczątki i fotografia. Wszystko robimy u siebie w Chorzowie – a zanim cokolwiek powstanie, pokazujemy Ci projekt.</p>
-        <div class="h-in grid grid-cols-2 gap-3 mt-10 max-w-[560px]">
+        <h1 class="hd text-[46px] sm:text-[88px] lg:text-[96px]"><span class="h-in block">Twój pomysł,</span><span class="h-in block">nasza <em class="text-acc">pracownia</em>.</span></h1>
+        <p class="h-in text-[16px] sm:text-[18.5px] text-ink/70 leading-relaxed mt-4 sm:mt-8 max-w-[520px]">Prezenty z grawerem i zdjęciem, odbitki, druk i reklama, fine art, druk 3D. <span class="hidden sm:inline">Wszystko robimy u siebie w Chorzowie – a zanim cokolwiek powstanie, pokazujemy Ci projekt.</span><span class="sm:hidden">Pracownia w Chorzowie – najpierw pokazujemy projekt.</span></p>
+        <div class="h-in grid grid-cols-2 gap-3 mt-5 sm:mt-10 max-w-[560px]">
           <a href="sklep.html" class="group rounded-[22px] bg-ink text-white p-4 md:p-5 flex flex-col justify-between min-h-[118px]"><span class="text-[12px] text-white/60 font-semibold tracking-wide">SKLEP</span><b class="text-[17px] md:text-[19px] leading-tight font-semibold">Prezenty i produkty z personalizacją →</b></a>
           <a href="#uslugi" class="group rounded-[22px] bg-white border border-ink/15 p-4 md:p-5 flex flex-col justify-between min-h-[118px] hover:border-ink transition"><span class="text-[12px] text-mute font-semibold tracking-wide">USŁUGI PRACOWNI</span><b class="text-[17px] md:text-[19px] leading-tight font-semibold">Druk, fine art, grawer i oznakowanie ↓</b></a>
         </div>
         <a href="odbitki-zdjec.html" class="h-in mt-3 max-w-[560px] flex items-center justify-between gap-4 rounded-2xl bg-[#efe8df] border border-[#e2d6c6] px-4 py-3.5 md:px-5 hover:border-ink transition">
-          <span class="flex items-center gap-3"><img src="img/hf/odbitki-drylab-1.jpg" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0" loading="lazy" /><span><b class="text-[16px]">Odbitki zdjęć od 1,20 zł</b><span class="block text-[13.5px] text-ink/65">10×15 do 70×100 cm · papier Epson lub ImPrime · zwykle w 24 h</span></span></span>
+          <span class="flex items-center gap-3"><img src="img/hf/odbitki-drylab-1.jpg" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0" loading="lazy" /><span><b class="text-[16px]">Odbitki zdjęć od 1,20 zł</b><span class="block text-[13.5px] text-ink/65">10×15 do 70×100 cm<span class="hidden sm:inline"> · papier Epson lub ImPrime</span> · zwykle w 24 h</span></span></span>
           <span class="shrink-0 text-[14px] font-semibold whitespace-nowrap">Zamów →</span>
         </a>
         <div class="h-in flex flex-wrap gap-2 mt-4 max-w-[560px]">
@@ -74,7 +74,7 @@ const materials = [['Drewno bukowe', 'url(img/hf/deska-do-krojenia-1.jpg) 30% 60
           <a href="krysztal-zdjecie.html" class="absolute right-5 bottom-6 h-11 px-5 rounded-full bg-white text-ink text-[13.5px] font-semibold flex items-center gap-2 hover:-translate-y-0.5 transition">{hp.promo ? <><span class="promo-on text-[#c8102e]">od {zl0(hpBase * hp.promo.k)}</span><s class="promo-on text-mute font-normal">{zl0(hpBase)}</s><span class="promo-reg">od {zl0(hpBase)}</span></> : <span>od {zl0(hpBase)}</span>} →</a>
         </div>
         <!-- spróbuj -->
-        <div data-d="18" class="card-s relative sm:absolute sm:-left-10 lg:-left-20 sm:-bottom-36 mt-5 sm:mt-0 sm:w-[300px] rounded-[26px] bg-white p-3 shadow-[0_30px_70px_-20px_rgba(18,17,16,.35)]">
+        <div data-d="18" class="card-s hidden sm:block relative sm:absolute sm:-left-10 lg:-left-20 sm:-bottom-36 mt-5 sm:mt-0 sm:w-[300px] rounded-[26px] bg-white p-3 shadow-[0_30px_70px_-20px_rgba(18,17,16,.35)]">
           <div class="relative rounded-[18px] overflow-hidden" style="aspect-ratio:1408/768;container-type:inline-size">
             <img src="img/f/koperta-drewniana.jpg" alt="Drewniana koperta na pieniądze z grawerem" class="absolute inset-0 w-full h-full object-cover" />
             <span id="heroName" class="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap leading-none" style="left:31%;top:52%;font-size:4.2cqw;color:#6e4420;mix-blend-mode:multiply;font-family:'Great Vibes',cursive;text-shadow:0 .1cqw 0 rgba(255,255,255,.35)">Ania</span>
@@ -90,6 +90,25 @@ const materials = [['Drewno bukowe', 'url(img/hf/deska-do-krojenia-1.jpg) 30% 60
           <span><b class="block text-[14px]">Najpierw podgląd</b><span class="text-[12px] text-mute">produkujemy po Twojej akceptacji</span></span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- kategorie -->
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-4 md:mt-16">
+    <div class="flex items-end justify-between gap-8 flex-wrap">
+      <div><h2 class="hd text-[40px] md:text-[80px]">Czego szukasz?</h2></div>
+      <p class="hidden md:block reveal text-ink/65 max-w-[400px] text-[16px] leading-relaxed">Ułożyliśmy sklep według okazji, a nie maszyn. Wybierz, dla kogo albo na co – resztą zajmie się pracownia.</p>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 md:gap-4 mt-5 md:mt-12">
+      {cats.map((c) => (
+        <a href={`${c.slug}.html`} class="lift group relative rounded-[22px] md:rounded-[30px] overflow-hidden p-3.5 md:p-7 min-h-[132px] md:min-h-[330px] flex flex-col justify-between" style={`background:${tint[c.slug]}`}>
+          <div class="flex justify-between items-start relative z-10">
+            <span class="text-[11.5px] md:text-[12.5px] font-semibold text-ink/75">{c.count} produktów</span>
+            <span class="hidden md:grid w-11 h-11 rounded-full bg-white place-items-center transition group-hover:bg-ink group-hover:text-white"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </div>
+          <img src={`img/${pick[c.slug]}.jpg`} alt="" loading="lazy" class="absolute right-[-10%] bottom-[-14%] w-[52%] md:w-[50%] aspect-square object-cover rounded-[28px] rotate-[6deg] shadow-[0_30px_60px_-20px_rgba(0,0,0,.35)] transition duration-700 group-hover:rotate-[2deg] group-hover:scale-105" />
+          <div class="relative z-10 max-w-[64%] md:max-w-[52%]"><b class="hd text-[19px] leading-[1.05] md:text-[40px] block">{c.name}</b><p class="hidden md:block text-[13.5px] text-ink/60 mt-3 leading-snug line-clamp-3">{c.lead}</p></div>
+        </a>))}
     </div>
   </section>
 
@@ -126,33 +145,15 @@ const materials = [['Drewno bukowe', 'url(img/hf/deska-do-krojenia-1.jpg) 30% 60
   </section>
 
   <!-- materiały -->
-  <section class="border-y border-line bg-white" aria-label="Materiały, na których pracujemy">
+  <section class="hidden md:block border-y border-line bg-white" aria-label="Materiały, na których pracujemy">
     <ul class="max-w-[1360px] mx-auto px-5 md:px-10 flex flex-wrap justify-center gap-x-9 gap-y-4 py-7">
       {materials.map(([n, bg]) => <li class="inline-flex items-center gap-3 text-[15px] font-medium text-ink/80"><i class="w-9 h-9 rounded-full border border-black/10 shadow-inner" style={`background:${bg}`}></i>{n}</li>)}
     </ul>
   </section>
 
-  <!-- kategorie -->
-  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28">
-    <div class="flex items-end justify-between gap-8 flex-wrap">
-      <div><h2 class="hd text-[52px] md:text-[80px] reveal">Czego szukasz?</h2></div>
-      <p class="reveal text-ink/65 max-w-[400px] text-[16px] leading-relaxed">Ułożyliśmy sklep według okazji, a nie maszyn. Wybierz, dla kogo albo na co – resztą zajmie się pracownia.</p>
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-12">
-      {cats.map((c) => (
-        <a href={`${c.slug}.html`} class="reveal lift group relative rounded-[30px] overflow-hidden p-7 min-h-[330px] flex flex-col justify-between" style={`background:${tint[c.slug]}`}>
-          <div class="flex justify-between items-start relative z-10">
-            <span class="text-[12.5px] font-semibold text-ink/75">{c.count} produktów</span>
-            <span class="w-11 h-11 rounded-full bg-white grid place-items-center transition group-hover:bg-ink group-hover:text-white"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-          </div>
-          <img src={`img/${pick[c.slug]}.jpg`} alt="" loading="lazy" class="absolute right-[-8%] bottom-[-12%] w-[50%] aspect-square object-cover rounded-[28px] rotate-[6deg] shadow-[0_30px_60px_-20px_rgba(0,0,0,.35)] transition duration-700 group-hover:rotate-[2deg] group-hover:scale-105" />
-          <div class="relative z-10 max-w-[52%]"><b class="hd text-[36px] md:text-[40px] block">{c.name}</b><p class="text-[13.5px] text-ink/60 mt-3 leading-snug line-clamp-3">{c.lead}</p></div>
-        </a>))}
-    </div>
-  </section>
 
   <!-- filmy -->
-  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-24" aria-labelledby="vidH">
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-14 md:mt-24" aria-labelledby="vidH">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div><h2 id="vidH" class="reveal hd text-[44px] md:text-[64px]">Zobacz, jak pracujemy</h2><p class="reveal text-ink/65 mt-5 leading-relaxed max-w-[520px]">Krótkie filmy prosto z pracowni: grawer, druk fine art, druk 3D, fototapety i prezenty. Nowe co tydzień na YouTube, Instagramie i TikToku.</p></div>
       <div class="reveal flex flex-wrap gap-2"><a href={SOCIAL.youtube} target="_blank" rel="noopener" class="btn btn-ink">YouTube ↗</a><a href={SOCIAL.instagram} target="_blank" rel="noopener" class="btn btn-out">Instagram ↗</a><a href={SOCIAL.tiktok} target="_blank" rel="noopener" class="btn btn-out">TikTok ↗</a></div>
@@ -164,7 +165,7 @@ const materials = [['Drewno bukowe', 'url(img/hf/deska-do-krojenia-1.jpg) 30% 60
 
   <Realizacje title="Nasze realizacje" lead="Prawdziwe zdjęcia z naszych zleceń: oznakowanie budynków dla zarządców, grafiki dla przedszkoli, fototapety, prezenty ze zdjęciem i druk 3D." limit={6} />
   <!-- dla kogo -->
-  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-24">
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-14 md:mt-24">
     <div class="rounded-[34px] bg-white border border-line px-7 md:px-10 py-8 flex flex-wrap items-center gap-x-8 gap-y-5">
       <b class="hd text-[40px] md:text-[48px] mr-2">Dla kogo?</b>
       <div class="flex flex-wrap gap-2">
@@ -176,7 +177,7 @@ const materials = [['Drewno bukowe', 'url(img/hf/deska-do-krojenia-1.jpg) 30% 60
 
   <!-- promocja na koniec roku -->
   {promo.length > 0 && (
-  <section class="promo-on max-w-[1360px] mx-auto px-5 md:px-10 mt-28" aria-labelledby="promoH">
+  <section class="promo-on max-w-[1360px] mx-auto px-5 md:px-10 mt-14 md:mt-28" aria-labelledby="promoH">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div><span class="inline-flex items-center rounded-full bg-[#c8102e] text-white text-[12.5px] font-semibold px-3 h-7">−{PROMO.pct}% do {pUntil}</span>
         <h2 id="promoH" class="hd text-[44px] md:text-[60px] mt-4">{PROMO.name.replace(/\s*−\d+%$/, '')}</h2>
@@ -199,7 +200,7 @@ const materials = [['Drewno bukowe', 'url(img/hf/deska-do-krojenia-1.jpg) 30% 60
   </section>
 
   <!-- jak to działa -->
-  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-36">
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-16 md:mt-36">
     <div class="rounded-[40px] bg-white border border-line p-8 md:p-14 relative overflow-hidden">
       <div class="grid lg:grid-cols-[.9fr_1.6fr] gap-12">
         <div><h2 class="hd text-[52px] md:text-[72px] reveal">Od pomysłu<br />do <em class="text-acc">paczki</em></h2><p class="reveal text-ink/65 mt-6 leading-relaxed max-w-[360px]">Żadnych niespodzianek. Widzisz projekt, zanim powstanie – a my robimy go dokładnie tak, jak zaakceptujesz.</p></div>
@@ -225,7 +226,7 @@ const materials = [['Drewno bukowe', 'url(img/hf/deska-do-krojenia-1.jpg) 30% 60
   </section>
 
   <!-- pracownia -->
-  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-36 grid lg:grid-cols-[1.15fr_1fr] gap-14 items-center">
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-16 md:mt-36 grid lg:grid-cols-[1.15fr_1fr] gap-14 items-center">
     <div class="reveal relative crop"><img src="img/site/pracownia.jpg" alt="Pracownia AiPrints.pl przy ul. Okrężnej w Chorzowie" loading="lazy" class="rounded-[34px] w-full aspect-[4/3] object-cover" /><span class="absolute left-5 bottom-5 rounded-full glass px-4 py-2 text-[13px] font-medium">ul. Okrężna 98B · Chorzów</span></div>
     <div>
       
@@ -237,7 +238,7 @@ const materials = [['Drewno bukowe', 'url(img/hf/deska-do-krojenia-1.jpg) 30% 60
   </section>
 
   <!-- FAQ -->
-  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-36 grid lg:grid-cols-[.8fr_1.4fr] gap-12">
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-16 md:mt-36 grid lg:grid-cols-[.8fr_1.4fr] gap-12">
     <div><h2 class="reveal hd text-[52px] md:text-[72px]">Zanim<br />zamówisz</h2><p class="reveal text-ink/65 mt-6">Nie ma tu odpowiedzi? <a href="kontakt.html" class="underline underline-offset-4 text-ink">Napisz do nas</a>.</p></div>
     <div class="divide-y divide-line border-y border-line">
       {faq.map(([q, a]) => <details class="reveal group py-6"><summary class="flex justify-between items-center gap-6 cursor-pointer list-none text-[18px] font-medium">{q}<span class="chev w-9 h-9 shrink-0 rounded-full border border-line grid place-items-center text-[20px] transition-transform">+</span></summary><p class="text-ink/65 mt-3 leading-relaxed max-w-[640px]">{a}</p></details>)}

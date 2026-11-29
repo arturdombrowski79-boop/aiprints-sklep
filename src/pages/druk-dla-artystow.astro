@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import ServiceHero from '../components/ServiceHero.astro';
+import Twin from '../components/Twin.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import Faq from '../components/Faq.astro';
 import Card from '../components/Card.astro';
@@ -57,6 +58,7 @@ const faq = [
 ---
 <Base title="Druk fine art dla artystów – Digigraphie®, giclée, Katowice" description="Druk pigmentowy fine art (giclée) i limitowane edycje Digigraphie® by Epson: Epson SureColor P9500, papiery bawełniane Hahnemühle i Canson, soft proof na EIZO ColorEdge CG319X, wydruk próbny, numeracja i certyfikat. Pracownia w Chorzowie." canonical="druk-dla-artystow" active="druk-dla-artystow">
   <ServiceHero eyebrow="Fine art · Digigraphie® by Epson" title={'Druk fine art <em class="text-gold">w edycji muzealnej</em>.'} lead="Drukujemy dla artystów, fotografów i galerii: reprodukcje, fine art na papierach bawełnianych i limitowane, certyfikowane edycje Digigraphie® by Epson. Kolor ustawiamy na skalibrowanym monitorze EIZO i zawsze zaczynamy od wydruku próbnego." img="img/hf/druk-dla-artystow-1.jpg" alt="Sprawdzanie wydruku fine art w pracowni" cta="Zapytaj o wydruk lub edycję" shop="dla-fotografow.html" shopLabel="Fine art w sklepie" />
+  <Twin links={[['dla-fotografow.html', 'Cennik papierów i zamówienie online', '10 papierów fine art z cenami A4–A0 – wgraj plik i zamów'], ['odbitki-zdjec.html', 'Zwykłe odbitki i powiększenia', '10×15 do 70×100 na papierze Epson – bez certyfikatu, od 1,20 zł']]} />
   <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28 grid lg:grid-cols-[1fr_1.2fr] gap-12 items-start">
     <div class="reveal rounded-[34px] bg-ink text-white p-8 md:p-10">
       {logo ? <img src={logo} alt="Digigraphie® by Epson" class="h-16 w-auto bg-white rounded-xl p-3" /> : <p class="font-display text-[40px] leading-none">Digigraphie<sup class="text-[18px]">®</sup> <span class="text-white/60">by Epson</span></p>}
