@@ -41,7 +41,7 @@ const faq = [
             <div class="p-6 md:p-8 flex flex-col flex-1">
             <div class="flex items-start justify-between gap-4">
               <div><p class="text-[12px] tracking-[0.1em] uppercase text-mute">{x.g} g/m² · {x.base}</p><h4 class="font-display text-[28px] md:text-[32px] leading-tight mt-1">{x.name}</h4></div>
-              <div class="flex flex-col items-end gap-1 shrink-0">{x.star && <span class="text-[11px] px-2.5 py-1 rounded-full bg-ink text-white">najczęściej wybierany</span>}{x.digi ? <span class="text-[11px] px-2.5 py-1 rounded-full bg-gold/15 text-gold font-semibold">Digigraphie®</span> : <span class="text-[11px] px-2.5 py-1 rounded-full bg-line text-mute">ekonomiczny</span>}</div>
+              <div class="flex flex-col items-end gap-1 shrink-0">{x.star && <span class="text-[11px] px-2.5 py-1 rounded-full bg-ink text-white">najczęściej wybierany</span>}{x.order ? <span class="text-[11px] px-2.5 py-1 rounded-full bg-line text-mute">na zamówienie · +2–4 dni</span> : <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#e3efe6] text-[#2f6b45]">w pracowni</span>}{x.digi ? <span class="text-[11px] px-2.5 py-1 rounded-full bg-gold/15 text-gold font-semibold">Digigraphie®</span> : <span class="text-[11px] px-2.5 py-1 rounded-full bg-line text-mute">ekonomiczny</span>}</div>
             </div>
             <p class="font-medium mt-4">{x.lead}</p>
             <p class="text-mute leading-relaxed mt-2 text-[14.5px]">{x.desc}</p>
