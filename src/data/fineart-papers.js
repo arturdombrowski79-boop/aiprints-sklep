@@ -1,4 +1,6 @@
 // Papiery fine art na /dla-fotografow. Ceny formatów biorą się z catalog.json (slug) – te same liczy serwer.
+// stock: formaty dostępne od ręki mimo order (German Etching – arkusze A3+ kupione 30.11).
+// Ceny papierów na zamówienie (Artur 30.11): A4 35 zł, A3 59 zł (odpad arkusza/rolki + tusz); A2–A0 bez zmian.
 // order: true = papieru nie ma w pracowni (Artur, 30.11: na miejscu Photo Rag Baryta i ImPrime) – sprowadzamy na zamówienie, +2–4 dni.
 // Koszt papieru: centrumpapieru.pl, rola 44" (1118 mm), stan 27.11.2026 – cena wydruku proporcjonalna do Photo Rag Baryta.
 // digi: papier, którego używamy do edycji Digigraphie® (lista Epson – potwierdzamy przy zamówieniu edycji).
@@ -28,7 +30,7 @@ export const PAPERS = [
     best: 'reprodukcje akwareli i rysunku, nastrojowy krajobraz, grafika artystyczna',
   },
   {
-    slug: 'fine-art-german-etching', order: true, group: 'faktura', name: 'Hahnemühle German Etching', g: 310, base: 'alfa-celuloza, czerpany na sicie', surface: 'aksamitna faktura papieru graficznego', white: 'ciepła biel', digi: true,
+    slug: 'fine-art-german-etching', order: true, stock: ['A4', 'A3'], group: 'faktura', name: 'Hahnemühle German Etching', g: 310, base: 'alfa-celuloza, czerpany na sicie', surface: 'aksamitna faktura papieru graficznego', white: 'ciepła biel', digi: true,
     lead: 'Papier graficzny o aksamitnej fakturze.',
     desc: 'Klasyczny papier do grafiki warsztatowej, przygotowany do druku pigmentowego. Ma delikatną, regularną strukturę i ciepły ton – nadaje pracom charakter odbitki graficznej. Dobra cena przy papierze o tak szlachetnym wyglądzie.',
     best: 'reprodukcje grafik i obrazów, ilustracja, czarno-biała fotografia artystyczna',

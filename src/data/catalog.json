@@ -13162,16 +13162,16 @@
 "cat": "dla-fotografow",
 "sub": "Fine art",
 "variants": "100% bawełna, 308 g, gładki mat – najpopularniejszy papier fine art · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; 12 tuszów pigmentowych, A4–A0",
-"priceText": "od 29 zł",
-"price": 29.0,
+"priceText": "od 35 zł",
+"price": 35.0,
 "tiers": [
 {
 "k": "A4",
-"p": 29.0
+"p": 35.0
 },
 {
 "k": "A3",
-"p": 39.0
+"p": 59.0
 },
 {
 "k": "A2",
@@ -13220,16 +13220,16 @@
 "cat": "dla-fotografow",
 "sub": "Fine art",
 "variants": "100% bawełna, 310 g, wyraźna faktura papieru akwarelowego, naturalna biel bez wybielaczy · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; A4–A0",
-"priceText": "od 29 zł",
-"price": 29.0,
+"priceText": "od 35 zł",
+"price": 35.0,
 "tiers": [
 {
 "k": "A4",
-"p": 29.0
+"p": 35.0
 },
 {
 "k": "A3",
-"p": 39.0
+"p": 59.0
 },
 {
 "k": "A2",
@@ -13277,17 +13277,17 @@
 "name": "Wydruk fine art na Hahnemühle German Etching 310",
 "cat": "dla-fotografow",
 "sub": "Fine art",
-"variants": "alfa-celuloza, 310 g, aksamitna faktura papieru graficznego, ciepła biel · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; A4–A0",
-"priceText": "od 25 zł",
-"price": 25.0,
+"variants": "alfa-celuloza, 310 g, aksamitna faktura papieru graficznego, ciepła biel · A4 i A3 od ręki w pracowni, A2–A0 na zamówienie (+2–4 dni); Digigraphie; A4–A0",
+"priceText": "od 35 zł",
+"price": 35.0,
 "tiers": [
 {
 "k": "A4",
-"p": 25.0
+"p": 35.0
 },
 {
 "k": "A3",
-"p": 39.0
+"p": 59.0
 },
 {
 "k": "A2",
@@ -13336,16 +13336,16 @@
 "cat": "dla-fotografow",
 "sub": "Fine art",
 "variants": "100% bawełna, 310 g, gładki mat, jasna biel – wierne detale · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; A4–A0",
-"priceText": "od 25 zł",
-"price": 25.0,
+"priceText": "od 35 zł",
+"price": 35.0,
 "tiers": [
 {
 "k": "A4",
-"p": 25.0
+"p": 35.0
 },
 {
 "k": "A3",
-"p": 39.0
+"p": 59.0
 },
 {
 "k": "A2",
@@ -13394,16 +13394,16 @@
 "cat": "dla-fotografow",
 "sub": "Fine art",
 "variants": "100% bawełna, 310 g, klasyczny francuski papier graficzny z delikatną fakturą · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; A4–A0",
-"priceText": "od 29 zł",
-"price": 29.0,
+"priceText": "od 35 zł",
+"price": 35.0,
 "tiers": [
 {
 "k": "A4",
-"p": 29.0
+"p": 35.0
 },
 {
 "k": "A3",
-"p": 39.0
+"p": 59.0
 },
 {
 "k": "A2",
@@ -13452,16 +13452,16 @@
 "cat": "dla-fotografow",
 "sub": "Fine art",
 "variants": "alfa-celuloza z warstwą barytu, 310 g, satynowy połysk i głęboka czerń · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; A4–A0",
-"priceText": "od 25 zł",
-"price": 25.0,
+"priceText": "od 35 zł",
+"price": 35.0,
 "tiers": [
 {
 "k": "A4",
-"p": 25.0
+"p": 35.0
 },
 {
 "k": "A3",
-"p": 39.0
+"p": 59.0
 },
 {
 "k": "A2",
@@ -13510,16 +13510,16 @@
 "cat": "dla-fotografow",
 "sub": "Fine art",
 "variants": "100% bawełna z barytem, 310 g, satyna o wyglądzie odbitki platynowej, bez wybielaczy · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; A4–A0",
-"priceText": "od 25 zł",
-"price": 25.0,
+"priceText": "od 35 zł",
+"price": 35.0,
 "tiers": [
 {
 "k": "A4",
-"p": 25.0
+"p": 35.0
 },
 {
 "k": "A3",
-"p": 39.0
+"p": 59.0
 },
 {
 "k": "A2",
@@ -13568,16 +13568,16 @@
 "cat": "dla-fotografow",
 "sub": "Fine art",
 "variants": "100% bawełna, 300 g, faktura (Textured) albo gładki (Smooth), biel naturalna lub jasna · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; A4–A0",
-"priceText": "od 25 zł",
-"price": 25.0,
+"priceText": "od 35 zł",
+"price": 35.0,
 "tiers": [
 {
 "k": "A4",
-"p": 25.0
+"p": 35.0
 },
 {
 "k": "A3",
-"p": 35.0
+"p": 59.0
 },
 {
 "k": "A2",

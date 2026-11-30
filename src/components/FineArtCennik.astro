@@ -29,6 +29,10 @@ const faq = [
     <p class="text-gold text-[13px] tracking-[0.14em] uppercase">Druk pigmentowy fine art · giclée</p>
     <h2 class="font-display text-[40px] md:text-[60px] leading-[1.02] mt-3 max-w-[900px]">Papiery, na których drukujemy – z ceną od razu</h2>
     <p class="text-white/75 leading-relaxed mt-5 max-w-[780px]">Drukujemy na Epson SureColor P9500 12 tuszami pigmentowymi UltraChrome PRO12. Każdy plik oglądamy na skalibrowanym monitorze EIZO ColorEdge CG319X z profilem ICC wybranego papieru. Cena dotyczy jednego wydruku z Twojego pliku, z przygotowaniem koloru – bez dopłat za profil i bez minimalnego zamówienia.</p>
+    <div class="mt-6 grid md:grid-cols-2 gap-3 max-w-[980px] text-[14.5px]">
+      <div class="rounded-2xl bg-white/10 p-4"><b class="text-[#9fdcb2]">✓ Od ręki w pracowni</b><p class="text-white/80 mt-1">{PAPERS.filter((x) => !x.order || x.stock).map((x) => x.name + (x.stock ? ` (${x.stock.join(', ')})` : '')).join(' · ')}</p></div>
+      <div class="rounded-2xl bg-white/10 p-4"><b>Na zamówienie · +2–4 dni</b><p class="text-white/80 mt-1">{PAPERS.filter((x) => x.order && !x.stock).map((x) => x.name.split(' (')[0]).join(' · ')}{PAPERS.some((x) => x.stock) ? ' · większe formaty papierów oznaczonych formatem' : ''}</p></div>
+    </div>
     <nav class="mt-7 flex flex-wrap gap-2 text-[13.5px]">{GROUPS.map(([g, t]) => <a href={`#papiery-${g}`} class="h-10 px-4 rounded-full border border-white/25 grid place-items-center hover:bg-white hover:text-ink transition">{t}</a>)}<a href="#wycena-fine-art" class="h-10 px-4 rounded-full border border-white/25 grid place-items-center hover:bg-white hover:text-ink transition">Inny papier – wycena</a></nav>
   </div>
   {GROUPS.map(([g, t]) => (
@@ -41,7 +45,7 @@ const faq = [
             <div class="p-6 md:p-8 flex flex-col flex-1">
             <div class="flex items-start justify-between gap-4">
               <div><p class="text-[12px] tracking-[0.1em] uppercase text-mute">{x.g} g/m² · {x.base}</p><h4 class="font-display text-[28px] md:text-[32px] leading-tight mt-1">{x.name}</h4></div>
-              <div class="flex flex-col items-end gap-1 shrink-0">{x.star && <span class="text-[11px] px-2.5 py-1 rounded-full bg-ink text-white">najczęściej wybierany</span>}{x.order ? <span class="text-[11px] px-2.5 py-1 rounded-full bg-line text-mute">na zamówienie · +2–4 dni</span> : <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#e3efe6] text-[#2f6b45]">w pracowni</span>}{x.digi ? <span class="text-[11px] px-2.5 py-1 rounded-full bg-gold/15 text-gold font-semibold">Digigraphie®</span> : <span class="text-[11px] px-2.5 py-1 rounded-full bg-line text-mute">ekonomiczny</span>}</div>
+              <div class="flex flex-col items-end gap-1 shrink-0">{x.star && <span class="text-[11px] px-2.5 py-1 rounded-full bg-ink text-white">najczęściej wybierany</span>}{x.stock ? <><span class="text-[11px] px-2.5 py-1 rounded-full bg-[#e3efe6] text-[#2f6b45] font-semibold">✓ w pracowni: {x.stock.join(', ')}</span><span class="text-[11px] px-2.5 py-1 rounded-full bg-line text-mute">większe na zamówienie</span></> : x.order ? <span class="text-[11px] px-2.5 py-1 rounded-full bg-line text-mute">na zamówienie · +2–4 dni</span> : <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#e3efe6] text-[#2f6b45] font-semibold">✓ w pracowni</span>}{x.digi ? <span class="text-[11px] px-2.5 py-1 rounded-full bg-gold/15 text-gold font-semibold">Digigraphie®</span> : <span class="text-[11px] px-2.5 py-1 rounded-full bg-line text-mute">ekonomiczny</span>}</div>
             </div>
             <p class="font-medium mt-4">{x.lead}</p>
             <p class="text-mute leading-relaxed mt-2 text-[14.5px]">{x.desc}</p>
@@ -51,7 +55,7 @@ const faq = [
               <div class="col-span-2"><dt class="text-mute">Najlepszy do</dt><dd>{x.best}</dd></div>
             </dl>
             <div class="mt-auto pt-6">
-              <div class="grid grid-cols-5 gap-1 rounded-2xl bg-paper border border-line p-3 text-center">{F.map((f) => <div><span class="block text-mute text-[11px]">{f}</span><span class="block text-[15px] font-semibold tabular-nums mt-0.5">{zl(tier(p, f))}</span></div>)}</div>
+              <div class="grid grid-cols-5 gap-1 rounded-2xl bg-paper border border-line p-3 text-center">{F.map((f) => { const now = !x.order || x.stock?.includes(f); return <div><span class="block text-mute text-[11px]">{f}</span><span class="block text-[15px] font-semibold tabular-nums mt-0.5">{zl(tier(p, f))}</span><span class={`block text-[10.5px] mt-0.5 ${now ? 'text-[#2f6b45]' : 'text-mute'}`}>{now ? 'od ręki' : '+2–4 dni'}</span></div>; })}</div>
               <a href={`${x.slug}.html`} class="mt-3 grid place-items-center h-11 rounded-full bg-ink text-white font-semibold">Zamów wydruk na {x.name.split(' (')[0]}</a>
             </div>
             </div>
