@@ -78,3 +78,17 @@ Pliki do pobrania z linków w mailach (arturdombrowski79@gmail.com) – Artur ma
 - **Vexo / vexofiles.com** (25.04.2026, 130 zł): Essentials Mega Pack – 24 paczki STL + „Commercial Use & Lifetime Updates” → gotowe prezenty z druku 3D.
 - **Hotmart**: „Mega Pack” (30.11.2025) i „STL STUDIOus” – sprawdzić zawartość i licencję.
 - Etsy MilanoCreative (2024), Freepik (subskrypcja wygasła – płatności odrzucone).
+
+## Odsprzedaż druku z printnet.pl (pomysł Artura 30.11) – porównanie z Drukomat (ceny netto, 30.11.2026)
+Zasada ceny: „końcowa” printnet (= DEALER × 1,30, sprawdzone na 2 produktach) + 10% → nasza cena ≈ DEALER × 1,43.
+| Produkt | printnet DEALER | printnet końcowa | nasza (+10%) | Drukomat |
+|---|---|---|---|---|
+| Ulotki A5 130 g kreda błysk 4+4, 1000 szt. | 113,72 | 147,84 | 162,62 | 221,01 |
+| Ulotki A5 jw., 5000 szt. | 246,99 | 321,09 | 353,19 | 430,83 |
+| Ulotki A5 170 g błysk 4+4, 1000 / 5000 | 155,17 / 396,02 | – | 221,89 / 566,31 | – |
+| Wizytówki 350 g 4+4 laminat mat (printnet 90×50) vs Drukomat 85×55 bez folii, 250 | 45,12 | 58,66 | 64,52 | 52,96 |
+| jw. 500 / 1000 | 63,32 / 95,79 | – | 90,55 / 136,98 | 64,17 / 107,96 |
+| Teczka A4 350 g, 100 szt. (printnet z laminatem mat, Drukomat bez folii) | 419,00 | 544,70 | 599,17 | 462,40 |
+| Kalendarz trójdzielny standard, 50 / 100 | 363,50 / 680,00 | 472,55 / 884,00 | 519,81 / 972,40 | 531,88 / 956,58 |
+| Katalog A4 szyty 16 str. 130/250 g, 500 szt. (offset, min. 250) | 2 401,11 | 3 121,44 | 3 433,58 | nie porównano |
+Wnioski: ulotki offset – wyraźnie taniej niż Drukomat → dobry kandydat do sklepu; kalendarze trójdzielne – na równi; wizytówki i teczki z laminatem droższe niż Drukomat bez folii (porównać 1:1; wizytówki i tak możemy drukować na C75). drukarniacyfrowa.pl – błąd certyfikatu SSL, Saxoprint i Vistaprint nie załadowały się w przeglądarce – do sprawdzenia.
