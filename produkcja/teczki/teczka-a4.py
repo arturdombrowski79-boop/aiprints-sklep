@@ -131,6 +131,50 @@ def trail(c, pts):
         c.setFillColorCMYK(*seq[i % 4])
         c.rect((x - s/2)*mm, (y - s/2)*mm, s*mm, s*mm, fill=1, stroke=0)
 
+def socials(c, x, y, size, label=True, fs=9):
+    """Ikony Instagram, TikTok, Facebook, YouTube (jednokolorowe, kolor tekstu) + podpis. x,y = lewy dolny róg rzędu."""
+    col, bg = WHITE, BLACK
+    u = size / 24.0  # jednostka: ikona w kwadracie 24x24
+    def P(px, py): return ((x0 + px*u)*mm, (y + (24 - py)*u)*mm)
+    gap = size * 0.55
+    x0 = x
+    # Instagram: zaokrąglony kwadrat (kontur), koło, kropka
+    c.setStrokeColorCMYK(*col); c.setFillColorCMYK(*col); c.setLineWidth(2.1*u*mm)
+    c.roundRect((x0+2*u)*mm, (y+2*u)*mm, 20*u*mm, 20*u*mm, 5.5*u*mm, stroke=1, fill=0)
+    c.circle((x0+12*u)*mm, (y+12*u)*mm, 4.7*u*mm, stroke=1, fill=0)
+    c.circle((x0+17.6*u)*mm, (y+17.6*u)*mm, 1.35*u*mm, stroke=0, fill=1)
+    # TikTok: nuta
+    x0 = x + size + gap
+    p = c.beginPath()
+    p.moveTo(*P(13.2, 2)); p.lineTo(*P(16.6, 2))
+    p.curveTo(*P(16.9, 5.2), *P(19, 7.4), *P(22, 7.6)); p.lineTo(*P(22, 11))
+    p.curveTo(*P(19.9, 11), *P(18.1, 10.3), *P(16.6, 9.2)); p.lineTo(*P(16.6, 15.6))
+    p.curveTo(*P(16.6, 19.6), *P(13.5, 22.4), *P(9.8, 22.4))
+    p.curveTo(*P(6.1, 22.4), *P(3.2, 19.6), *P(3.2, 15.9))
+    p.curveTo(*P(3.2, 12.1), *P(6.4, 9.3), *P(10.3, 9.5)); p.lineTo(*P(10.3, 13))
+    p.curveTo(*P(8.2, 12.6), *P(6.6, 14.1), *P(6.6, 15.9))
+    p.curveTo(*P(6.6, 17.7), *P(8.1, 19.1), *P(9.9, 19.1))
+    p.curveTo(*P(11.8, 19.1), *P(13.2, 17.6), *P(13.2, 15.6)); p.close()
+    c.drawPath(p, fill=1, stroke=0)
+    # Facebook: koło z wyciętym „f”
+    x0 = x + 2*(size + gap)
+    c.setFillColorCMYK(*col); c.circle((x0+12*u)*mm, (y+12*u)*mm, 10.5*u*mm, stroke=0, fill=1)
+    p = c.beginPath()
+    p.moveTo(*P(13.4, 22.6)); p.lineTo(*P(13.4, 14.2)); p.lineTo(*P(16.2, 14.2)); p.lineTo(*P(16.6, 11)); p.lineTo(*P(13.4, 11))
+    p.lineTo(*P(13.4, 9)); p.curveTo(*P(13.4, 8), *P(13.8, 7.4), *P(15.1, 7.4)); p.lineTo(*P(16.7, 7.4)); p.lineTo(*P(16.7, 4.6))
+    p.curveTo(*P(16.2, 4.5), *P(15.2, 4.4), *P(14.3, 4.4)); p.curveTo(*P(11.6, 4.4), *P(10, 6), *P(10, 8.8))
+    p.lineTo(*P(10, 11)); p.lineTo(*P(7.4, 11)); p.lineTo(*P(7.4, 14.2)); p.lineTo(*P(10, 14.2)); p.lineTo(*P(10, 22.6)); p.close()
+    c.setFillColorCMYK(*bg); c.drawPath(p, fill=1, stroke=0)
+    # YouTube: zaokrąglony prostokąt z wyciętym trójkątem
+    x0 = x + 3*(size + gap)
+    c.setFillColorCMYK(*col); c.roundRect((x0+0.5*u)*mm, (y+4.5*u)*mm, 23*u*mm, 15*u*mm, 4.2*u*mm, stroke=0, fill=1)
+    p = c.beginPath(); p.moveTo(*P(9.6, 7.9)); p.lineTo(*P(16.2, 12)); p.lineTo(*P(9.6, 16.1)); p.close()
+    c.setFillColorCMYK(*bg); c.drawPath(p, fill=1, stroke=0)
+    if label:
+        tx = x + 4*size + 3*gap + size*0.7
+        text(c, '@aiprints.pl', tx, y + size*0.28, 'ITs', fs)
+        return tx
+
 def motif(c, x, y, size, alpha=1.0):
     """Duże kwadraty z logo jako delikatny motyw tła. x,y = lewy dolny róg układu, size = bok kwadratu (mm)."""
     if not LIGHT: return
@@ -207,6 +251,8 @@ def build(out, preview=False):
     text(c, 'tel. 609 040 274', BX, y0 - 2*lh, 'IT', 10, GREY)
     text(c, 'kontakt@aiprints.pl', BX, y0 - 3*lh, 'IT', 10, GREY)
     text(c, 'aiprints.pl', BX, y0 - 4*lh, 'ITs', 10)
+    text(c, 'Obserwuj nas', BX, 93.5, 'IT', 9, GREY)
+    socials(c, BX + 24, 91.6, 5.2, fs=10)
 
     # ===== SKRZYDEŁKO BOCZNE: x 6.3–74.5 (widoczne nad y≈96), wizytówka 15.9–65.9 x 149.8–239.8 =====
     WX = 15.9

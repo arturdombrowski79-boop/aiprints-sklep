@@ -52,6 +52,8 @@ def build5(out, preview=False):
     for i, t in enumerate(['ul. Okrężna 98B, 41-500 Chorzów', 'tel. 609 040 274', 'kontakt@aiprints.pl']):
         text(c, t, BX, y0 - (i + 1) * lh, 'IT', 8.2, gen.GREY)
     text(c, 'aiprints.pl', BX, y0 - 4 * lh, 'ITs', 8.4)
+    text(c, 'Obserwuj nas', BX, 72.4, 'IT', 7.6, gen.GREY)
+    socials(c, BX + 20, 70.8, 4.4, fs=8.4)
 
     # ===== LEWA KLAPKA x 2–49 (środek zajmują nacięcia na wizytówkę i język) =====
     LX = 8
