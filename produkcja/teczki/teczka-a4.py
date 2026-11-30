@@ -25,6 +25,13 @@ C_ = (1, 0, 0, 0); M_ = (0, 1, 0, 0); Y_ = (0, 0, 1, 0); K_ = (0, 0, 0, 1)
 SHOP = 'https://aiprints.pl/?utm_source=teczka'
 REVIEW = 'https://g.page/r/CSmfvq_Mlh6gEBM/review'
 
+# usługi językiem klienta (kolejność jak w menu strony)
+SERVICES = ['Prezenty ze zdjęciem i grawerem', 'Kryształy 3D ze zdjęciem', 'Odbitki i powiększenia zdjęć',
+            'Sesje zdjęciowe, zdjęcia do dokumentów', 'Fine art i Digigraphie®', 'Kubki, koszulki, gadżety z nadrukiem',
+            'Grawer i cięcie laserowe', 'Druk 3D na zamówienie', 'Plakaty, banery, roll-upy',
+            'Fototapety i naklejki', 'Szyldy i oznakowanie budynków', 'Ulotki, wizytówki, druk firmowy',
+            'Grafiki dla szkół i przedszkoli']
+
 # ---------- logo (public/img/logo.svg) ----------
 LOGO = open('/home/claude/aiprints-sklep/public/img/logo.svg').read()
 PATHS = re.findall(r'<path d="([^"]+)"', LOGO)
@@ -200,14 +207,13 @@ def build(out, preview=False):
     text(c, 'tel. 609 040 274', BX, y0 - 2*lh, 'IT', 10, GREY)
     text(c, 'kontakt@aiprints.pl', BX, y0 - 3*lh, 'IT', 10, GREY)
     text(c, 'aiprints.pl', BX, y0 - 4*lh, 'ITs', 10)
-    text(c, 'pn–pt 9:00–17:00', 294.2 - 22, y0 - 4*lh, 'IT', 9, GREY, anchor='r')
 
     # ===== SKRZYDEŁKO BOCZNE: x 6.3–74.5 (widoczne nad y≈96), wizytówka 15.9–65.9 x 149.8–239.8 =====
     WX = 15.9
     logo_box(c, WX, 332, 46)
-    yy = 304
-    for s in ['grawer laserowy', 'druk UV', 'kryształy 3D', 'fine art · giclée', 'druk wielkoformatowy', 'sublimacja', 'druk 3D']:
-        text(c, s, WX, yy, 'IT', 8.6, GREY); yy -= 5.6
+    yy = 310
+    for s_ in SERVICES:
+        text(c, s_, WX, yy, 'IT', 7.9, GREY); yy -= 4.75
     text(c, 'miejsce na wizytówkę', 40.9, 194, 'IT', 7.5, (0, 0, 0, 0.35) if LIGHT else (0.3, 0.22, 0.22, 0.6), anchor='c')
     text(c, 'Masz pytanie?', WX, 136, 'IS', 15)
     text(c, '609 040 274', WX, 127, 'ITs', 10)

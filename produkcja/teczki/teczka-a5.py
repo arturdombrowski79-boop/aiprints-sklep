@@ -52,7 +52,6 @@ def build5(out, preview=False):
     for i, t in enumerate(['ul. Okrężna 98B, 41-500 Chorzów', 'tel. 609 040 274', 'kontakt@aiprints.pl']):
         text(c, t, BX, y0 - (i + 1) * lh, 'IT', 8.2, gen.GREY)
     text(c, 'aiprints.pl', BX, y0 - 4 * lh, 'ITs', 8.4)
-    text(c, 'pn–pt 9:00–17:00', 211 - 14, y0 - 4 * lh, 'IT', 7.5, gen.GREY, anchor='r')
 
     # ===== LEWA KLAPKA x 2–49 (środek zajmują nacięcia na wizytówkę i język) =====
     LX = 8
@@ -69,8 +68,9 @@ def build5(out, preview=False):
     c.restoreState()
     # ===== DOLNA KLAPKA y 2–38 (obrót 180°, szablon y 5–17) =====
     c.saveState(); rot180(c, 56.5, 210.5, 2, 38)
-    text(c, 'Pamiątki, prezenty i wydruki robione z sercem w Chorzowie', 133.5, 28.5, 'IT', 8, gen.GREY, anchor='c')
-    text(c, 'grawer · druk UV · kryształy 3D · fine art · sublimacja · druk 3D', 133.5, 24, 'IT', 7, gen.GREY, anchor='c')
+    text(c, 'prezenty ze zdjęciem i grawerem · kryształy 3D · odbitki i powiększenia · sesje zdjęciowe', 133.5, 31.6, 'IT', 6.6, gen.GREY, anchor='c')
+    text(c, 'fine art · kubki i koszulki z nadrukiem · druk 3D · plakaty, banery, fototapety', 133.5, 28.1, 'IT', 6.6, gen.GREY, anchor='c')
+    text(c, 'szyldy i oznakowanie · ulotki i wizytówki · grafiki dla szkół i przedszkoli', 133.5, 24.6, 'IT', 6.6, gen.GREY, anchor='c')
     c.restoreState()
 
     if preview: template_lines(c, TPL)
