@@ -117,12 +117,31 @@ def stripe(c, y, x0=0, x1=W, h=2.6, gap=0.9):
         c.setFillColorCMYK(*col)
         c.rect(x0*mm, (y + (2-i)*(h+gap))*mm, (x1-x0)*mm, h*mm, fill=1, stroke=0)
 
+def trail(c, pts):
+    """Piksele CMYK „wysypujące się” z logo: lista (x, y, bok) w mm, kolory po kolei C, M, Y, K/biały."""
+    seq = [C_, M_, Y_, WHITE]
+    for i, (x, y, s) in enumerate(pts):
+        c.setFillColorCMYK(*seq[i % 4])
+        c.rect((x - s/2)*mm, (y - s/2)*mm, s*mm, s*mm, fill=1, stroke=0)
+
+def motif(c, x, y, size, alpha=1.0):
+    """Duże kwadraty z logo jako delikatny motyw tła. x,y = lewy dolny róg układu, size = bok kwadratu (mm)."""
+    if not LIGHT: return
+    t = TINT
+    cols = {'#00b9ef': (0.16, 0.01, 0.01, t[3]), '#ffda00': (0.02, 0.01, 0.20, t[3]),
+            '#ec008c': (0.02, 0.15, 0.01, t[3]), '#050505': (0.02, 0.01, 0.01, 0.16)}
+    k = size / 34.5
+    for (rx, ry, rw, rh, col) in RECTS:
+        rx, ry, rw, rh = map(float, (rx, ry, rw, rh))
+        c.setFillColorCMYK(*cols[col])
+        c.rect((x + (rx - 280) * k) * mm, (y + (126.5 - ry - rh) * k) * mm, rw * k * mm, rh * k * mm, fill=1, stroke=0)
+
 # ---------- szablon (podgląd) ----------
-def template_lines(c):
+def template_lines(c, src='/mnt/user-data/uploads/AiPrints_Reklamy/Printnet/Szablon teczki A4 jednostronnej 5mm.pdf'):
     import fitz
-    d = fitz.open('/mnt/user-data/uploads/AiPrints_Reklamy/Printnet/Szablon teczki A4 jednostronnej 5mm.pdf')
+    d = fitz.open(src)
     p = d[0]; Hp = p.rect.height
-    cols = {(0.93, 0.11, 0.14): (0.84, 0.16, 0.16), (1.0, 0.95, 0.0): (1, 0.9, 0), (0.0, 0.65, 0.32): (0.1, 0.8, 0.4), (0.0, 0.68, 0.94): (0.2, 0.7, 1)}
+    cols = {(1.0, 0.0, 0.0): (0.84, 0.16, 0.16), (1.0, 1.0, 0.0): (1, 0.9, 0), (0.0, 0.59, 0.25): (0.1, 0.8, 0.4), (0.0, 0.62, 0.89): (0.2, 0.7, 1), (0.93, 0.11, 0.14): (0.84, 0.16, 0.16), (1.0, 0.95, 0.0): (1, 0.9, 0), (0.0, 0.65, 0.32): (0.1, 0.8, 0.4), (0.0, 0.68, 0.94): (0.2, 0.7, 1)}
     for dr in p.get_drawings():
         col = dr.get('color')
         if not col: continue
@@ -146,6 +165,9 @@ def build(out, preview=False):
     c.setTitle('Teczka A4 AiPrints.pl'); c.setAuthor('AiPrints.pl')
     c.setFillColorCMYK(*BLACK); c.rect(0, 0, W*mm, H*mm, fill=1, stroke=0)
 
+    trail(c, [(372, 300, 3.2), (382, 306, 4), (391, 300, 3), (398, 312, 5), (410, 306, 4), (418, 320, 6.5),
+              (432, 312, 5), (441, 328, 8), (456, 320, 6), (466, 336, 10), (484, 328, 8), (494, 345, 13), (512, 338, 11), (510, 356, 15)])
+    trail(c, [(140, 333, 2.4), (147, 337, 3), (153, 332, 2.4), (160, 340, 3.6)])
     # pasek CMYK przez tył, grzbiet i przód (ta sama wysokość)
     stripe(c, 70, 79.2, 517.3)
 
@@ -207,7 +229,8 @@ def build(out, preview=False):
     if preview: template_lines(c)
     c.showPage(); c.save()
 
-sfx = '-jasna' if LIGHT else ''
-build(f'/tmp/teczka/teczka-A4{sfx}-raw.pdf')
-build(f'/tmp/teczka/teczka-A4{sfx}-podglad-raw.pdf', preview=True)
-print('ok')
+if __name__ == '__main__':
+  sfx = '-jasna' if LIGHT else ''
+  build(f'/tmp/teczka/teczka-A4{sfx}-raw.pdf')
+  build(f'/tmp/teczka/teczka-A4{sfx}-podglad-raw.pdf', preview=True)
+  print('ok')
