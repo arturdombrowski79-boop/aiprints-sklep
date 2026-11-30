@@ -140,6 +140,7 @@
 "lead": "Upominki z logo, szyldy, oznakowanie, witryny i druk. Faktura VAT, wycena w 24 h.",
 "color": "#2a2a2a",
 "subs": [
+"Druk firmowy",
 "Oznakowanie pomieszczeń",
 "Pieczątki",
 "Projekty i grafika",
@@ -147,7 +148,7 @@
 "Szkoły i kluby",
 "Upominki z logo"
 ],
-"count": 37
+"count": 39
 },
 {
 "slug": "salony-beauty",
@@ -14015,6 +14016,200 @@
 "mat": [
 "druk",
 "3d"
+]
+}
+},
+{
+"slug": "ulotki-reklamowe",
+"name": "Ulotki reklamowe A6, A5, A4, DL",
+"cat": "dla-firm",
+"sub": "Druk firmowy",
+"variants": "kreda błysk 130 g, druk dwustronny 4+4 (pełny kolor z obu stron), cięte do formatu; od 1000 szt. druk offsetowy; wyślij gotowy plik PDF ze spadem 2 mm – sprawdzimy go przed drukiem; realizacja 4–6 dni roboczych; inny papier (170 g, mat) lub nakład – zapytaj",
+"priceText": "od 73 zł",
+"price": 73.0,
+"tiers": [
+{
+"k": "A6 · 100 szt.",
+"p": 73.0
+},
+{
+"k": "A6 · 250 szt.",
+"p": 91.0
+},
+{
+"k": "A6 · 500 szt.",
+"p": 105.0
+},
+{
+"k": "A6 · 1000 szt.",
+"p": 117.0
+},
+{
+"k": "A6 · 5000 szt.",
+"p": 232.0
+},
+{
+"k": "A5 · 100 szt.",
+"p": 90.0
+},
+{
+"k": "A5 · 250 szt.",
+"p": 126.0
+},
+{
+"k": "A5 · 500 szt.",
+"p": 155.0
+},
+{
+"k": "A5 · 1000 szt.",
+"p": 201.0
+},
+{
+"k": "A5 · 5000 szt.",
+"p": 435.0
+},
+{
+"k": "A4 · 100 szt.",
+"p": 135.0
+},
+{
+"k": "A4 · 250 szt.",
+"p": 208.0
+},
+{
+"k": "A4 · 500 szt.",
+"p": 265.0
+},
+{
+"k": "A4 · 1000 szt.",
+"p": 373.0
+},
+{
+"k": "A4 · 5000 szt.",
+"p": 869.0
+},
+{
+"k": "DL · 100 szt.",
+"p": 81.0
+},
+{
+"k": "DL · 250 szt.",
+"p": 105.0
+},
+{
+"k": "DL · 500 szt.",
+"p": 124.0
+},
+{
+"k": "DL · 1000 szt.",
+"p": 151.0
+},
+{
+"k": "DL · 5000 szt.",
+"p": 357.0
+}
+],
+"machine": "podwykonawca (printnet.pl)",
+"score": 0.0,
+"xmas": false,
+"img": "img/hf/ulotki-reklamowe-1.jpg",
+"fields": [
+"files"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/ulotki-reklamowe-1.jpg"
+],
+"also": [],
+"kind": "files",
+"tags": {
+"okazja": [
+"firma"
+],
+"dla": [],
+"pers": [
+"logo"
+],
+"mat": [
+"druk"
+]
+}
+},
+{
+"slug": "wizytowki-firmowe",
+"name": "Wizytówki firmowe 90×50 mm",
+"cat": "dla-firm",
+"sub": "Druk firmowy",
+"variants": "karton 350 g, druk dwustronny 4+4, bez folii lub z folią matową / soft touch (aksamitną w dotyku); wyślij gotowy plik PDF ze spadem 2 mm albo zamów projekt; realizacja 3–5 dni roboczych",
+"priceText": "od 31 zł",
+"price": 31.0,
+"tiers": [
+{
+"k": "bez folii · 100 szt.",
+"p": 31.0
+},
+{
+"k": "bez folii · 250 szt.",
+"p": 46.0
+},
+{
+"k": "bez folii · 500 szt.",
+"p": 72.0
+},
+{
+"k": "bez folii · 1000 szt.",
+"p": 135.0
+},
+{
+"k": "folia mat · 250 szt.",
+"p": 80.0
+},
+{
+"k": "folia mat · 500 szt.",
+"p": 112.0
+},
+{
+"k": "folia mat · 1000 szt.",
+"p": 169.0
+},
+{
+"k": "soft touch · 250 szt.",
+"p": 127.0
+},
+{
+"k": "soft touch · 500 szt.",
+"p": 144.0
+},
+{
+"k": "soft touch · 1000 szt.",
+"p": 258.0
+}
+],
+"machine": "podwykonawca (printnet.pl)",
+"score": 0.0,
+"xmas": false,
+"img": "img/hf/wizytowki-firmowe-1.jpg",
+"fields": [
+"files"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/wizytowki-firmowe-1.jpg"
+],
+"also": [],
+"kind": "files",
+"tags": {
+"okazja": [
+"firma"
+],
+"dla": [],
+"pers": [
+"logo"
+],
+"mat": [
+"druk"
 ]
 }
 }

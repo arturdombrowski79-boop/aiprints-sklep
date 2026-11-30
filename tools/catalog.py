@@ -75,6 +75,7 @@ def fields(r):
 HIDDEN={'bluza-z-nadrukiem','koc-ze-zdjeciem','recznik-ze-zdjeciem','fartuch-z-nadrukiem','koszulka-sportowa-sublimacja','szarfa-na-wieniec','portret-na-pogrzeb','flaga-szal-kibica','szklo-ramka-zdjecie'}  # 28.11: flaga i szklana ramka – Artur ich nie robi
 seen=set(HIDDEN); prods=[]
 order={r['slug']:i for i,r in enumerate(rows)}
+KEEP_ORDER={'ulotki-reklamowe','wizytowki-firmowe'}  # warianty w kolejności z CSV (format → nakład), pierwszy = najtańszy
 for r in sorted(rows,key=lambda r:(r['kategoria']!='Wspólnoty i spółdzielnie')):
     if r['slug'] in seen: continue
     seen.add(r['slug'])
@@ -111,7 +112,7 @@ for r in sorted(rows,key=lambda r:(r['kategoria']!='Wspólnoty i spółdzielnie'
     vt=None
     for src in ('nasza_cena','warianty'):
         if '=' in r[src] and '|' in r[src]:
-            vt=sorted([{'k':a.strip(),'p':float(b)} for a,b in (x.split('=') for x in r[src].split('|'))],key=lambda t:t['p'])
+            vt=sorted([{'k':a.strip(),'p':float(b)} for a,b in (x.split('=') for x in r[src].split('|'))],key=lambda t:0 if r['slug'] in KEEP_ORDER else t['p'])
             if src=='warianty': r['warianty']=', '.join(t['k'] for t in vt)
             else: r['warianty']=r['warianty']
             r['nasza_cena']='od '+(('%d'%vt[0]['p']) if vt[0]['p']==int(vt[0]['p']) else ('%.2f'%vt[0]['p']).replace('.',','))+' zł'+('/szt' if re.search('odbitk',r['slug']) else '')
@@ -185,7 +186,7 @@ for p in prods:
 KIND_READY={'zawieszki-na-prezent-12','wianek-na-drzwi-wesolych-swiat','dekoracja-warstwowa-kwiat','tabliczka-listy-do-mikolaja','mechanizm-cichy','indeksy-wskazowki','zestaw-montazowy','pchac-ciagnac','folia-dekor-kropki','dystanse','piktogram-wc','piktogramy-info',
   'cyfry-zegar','dekoracje-lustrzane','smok-flexi','kliker-3d','ruchomy-szkielet','znaki-ppoz','znaki-zakazu','oznakowanie-piwnic','segregacja-odpadow',
   'instrukcja-ppoz','tablica-ogloszen','regulamin-porzadku','zegar-diy-komplet','napisy-maz-zona','topper-ihs','ihs-litery','medalik-ihs'}
-KIND_FILES={'odbitki-drylab','powiekszenia-zdjec','fine-art-druk','fine-art-bawelna','fine-art-imprime','wydruk-w-ramie','wydruk-wystawowy','digigraphie-edycja',
+KIND_FILES={'ulotki-reklamowe','wizytowki-firmowe','odbitki-drylab','powiekszenia-zdjec','fine-art-druk','fine-art-bawelna','fine-art-imprime','wydruk-w-ramie','wydruk-wystawowy','digigraphie-edycja',
   'reprodukcja-obrazu','retusz-starych-zdjec','wydruk-probny','plakat-wielkoformatowy','siatka-mesh','baner-reklamowy','baner-blockout','baner-tekstylny',
   'wydruk-backlit','folia-samoprzylepna-druk','folia-owv-witryna','tablica-pcv-dibond','naklejki-po-obrysie','fototapeta','tapeta-samoprzylepna-pasy','fotoksiazka-a5',
   'kalendarz-scienny-zdjecia','kalendarz-2027-a3','kalendarz-biurkowy','odbitki-polaroid','magnesy-zdjecia','koc-ze-zdjeciem','portfolio-box',
