@@ -14,9 +14,12 @@ pdfmetrics.registerFont(TTFont('ITb', F + 'it-bold.ttf'))
 pdfmetrics.registerFont(TTFont('IS', F + 'is.ttf'))
 
 W, H = 521.0, 364.0
-BLACK = (0.60, 0.40, 0.40, 1.0)      # rich black
-WHITE = (0, 0, 0, 0)
-GREY = (0.20, 0.14, 0.14, 0.38)
+import os
+LIGHT = os.environ.get('THEME') == 'jasna'
+PAPER = (0, 0, 0, 0)
+BLACK = PAPER if LIGHT else (0.60, 0.40, 0.40, 1.0)      # tło: papier albo rich black
+WHITE = (0, 0, 0, 1) if LIGHT else (0, 0, 0, 0)          # główny tekst
+GREY = (0, 0, 0, 0.68) if LIGHT else (0.20, 0.14, 0.14, 0.38)
 C_ = (1, 0, 0, 0); M_ = (0, 1, 0, 0); Y_ = (0, 0, 1, 0); K_ = (0, 0, 0, 1)
 
 SHOP = 'https://aiprints.pl/?utm_source=teczka'
@@ -27,7 +30,7 @@ LOGO = open('/home/claude/aiprints-sklep/public/img/logo.svg').read()
 PATHS = re.findall(r'<path d="([^"]+)"', LOGO)
 CIRCLES = [tuple(map(float, m)) for m in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"', LOGO)]
 RECTS = re.findall(r'<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)" rx="[\d.]+" fill="(#\w+)"', LOGO)
-SQCOL = {'#00b9ef': C_, '#ffda00': Y_, '#ec008c': M_, '#050505': WHITE}
+SQCOL = {'#00b9ef': C_, '#ffda00': Y_, '#ec008c': M_, '#050505': WHITE}  # czarny kwadrat = kolor tekstu
 
 def svgpath(c, d, p):
     """Prosty parser ścieżek SVG (komendy absolutne M L H V C S Q Z)."""
@@ -92,7 +95,7 @@ def logo_box(c, left, top, width, **kw):
 def qr(c, data, x, y, size, pad=2.5):
     q = segno.make(data, error='m', boost_error=False)
     n = q.symbol_size(border=0)[0]
-    c.setFillColorCMYK(*WHITE)
+    c.setFillColorCMYK(*PAPER)
     c.roundRect(x*mm, y*mm, size*mm, size*mm, 1.6*mm, fill=1, stroke=0)
     inner = size - 2*pad; m = inner / n
     c.setFillColorCMYK(*K_)
@@ -167,7 +170,7 @@ def build(out, preview=False):
     text(c, 'Zadowolony z zamówienia?', tx, 184, 'IS', 21)
     text(c, 'Zeskanuj kod i zostaw opinię w Google.', tx, 175, 'IT', 9.5, GREY)
     text(c, 'Każda opinia pomaga małej pracowni.', tx, 169.5, 'IT', 9.5, GREY)
-    text(c, '★★★★★', tx, 162, 'IT', 11, Y_, track=1.5)
+    text(c, '★★★★★', tx, 162, 'IT', 11, M_ if LIGHT else Y_, track=1.5)
     # kontakt
     y0 = 132; lh = 6.4
     text(c, 'AiPrints.pl', BX, y0, 'ITs', 10.5)
@@ -183,7 +186,7 @@ def build(out, preview=False):
     yy = 304
     for s in ['grawer laserowy', 'druk UV', 'kryształy 3D', 'fine art · giclée', 'druk wielkoformatowy', 'sublimacja', 'druk 3D']:
         text(c, s, WX, yy, 'IT', 8.6, GREY); yy -= 5.6
-    text(c, 'miejsce na wizytówkę', 40.9, 194, 'IT', 7.5, (0.3, 0.22, 0.22, 0.6), anchor='c')
+    text(c, 'miejsce na wizytówkę', 40.9, 194, 'IT', 7.5, (0, 0, 0, 0.35) if LIGHT else (0.3, 0.22, 0.22, 0.6), anchor='c')
     text(c, 'Masz pytanie?', WX, 136, 'IS', 15)
     text(c, '609 040 274', WX, 127, 'ITs', 10)
     text(c, 'kontakt@aiprints.pl', WX, 121, 'IT', 8.6, GREY)
@@ -204,6 +207,7 @@ def build(out, preview=False):
     if preview: template_lines(c)
     c.showPage(); c.save()
 
-build('/tmp/teczka/teczka-A4-raw.pdf')
-build('/tmp/teczka/teczka-A4-podglad-raw.pdf', preview=True)
+sfx = '-jasna' if LIGHT else ''
+build(f'/tmp/teczka/teczka-A4{sfx}-raw.pdf')
+build(f'/tmp/teczka/teczka-A4{sfx}-podglad-raw.pdf', preview=True)
 print('ok')
