@@ -83,6 +83,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $ok = send_mail($o['email'], "Twój projekt jest gotowy – zamówienie $no", tpl('projekt', ['no' => $no, 'first' => $first, 'proofImg' => $img, 'orderUrl' => order_url($o)]), [], cfg('mail_archive') ?: null);
       $msg = $ok ? "Projekt (wersja $v) wysłany klientowi do akceptacji." : 'Projekt zapisany w koncie klienta, ale mail się nie wysłał – sprawdź pocztę na serwerze.';
     }
+  } elseif (($_POST['a'] ?? '') === 'msg') {
+    $txt = trim(str_replace("\r", '', mb_substr((string)($_POST['msg'] ?? ''), 0, 3000)));
+    if (mb_strlen($txt) < 3) $msg = 'Wpisz treść wiadomości do klienta.';
+    else {
+      $ok = send_mail($o['email'], "Wiadomość w sprawie zamówienia $no", tpl('wiadomosc', ['no' => $no, 'first' => $first, 'msg' => $txt, 'orderUrl' => order_url($o)]), [], cfg('mail_archive') ?: null);
+      $d['msgs'][] = ['at' => date('c'), 'text' => $txt, 'sent' => $ok];
+      $d['log'][] = ['at' => date('c'), 'm' => 'Wiadomość od pracowni: ' . $txt];
+      db()->prepare('UPDATE orders SET data=? WHERE no=?')->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
+      $msg = $ok ? 'Wiadomość wysłana do klienta (temat: „Wiadomość w sprawie zamówienia ' . $no . '”) i zapisana w historii.' : 'Wiadomość zapisana w historii, ale mail się nie wysłał – sprawdź pocztę na serwerze.';
+    }
   } elseif (($_POST['a'] ?? '') === 'ready') {
     $d['shipping'] = ['carrier' => 'Odbiór w pracowni', 'tracking' => '', 'at' => date('c')]; $d['log'][] = ['at' => date('c'), 'm' => 'Gotowe do odbioru w pracowni'];
     db()->prepare("UPDATE orders SET status='ready', data=? WHERE no=?")->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
@@ -105,7 +115,7 @@ $pickup = (float)($d['ship'] ?? 1) == 0 && str_contains((string)($d['shipName'] 
 <?php foreach ((array)($d['items'] ?? []) as $i => $it): $fs = $item_files($i); ?>
 <li style="margin-bottom:12px"><b><?= $esc($it['title']) ?></b> × <?= (int)$it['qty'] ?> – <?= zl((float)$it['price']) ?><br><span class="m"><?= $esc(implode(' · ', (array)$it['lines'])) ?></span>
 <?= !empty($it['text']) ? '<br>Tekst: „' . $esc($it['text']) . '”' : '' ?><?= !empty($it['notes']) ? '<br>Uwagi: ' . nl2br($esc($it['notes'])) : '' ?><br>
-<?php if ($fs): foreach ($fs as $n => $_): ?><a class="f" href="<?= $esc($self . '&i=' . $i . '&f=' . rawurlencode($n)) ?>">⬇ <?= $esc($n) ?></a><?php endforeach; else: ?><span class="m">brak plików od klienta</span><?php endif; ?></li>
+<?php if ($fs): foreach ($fs as $n => $_): ?><a class="f" href="<?= $esc($self . '&i=' . $i . '&f=' . rawurlencode($n)) ?>">⬇ <?= $esc($n) ?></a><?php endforeach; else: ?><span class="m"><?= $uploaded ? 'pliki klienta – w sekcji „Pliki przesłane przez klienta” niżej' : 'brak plików od klienta' ?></span><?php endif; ?></li>
 <?php endforeach; ?></ol></div>
 <div class="c"><h2>Pliki przesłane przez klienta (<?= count($uploaded) ?>)</h2>
 <?php if ($uploaded): ?><p><a class="b" href="<?= $esc($self . '&zip=1') ?>">⬇ Pobierz wszystkie (ZIP, <?= number_format(array_sum($uploaded) / 1048576, 1, ',', ' ') ?> MB)</a></p>
@@ -132,6 +142,12 @@ $pickup = (float)($d['ship'] ?? 1) == 0 && str_contains((string)($d['shipName'] 
 <?php if (!empty($d['log'])): ?><details style="margin-top:12px"><summary class="m">Historia (<?= count($d['log']) ?>)</summary><ul class="m"><?php foreach (array_reverse($d['log']) as $l): ?><li><?= $esc(date('d.m H:i', strtotime($l['at'])) . ' – ' . $l['m']) ?></li><?php endforeach; ?></ul></details><?php endif; ?>
 </div>
 <?php endif; ?>
+<div class="c"><h2>Wiadomość do klienta</h2>
+<?php foreach ((array)($d['msgs'] ?? []) as $mm): ?><div style="background:#f7f7f6;border-radius:12px;padding:10px 12px;margin:0 0 8px"><span class="m"><?= $esc(date('d.m H:i', strtotime($mm['at']))) ?><?= empty($mm['sent']) ? ' · mail NIE wysłany' : ' · wysłano' ?></span><br><?= nl2br($esc($mm['text'])) ?></div><?php endforeach; ?>
+<form method="post" action="<?= $esc($self) ?>" style="display:grid;gap:8px"><input type="hidden" name="a" value="msg">
+<textarea name="msg" rows="5" maxlength="3000" required placeholder="Np. „Papier jest zamówiony, dotrze w 2–3 dni robocze. Na miejscu mamy też …”" style="font:15px/1.45 system-ui;padding:10px 12px;border:1px solid #d6d3ce;border-radius:12px"></textarea>
+<button onclick="return confirm('Wysłać wiadomość do klienta?')">Wyślij wiadomość do klienta</button>
+<span class="m">Mail z tematem „Wiadomość w sprawie zamówienia <?= $esc($no) ?>”, kopia do archiwum. Klient może odpowiedzieć – odpowiedź przyjdzie na kontakt@. Wiadomość zostaje w historii zamówienia (widzi ją też klient w koncie).</span></form></div>
 <?php if ($o['status'] !== 'pending'): ?>
 <div class="c"><h2>Wysyłka</h2>
 <?php if (!empty($d['shipping']['tracking'])): ?><p class="m">Wysłano: <?= $esc($d['shipping']['carrier'] . ' ' . $d['shipping']['tracking']) ?> (<?= $esc(date('d.m.Y H:i', strtotime($d['shipping']['at']))) ?>). Możesz poprawić numer i wysłać mail ponownie.</p><?php endif; ?>

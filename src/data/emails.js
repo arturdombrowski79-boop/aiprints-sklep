@@ -69,6 +69,11 @@ ${btn(d.orderUrl, 'Akceptuję albo zgłaszam poprawkę')}<p style="font-size:13.
     subject: (d) => `Twoja paczka jest w drodze – ${d.no}`,
     body: (d) => `<h1 style="font-size:24px;margin:10px 0 8px">Paczka wyjechała z pracowni</h1><p>${esc(d.carrier)} · numer przesyłki <b>${esc(d.tracking)}</b></p>${btn(d.trackUrl, 'Śledź przesyłkę')}<p style="font-size:13.5px;color:#5c6064">Przy odbiorze sprawdź paczkę. Jeśli coś jest uszkodzone, zrób zdjęcie i napisz na reklamacje@aiprints.pl – wymienimy produkt.</p>${greview}`,
   },
+  wiadomosc: {
+    name: 'Wiadomość do klienta', when: 'z panelu zamówienia – dowolna wiadomość pracowni (np. papier zamówiony, pytanie o projekt)',
+    subject: (d) => `Wiadomość w sprawie zamówienia ${d.no}`,
+    body: (d) => `<h1 style="font-size:24px;margin:10px 0 8px">Wiadomość od pracowni</h1><p>Cześć ${esc(d.first)}! Piszemy w sprawie zamówienia <b>${d.no}</b>:</p><div style="white-space:pre-line;background:#f6f5f3;border-radius:14px;padding:16px 18px;margin:14px 0">${esc(d.msg)}</div><p style="font-size:14px">Możesz po prostu odpowiedzieć na tego maila – trafi do nas na kontakt@aiprints.pl.</p>${btn(d.orderUrl, 'Zobacz zamówienie')}<p style="font-size:13.5px;color:#5c6064">Artur, AiPrints.pl · ul. Okrężna 98B, Chorzów · 609 040 274</p>`,
+  },
   odbior: {
     name: 'Gotowe do odbioru', when: 'przy odbiorze w pracowni, gdy zamówienie jest gotowe',
     subject: (d) => `Zamówienie ${d.no} gotowe do odbioru`,
@@ -104,7 +109,7 @@ export const SAMPLE = {
   breakNote: 'Pracownia ma przerwę 21.12–7.01. Zamówienia z tego okresu realizujemy od 8 stycznia.',
   items: [{ title: 'Etui na telefon z Twoim zdjęciem (druk UV)', lines: ['projekt z kreatora', 'Pudrowy róż'], qty: 1, price: 59, pers: true }, { title: 'Tumbler 20 oz – Brick Red', lines: ['bez graweru'], qty: 1, price: 79, pers: false }],
   proofImg: 'https://aiprints.pl/img/hf/etui-telefon-uv-1.jpg', carrier: 'InPost', tracking: '620123456789012345678901', upload: 'https://aiprints.pl/pliki?no=AP-26042&t=abc', trackUrl: 'https://inpost.pl/sledzenie-przesylek?number=620123456789012345678901',
-  orderUrl: 'https://aiprints.pl/konto?no=AP-261128-7F3K&t=abc#zamowienie/AP-261128-7F3K', code: '482915',
+  orderUrl: 'https://aiprints.pl/konto?no=AP-261128-7F3K&t=abc#zamowienie/AP-261128-7F3K', code: '482915', msg: 'Papier Hahnemühle German Etching jest już zamówiony – dotrze do nas w 2–3 dni robocze.\nOd razu po dostawie drukujemy i wysyłamy.',
   invoice: 'FV 42/11/2026', ksef: '—', reviewUrl: 'https://aiprints.pl/opinia?t=…', scope: 'Tumbler 20 oz – Brick Red', rma: 'R-2611-07', answerBy: '7.12.2026',
 };
 
