@@ -19,6 +19,7 @@ def rot180(c, x0, x1, y0, y1):
 def build5(out, preview=False):
     c = canvas.Canvas(out, pagesize=(W5*mm, H5*mm))
     c.setTitle('Teczka A5 AiPrints.pl'); c.setAuthor('AiPrints.pl')
+    import clip5; c.saveState(); clip5.clip_blue(c)   # nadruk tylko do niebieskiej linii szablonu (printnet)
     c.setFillColorCMYK(*gen.BLACK); c.rect(0, 0, W5*mm, H5*mm, fill=1, stroke=0)
     stripe(c, 58, 56, W5, h=2.0, gap=0.7)
 

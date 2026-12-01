@@ -116,6 +116,7 @@ def a4(out):
 def a5(out):
     W, H = 375.0, 304.0
     c = canvas.Canvas(out, pagesize=(W*mm, H*mm))
+    import clip5; c.saveState(); clip5.clip_blue(c, mirror=True)   # nadruk tylko do niebieskiej linii (lustro)
     c.setFillColorCMYK(*BG); c.rect(0, 0, W*mm, H*mm, fill=1, stroke=0)
     # wnętrze klapy (pierwsze po otwarciu): x 2–157 (cięcie z lewej, zgięcie 157), y 44.5–259.5
     # A5 = teczka pod fine art. Wnętrze klapy: x 2–157 (cięcie z lewej, zgięcie 157), y 44.5–259.5
