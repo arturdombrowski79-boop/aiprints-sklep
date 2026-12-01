@@ -12,7 +12,8 @@ from reportlab.pdfbase import pdfmetrics
 
 RICH = (0.60, 0.40, 0.40, 1.0); PAPER = (0, 0, 0, 0); K = (0, 0, 0, 1)
 IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'teczki', 'img') + '/'
-OUT = '/tmp/szyld/out/'; os.makedirs(OUT, exist_ok=True)
+OUT = '/tmp/szyld/out/'
+IMGD = os.environ.get('IMGD', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img') + '/'); os.makedirs(OUT, exist_ok=True)
 TAG = ['PREZENTY · DRUK', 'GRAWER · FINE ART']
 
 def T(c, s, x, y, f, z, col, **kw): return gen.text(c, s, x, y, f, z, col, **kw)
@@ -65,7 +66,7 @@ def door(out, w, h, img, title, sub, fy=0.5):
     c = page(out, w, h)
     gen.WHITE = PAPER; gen.SQCOL['#050505'] = PAPER
     ph = h * 0.52
-    cover(c, IMG + img, -B, h - ph, w + 2*B, ph + B, fy=fy)
+    cover(c, img if img.startswith('/') else IMG + img, -B, h - ph, w + 2*B, ph + B, fy=fy)
     L = 70
     y = h - ph - 120
     zt = min(min(fit(t, 'IS', w - 2*L) for t in title), 360)
@@ -111,11 +112,11 @@ if __name__ == '__main__':
     B = float(os.environ.get('BLEED', 0)); OUT = os.environ.get('OUTDIR', OUT); os.makedirs(OUT, exist_ok=True)
     print(sign('kaseton', OUT + 'szyld-kaseton.pdf'))
     sign('akryl', OUT + 'szyld-akryl.pdf')
-    door(OUT + 'drzwi-lewe.pdf', 820, 1850, 'k9_para_cmyk.jpg', ['Prezenty', 'ze zdjęciem'],
+    door(OUT + 'drzwi-lewe.pdf', 820, 1850, IMGD + 'drzwi_k9.jpg', ['Prezenty', 'ze zdjęciem'],
          ['Kryształy 3D, grawer na drewnie,', 'metalu i łupku, lampki LED.'])
-    door(OUT + 'drzwi-srodek.pdf', 850, 1850, 'fa1_cmyk.jpg', ['Fine art', 'i odbitki'],
+    door(OUT + 'drzwi-srodek.pdf', 850, 1850, IMGD + 'drzwi_fineart.jpg', ['Fine art', 'i odbitki'],
          ['Druk pigmentowy na papierach', 'bawełnianych, odbitki od ręki.'])
-    door(OUT + 'drzwi-prawe.pdf', 850, 1850, 'g_wielko_cmyk.jpg', ['Druk', 'wielkoformatowy'],
+    door(OUT + 'drzwi-prawe.pdf', 850, 1850, IMGD + 'drzwi_wielko.jpg', ['Druk', 'wielkoformatowy'],
          ['Płótna, plakaty, fototapety,', 'szyldy, naklejki i folie.'])
     transom(OUT + 'naswietle-lewe.pdf', 990, 585, 'logo')
     transom(OUT + 'naswietle-srodek.pdf', 990, 380, 'PRACOWNIA DRUKU')
