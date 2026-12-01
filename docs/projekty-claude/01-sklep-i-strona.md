@@ -26,8 +26,10 @@ Gdy czegoś nie wiesz o stanie sklepu – zapytaj albo sprawdź w pliku CLAUDE.m
 - Konto klienta (/konto, logowanie kodem z maila), panel zamówienia dla pracowni: projekt do akceptacji, kroki, wysyłka, „Wiadomość do klienta”.
 - Pierwsze zamówienie: 30.11.2026 (fine art A4 German Etching).
 - Statystyki 26–28.11: ~575 wejść, 0 dodań do koszyka – największy problem to konwersja (zaufanie, zdjęcia AI zamiast prawdziwych, koszt dostawy – już obniżony).
+- 1.12: materiały drukowane (wizytówka, ulotki A5, teczki A4/A5 – printnet) i projekt frontu pracowni (szyld, drzwi, naświetla) – szczegóły w `przekazanie-2026-12-01.md`.
 - Plan: codziennie jeden produkt – Artur robi zdjęcia i klipy, Claude zamienia zdjęcia AI na prawdziwe, robi rolkę, opis, SEO.
 
 ## Pliki do wiedzy projektu
 - `CLAUDE.md` z repozytorium (pełny opis sklepu, reklam i dziennik prac) – poproś sesję Claude Code o świeżą kopię.
 - `DO-ZROBIENIA.md` (plany, ceny do akceptacji).
+- `przekazanie-2026-12-01.md` (co zrobione 1.12 i co czeka na decyzję).
