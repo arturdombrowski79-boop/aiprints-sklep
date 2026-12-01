@@ -13,11 +13,11 @@ def cap(z): return z * 0.3528 * 0.72
 def entrance(out, w, h, img):
     c = S.page(out, w, h, PAPER)
     L = 60; R = w - 60; W = R - L
-    ph = 380
-    cover(c, img, -S.B, h - ph, w + 2*S.B, ph + S.B, fy=0.45)
+    ph = 720
+    cover(c, img, -S.B, h - ph, w + 2*S.B, ph + S.B, fy=0.4)
     gen.stripe(c, h - ph - 24, -S.B, w + S.B, h=8, gap=0)
     # godziny – na wysokości oczu
-    y = h - ph - 150
+    y = h - ph - 120
     L_(c, 'GODZINY OTWARCIA', L, y, fit('GODZINY OTWARCIA', 'ITs', W * 0.75), K, 'ITs')
     zh = fit('pn–pt 9:00–15:00', 'ITb', W)
     y -= cap(zh) + 70
@@ -26,7 +26,7 @@ def entrance(out, w, h, img):
     y -= cap(zs) + 45
     L_(c, 'w innych godzinach – po uzgodnieniu', L, y, zs, (0, 0, 0, 0.75))
     # odbiór – żółte pole z telefonem
-    top = y - 70; bh = 330
+    top = y - 55; bh = 320
     c.setFillColorCMYK(*gen.Y_); c.rect(-S.B*mm, (top - bh)*mm, (w + 2*S.B)*mm, bh*mm, fill=1, stroke=0)
     z1 = fit('Nie zastałeś nas?', 'IS', W)
     yy = top - 30 - cap(z1)
@@ -40,8 +40,8 @@ def entrance(out, w, h, img):
     gen.icon(c, 'tel', L, yy - (ic - cap(zp)) / 2, ic, K)
     L_(c, '609 040 274', L + ic + 25, yy, zp, K, 'ITb')
     # adres + zamówienia online + QR
-    yb = top - bh - 70
-    qs = 210
+    yb = top - bh - 55
+    qs = 190
     gen.qr(c, 'https://aiprints.pl/?utm_source=drzwi', R - qs, yb - qs, qs, pad=0)
     zt = fit('Zamów online 24/7', 'ITs', W - qs - 40)
     L_(c, 'Zamów online 24/7', L, yb - cap(zt), zt, K, 'ITs')
@@ -50,8 +50,6 @@ def entrance(out, w, h, img):
         yl = yb - cap(zt) - 70 - i * (cap(za) + 40) - cap(za)
         gen.icon(c, k_, L, yl - cap(za) * 0.1, cap(za) * 1.2, K)
         L_(c, t_, L + cap(za) * 1.2 + 20, yl, za, K)
-    tg = 'PREZENTY · DRUK · GRAWER · FINE ART'
-    T(c, tg, w / 2, 100, 'ITs', fit(tg, 'ITs', W), K, anchor='c')
     gen.stripe(c, -S.B, -S.B, w + S.B, h=10, gap=0)
     c.showPage(); c.save()
 
@@ -79,10 +77,31 @@ def promo(out, w, h, img, col, title, rows, foot, fy=0.5, foot_icon=None):
     else: L_(c, foot, L, yf, zf, fg, 'ITs')
     c.showPage(); c.save()
 
-def transom_col(out, w, h, s, col, fg=PAPER):
+def transom_col(out, w, h, s, sub, col, img, fy=0.5, fx=0.5, fg=PAPER):
+    """Naświetle: zdjęcie po lewej (od krawędzi), na kolorze duży napis i druga linia."""
     c = S.page(out, w, h, col)
-    z = min(fit(s, 'ITb', w - 140), 300)
-    T(c, s, w / 2, h / 2 - cap(z) / 2, 'ITb', z, fg, anchor='c')
+    pw = round(h * 1.15)
+    cover(c, img, -S.B, -S.B, pw + S.B, h + 2*S.B, fy=fy, fx=fx)
+    x = pw + 50; Wt = w - x - 50
+    z1 = min(fit(s[0], 'ITb', Wt), fit(s[1], 'ITb', Wt))
+    z2 = fit(sub, 'IT', Wt)
+    tot = 2 * cap(z1) + 30 + 50 + cap(z2)
+    y = h / 2 + tot / 2 - cap(z1)
+    T(c, s[0], x, y, 'ITb', z1, fg); T(c, s[1], x, y - cap(z1) - 30, 'ITb', z1, fg)
+    T(c, sub, x, y - 2 * cap(z1) - 30 - 50 - cap(z2) + cap(z1), 'IT', z2, fg)
+    c.showPage(); c.save()
+
+def transom_logo(out, w, h):
+    c = S.page(out, w, h, PAPER)
+    gen.WHITE = K; gen.SQCOL['#050505'] = K
+    LW = w - 200
+    lh = (gen.LY1 - gen.LY0) * (LW * 1000 / (gen.LX1 - gen.LX0)) / 1000
+    tg = 'PRACOWNIA DRUKU I PERSONALIZACJI'
+    zt = fit(tg, 'ITs', LW)
+    top = h / 2 + (lh + 45 + cap(zt)) / 2
+    gen.logo_box(c, 100, top, LW, word=K)
+    T(c, tg, w / 2, top - lh - 45 - cap(zt), 'ITs', zt, K, anchor='c')
+    gen.stripe(c, -S.B, -S.B, w + S.B, h=8, gap=0)
     c.showPage(); c.save()
 
 def band_y(out, w, h, s):
@@ -102,10 +121,10 @@ if __name__ == '__main__':
           [('Kryształy 3D ze zdjęciem', ''), ('Grawer na łupku i metalu', ''), ('Lampki LED z grawerem', ''),
            ('Obrazy na płótnie', '')], 'Robimy na miejscu, w Chorzowie.')
     promo(O + 'drzwi-prawe.pdf', 850, 1850, I + 'drzwi_firmy.jpg', gen.C_, ['Reklama', 'dla firm'],
-          [('Folie na witryny i auta', ''), ('Szyldy i tablice', ''), ('Naklejki i banery', ''),
-           ('Druk wielkoformatowy', '')], 'firmy@aiprints.pl', foot_icon='mail')
-    S.transom(O + 'naswietle-lewe.pdf', 990, 585, 'logo')
-    transom_col(O + 'naswietle-srodek.pdf', 990, 380, 'PREZENTY ZE ZDJĘCIEM', gen.M_)
-    transom_col(O + 'naswietle-prawe.pdf', 990, 400, 'REKLAMA DLA FIRM', gen.C_)
+          [('Tabliczki i tablice', ''), ('Statuetki i nagrody', ''), ('Monety i grawer', ''),
+           ('Katalogi, ulotki, naklejki', '')], 'firmy@aiprints.pl', foot_icon='mail')
+    transom_logo(O + 'naswietle-lewe.pdf', 990, 585)
+    transom_col(O + 'naswietle-srodek.pdf', 990, 380, ['ODBITKI', 'I FINE ART'], 'druk pigmentowy · giclée', gen.M_, I + 'drzwi_fineart.jpg', fy=0.6, fx=0.4)
+    transom_col(O + 'naswietle-prawe.pdf', 990, 400, ['DRUK 3D', 'I GRAWER'], 'figurki · ozdoby · zawieszki', gen.C_, I + 'naswietle_3d.jpg', fy=0.5, fx=0.15)
     for n in (1, 2): band_y(O + f'pasek-okno-{n}.pdf', 1760, 140, 'DRUK 3D NA ZAMÓWIENIE  ·  ZAJRZYJ DO ŚRODKA')
     print('ok')
