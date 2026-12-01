@@ -98,12 +98,17 @@ def a4(out):
     T(c, 'aiprints.pl', X + 43, 59, 'ITs', 9.5)
     # prawy panel = wnętrze tyłu: widoczne x 226.9–~370, y ~96–353.6
     RX = 242
-    care(c, RX, 326, 1.0)
-    T(c, 'Dla firm i instytucji', RX, 268, 'IS', 17)
+    # sentencja zamiast porad (uwaga Artura 1.12)
+    for i, (t, col) in enumerate([('„Rzecz staje się wyjątkowa,', FG), ('kiedy nosi czyjeś imię,', FG), ('zdjęcie albo wspomnienie.”', MUTE)]):
+        T(c, t, RX, 322 - i * 10.5, 'IS', 24, col)
+    for i, col in enumerate([(1,0,0,0), (0,1,0,0), (0,0,1,0)]):
+        c.setFillColorCMYK(*col); c.rect((RX + i*3.2)*mm, 285.5*mm, 2.2*mm, 2.2*mm, fill=1, stroke=0)
+    T(c, 'pracownia AiPrints.pl', RX + 11, 285.6, 'IT', 9.6, MUTE)
+    T(c, 'Dla firm i instytucji', RX, 262, 'IS', 17)
     for i, t in enumerate(['Wycena w 24 h, faktura VAT, rabaty ilościowe.',
                            'Szkoły, kluby, wspólnoty, salony i biura.']):
-        T(c, t, RX, 259 - i*6.4, 'IT', 9.6, MUTE)
-    T(c, 'firmy@aiprints.pl', RX, 240.2, 'ITs', 9.6)
+        T(c, t, RX, 253 - i*6.4, 'IT', 9.6, MUTE)
+    T(c, 'firmy@aiprints.pl', RX, 234.2, 'ITs', 9.6)
     gen.trail(c, [(248, 150, 4), (258, 160, 5), (270, 150, 4), (280, 168, 7), (296, 158, 5), (306, 180, 9),
                   (326, 168, 7), (336, 196, 11), (358, 182, 9)])
     c.showPage(); c.save()
