@@ -172,7 +172,7 @@ def socials(c, x, y, size, label=True, fs=9):
     c.setFillColorCMYK(*bg); c.drawPath(p, fill=1, stroke=0)
     if label:
         tx = x + 4*size + 3*gap + size*0.7
-        text(c, '@aiprints.pl', tx, y + size*0.28, 'ITs', fs)
+        text(c, '@aiprints.pl', tx, y + size*0.28, 'ITs', fs, WHITE)
         return tx
 
 def motif(c, x, y, size, alpha=1.0):
