@@ -49,17 +49,18 @@ def build5(out, preview=False):
     text(c, '★★★★★', tx, 121, 'IT', 9, M_ if gen.LIGHT else Y_, track=1.2)
     y0 = 102; lh = 5.2
     text(c, 'AiPrints.pl', BX, y0, 'ITs', 8.6)
-    for i, t in enumerate(['ul. Okrężna 98B, 41-500 Chorzów', 'tel. 609 040 274', 'kontakt@aiprints.pl']):
-        text(c, t, BX, y0 - (i + 1) * lh, 'IT', 8.2, gen.GREY)
-    text(c, 'aiprints.pl', BX, y0 - 4 * lh, 'ITs', 8.4)
+    for i, (k_, t_, f_) in enumerate([('pin', 'ul. Okrężna 98B, 41-500 Chorzów', 'IT'), ('tel', '609 040 274', 'ITs'),
+                                       ('mail', 'kontakt@aiprints.pl', 'IT'), ('www', 'aiprints.pl', 'ITs')]):
+        gen.icon(c, k_, BX, y0 - (i + 1) * lh - 0.3, 2.5, gen.WHITE)
+        text(c, t_, BX + 4.3, y0 - (i + 1) * lh, f_, 8.2, gen.WHITE if f_ == 'ITs' else gen.GREY)
     text(c, 'Obserwuj nas', BX, 72.4, 'IT', 7.6, gen.GREY)
     socials(c, BX + 20, 70.8, 4.4, fs=8.4)
 
     # ===== LEWA KLAPKA x 2–49 (środek zajmują nacięcia na wizytówkę i język) =====
     LX = 8
     text(c, 'Masz pytanie?', LX, 246, 'IS', 12.5)
-    text(c, '609 040 274', LX, 239, 'ITs', 8.4)
-    text(c, 'kontakt@aiprints.pl', LX, 234, 'IT', 7, gen.GREY)
+    gen.icon(c, 'tel', LX, 238.7, 2.5, gen.WHITE); text(c, '609 040 274', LX + 4.2, 239, 'ITs', 8.4)
+    gen.icon(c, 'mail', LX, 233.8, 2.2, gen.WHITE); text(c, 'kontakt@aiprints.pl', LX + 4.2, 234, 'IT', 7, gen.GREY)
     qr(c, SHOP, LX, 64, 20, pad=1.5)
     text(c, 'Zamów ponownie', LX, 58.5, 'IT', 7, gen.GREY)
     text(c, 'aiprints.pl', LX + 21.5, 58.5, 'ITs', 7)

@@ -99,6 +99,31 @@ def logo_box(c, left, top, width, **kw):
     logo(c, x, y, w, **kw)
     return (LY1 - LY0) * s  # wysokość widoczna
 
+def icon(c, kind, x, y, s, col):
+    """Ikonka liniowa s×s mm, lewy dolny róg (x,y)."""
+    c.saveState(); c.setStrokeColorCMYK(*col); c.setFillColorCMYK(*col)
+    c.setLineWidth(0.22*mm); c.setLineJoin(1); c.setLineCap(1)
+    X = lambda u: (x + u*s)*mm; Y = lambda v: (y + v*s)*mm
+    if kind == 'tel':      # smartfon
+        c.roundRect(X(0.24), Y(0.0), 0.52*s*mm, 1.0*s*mm, 0.1*s*mm, stroke=1, fill=0)
+        c.line(X(0.42), Y(0.13), X(0.58), Y(0.13))
+    elif kind == 'mail':   # koperta
+        c.roundRect(X(0.0), Y(0.14), 1.0*s*mm, 0.72*s*mm, 0.06*s*mm, stroke=1, fill=0)
+        p = c.beginPath(); p.moveTo(X(0.02), Y(0.84)); p.lineTo(X(0.5), Y(0.46)); p.lineTo(X(0.98), Y(0.84)); c.drawPath(p, stroke=1, fill=0)
+    elif kind == 'www':    # glob
+        c.circle(X(0.5), Y(0.5), 0.5*s*mm, stroke=1, fill=0)
+        c.ellipse(X(0.3), Y(0.0), X(0.7), Y(1.0), stroke=1, fill=0)
+        c.line(X(0.0), Y(0.5), X(1.0), Y(0.5))
+    elif kind == 'pin':    # pinezka mapy
+        p = c.beginPath(); p.moveTo(X(0.5), Y(0.0))
+        p.curveTo(X(0.32), Y(0.28), X(0.12), Y(0.45), X(0.12), Y(0.64))
+        p.curveTo(X(0.12), Y(0.86), X(0.29), Y(1.0), X(0.5), Y(1.0))
+        p.curveTo(X(0.71), Y(1.0), X(0.88), Y(0.86), X(0.88), Y(0.64))
+        p.curveTo(X(0.88), Y(0.45), X(0.68), Y(0.28), X(0.5), Y(0.0)); p.close()
+        c.drawPath(p, stroke=1, fill=0)
+        c.circle(X(0.5), Y(0.64), 0.14*s*mm, stroke=1, fill=0)
+    c.restoreState()
+
 def qr(c, data, x, y, size, pad=2.5):
     q = segno.make(data, error='m', boost_error=False)
     n = q.symbol_size(border=0)[0]
@@ -247,10 +272,10 @@ def build(out, preview=False):
     # kontakt
     y0 = 132; lh = 6.4
     text(c, 'AiPrints.pl', BX, y0, 'ITs', 10.5)
-    text(c, 'ul. Okrężna 98B, 41-500 Chorzów', BX, y0 - lh, 'IT', 10, GREY)
-    text(c, 'tel. 609 040 274', BX, y0 - 2*lh, 'IT', 10, GREY)
-    text(c, 'kontakt@aiprints.pl', BX, y0 - 3*lh, 'IT', 10, GREY)
-    text(c, 'aiprints.pl', BX, y0 - 4*lh, 'ITs', 10)
+    for i, (k_, t_, f_) in enumerate([('pin', 'ul. Okrężna 98B, 41-500 Chorzów', 'IT'), ('tel', '609 040 274', 'ITs'),
+                                       ('mail', 'kontakt@aiprints.pl', 'IT'), ('www', 'aiprints.pl', 'ITs')]):
+        icon(c, k_, BX, y0 - (i + 1)*lh - 0.35, 3.0, WHITE)
+        text(c, t_, BX + 5.2, y0 - (i + 1)*lh, f_, 10, WHITE if f_ == 'ITs' else GREY)
     text(c, 'Obserwuj nas', BX, 93.5, 'IT', 9, GREY)
     socials(c, BX + 24, 91.6, 5.2, fs=10)
 
@@ -262,8 +287,8 @@ def build(out, preview=False):
         text(c, s_, WX, yy, 'IT', 7.9, GREY); yy -= 4.75
     text(c, 'miejsce na wizytówkę', 40.9, 194, 'IT', 7.5, (0, 0, 0, 0.35) if LIGHT else (0.3, 0.22, 0.22, 0.6), anchor='c')
     text(c, 'Masz pytanie?', WX, 136, 'IS', 15)
-    text(c, '609 040 274', WX, 127, 'ITs', 10)
-    text(c, 'kontakt@aiprints.pl', WX, 121, 'IT', 8.6, GREY)
+    icon(c, 'tel', WX, 126.6, 3.0, WHITE); text(c, '609 040 274', WX + 5, 127, 'ITs', 10)
+    icon(c, 'mail', WX, 120.7, 2.7, WHITE); text(c, 'kontakt@aiprints.pl', WX + 5, 121, 'IT', 8.6, GREY)
 
     # ===== KIESZEŃ (obrót 180°): x 81.3–292.7, y 7.5–46; widoczne x≈150–268 =====
     c.saveState()
