@@ -94,8 +94,9 @@ def front(c, v):
     # pasek CMY u dołu (do spadu) + www/telefon nad nim
     gen.stripe(c, B, 0, W, h=2.4, gap=0.8)          # żółty do spadu
     c.setFillColorCMYK(*gen.Y_); c.rect(0, 0, W*mm, (B + 1)*mm, fill=1, stroke=0)
-    T(c, 'aiprints.pl', L, 18, 'ITb', 15, t['fg'])
-    T(c, '609 040 274', R, 18, 'ITb', 15, t['fg'], anchor='r')
+    gen.icon(c, 'www', L, 17.6, 4.4, t['fg']); T(c, 'aiprints.pl', L + 6.6, 18, 'ITb', 15, t['fg'])
+    w_ = T(c, '609 040 274', R, 18, 'ITb', 15, t['fg'], anchor='r')
+    gen.icon(c, 'tel', R - w_ - 6.4, 17.4, 4.8, t['fg'])
 
 def back(c, v):
     t = LITE; setcols(t)
@@ -139,9 +140,9 @@ def back(c, v):
     T(c, v['qrlabel'], qx + q / 2, qy - 4, 'IT', 6.6, DARK['mute'], anchor='c')
     hh = gen.logo_box(c, L, B + fh - 6, 30, word=PAPER)
     yy = B + fh - 6 - hh - 6.5
-    for s, f, z in [('ul. Okrężna 98B, 41-500 Chorzów', 'IT', 8.4), ('tel. 609 040 274', 'ITs', 8.4),
-                    (v['mail'], 'ITs', 8.4)]:
-        T(c, s, L, yy, f, z, PAPER); yy -= 4.6
+    for k_, (s, f, z) in zip(['pin', 'tel', 'mail'], [('ul. Okrężna 98B, 41-500 Chorzów', 'IT', 8.4), ('609 040 274', 'ITs', 8.4),
+                    (v['mail'], 'ITs', 8.4)]):
+        gen.icon(c, k_, L, yy - 0.3, 2.6, PAPER); T(c, s, L + 4.4, yy, f, z, PAPER); yy -= 4.6
     gen.socials(c, L, B + 6.5, 3.4, fs=7.4)
 
 def guides(c):
