@@ -54,8 +54,8 @@ def finetext(c, X, top, k, width):
     return y - 10*k - 4*7*k
 
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img')
-TILES = [('fa1', 'Fine art i odbitki zdjęć'), ('laser', 'Grawer i cięcie laserowe'), ('uv', 'Druk UV na prezentach'),
-         ('wielkoformat', 'Plakaty, płótna, fototapety'), ('plotter', 'Naklejki i oznakowanie'), ('cyfrowy', 'Druk cyfrowy i firmowy')]
+TILES = [('fa1', 'Fine art i odbitki zdjęć'), ('g_laser', 'Prezenty z grawerem'), ('g_uv', 'Prezenty ze zdjęciem'),
+         ('g_wielko', 'Płótna, plakaty, fototapety'), ('g_naklejki', 'Naklejki, szyldy, oznakowanie'), ('g_firmowy', 'Druk firmowy i reklama')]
 GENERIC_CARE = ['Zdjęcia i wydruki trzymaj z dala od słońca i wilgoci.',
                 'Chwytaj za brzegi – odciski palców zostają na powierzchni.',
                 'Do oprawy wybierz szkło z filtrem UV i passe-partout.',
