@@ -15,7 +15,7 @@ def entrance(out, w, h, img):
     L = 60; R = w - 60; W = R - L
     ph = 380
     cover(c, img, -S.B, h - ph, w + 2*S.B, ph + S.B, fy=0.45)
-    gen.stripe(c, h - ph - 14, -S.B, w + S.B, h=14, gap=0)
+    gen.stripe(c, h - ph - 24, -S.B, w + S.B, h=8, gap=0)
     # godziny – na wysokości oczu
     y = h - ph - 150
     L_(c, 'GODZINY OTWARCIA', L, y, fit('GODZINY OTWARCIA', 'ITs', W * 0.75), K, 'ITs')
@@ -51,29 +51,29 @@ def entrance(out, w, h, img):
         gen.icon(c, k_, L, yl - cap(za) * 0.1, cap(za) * 1.2, K)
         L_(c, t_, L + cap(za) * 1.2 + 20, yl, za, K)
     tg = 'PREZENTY · DRUK · GRAWER · FINE ART'
-    T(c, tg, w / 2, 190, 'ITs', fit(tg, 'ITs', W), K, anchor='c')
-    gen.stripe(c, -S.B, -S.B, w + S.B, h=40, gap=0)
+    T(c, tg, w / 2, 100, 'ITs', fit(tg, 'ITs', W), K, anchor='c')
+    gen.stripe(c, -S.B, -S.B, w + S.B, h=10, gap=0)
     c.showPage(); c.save()
 
 def promo(out, w, h, img, col, title, rows, foot, fy=0.5, foot_icon=None):
     c = S.page(out, w, h, col)
     fg = PAPER
     L = 60; R = w - 60; W = R - L
-    ph = 760
+    ph = 1070
     cover(c, img, -S.B, h - ph, w + 2*S.B, ph + S.B, fy=fy)
-    zt = min(fit(t, 'IS', W) for t in ['ze zdjęciem'])
+    zt = min(fit(t, 'IS', W) for t in ['ze zdjęciem']) * 0.78
     lt = cap(zt) * 1.35
     y = h - ph - 70 - cap(zt)
     for i, s in enumerate(title): L_(c, s, L, y - i * lt, zt, fg, 'IS')
-    y = y - (len(title) - 1) * lt - 110
-    zr = 138
+    y = y - (len(title) - 1) * lt - 80
+    zr = 112
     for name, price in rows:
         c.setFillColorCMYK(*fg); c.rect(L*mm, (y + cap(zr) * 0.25)*mm, 16*mm, 16*mm, fill=1, stroke=0)
         L_(c, name, L + 40, y, zr, fg)
         if price: T(c, price, R, y, 'ITb', zr, fg, anchor='r')
-        y -= cap(zr) + 52
-    zf = min(fit(foot, 'ITs', W - (70 if foot_icon else 0)), 125)
-    yf = 110
+        y -= cap(zr) + 40
+    zf = min(fit(foot, 'ITs', W - (70 if foot_icon else 0)), 100)
+    yf = 70
     if foot_icon:
         gen.icon(c, foot_icon, L, yf - cap(zf) * 0.1, cap(zf) * 1.2, fg); L_(c, foot, L + cap(zf) * 1.2 + 20, yf, zf, fg, 'ITs')
     else: L_(c, foot, L, yf, zf, fg, 'ITs')
@@ -99,11 +99,11 @@ if __name__ == '__main__':
     I = os.environ.get('IMGD', '/tmp/szyld/img/')
     entrance(O + 'drzwi-lewe.pdf', 820, 1850, I + 'drzwi_fineart.jpg')
     promo(O + 'drzwi-srodek.pdf', 850, 1850, I + 'drzwi_k9.jpg', gen.M_, ['Prezenty', 'ze zdjęciem'],
-          [('Kryształ 3D', 'od 229 zł'), ('Zdjęcie na łupku', '99 zł'), ('Lampka LED', 'od 89 zł'),
-           ('Obraz na płótnie', 'od 99 zł'), ('Odbitki 10×15', 'od 1,20 zł')], 'Robimy na miejscu, w Chorzowie.')
-    promo(O + 'drzwi-prawe.pdf', 850, 1850, I + 'drzwi_wielko.jpg', gen.C_, ['Reklama', 'dla firm'],
-          [('Szyldy i kasetony', ''), ('Folie na witryny', ''), ('Tablice Dibond i PCV', ''),
-           ('Banery i roll-upy', ''), ('Druk wielkoformatowy', '')], 'firmy@aiprints.pl', foot_icon='mail')
+          [('Kryształy 3D ze zdjęciem', ''), ('Grawer na łupku i metalu', ''), ('Lampki LED z grawerem', ''),
+           ('Obrazy na płótnie', '')], 'Robimy na miejscu, w Chorzowie.')
+    promo(O + 'drzwi-prawe.pdf', 850, 1850, I + 'drzwi_firmy.jpg', gen.C_, ['Reklama', 'dla firm'],
+          [('Folie na witryny i auta', ''), ('Szyldy i tablice', ''), ('Naklejki i banery', ''),
+           ('Druk wielkoformatowy', '')], 'firmy@aiprints.pl', foot_icon='mail')
     S.transom(O + 'naswietle-lewe.pdf', 990, 585, 'logo')
     transom_col(O + 'naswietle-srodek.pdf', 990, 380, 'PREZENTY ZE ZDJĘCIEM', gen.M_)
     transom_col(O + 'naswietle-prawe.pdf', 990, 400, 'REKLAMA DLA FIRM', gen.C_)
