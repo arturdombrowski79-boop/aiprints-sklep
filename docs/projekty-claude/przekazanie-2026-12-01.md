@@ -13,8 +13,8 @@ Zmiany w kodzie strony, pliki do druku i operacje na komputerze Artura wykonuje 
   - naświetla: logo + „Pracownia druku i personalizacji” / „Odbitki i fine art” / „Druk 3D i grawer”; paski na oknach żółte „Druk 3D na zamówienie · zajrzyj do środka”.
 
 ## Czeka na decyzję Artura
-1. Akceptacja frontu v2 → potem pliki do druku 250 dpi na HP Latex (folia OWV, spad 2 cm).
+1. ✔ Front v2 zaakceptowany (16:20). Pliki do druku w AiPrints_Reklamy/Szyld – brakuje drzwi prawych i naświetla prawego (Artur przenosi up_firmy.png i up_3d.png z Pobranych do AiPrints_Reklamy/Printnet/zdjecia-teczka).
 2. Środkowe naświetle ma to samo zdjęcie fine art co drzwi wejściowe (inny kadr) – zostawić czy osobne ujęcie (np. odbitki 10×15)?
-3. Szyld: A kaseton printnet (DEALER netto od 1402,91 zł) czy B przezroczysty akryl 5 mm + czarne litery z lasera Artura (~250–320 zł netto materiał). Porównanie „B robione samemu vs to samo w printnet” – do policzenia (kalkulator printnet „Druk UV na sztywnych mediach + wycinanie”: pleksi bezbarwne 5 mm 1650×1000 + pleksi czarne 3 mm wycinane wg pliku, długość cięcia ok. 18,6 m, największy element ok. 289×232 mm).
-4. Godziny w wizytówce Google: teraz pn–pt 9–17, na drzwiach 9–15 – zmienić w Google? (tylko za zgodą).
+3. Szyld (Artur się wstrzymuje): A kaseton printnet (DEALER netto od 1402,91 zł) czy B przezroczysty akryl 5 mm + czarne litery z lasera Artura (~250–320 zł netto materiał). Porównanie „B robione samemu vs to samo w printnet” – do policzenia (kalkulator printnet „Druk UV na sztywnych mediach + wycinanie”: pleksi bezbarwne 5 mm 1650×1000 + pleksi czarne 3 mm wycinane wg pliku, długość cięcia ok. 18,6 m, największy element ok. 289×232 mm).
+4. ✔ Godziny w wizytówce Google zostają pn–pt 9–17 (decyzja Artura).
 5. Ściana boczna pod panelami (wymiary) i szara ściana frontu po prawej – propozycja: tablica Dibond z wydrukiem.
