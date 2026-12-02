@@ -47,7 +47,23 @@ def fit(s, font, maxw, maxz):
     while z > 10 and pdfmetrics.stringWidth(s, font, z * mm) > maxw * mm: z -= 1
     return z
 
-def door(out, w, h, img, col, title, info=False, num=None, fy=0.5, tmpd='/tmp'):
+def qrbox(c, x, y, size, url, cap, P=None):
+    """Biała ramka z kodem QR (czarne moduły, wektor) i podpisem pod kodem. x,y = lewy dolny róg ramki [mm]."""
+    import segno
+    q = segno.make(url, error='m', boost_error=False); n = q.symbol_size(border=0)[0]
+    pad = size * 0.09; capz = size * 0.11; bh = size + capz * 1.5
+    c.setFillColorCMYK(*WH); c.roundRect(x * mm, y * mm, size * mm, bh * mm, size * 0.08 * mm, fill=1, stroke=0)
+    m = (size - 2 * pad) / n; top = y + bh - pad
+    c.setFillColorCMYK(*K_)
+    for r, row in enumerate(q.matrix):
+        for k, v in enumerate(row):
+            if v: c.rect((x + pad + k * m) * mm, (top - (r + 1) * m) * mm, m * mm + 0.05, m * mm + 0.05, fill=1, stroke=0)
+    z = fit(cap, 'ITb', size - 2 * pad, capz)
+    c.setFont('ITb', z * mm); tw = pdfmetrics.stringWidth(cap, 'ITb', z * mm) / mm
+    c.drawString((x + (size - tw) / 2) * mm, (y + pad * 0.75) * mm, cap)
+    return bh
+
+def door(out, w, h, img, col, title, info=False, num=None, fy=0.5, tmpd='/tmp', qr=None):
     fg = K_ if col == Y_ else WH
     c = canvas.Canvas(out, pagesize=((w + 2 * B) * mm, (h + 2 * B) * mm))
     c.translate(B * mm, B * mm)
@@ -97,11 +113,9 @@ def door(out, w, h, img, col, title, info=False, num=None, fy=0.5, tmpd='/tmp'):
         c.setFillColorCMYK(*Y_); c.rect(-B * mm, -B * mm, (w + 2 * B) * mm, (B + 40) * mm, fill=1, stroke=0)
     else:
         c.setFillColorCMYK(*fg); c.setFont('ITs', 64 * mm); c.drawString(L * mm, (h - (h - 140 + 0.969 * 64)) * mm, 'aiprints.pl')
-        c.setFillColorCMYK(*WH); c.roundRect((w - 250) * mm, 40 * mm, 200 * mm, 150 * mm, 20 * mm, fill=1, stroke=0)
-        q = 42; px, py = w - 220, h - 160
-        for dx, dy, cc in [(0, 0, C_), (1.15, -0.2, M_), (2.2, 0.15, Y_), (1.1, 1.0, K_), (0.05, 1.15, Y_), (2.15, 1.2, C_)]:
-            c.setFillColorCMYK(*cc)
-            c.roundRect((px + dx * q) * mm, (h - (py + dy * q + q * 0.95)) * mm, q * 0.95 * mm, q * 0.95 * mm, q * 0.18 * mm, fill=1, stroke=0)
+        if qr:
+            url, cap = qr; size = 200
+            qrbox(c, w - 50 - size, 35, size, url, cap)
     c.showPage(); c.save()
 
 if __name__ == '__main__':
@@ -109,8 +123,8 @@ if __name__ == '__main__':
     os.makedirs(outd, exist_ok=True); tmpd = os.path.join(outd, '_tmp'); os.makedirs(tmpd, exist_ok=True)
     jobs = {
         'lewe': ('Drzwi lewe (wejscie) 82x185 v3d', 820, find(imgd, 'v3_fineart'), Y_, ['FINE ART', 'I ODBITKI ZDJĘĆ'], dict(info=True, num='98B', fy=0.5)),
-        'srodek': ('Drzwi srodkowe 85x185 v3d', 850, find(imgd, 'v3_krysztal'), M_, ['PREZENTY', 'I GRAWER'], dict(fy=0.45)),
-        'prawe': ('Drzwi prawe 85x185 v3d', 850, find(imgd, 'v3_firmy'), C_, ['DLA FIRM'], dict(fy=0.5)),
+        'srodek': ('Drzwi srodkowe 85x185 v3d', 850, find(imgd, 'v3_krysztal'), M_, ['PREZENTY', 'I GRAWER'], dict(fy=0.45, qr=('https://aiprints.pl/sklep?utm_source=witryna&utm_medium=qr&utm_campaign=drzwi-prezenty', 'SKLEP ONLINE'))),
+        'prawe': ('Drzwi prawe 85x185 v3d', 850, find(imgd, 'v3_firmy'), C_, ['DLA FIRM'], dict(fy=0.5, qr=('https://aiprints.pl/dla-firm?utm_source=witryna&utm_medium=qr&utm_campaign=drzwi-firmy', 'OFERTA DLA FIRM'))),
     }
     for k in which:
         name, w, img, col, title, kw = jobs[k]
