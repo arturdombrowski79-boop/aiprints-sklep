@@ -5,7 +5,7 @@ import CartCheckout from '../components/CartCheckout.astro';
 import '../styles/fonts.css';
 import '../styles/global.css';
 import { GA4_ID, ADS_ID, ADS_LEAD, ADS_BUY, META_PIXEL, PROMO } from '../data/config.js';
-const { title, description, schema = null, canonical = '', image = 'img/site/og-aiprints.jpg', active = '', noindex = false } = Astro.props;
+const { title, description, schema = null, canonical = '', image = 'img/site/og-aiprints.jpg', active = '', noindex = false, service = '' } = Astro.props;
 const site = 'https://aiprints.pl/';
 // SEO: tytuł do ~62 znaków (marka tylko gdy się mieści), opis do ~158 znaków ucięty na zdaniu lub słowie
 const fitT = (t) => { if (t.length <= 66) return t; const parts = t.split(' – '); while (parts.length > 1 && parts.join(' – ').length > 62) parts.pop(); const c = parts.join(' – '); return c.length <= 62 ? c : c.slice(0, 61).replace(/\s+\S*$/, '') + '…'; };
@@ -33,6 +33,7 @@ const fitD = (d) => { d = (d || '').replace(/\s+/g, ' ').trim(); if (d.length <=
   <link rel="manifest" href="site.webmanifest" />
   <link rel="apple-touch-icon" href="img/site/apple-touch-icon.png" />
   {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  {service && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: service, serviceType: service, description, url: site + canonical, areaServed: ['Chorzów', 'Katowice', 'Śląsk', 'Polska'], provider: { '@type': 'LocalBusiness', '@id': 'https://aiprints.pl/#pracownia', name: 'AiPrints.pl', telephone: '+48609040274', address: { '@type': 'PostalAddress', streetAddress: 'ul. Okrężna 98B', postalCode: '41-500', addressLocality: 'Chorzów', addressCountry: 'PL' } } })} />}
   <!-- Consent Mode v2: domyślnie brak zgody; nic nie śledzi przed decyzją klienta -->
   <script is:inline define:vars={{ PU: PROMO.until }}>if (Date.now() > new Date(PU + 'T23:59:59+01:00').getTime()) document.documentElement.classList.add('promo-off');</script>
   <script is:inline define:vars={{ GA4_ID, ADS_ID, ADS_LEAD, ADS_BUY, META_PIXEL }}>

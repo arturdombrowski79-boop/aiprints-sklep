@@ -110,6 +110,8 @@ const groups = [
     document.getElementById('fchips').innerHTML = on.map((b, i) => `<button data-x="${i}" class="h-9 pl-4 pr-3 rounded-full bg-ink text-white text-[13px] flex items-center gap-2">${b.nextElementSibling.textContent}<span class="opacity-60">✕</span></button>`).join('') + (on.length ? '<button id="fclr2" class="h-9 px-3 text-[13px] underline text-mute">Wyczyść</button>' : '');
     document.querySelectorAll('#fchips [data-x]').forEach((x) => x.onclick = () => { on[+x.dataset.x].checked = false; draw(); });
     const c2 = document.getElementById('fclr2'); if (c2) c2.onclick = clear;
+    if (!window.__t0) window.__t0 = document.title;
+    document.title = on.length ? on.map((b) => { const t = b.nextElementSibling.textContent.trim(); return b.dataset.k === 'dla' ? 'Prezenty dla ' + t.toLowerCase() : t; }).join(', ').replace(/^(?!Prezenty)/, 'Prezenty: ') + ' – AiPrints.pl' : window.__t0;
     if (push) { const q = new URLSearchParams(); for (const k in s) q.set(k, s[k].map((b) => b.value).join(',')); if (so !== 'score') q.set('sort', so); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }
   }
   function clear() { boxes.forEach((b) => (b.checked = false)); draw(); }
