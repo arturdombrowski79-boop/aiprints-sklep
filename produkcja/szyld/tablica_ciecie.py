@@ -85,7 +85,7 @@ def doc(body, extra=''):
             f'{extra}{body}\n</svg>\n')
 
 plate = f'<rect x="0" y="0" width="{PW}" height="{PH}" fill="none" stroke="#ff0000" stroke-width="0.5"/>'
-INSET, HOLE = 50, 10                 # środek otworu 50 mm od krawędzi, Ø10 mm (dopasować do dystansów)
+INSET, HOLE = 50, 12                 # środek otworu 50 mm od krawędzi, Ø12 mm (dystans 25×30, trzpień Ø9,5 + luz na rozszerzalność pleksi)
 holes_xy = [(INSET, INSET), (PW / 2, INSET), (PW - INSET, INSET), (INSET, PH - INSET), (PW / 2, PH - INSET), (PW - INSET, PH - INSET)]
 holes = ''.join(f'<circle cx="{x}" cy="{y}" r="{HOLE/2}" fill="none" stroke="#ff0000" stroke-width="0.5"/>' for x, y in holes_xy)
 open(f'{OUT}/plyta-1600x1200-otwory.svg', 'w').write(doc(plate + holes))
