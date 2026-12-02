@@ -106,17 +106,19 @@ Q = {'L': [(209, 406), (345, 411), (342.5, 697.5), (204, 715)],
      'M': [(604, 432.5), (691.5, 434), (692.5, 655), (605, 660)],
      'R': [(804, 447.5), (850, 449), (852.5, 631), (806, 635)]}
 
+FY = float(os.environ.get('FY', '0.5'))
+
 if __name__ == '__main__':
     front, imgd, out = sys.argv[1:4]
     os.makedirs(out, exist_ok=True)
     o = lambda f: Image.open(os.path.join(imgd, f))
     for theme in ('jasna', 'kolor'):
         dl = door(820, 1850, o('drzwi_fineart.jpg'), theme, Y_, ['FINE ART', 'I ODBITKI ZDJĘĆ'],
-                  ['druk pigmentowy giclée', 'papiery Hahnemühle'], info=True, num='98B', fy=0.45)
+                  ['druk pigmentowy giclée', 'papiery Hahnemühle'], info=True, num='98B', fy=FY)
         dm = door(850, 1850, o('drzwi_k9.jpg'), theme, M_, ['PREZENTY', 'I GRAWER'],
-                  ['kryształy 3D ze zdjęciem', 'grawer na łupku i metalu'], fy=0.5)
+                  ['kryształy 3D ze zdjęciem', 'grawer na łupku i metalu'], fy=FY)
         dr = door(850, 1850, o('drzwi_firmy.jpg'), theme, C_, ['DLA FIRM'],
-                  ['tabliczki i tablice', 'statuetki i nagrody', 'ulotki, katalogi, naklejki'], fy=0.4)
+                  ['tabliczki i tablice', 'statuetki i nagrody', 'ulotki, katalogi, naklejki'], fy=FY)
         sheet = Image.new('RGB', (dl.width + dm.width + dr.width + P(160), dl.height + P(80)), (225, 225, 225))
         x = P(40)
         for im in (dl, dm, dr): sheet.paste(im, (x, P(40))); x += im.width + P(40)
