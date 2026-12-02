@@ -4,7 +4,7 @@ import sys, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 FD = '/tmp/tab/fonts/'; TF = '/tmp/teczka/fonts/'
-BOX = (265, 187, 1050, 662)            # tablica na zdjęciu (px)
+BOX = (277, 187, 1038, 758)            # tablica 160×120 cm na zdjęciu (px, ~4,76 px/cm)
 C_, M_, Y_, K_ = (0, 160, 227), (230, 0, 126), (255, 214, 0), (24, 24, 24)
 
 def vf(name, size, wght):
@@ -44,32 +44,33 @@ def render(base, logo, variant):
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4)), (x0, y0)); im.alpha_composite(pl, (x0, y0))
     # litery na osobnej warstwie -> cień (odstają 3 mm + płyta na dystansach)
     L = layer(W, H); d = ImageDraw.Draw(L); cx = W / 2
-    lw = int(W * (0.66 if variant != 'C' else 0.62)); lg = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
-    ly = int(H * (0.13 if variant != 'B' else 0.10)); L.alpha_composite(lg, (int(cx - lw / 2), ly)); yb = ly + lg.height
+    U = W * 0.74; OY = (H - U) / 2
+    lw = int(W * (0.78 if variant != 'C' else 0.76)); lg = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
+    ly = int(OY + U * (0.13 if variant != 'B' else 0.10)); L.alpha_composite(lg, (int(cx - lw / 2), ly)); yb = ly + lg.height
     if variant == 'A':      # Outfit – nowoczesny, szeroki odstęp
-        f = vf(FD + 'Outfit%5Bwght%5D.ttf', int(H * 0.085), 500)
-        text_c(d, cx, yb + H * 0.06, 'PREZENTY · DRUK', f, K_ + (255,), track=int(H * 0.018))
-        text_c(d, cx, yb + H * 0.06 + H * 0.12, 'GRAWER · FINE ART', f, K_ + (255,), track=int(H * 0.018))
-        bw = W * 0.18; by = yb + H * 0.06 + H * 0.26
-        for i, c in enumerate((C_, M_, Y_)): d.rectangle([cx - 1.5 * bw + i * bw, by, cx - 1.5 * bw + (i + 1) * bw - 4, by + H * 0.018], fill=c + (255,))
+        f = vf(FD + 'Outfit%5Bwght%5D.ttf', int(U * 0.085), 500)
+        text_c(d, cx, yb + U * 0.06, 'PREZENTY · DRUK', f, K_ + (255,), track=int(U * 0.018))
+        text_c(d, cx, yb + U * 0.06 + U * 0.12, 'GRAWER · FINE ART', f, K_ + (255,), track=int(U * 0.018))
+        bw = W * 0.18; by = yb + U * 0.06 + U * 0.26
+        for i, c in enumerate((C_, M_, Y_)): d.rectangle([cx - 1.5 * bw + i * bw, by, cx - 1.5 * bw + (i + 1) * bw - 4, by + U * 0.018], fill=c + (255,))
     elif variant == 'B':    # Instrument Serif italic – elegancki
-        f = ImageFont.truetype(TF + 'is.ttf', int(H * 0.13))
-        text_c(d, cx, yb + H * 0.03, 'pracownia druku', f, K_ + (255,))
-        text_c(d, cx, yb + H * 0.03 + H * 0.13, 'i personalizacji', f, K_ + (255,))
-        f2 = vf(FD + 'Outfit%5Bwght%5D.ttf', int(H * 0.05), 500)
-        text_c(d, cx, yb + H * 0.36, 'PREZENTY · GRAWER · FINE ART · DRUK 3D', f2, K_ + (255,), track=int(H * 0.008))
+        f = ImageFont.truetype(TF + 'is.ttf', int(U * 0.13))
+        text_c(d, cx, yb + U * 0.03, 'pracownia druku', f, K_ + (255,))
+        text_c(d, cx, yb + U * 0.03 + U * 0.13, 'i personalizacji', f, K_ + (255,))
+        f2 = vf(FD + 'Outfit%5Bwght%5D.ttf', int(U * 0.05), 500)
+        text_c(d, cx, yb + U * 0.36, 'PREZENTY · GRAWER · FINE ART · DRUK 3D', f2, K_ + (255,), track=int(U * 0.008))
     else:                   # Unbounded – mocny, z kwadratami C/M/Y jako separatory
-        f = vf(FD + 'Unbounded%5Bwght%5D.ttf', int(H * 0.068), 600)
+        f = vf(FD + 'Unbounded%5Bwght%5D.ttf', int(U * 0.056), 600)
         words = ['DRUK', 'GRAWER', '3D', 'FINE ART']; cols = [C_, M_, Y_]
-        sq = H * 0.03; gap = H * 0.035
+        sq = U * 0.03; gap = U * 0.035
         ws = [d.textlength(w, font=f) for w in words]; tw = sum(ws) + (len(words) - 1) * (sq + 2 * gap)
-        x = cx - tw / 2; y = yb + H * 0.08
+        x = cx - tw / 2; y = yb + U * 0.08
         for i, (w, ww) in enumerate(zip(words, ws)):
             d.text((x, y), w, font=f, fill=K_ + (255,)); x += ww
             if i < len(words) - 1:
-                d.rectangle([x + gap, y + H * 0.025, x + gap + sq, y + H * 0.025 + sq], fill=cols[i] + (255,)); x += sq + 2 * gap
-        f2 = vf(FD + 'Unbounded%5Bwght%5D.ttf', int(H * 0.04), 400)
-        text_c(d, cx, y + H * 0.15, 'PRACOWNIA  ·  CHORZÓW', f2, K_ + (255,), track=int(H * 0.012))
+                d.rectangle([x + gap, y + U * 0.025, x + gap + sq, y + U * 0.025 + sq], fill=cols[i] + (255,)); x += sq + 2 * gap
+        f2 = vf(FD + 'Unbounded%5Bwght%5D.ttf', int(U * 0.04), 400)
+        text_c(d, cx, y + U * 0.15, 'PRACOWNIA  ·  CHORZÓW', f2, K_ + (255,), track=int(U * 0.012))
     a = L.split()[3]
     shadow = Image.new('RGBA', (W, H), (0, 0, 0, 0)); shadow.putalpha(a.point(lambda v: v * 0.45))
     shadow = shadow.filter(ImageFilter.GaussianBlur(3))
