@@ -39,12 +39,14 @@ def text_fit(d, s, font_name, max_w_mm, max_mm):
     return F(font_name, z), z
 
 def door(w_mm, h_mm, img, theme, col, title, sub, info=False, num=None, fy=0.5):
+    if os.environ.get('NOSUB'): sub = []
     W, H = P(w_mm), P(h_mm)
     bg = WH if theme == 'jasna' else col
     fg = K_ if (theme == 'jasna' or col == Y_) else WH
     im = Image.new('RGB', (W, H), bg); d = ImageDraw.Draw(im)
     # zdjęcie z ukośną dolną krawędzią
-    ph0, ph1 = P(h_mm * 0.50), P(h_mm * 0.58)
+    r0, r1 = (0.50, 0.57) if info else (0.62, 0.69)
+    ph0, ph1 = P(h_mm * r0), P(h_mm * r1)
     photo = cover(img, W, ph1 + 4, fy)
     m = Image.new('L', (W, ph1 + 4), 0); ImageDraw.Draw(m).polygon([(0, 0), (W, 0), (W, ph0), (0, ph1)], fill=255)
     im.paste(photo, (0, 0), m)
@@ -60,19 +62,19 @@ def door(w_mm, h_mm, img, theme, col, title, sub, info=False, num=None, fy=0.5):
     L = P(60); y = max(ph0, ph1) + st + P(60)
     # etykieta (pasek jak na wizualizacji, ale po polsku)
     for i, line in enumerate(title):
-        f, z = text_fit(d, line, 'it-bold.ttf', w_mm - 120, 135 if i == 0 else 95)
+        f, z = text_fit(d, line, 'it-bold.ttf', w_mm - 120, 120 if i == 0 else 85)
         if theme == 'jasna':
             tw = d.textlength(line, font=f)
             d.rectangle([0, y - P(14), L + tw + P(30), y + P(z * 0.78) + P(16)], fill=K_)
             d.text((L, y - P(z * 0.2)), line, font=f, fill=WH)
         else:
             d.text((L, y - P(z * 0.2)), line, font=f, fill=fg)
-        y += P(z * 0.78) + P(40)
+        y += P(z * 0.78) + P(34)
     y += P(20)
     for s in sub:
         f = F('it-reg.ttf', 62)
         d.ellipse([L, y + P(20), L + P(22), y + P(42)], fill=col if theme == 'jasna' else fg)
-        d.text((L + P(45), y), s, font=f, fill=fg); y += P(90)
+        d.text((L + P(45), y), s, font=f, fill=fg); y += P(80)
     if info:
         # pasek informacyjny na dole wejścia
         bh = P(330); y0 = H - bh - P(40)
