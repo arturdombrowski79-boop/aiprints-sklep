@@ -14,7 +14,7 @@ import Pakiety from '../components/Pakiety.astro';
 import FineArtCennik from '../components/FineArtCennik.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { machineText, describe, optionsOf, qtyTiers, B2B, isM2 } from '../data/copy.js';
-import { SEASON, LEAD, PREVIEW, BREAK, PROMO, GOOGLE_RATING } from '../data/config.js';
+import { SEASON, LEAD, PREVIEW, BREAK, PROMO, GOOGLE_RATING, XMAS } from '../data/config.js';
 import { PREVIEW as PV, RECIPIENTS } from '../data/preview.js';
 export function getStaticPaths() {
   return [
@@ -68,6 +68,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
       <div class="relative z-10 max-w-[620px] mt-8">
         <h1 class="hd text-[60px] md:text-[96px]">{SEO[c.slug]?.h || c.name}</h1>
         <p class="text-[17px] text-ink/65 leading-relaxed mt-6 max-w-[520px]">{c.lead}</p>
+        {c.slug === 'gotowe-prezenty' && <><p id="xmasCat" hidden data-xto={XMAS.to} class="inline-block mt-6 rounded-full bg-acc text-white text-[15px] font-semibold px-5 py-2.5">Zamów do {XMAS.label} – wyślemy przed świętami</p><script is:inline>(function(){var e=document.getElementById("xmasCat");if(new Date().toISOString().slice(0,10)<=e.dataset.xto)e.hidden=false;})()</script></>}
       </div>
       <div class="hidden lg:block absolute right-10 top-1/2 -translate-y-1/2 w-[40%] h-[86%]">
         {d.items.filter((x) => x.img).slice(0, 3).map((x, i) => <img src={x.img} alt="" class="absolute rounded-[26px] object-cover shadow-[0_30px_60px_-20px_rgba(0,0,0,.35)]" style={['right:0;top:0;width:52%;aspect-ratio:1;transform:rotate(6deg)', 'left:4%;top:14%;width:46%;aspect-ratio:1;transform:rotate(-7deg)', 'left:30%;bottom:0;width:44%;aspect-ratio:1;transform:rotate(2deg)'][i]} />)}
@@ -212,7 +213,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
               <div class="flex items-center rounded-full border border-line bg-white"><button id="qm" class="w-12 h-14 text-[20px]" aria-label="Mniej">−</button><input id="qty" value="1" inputmode="numeric" class="w-10 text-center font-semibold outline-none bg-transparent" aria-label="Ilość" /><button id="qp" class="w-12 h-14 text-[20px]" aria-label="Więcej">+</button></div>
               <button id="add" class="flex-1 h-14 rounded-full bg-ink text-white font-semibold text-[15.5px] hover:scale-[1.01] transition">Dodaj do koszyka · <span id="addP"></span></button>
             </div>
-            <div class="rounded-2xl bg-white border border-line px-5 py-4 flex items-center gap-4 text-[14px]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span id="eta" data-kind={p.kind} data-bfrom={BREAK.from} data-bto={BREAK.to}></span><span class="block text-[12.5px] text-mute mt-0.5">Dostawa: Paczkomat <b class="text-ink">5 zł</b> · od 149 zł gratis · odbiór w Chorzowie 0 zł</span></span></div>
+            <div class="rounded-2xl bg-white border border-line px-5 py-4 flex items-center gap-4 text-[14px]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span id="eta" data-kind={p.kind} data-bfrom={BREAK.from} data-bto={BREAK.to} data-xto={XMAS.to} data-xl={XMAS.label}></span><span class="block text-[12.5px] text-mute mt-0.5">Dostawa: Paczkomat <b class="text-ink">5 zł</b> · od 149 zł gratis · odbiór w Chorzowie 0 zł</span></span></div>
             {d.qt.length > 0 && <p class="text-[13px] text-mute -mt-3">Taniej w większej ilości: {d.qt.map((t) => `od ${t.q} szt. – ${t.p} zł/szt.`).join(' · ')}</p>}
             <ul class="grid sm:grid-cols-3 gap-2 text-[12.5px]">
               {(p.kind === 'files' ? [['🖼', 'Sprawdzamy pliki przed drukiem'], ['📦', 'Realizacja 2–7 dni roboczych'], ['🏭', 'Drukujemy w Chorzowie']] : p.kind === 'ready' ? [['📦', 'Wysyłka w 1–3 dni robocze'], ['↺', '14 dni na zwrot'], ['🏭', 'Z pracowni w Chorzowie']] : [['👁', `Podgląd do akceptacji w ${PREVIEW}`], ['📦', `Wykonanie ${LEAD} od akceptacji`], ['🏭', 'Robimy w Chorzowie']]).map(([i, t]) => <li class="rounded-2xl bg-white/70 border border-line px-3 py-3 flex gap-2 items-center"><span>{i}</span>{t}</li>)}
@@ -274,7 +275,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
       const eta = $('eta'); if (eta) { const bf = eta.dataset.bfrom, bt = eta.dataset.bto; const iso = (d) => d.toISOString().slice(0, 10);
         const add = (d, n) => { d = new Date(d); while (n > 0) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w && w < 6 && !(iso(d) >= bf && iso(d) <= bt)) n--; } return d; };
         const f = (d) => d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' }); const now = new Date();
-        const ek = eta.dataset.kind; eta.innerHTML = ek === 'ready' ? `Zamówisz dziś → wysyłka ok. <b>${f(add(now, 1))}–${f(add(now, 3))}</b>` : ek === 'files' ? `Zamówisz dziś i wyślesz pliki → wysyłka ok. <b>${f(add(now, 2))}–${f(add(now, 7))}</b>` : `Zamówisz dziś → podgląd do <b>${f(add(now, 2))}</b>, wysyłka ok. <b>${f(add(now, 7))}–${f(add(now, 12))}</b>`; }
+        const ek = eta.dataset.kind; eta.innerHTML = ek === 'ready' ? `Zamówisz dziś → wysyłka ok. <b>${f(add(now, 1))}–${f(add(now, 3))}</b>` + (iso(now) <= eta.dataset.xto ? `<span class="block font-semibold text-acc mt-0.5">Zamów do ${eta.dataset.xl} – wyślemy przed świętami</span>` : '') : ek === 'files' ? `Zamówisz dziś i wyślesz pliki → wysyłka ok. <b>${f(add(now, 2))}–${f(add(now, 7))}</b>` : `Zamówisz dziś → podgląd do <b>${f(add(now, 2))}</b>, wysyłka ok. <b>${f(add(now, 7))}–${f(add(now, 12))}</b>`; }
       const KIND = cfg.dataset.kind; const fi = $('files'); let fl = [];
       const mb = (n) => (n / 1048576).toFixed(n < 1048576 * 10 ? 1 : 0).replace('.', ',') + ' MB';
       if (fi) fi.onchange = () => { fl = [...fi.files]; const tot = fl.reduce((a, f) => a + f.size, 0); if (fl.length && cfg.dataset.unit && /odbit|polaroid/.test(cfg.dataset.slug)) { $('qty').value = fl.length; upd(); } $('filesName').textContent = fl.length ? `Wybrano ${fl.length} ${fl.length === 1 ? 'plik' : fl.length < 5 ? 'pliki' : 'plików'} · ${mb(tot)}` : 'Wybierz pliki'; };

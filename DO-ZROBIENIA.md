@@ -62,6 +62,8 @@ Wniosek: ceny w większości OK; za drogie są szybkie prezenty „na impuls” 
 ### Gotowe prezenty – „Wysyłka w 24 h” (kind=ready, Artur robi serię i zdjęcia)
 Uniwersalny grawer, bez wgrywania zdjęć: kryształ serce „Najlepsza Babcia” / „Kochany Dziadek”, deska „Kuchnia Babci”, lampka LED „Dla Ciebie, Babciu/Dziadku”, brelok „Super Dziadek”, serce z pleksi „Kocham Cię” (Walentynki), kubek „Najlepsza Babcia na świecie”. Sekcja na stronie głównej + filtr w sklepie dopiero, gdy będą prawdziwe zdjęcia (bez zdjęć AI w gotowych!).
 
+**Stan 2.12:** pliki gotowe (`produkcja/gotowe-prezenty/`), ceny: serce 29, brelok 15, deska 69, lampka 79, kubek 39. Artur robi sztuki i zdjęcia do 18.12 → Claude dodaje produkty (kind=ready, tag dla=babcia-dziadek). Obecne 19 gotowych prezentów – prawdziwe zdjęcia do 7.12. Lista: https://claude.ai/artifact/AAoV7JahzbdDqQ3Ya2ku6j. Walentynki – pliki do 20.12 (serce warstwowe „Kocham Cię”, lampka z sylwetką pary, brelok dla pary).
+
 ### Kalendarz
 - Dzień Babci 21.01 / Dziadka 22.01 – przerwa 21.12–7.01 → produkcja 8–19.01. Do 20.12: kolekcja na stronie (gotowe + personalizowane, tag dla=babcia-dziadek), zdjęcia; od ~27.12 przyjmujemy zamówienia z komunikatem „wysyłka od 8 stycznia”; 2–18.01 reklamy (Meta + PMax grupa), rolka, newsletter.
 - Walentynki 14.02 – kolekcja do 15.01, reklamy 20.01–10.02.

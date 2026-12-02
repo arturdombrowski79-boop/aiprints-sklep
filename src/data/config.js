@@ -4,6 +4,8 @@ export const LEAD = '5–10 dni roboczych';   // czas wykonania po akceptacji pr
 export const PREVIEW = '2 dni robocze';     // do kiedy wysyłamy podgląd projektu
 // Przerwa w pracy pracowni: komunikat pokazuje się automatycznie od `show` do `to`.
 export const BREAK = { show: '2026-12-01', from: '2026-12-21', to: '2027-01-07', resume: '8 stycznia' };
+// Gotowe prezenty (kind=ready) przed świętami: do `to` włącznie pokazujemy „zamów do … – wyślemy przed świętami” (decyzja Artura 2.12.2026). Po tej dacie komunikat znika sam.
+export const XMAS = { to: '2026-12-17', label: '17 grudnia' };
 // Statystyki i reklamy – wpisz identyfikatory, gdy założysz konta. Puste = nic się nie ładuje.
 export const GA4_ID = 'G-R03DHVLXMW';      // np. 'G-XXXXXXXXXX' (Google Analytics 4 / Google Ads przez gtag)
 export const ADS_ID = 'AW-18592432895';  // tag Google Ads (konwersja „Zakup” = wejście na /dziekujemy)

@@ -1,6 +1,6 @@
 ---
 import cat from '../data/catalog.json';
-import { SEASON, BREAK } from '../data/config.js';
+import { SEASON, BREAK, XMAS } from '../data/config.js';
 const { active = '' } = Astro.props;
 const C = Object.fromEntries(cat.cats.map((c) => [c.slug, c]));
 const cats = cat.cats.filter((c) => SEASON || c.slug !== 'na-swieta');
@@ -36,8 +36,8 @@ const nav = [['odbitki-zdjec', 'Odbitki zdjęć'], ['uslugi', 'Usługi'], ['druk
 const cntF = (k, v) => cat.products.filter((p) => (SEASON || p.cat !== 'na-swieta') && p.tags[k].includes(v)).length;
 const MEGA = [['okazja', 'Okazje', cat.facets.okazja], ['dla', 'Dla kogo', cat.facets.dla]];
 ---
-<div id="brk" hidden class="bg-ye text-ink text-[13px] text-center px-4 py-2.5 font-medium" data-show={BREAK.show} data-to={BREAK.to}>Przerwa w pracy pracowni od 21 grudnia do 7 stycznia. Zamówienia złożone w tym czasie zaczniemy realizować od {BREAK.resume}.</div>
-<script is:inline>(function(){var b=document.getElementById("brk"),n=new Date().toISOString().slice(0,10);if(n>=b.dataset.show&&n<=b.dataset.to)b.hidden=false;})()</script>
+<div id="brk" hidden class="bg-ye text-ink text-[13px] text-center px-4 py-2.5 font-medium" data-show={BREAK.show} data-to={BREAK.to} data-xto={XMAS.to}><span id="brkX" hidden><a href="gotowe-prezenty.html" class="underline underline-offset-4 font-semibold">Gotowe prezenty: zamów do {XMAS.label} – wyślemy przed świętami</a><span class="hidden md:inline"> · przerwa w pracowni 21.12–7.01</span></span><span id="brkB">Przerwa w pracy pracowni od 21 grudnia do 7 stycznia. Zamówienia złożone w tym czasie zaczniemy realizować od {BREAK.resume}.</span></div>
+<script is:inline>(function(){var b=document.getElementById("brk"),n=new Date().toISOString().slice(0,10);if(n>=b.dataset.show&&n<=b.dataset.to)b.hidden=false;if(n<=b.dataset.xto){document.getElementById("brkX").hidden=false;document.getElementById("brkB").hidden=true;}})()</script>
 <div class="bg-ink text-white/90 text-[12.5px] text-center px-4 py-2.5 tracking-[.01em]"><b class="text-white">Paczkomat 5 zł</b> · od 149 zł dostawa gratis<span class="hidden md:inline"> · projekt najpierw <b class="text-white">pokazujemy do akceptacji</b></span></div>
 
 <header id="hdr" class="sticky top-0 z-40 transition-[background,box-shadow] duration-300">
