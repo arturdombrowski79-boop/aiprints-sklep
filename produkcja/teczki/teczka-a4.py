@@ -8,9 +8,21 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
 F = '/tmp/teczka/fonts/'
-pdfmetrics.registerFont(TTFont('IT', F + 'it-reg.ttf'))
-pdfmetrics.registerFont(TTFont('ITs', F + 'it-semi.ttf'))
-pdfmetrics.registerFont(TTFont('ITb', F + 'it-bold.ttf'))
+def _named(f, n):
+    # pliki it-*.ttf mają tę samą nazwę wewnętrzną („InterTight-Regular”) – reportlab łączy je w jeden font
+    # i pogrubienia wychodzą jako zwykła czcionka (wykryte 2.12). Kopia z unikalną nazwą:
+    import os
+    from fontTools.ttLib import TTFont as FT
+    out = F + 'rl-' + f
+    if not os.path.exists(out):
+        t = FT(F + f)
+        for r in t['name'].names:
+            if r.nameID in (1, 3, 4, 6): r.string = n
+        t.save(out)
+    return out
+pdfmetrics.registerFont(TTFont('IT', _named('it-reg.ttf', 'InterTight-Reg')))
+pdfmetrics.registerFont(TTFont('ITs', _named('it-semi.ttf', 'InterTight-SemiBold')))
+pdfmetrics.registerFont(TTFont('ITb', _named('it-bold.ttf', 'InterTight-Bold')))
 pdfmetrics.registerFont(TTFont('IS', F + 'is.ttf'))
 
 W, H = 521.0, 364.0
