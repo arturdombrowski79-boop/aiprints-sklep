@@ -1875,5 +1875,16 @@
    "img/hf/bombka-azurowa-3d-2.jpg"
   ],
   "card": "img/hf/bombka-azurowa-3d-sq.jpg"
+ },
+ "kalendarz-adwentowy-mikolaj": {
+  "gallery": [
+   "img/hf/kalendarz-adwentowy-mikolaj-1.jpg",
+   "img/hf/kalendarz-adwentowy-mikolaj-2.jpg",
+   "img/hf/kalendarz-adwentowy-mikolaj-3.jpg",
+   "img/hf/kalendarz-adwentowy-mikolaj-4.jpg",
+   "img/hf/kalendarz-adwentowy-mikolaj-5.jpg",
+   "img/hf/kalendarz-adwentowy-mikolaj-6.jpg"
+  ],
+  "card": "img/hf/kalendarz-adwentowy-mikolaj-sq.jpg"
  }
 }

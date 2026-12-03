@@ -24,7 +24,7 @@
 "Ozdoby świąteczne",
 "Z drewna i lustra (laser)"
 ],
-"count": 19
+"count": 20
 },
 {
 "slug": "prezenty-ze-zdjeciem",
@@ -118,7 +118,7 @@
 "subs": [
 "Na zamówienie"
 ],
-"count": 30
+"count": 31
 },
 {
 "slug": "druk-wielkoformatowy",
@@ -2717,6 +2717,51 @@
 "tags": {
 "okazja": [],
 "dla": [],
+"pers": [],
+"mat": [
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "kalendarz-adwentowy-mikolaj",
+"name": "Kalendarz adwentowy 3D – Mikołaj schodzi kominem",
+"cat": "gotowe-prezenty",
+"sub": "Ozdoby świąteczne",
+"variants": "24 ponumerowane prezenty-wsuwki: codziennie wyciągasz jeden, a Mikołaj schodzi o stopień niżej – 24 grudnia ląduje w kominku; wys. 24,7 cm, podstawa 10,8×8,4 cm, druk 3D w 7 kolorach, bez kleju, z akumulatorową świeczką LED w kominku; do użytku co roku · projekt: Ribozom (MakerWorld, licencja komercyjna)",
+"priceText": "149 zł",
+"price": 149.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 1400.0,
+"xmas": true,
+"img": "img/hf/kalendarz-adwentowy-mikolaj-sq.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/kalendarz-adwentowy-mikolaj-1.jpg",
+"img/hf/kalendarz-adwentowy-mikolaj-2.jpg",
+"img/hf/kalendarz-adwentowy-mikolaj-3.jpg",
+"img/hf/kalendarz-adwentowy-mikolaj-4.jpg",
+"img/hf/kalendarz-adwentowy-mikolaj-5.jpg",
+"img/hf/kalendarz-adwentowy-mikolaj-6.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [
+"dzien-babci"
+],
+"dla": [
+"babcia-dziadek",
+"dziecko"
+],
 "pers": [],
 "mat": [
 "druk",

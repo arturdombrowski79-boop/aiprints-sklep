@@ -2,6 +2,8 @@
 // Po każdej nowej rolce dopisz NA GÓRZE listy temat z produktami z filmu (slugi z catalog.json).
 // link: strona usługi z opisem; slugs: produkty do kupienia od razu.
 export const BIO = [
+  { t: 'Kalendarz adwentowy – Mikołaj schodzi kominem', sub: 'druk 3D, 24 prezenty, świeczka LED – 149 zł z darmową dostawą', date: '3.12', link: 'kalendarz-adwentowy-mikolaj',
+    slugs: ['kalendarz-adwentowy-mikolaj', 'kapibary-mikolaj-zawieszki', 'piernikowy-domek-zawieszka', 'bombka-azurowa-3d'] },
   { t: 'Gotowe prezenty – wysyłka 1–3 dni', sub: 'kapibary, domek, żaba, mały wąż, wianek – od 12 zł', date: '29.11', link: 'gotowe-prezenty',
     slugs: ['kapibary-mikolaj-zawieszki', 'piernikowy-domek-zawieszka', 'doniczka-zaba-3d', 'wazek-gietki-3d', 'kotek-figurka-3d', 'wianek-na-drzwi-wesolych-swiat', 'zawieszki-na-prezent-12'] },
   { t: 'Nowości z grawera', sub: 'wizytówki metalowe, kryształy, medale od 29 zł', date: '28.11', link: 'grawer-laserowy',
