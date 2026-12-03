@@ -4,6 +4,7 @@ const P = '/home/claude/aiprints-sklep/public/';
 const logo = fs.readFileSync(P+'img/logo-white.svg','utf8');
 const img = f => 'data:image/jpeg;base64,' + fs.readFileSync(P+f).toString('base64');
 const T = [
+ {id:'MV7XDGjTkA4', imgs:['img/hf/kalendarz-adwentowy-mikolaj-2.jpg','img/hf/kalendarz-adwentowy-mikolaj-4.jpg'], tag:'ADWENT', h:'MIKOŁAJ SCHODZI KOMINEM', sub:'kalendarz z druku 3D · 24 prezenty', badge:'149 zł'},
  {id:'k0s2p02-4nU', imgs:['img/hf/kapibary-mikolaj-zawieszki-sq.jpg','img/hf/doniczka-zaba-3d-sq.jpg','img/hf/piernikowy-domek-zawieszka-sq.jpg','img/hf/wazek-gietki-3d-sq.jpg'], tag:'GOTOWE', h:'PREZENTY 3D', sub:'wysyłka 1–3 dni · Paczkomat 5 zł', badge:'od<br>12 zł'},
  {id:'XVX_SyQnSk8', imgs:['img/hf/wizytowki-metalowe-1.jpg','img/hf/krysztal-pupil-2.jpg','img/hf/medale-grawer-2.jpg','img/hf/moneta-pamiatkowa-1.jpg'], tag:'NOWOŚCI', h:'Z GRAWERA', sub:'wizytówki metalowe · kryształy · medale', badge:'od<br>29 zł'},
  {id:'TuYjdltZUFA', imgs:['img/site/pracownia/fine-art.jpg'], tag:'FINE ART', h:'DRUK GICLÉE', sub:'Hahnemühle · Epson P9500 · Digigraphie®', badge:''},
