@@ -13,3 +13,10 @@ SVG: **czerwony = cięcie**, **niebieski = grawer**, szary = opis (nie wycinać)
 | kubek-*-300dpi.png | Kubek „Najlepsza Babcia / Najlepszy Dziadek” | sublimacja 200×85 mm, lustro w sterowniku |
 
 Generator: `python3 gotowe.py <katalog_wyjściowy>` – fonty z google/fonts do `/tmp/fonts/` (GreatVibes-Regular.ttf, InterTight[wght].ttf jako `InterTight%5Bwght%5D.ttf`, InstrumentSerif-Regular.ttf), wymaga fonttools i rsvg-convert.
+
+## Brelok „Babcia / Dziadek + imiona wnuków” (3.12.2026, produkt personalizowany)
+Własny projekt AiPrints (pomysł z Atomm „keychain for mom” – plików Atomm nie używamy, więc bez podawania autora).
+`python3 brelok_wnuki.py <out.svg> "Babcia" "Zosia, Antek, Lena" serce|tag` – imiona dzielone na linie i dopasowane do kształtu (4,2 → 2,8 mm).
+- **serce** 60 mm, otwór Ø4,5 w lewym „uszku” – do ok. 5 imion,
+- **tag** 70×34 mm, otwór po lewej – do ok. 8 imion.
+Sklejka lub dąb 3 mm; najpierw grawer, potem cięcie. Wzory i podgląd: AiPrints_Reklamy/Gotowe prezenty/Brelok z imionami wnukow (`--wzory <katalog>`).
