@@ -13,7 +13,7 @@ const btn = (href, label) => `<table role="presentation" cellpadding="0" cellspa
 const box = (html) => `<div style="background:#f2f3f3;border-radius:16px;padding:16px 18px;margin:18px 0;font-size:14px;line-height:1.55">${html}</div>`;
 
 // wspólny układ: tabela 600 px, style inline (Gmail, Outlook, Apple Mail)
-export function layout({ title, pre = '', body }) {
+export function layout({ title, pre = '', body, foot = 'Ta wiadomość dotyczy Twojego zamówienia, dlatego wysyłamy ją bez względu na zgody marketingowe.' }) {
   return `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(title)}</title></head>
 <body style="margin:0;background:#e7e9ea;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#121110">
 <span style="display:none;max-height:0;overflow:hidden">${esc(pre)}</span>
@@ -21,7 +21,7 @@ export function layout({ title, pre = '', body }) {
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff;border-radius:22px">
 <tr><td style="padding:26px 32px 0"><b style="font-size:20px;letter-spacing:-.02em">AiPrints<span style="color:#b08a3e">.pl</span></b></td></tr>
 <tr><td style="padding:8px 32px 30px;font-size:15px;line-height:1.6">${body}</td></tr>
-<tr><td style="padding:18px 32px 26px;border-top:1px solid #dfe2e4;font-size:12px;line-height:1.5;color:#5c6064">${SELLER}<br>Ta wiadomość dotyczy Twojego zamówienia, dlatego wysyłamy ją bez względu na zgody marketingowe.</td></tr>
+<tr><td style="padding:18px 32px 26px;border-top:1px solid #dfe2e4;font-size:12px;line-height:1.5;color:#5c6064">${SELLER}<br>${foot}</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -97,6 +97,7 @@ ${box('<b>Odeślij produkt</b> w ciągu 14 dni na adres: AiPrints.pl, ul. Okrę�
   },
   newsletter: {
     name: 'Newsletter – potwierdź zapis', when: 'po zapisie w stopce lub zaznaczeniu zgody w kasie (double opt-in)',
+    foot: 'Wiadomość wysłana, bo ktoś podał ten adres przy zapisie do newslettera. Bez potwierdzenia nie wyślemy nic więcej.',
     subject: () => 'Potwierdź zapis do newslettera AiPrints.pl',
     body: (d) => `<h1 style="font-size:24px;margin:10px 0 8px">Jeszcze jedno kliknięcie</h1><p>Ktoś (mamy nadzieję, że Ty) zapisał ten adres do newslettera pracowni AiPrints.pl w Chorzowie. Kliknij, żeby potwierdzić – bez tego nie wyślemy Ci żadnej wiadomości.</p>
 ${btn(d.confirmUrl, 'Potwierdzam zapis')}
@@ -122,4 +123,4 @@ export const SAMPLE = {
   invoice: 'FV 42/11/2026', ksef: '—', reviewUrl: 'https://aiprints.pl/opinia?t=…', scope: 'Tumbler 20 oz – Brick Red', rma: 'R-2611-07', answerBy: '7.12.2026',
 };
 
-export const render = (id, d = SAMPLE) => { const t = TEMPLATES[id]; return { subject: t.subject(d), html: layout({ title: t.subject(d), pre: t.name, body: t.body(d) }) }; };
+export const render = (id, d = SAMPLE) => { const t = TEMPLATES[id]; return { subject: t.subject(d), html: layout({ title: t.subject(d), pre: t.name, body: t.body(d), ...(t.foot ? { foot: t.foot } : {}) }) }; };
