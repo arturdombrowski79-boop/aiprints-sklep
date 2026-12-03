@@ -20,3 +20,8 @@ Własny projekt AiPrints (pomysł z Atomm „keychain for mom” – plików Ato
 - **serce** 60 mm, otwór Ø4,5 w lewym „uszku” – do ok. 5 imion,
 - **tag** 70×34 mm, otwór po lewej – do ok. 8 imion.
 Sklejka lub dąb 3 mm; najpierw grawer, potem cięcie. Wzory i podgląd: AiPrints_Reklamy/Gotowe prezenty/Brelok z imionami wnukow (`--wzory <katalog>`).
+
+### Wersja do druku UV (3.12.2026) – `brelok_uv.py`
+`python3 brelok_uv.py <katalog> serce|tag "Babcia|Zosia, Antek" "Dziadek|Kuba, Ola" …` → arkusz 290×390 mm (pole drukarki UV):
+ramka-szablon do lasera (gniazda +0,3 mm, kątownik bazowy), cięcie breloków, warstwa kolorowa PNG 720 dpi + biały podkład (ściśnięty 0,07 mm) + PDF.
+Serce 24 szt./arkusz, tag 27 szt./arkusz. Instrukcja: AiPrints_Reklamy/Gotowe prezenty/Brelok z imionami wnukow/Druk UV/JAK-DRUKOWAC.txt.
