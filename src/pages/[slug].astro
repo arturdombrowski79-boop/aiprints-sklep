@@ -14,7 +14,7 @@ import Pakiety from '../components/Pakiety.astro';
 import FineArtCennik from '../components/FineArtCennik.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { machineText, describe, optionsOf, qtyTiers, B2B, isM2 } from '../data/copy.js';
-import { SEASON, LEAD, PREVIEW, BREAK, PROMO, GOOGLE_RATING, XMAS } from '../data/config.js';
+import { SEASON, LEAD, PREVIEW, BREAK, PROMO, GOOGLE_RATING, XMAS, PRODUCT_VIDEO } from '../data/config.js';
 import { PREVIEW as PV, RECIPIENTS } from '../data/preview.js';
 export function getStaticPaths() {
   return [
@@ -221,12 +221,22 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
           </div>
         )}
 
+        {PRODUCT_VIDEO[p.slug] && (
+          <div class="mt-10 grid sm:grid-cols-[minmax(200px,300px)_1fr] gap-6 items-center">
+            <figure class="relative rounded-[24px] overflow-hidden bg-ink aspect-[9/16] w-full max-w-[300px] mx-auto">
+              <video id="pVid" class="absolute inset-0 w-full h-full object-cover" muted loop playsinline preload="none" poster={PRODUCT_VIDEO[p.slug].poster} aria-label={`Film: ${p.name}`}><source src={PRODUCT_VIDEO[p.slug].src} type="video/mp4" /></video>
+              <button type="button" id="pVidS" class="absolute right-3 top-3 rounded-full bg-black/60 text-white text-[12.5px] font-semibold px-3 h-8 backdrop-blur">🔇 Dźwięk</button>
+              <button type="button" id="pVidBuy" class="absolute left-3 right-3 bottom-3 h-12 rounded-full bg-white text-ink font-semibold text-[15px] shadow-lg">Kup teraz · {p.price.toLocaleString('pl-PL')} zł</button>
+            </figure>
+            <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Film z pracowni</b><p class="text-mute leading-relaxed mt-2">Zobacz, jak działa – prawdziwy wydruk z naszej pracowni w Chorzowie. Kliknij „Kup teraz” na filmie, a produkt trafi od razu do koszyka.</p></div>
+          </div>
+        )}
         <!-- opis -->
         <div class="mt-12 divide-y divide-line border-y border-line">
           <details open class="py-5"><summary class="flex justify-between cursor-pointer list-none font-semibold text-[16px]">Opis<span class="chev text-[22px] transition-transform">+</span></summary><div class="text-mute leading-relaxed mt-3 grid gap-3">{d.desc.map((x) => <p>{x}</p>)}</div></details>
           <details class="py-5"><summary class="flex justify-between cursor-pointer list-none font-semibold text-[16px]">Jak to robimy<span class="chev text-[22px] transition-transform">+</span></summary><div class="mt-3 grid gap-3">{d.mt.map(([t, x]) => <p class="text-mute leading-relaxed"><b class="text-ink">{t}.</b> {x}</p>)}<a href="pracownia.html" class="text-[14px] underline">Zobacz naszą pracownię →</a></div></details>
           <details class="py-5"><summary class="flex justify-between cursor-pointer list-none font-semibold text-[16px]">Dostawa i płatność<span class="chev text-[22px] transition-transform">+</span></summary><div class="text-mute leading-relaxed mt-3"><p>Paczkomat InPost 5 zł, kurier DPD 19,99 zł, odbiór osobisty w Chorzowie – 0 zł. Od 149 zł dostawa gratis. Duże wydruki (np. fototapety, banery, płyty powyżej 60 cm) wysyłamy kurierem. Płacisz BLIK-iem, kartą, Apple Pay, Google Pay lub szybkim przelewem.</p><a href="dostawa-i-platnosci.html" class="text-[14px] underline text-ink">Szczegóły dostawy →</a></div></details>
-          <details class="py-5"><summary class="flex justify-between cursor-pointer list-none font-semibold text-[16px]">Zwroty i reklamacje<span class="chev text-[22px] transition-transform">+</span></summary><div class="text-mute leading-relaxed mt-3"><p>Produkt jest wykonywany według Twojego projektu, dlatego nie przysługuje prawo odstąpienia od umowy bez podania przyczyny (art. 38 pkt 3 ustawy o prawach konsumenta). Jeśli produkt jest uszkodzony albo niezgodny z zamówieniem – złóż reklamację, a my go poprawimy lub wymienimy.</p><a href="zwroty-i-reklamacje.html" class="text-[14px] underline text-ink">Jak złożyć reklamację →</a></div></details>
+          <details class="py-5"><summary class="flex justify-between cursor-pointer list-none font-semibold text-[16px]">Zwroty i reklamacje<span class="chev text-[22px] transition-transform">+</span></summary><div class="text-mute leading-relaxed mt-3">{p.kind === 'ready' ? <p>To gotowy produkt bez personalizacji – możesz go zwrócić w ciągu 14 dni od odbioru bez podania przyczyny. Jeśli produkt jest uszkodzony albo niezgodny z opisem – złóż reklamację, a my go wymienimy lub zwrócimy pieniądze.</p> : <p>Produkt jest wykonywany według Twojego projektu, dlatego nie przysługuje prawo odstąpienia od umowy bez podania przyczyny (art. 38 pkt 3 ustawy o prawach konsumenta). Jeśli produkt jest uszkodzony albo niezgodny z zamówieniem – złóż reklamację, a my go poprawimy lub wymienimy.</p>}<a href="zwroty-i-reklamacje.html" class="text-[14px] underline text-ink">Jak złożyć reklamację →</a></div></details>
           <details class="py-5"><summary class="flex justify-between cursor-pointer list-none font-semibold text-[16px]">Producent i bezpieczeństwo<span class="chev text-[22px] transition-transform">+</span></summary><div class="text-mute leading-relaxed mt-3 text-[14px]"><p>Producent: AiPrints.pl Artur Dombrowski, ul. Okrężna 98B, 41-500 Chorzów, Polska, kontakt@aiprints.pl, +48 609 040 274.</p><p class="mt-2">Produkt dekoracyjny, nie jest zabawką. {/szkl|kryszt|karaf|kiel|szklan/.test(p.slug) ? 'Szkło – chronić przed upadkiem, myć ręcznie.' : /drewn|desk|dab|sklejk/.test(p.slug + p.variants) ? 'Drewno – chronić przed długotrwałą wilgocią.' : 'Przechowywać w suchym miejscu.'}</p></div></details>
         </div>
       </div>
@@ -299,3 +309,14 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
   </script>
 </Base>
 )}
+
+<script>
+  const pv = document.getElementById('pVid');
+  if (pv) {
+    const slow = (navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!slow) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { pv.preload = 'auto'; pv.play().catch(() => {}); } else pv.pause(); }), { threshold: 0.35 }).observe(pv);
+    const sb = document.getElementById('pVidS');
+    sb.addEventListener('click', () => { pv.muted = !pv.muted; if (!pv.muted) { pv.currentTime = 0; pv.play().catch(() => {}); } sb.textContent = pv.muted ? '🔇 Dźwięk' : '🔊 Wycisz'; });
+    document.getElementById('pVidBuy').addEventListener('click', () => { const a = document.getElementById('add'); if (a) a.click(); });
+  }
+</script>

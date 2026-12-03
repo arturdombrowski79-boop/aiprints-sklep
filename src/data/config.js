@@ -30,3 +30,8 @@ export const SOCIAL = { facebook: 'https://www.facebook.com/AIPrintsPL/', instag
 // Opinie o pracowni w Google (wizytówka) – PRAWDZIWE dane, aktualizować ręcznie po sprawdzeniu wizytówki.
 // To ocena całej pracowni, nie produktu – nie wolno jej podawać jako oceny produktu ani w danych strukturalnych produktu.
 export const GOOGLE_RATING = { score: '5,0', count: 12, checked: '2026-11-27', url: 'https://www.google.com/maps/place/?q=place_id:ChIJxS3jtSfTFkcRKZ--r8yWHqA' };
+
+// Film (rolka 9:16) na karcie produktu z przyciskiem „Kup teraz” na filmie. {slug: {src, poster}}
+export const PRODUCT_VIDEO = {
+  'kalendarz-adwentowy-mikolaj': { src: 'pliki/rolki/kalendarz-adwentowy.mp4', poster: 'img/hf/kalendarz-adwentowy-mikolaj-film.jpg' },
+};
