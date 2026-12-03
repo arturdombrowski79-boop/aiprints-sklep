@@ -132,7 +132,7 @@
 "Plakaty i tablice",
 "Witryny i folie"
 ],
-"count": 53
+"count": 54
 },
 {
 "slug": "dla-firm",
@@ -14197,6 +14197,42 @@
 "unit": false,
 "gallery": [
 "img/hf/wizytowki-firmowe-1.jpg"
+],
+"also": [],
+"kind": "files",
+"tags": {
+"okazja": [
+"firma"
+],
+"dla": [],
+"pers": [
+"logo"
+],
+"mat": [
+"druk"
+]
+}
+},
+{
+"slug": "naklejki-uv-dtf",
+"name": "Naklejki UV DTF bez tła – arkusz 30×40 cm",
+"cat": "druk-wielkoformatowy",
+"sub": "Folie i naklejki",
+"variants": "naklejki transferowe bez tła: druk UV z podkładem z bieli i lakierem na folii z klejem, przenoszone folią transportową – po zdjęciu folii zostaje sam nadruk; na motocykl, kask, kubek, szkło, metal, plastik, drewno; pole zadruku do 29×39 cm na arkuszu, na jednym arkuszu dowolnie wiele wzorów; głowica Epson i3200 – ostre drobne litery i linie; wyślij pliki 1:1 z przezroczystym tłem (PNG/TIFF/PDF) – sprawdzimy je przed drukiem; realizacja 2–3 dni robocze",
+"priceText": "79 zł (3+ 75, 10+ 69)",
+"price": 79.0,
+"tiers": null,
+"machine": "GoArt UV A3 (UV DTF)",
+"score": 0.0,
+"xmas": true,
+"img": "img/hf/naklejki-uv-dtf-1.jpg",
+"fields": [
+"files"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/naklejki-uv-dtf-1.jpg"
 ],
 "also": [],
 "kind": "files",
