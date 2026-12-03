@@ -139,7 +139,7 @@ def sheet(out, ksztalt, orders):
     return cap, len(orders)
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and sys.argv[1] != '--kwiaty':
     if sys.argv[1] == '--wzory':
         o = sys.argv[2]
         demo = [('Babcia', 'Zosia, Antek, Lena'), ('Dziadek', 'Kuba, Ola'), ('Babcia', 'Maja, Staś, Lena, Kuba'),
@@ -151,3 +151,98 @@ if __name__ == '__main__':
         o, k = sys.argv[1], sys.argv[2]
         orders = [tuple(a.split('|', 1)) for a in sys.argv[3:]]
         print(sheet(o, k, orders))
+
+
+# ───────────────────────── wersja „kwiaty” (akwarelowy wianek, 3.12.2026) ─────────────────────────
+import base64
+from PIL import Image as _Img
+KW_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kwiaty')   # serce-a.png, tag-a.png (RGBA, tło przezroczyste)
+
+
+def _img_tag(path, x, y, w, h):
+    b64 = base64.b64encode(open(path, 'rb').read()).decode()
+    return (f'<image x="{x:.3f}" y="{y:.3f}" width="{w:.3f}" height="{h:.3f}" preserveAspectRatio="none" '
+            f'href="data:image/png;base64,{b64}"/>')
+
+
+def cell_kwiaty(tytul, imiona, ksztalt, uid):
+    names = [n.strip() for n in imiona.replace(';', ',').split(',') if n.strip()]
+    W, H, cut, _ = parts(tytul, imiona, ksztalt)
+    poly = outline(ksztalt).buffer(-0.4)                      # nadruk 0,4 mm od krawędzi (tolerancja ramki)
+    clip_d = 'M ' + ' L '.join(f'{x:.3f} {y:.3f}' for x, y in poly.exterior.coords) + ' Z'
+    out = [f'<defs><clipPath id="c{uid}"><path d="{clip_d}"/></clipPath></defs><g clip-path="url(#c{uid})">']
+    if ksztalt == 'serce':
+        # wianek: bbox obrazka (6..793 × 4..787 z 800) dopasowany do serca 60×54 mm z marginesem 1 mm
+        x0, y0, x1, y1 = 9.0, 7.9, 67.0, 60.1
+        sx, sy = (x1 - x0) / (787 / 800), (y1 - y0) / (783 / 800)
+        out.append(_img_tag(f'{KW_DIR}/serce-a.png', x0 - 6 / 800 * sx, y0 - 4 / 800 * sy, sx, sy))
+        cx, t_base, t_max, n0 = 38, 29.0, 36, 35.0
+        pts = B.heart_pts(38, 34, 60)
+        maxw = lambda y: max(0, B.span_at(pts, y - 1.2) - 20)
+    else:
+        # gałązki w prawych narożnikach (obrazek 2:1, kwiaty w prawej 1/3)
+        out.append(_img_tag(f'{KW_DIR}/tag-a.png', 7 + 70 - 68, 8, 68, 34))
+        cx, t_base, t_max, n0 = 38.5, 22.5, 34, 29.5
+        maxw = lambda y: 34
+    out.append('</g>')
+    tz = 12.5
+    tw = B.width(B.SCRIPT, tytul, tz)
+    if tw > t_max: tz *= t_max / tw
+    out.append(f'<path d="{B.text_path(B.SCRIPT, tytul, tz, cx, t_base)}" fill="{ROSE}"/>')
+    size = 3.6
+    while True:
+        lh = size * 1.3
+        lines, ok = B.wrap(names, size, maxw, n0, lh)
+        if ok or size <= 2.6: break
+        size -= 0.1
+    if not ok:
+        raise SystemExit(f'Za dużo imion na {ksztalt} z kwiatami: {imiona!r}')
+    for i, l in enumerate(lines):
+        out.append(f'<path d="{B.text_path(B.SANS, l, size, cx, n0 + i * lh, 0.04)}" fill="{INK}"/>')
+    return cut, '\n'.join(out)
+
+
+def sheet_kwiaty(out, ksztalt, orders):
+    bx, by, bw, bh = shape_box(ksztalt)
+    cols = int((SHEET_W - 2 * MARGIN + GAP) // (bw + GAP)); rows = int((SHEET_H - 2 * MARGIN + GAP) // (bh + GAP))
+    cap = cols * rows
+    if len(orders) > cap: raise SystemExit(f'Na arkuszu mieści się {cap} szt.')
+    ox = (SHEET_W - (cols * bw + (cols - 1) * GAP)) / 2; oy = (SHEET_H - (rows * bh + (rows - 1) * GAP)) / 2
+    cuts, colors = [], []
+    for i, (t, n) in enumerate(orders):
+        r, c = divmod(i, cols)
+        tx, ty = ox + c * (bw + GAP) - bx, oy + r * (bh + GAP) - by
+        cut, col = cell_kwiaty(t, n, ksztalt, i)
+        g = f'<g transform="translate({tx:.3f} {ty:.3f})">'
+        cuts.append(g + '\n'.join(cut) + '</g>'); colors.append(g + col + '</g>')
+    hdr = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{SHEET_W}mm" height="{SHEET_H}mm" '
+           f'viewBox="0 0 {SHEET_W} {SHEET_H}">\n')
+    os.makedirs(out, exist_ok=True)
+    base = f'{out}/arkusz-{ksztalt}-kwiaty'
+    open(base + '-ciecie.svg', 'w').write(hdr + '<!-- laser: tnij czerwone z płyty 3 mm -->\n' + '\n'.join(cuts) + '\n</svg>\n')
+    open(base + '-kolor.svg', 'w').write(hdr + '\n'.join(colors) + '\n</svg>\n')
+    open(base + '-podglad.svg', 'w').write(hdr + '<rect width="100%" height="100%" fill="#d9b98c"/>' + '\n'.join(
+        c.replace('fill="none" stroke="#ff0000"', 'fill="#ecd6ae" stroke="#8a6a3c"') for c in cuts) + '\n'.join(colors)
+        + '\n'.join(re.sub(r'<path[^>]*/>', '', c).replace('fill="none" stroke="#ff0000"', 'fill="#d9b98c" stroke="#8a6a3c"') for c in cuts)
+        + '\n</svg>\n')
+    subprocess.run(['rsvg-convert', '-d', str(DPI), '-p', str(DPI), base + '-kolor.svg', '-o', base + '-kolor.png'], check=True)
+    subprocess.run(['rsvg-convert', '-d', '150', '-p', '150', base + '-podglad.svg', '-o', base + '-podglad.png'], check=True)
+    subprocess.run(['rsvg-convert', '-f', 'pdf', base + '-kolor.svg', '-o', base + '-uv.pdf'], check=True)
+    from PIL import ImageFilter
+    _Img.MAX_IMAGE_PIXELS = None
+    im = _Img.open(base + '-kolor.png').convert('RGBA')
+    im.save(base + '-kolor.tif', compression='tiff_lzw', dpi=(DPI, DPI))             # TIFF z przezroczystością
+    a = im.getchannel('A').point(lambda v: 255 if v > 40 else 0)                       # biały pod wszystkim, co ma kolor
+    white = _Img.eval(a, lambda v: 255 - v).filter(ImageFilter.MaxFilter(5))          # czarne = biały, ściśnięty ~0,07 mm
+    white.save(base + '-bialy.tif', compression='tiff_lzw', dpi=(DPI, DPI))
+    for f in ('-kolor.svg', '-podglad.svg', '-kolor.png'):
+        os.remove(base + f)
+    return cap, len(orders)
+
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == '--kwiaty':
+    o = sys.argv[2]
+    demo = [('Babcia', 'Zosia, Antek, Lena'), ('Dziadek', 'Kuba, Ola'), ('Babcia', 'Maja, Staś, Lena, Kuba'),
+            ('Babcia', 'Ola'), ('Dziadek', 'Zosia, Antek, Lena'), ('Babcia', 'Kuba, Ola')]
+    for k in ('serce', 'tag'):
+        print(k, sheet_kwiaty(o, k, demo))
