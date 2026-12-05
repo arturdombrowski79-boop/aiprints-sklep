@@ -1,7 +1,8 @@
 <?php
 // Konto klienta bez hasła: e-mail → 6-cyfrowy kod (10 min) → sesja 30 dni (ciasteczko HttpOnly).
 // Zamówienie da się też otworzyć bez logowania linkiem z maila (no + token zamówienia).
-//  POST a=code   {email}             → wysyła kod (odpowiedź zawsze „ok” – nie zdradzamy, czy adres ma zamówienia)
+//  POST a=code   {email, join?}      → wysyła kod (odpowiedź zawsze „ok” – nie zdradzamy, czy adres ma zamówienia);
+//                                      join=true (strona „Przymierz zdjęcie”) – kod dla każdego adresu, osobny limit
 //  POST a=verify {email, code}       → logowanie
 //  GET  a=me                         → e-mail + lista zamówień
 //  GET  a=order  &no[&t]             → jedno zamówienie (sesja albo token)
@@ -28,7 +29,9 @@ if ($a === 'code') {
   $email = mb_strtolower(trim((string)($in['email'] ?? '')));
   if (!filter_var($email, FILTER_VALIDATE_EMAIL)) fail('Podaj poprawny adres e-mail.');
   $st = db()->prepare("SELECT COUNT(*) FROM orders WHERE LOWER(email)=? AND status NOT IN ('pending','expired','failed')"); $st->execute([$email]);
-  if ((int)$st->fetchColumn() > 0) { // kod tylko dla adresów z opłaconym zamówieniem; odpowiedź ta sama
+  $join = !empty($in['join']) && cfg('open_signup', true); // 5.12: konto także bez zamówienia (podgląd zdjęcia na produktach)
+  if ($join) rate_limit('acct-join', 6);
+  if ($join || (int)$st->fetchColumn() > 0) { // kod tylko dla adresów z opłaconym zamówieniem (albo join); odpowiedź ta sama
     $code = (string)random_int(100000, 999999);
     db()->prepare('INSERT OR REPLACE INTO login_codes (email, h, exp, tries) VALUES (?,?,?,0)')->execute([$email, hash('sha256', $code . stats_key()), time() + 600]);
     send_mail($email, "Kod logowania: $code – AiPrints.pl", tpl('kod', ['code' => $code]));
