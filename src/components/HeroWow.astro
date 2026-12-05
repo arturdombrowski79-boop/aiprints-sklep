@@ -21,7 +21,7 @@ const SLIDES = [
   { slug: 'lupek-zdjecie', noun: 'na łupku', label: 'Zdjęcie na łupku', img: 'lupek', note: 'naturalny kamień' },
   { slug: 'fotopanel-aluminium', noun: 'na metalu', label: 'Fotopanel aluminiowy', img: 'metal', note: 'nie blaknie, na lata' },
   { slug: 'zdjecie-na-drewnie', noun: 'na drewnie', label: 'Zdjęcie na drewnie', img: 'drewno', note: 'grawer laserowy' },
-  { slug: null, href: 'prezenty-ze-zdjeciem.html', noun: 'na szkle', label: 'Zdjęcie na szkle', img: 'szklo', note: 'sublimacja – zapytaj o wycenę' },
+  { slug: 'akryl-blok-zdjecie', noun: 'na akrylu', label: 'Blok akrylowy ze zdjęciem', img: 'akryl', note: 'druk UV w pełnym kolorze' },
   { slug: 'koszulka-z-nadrukiem', noun: 'na koszulce', label: 'Koszulka ze zdjęciem', img: 'koszulka', note: 'nadruk w pełnym kolorze' },
   { slug: 'kubek-z-nadrukiem', noun: 'na kubku', label: 'Kubek ze zdjęciem', img: 'kubek', note: 'można myć w zmywarce' },
 ].map((s) => { const p = s.slug && by(s.slug); return { ...s, href: p ? `${p.slug}.html` : s.href, price: p ? from(p) : '' }; });
