@@ -1,10 +1,10 @@
 // Podgląd na żywo: strefy w % szerokości/wysokości zdjęcia głównego.
-// Kryształy K9 (5.12): podgląd zmienia się z wariantem – bez podstawki / na podstawce LED / serce fasetowane.
+// Kryształy K9 (5.12): podgląd zmienia się z wariantem – bez podstawki / na podstawce LED / serce fasetowane. Prostokąt 5×5×8 stoi PIONOWO (front 5×8 cm).
 // vars: pierwszy pasujący fragment nazwy wariantu wybiera zdjęcie, strefę zdjęcia i miejsce napisu (wszystkie zdjęcia 16:9).
-const KRT = (x, y, ph) => ({ x, y, size: 1.8, color: '#f4f1ea', blend: 'screen', font: 'serif', ph });
-const KR = (ph) => ({ img: 'img/f/krysztal-bez.jpg', ratio: '16/9', photo: { l: 32.5, t: 36.5, w: 35, h: 36 }, text: KRT(49.5, 76.5, ph),
+const KRT = (x, y, ph) => ({ x, y, size: 1.45, color: '#f4f1ea', blend: 'screen', font: 'serif', ph });
+const KR = (ph) => ({ img: 'img/f/krysztal-bez.jpg', ratio: '16/9', photo: { l: 38.6, t: 23.5, w: 22.8, h: 51 }, text: KRT(50, 80.5, ph),
   vars: [
-    { re: 'podstawka LED', img: 'img/f/krysztal-led.jpg', photo: { l: 32, t: 25, w: 37, h: 40 }, tx: [49.5, 67.5] },
+    { re: 'podstawka LED', img: 'img/f/krysztal-led.jpg', photo: { l: 39, t: 15, w: 22.6, h: 51.5 }, tx: [50.2, 70.5] },
     { re: 'Serce', img: 'img/f/krysztal-serce.jpg', photo: { l: 38.5, t: 32, w: 23, h: 34 }, tx: [50.3, 71] },
   ] });
 export const PREVIEW = {
