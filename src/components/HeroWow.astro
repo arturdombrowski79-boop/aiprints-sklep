@@ -14,24 +14,51 @@ const from = (p) => {
 };
 const row1 = ['krysztal-zdjecie', 'odbitki-drylab', 'naszyjnik-grawer', 'kubek-magiczny', 'mapa-nieba', 'lampka-led-grawer', 'karafka-grawer', 'puzzle-zdjecie'].map(by).filter((p) => p && p.img);
 const row2 = ['fototapeta', 'obraz-plotno', 'deska-do-krojenia', 'wizytowki-metalowe', 'koszulka-z-nadrukiem', 'powiekszenia-zdjec', 'akryl-piosenka', 'numer-domu'].map(by).filter((p) => p && p.img);
-const WORDS = ['zdjęcie', 'imię', 'logo', 'hasło', 'wspomnienie'];
-const NOUNS = ['w krysztale', 'na drewnie', 'na banerze', 'na koszulce', 'na papierze'];
+// Hero (5.12, wariant B wybrany przez Artura): jedno zdjęcie pary na kolejnych materiałach – kryształ ZAWSZE pierwszy.
+// Zdjęcia: img/hero/zdjecie-*.jpg (wizualizacje AI Magnific, poglądowe). Ceny z catalog.json (z promocją).
+const SLIDES = [
+  { slug: 'krysztal-zdjecie', noun: 'w krysztale', label: 'Kryształ 3D ze zdjęciem', img: 'krysztal', note: 'grawer w szkle K9' },
+  { slug: 'lupek-zdjecie', noun: 'na łupku', label: 'Zdjęcie na łupku', img: 'lupek', note: 'naturalny kamień' },
+  { slug: 'fotopanel-aluminium', noun: 'na metalu', label: 'Fotopanel aluminiowy', img: 'metal', note: 'nie blaknie, na lata' },
+  { slug: 'zdjecie-na-drewnie', noun: 'na drewnie', label: 'Zdjęcie na drewnie', img: 'drewno', note: 'grawer laserowy' },
+  { slug: null, href: 'prezenty-ze-zdjeciem.html', noun: 'na szkle', label: 'Zdjęcie na szkle', img: 'szklo', note: 'sublimacja – zapytaj o wycenę' },
+  { slug: 'koszulka-z-nadrukiem', noun: 'na koszulce', label: 'Koszulka ze zdjęciem', img: 'koszulka', note: 'nadruk w pełnym kolorze' },
+  { slug: 'kubek-z-nadrukiem', noun: 'na kubku', label: 'Kubek ze zdjęciem', img: 'kubek', note: 'można myć w zmywarce' },
+].map((s) => { const p = s.slug && by(s.slug); return { ...s, href: p ? `${p.slug}.html` : s.href, price: p ? from(p) : '' }; });
 ---
-<section class="hw relative overflow-hidden bg-ink text-white">
-  <video class="absolute inset-0 w-full h-full object-cover opacity-70" autoplay muted loop playsinline preload="metadata" poster="img/site/pracownia/loop-poster.jpg" aria-hidden="true"><source src="video/pracownia-loop.mp4" type="video/mp4" /></video>
-  <span class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/85 pointer-events-none"></span>
-  <div class="relative max-w-[1360px] mx-auto px-5 md:px-10 pt-[18svh] md:pt-40 pb-8 md:pb-14 min-h-[78svh] md:min-h-[82vh] flex flex-col justify-end">
-    <span class="hw-in inline-flex items-center gap-2 text-[12px] md:text-[13px] font-semibold tracking-[.18em] uppercase text-white/80"><span class="w-2 h-2 rounded-full bg-[#ff3b6b] animate-pulse"></span>Prosto z pracowni w Chorzowie</span>
-    <h1 class="hd text-[48px] leading-[.95] sm:text-[88px] lg:text-[110px] mt-4">
-      <span class="hw-in block">Twoje <span class="hw-rot relative inline-block text-[#ff5c8a]" aria-live="polite"><span class="hw-w">{WORDS[0]}</span></span></span>
-      <span class="hw-in block"><span class="hw-n">{NOUNS[0]}</span>.</span>
-    </h1>
-    <p class="hw-in text-[16px] md:text-[19px] text-white/80 leading-relaxed mt-4 max-w-[520px]">Grawer, druk, odbitki i druk 3D na naszych maszynach. Zanim cokolwiek powstanie – pokazujemy Ci projekt.</p>
-    <div class="hw-in grid grid-cols-2 gap-3 mt-6 max-w-[560px]">
-      <a href="sklep.html" class="rounded-[20px] bg-white text-ink p-4 flex flex-col justify-between min-h-[96px]"><span class="text-[11.5px] text-mute font-semibold tracking-wide">SKLEP</span><b class="text-[16px] md:text-[18px] leading-tight">Prezenty i produkty →</b></a>
-      <a href="#uslugi" class="rounded-[20px] bg-white/10 backdrop-blur-md border border-white/25 p-4 flex flex-col justify-between min-h-[96px]"><span class="text-[11.5px] text-white/70 font-semibold tracking-wide">USŁUGI</span><b class="text-[16px] md:text-[18px] leading-tight">Druk, grawer, fine art ↓</b></a>
+<section class="hw relative overflow-hidden text-white" style="background:radial-gradient(ellipse at 72% 38%,#3a1530 0%,#121110 62%)">
+  <div class="relative max-w-[1360px] mx-auto px-5 md:px-10 pt-6 md:pt-14 pb-8 md:pb-14 hw-grid">
+    <div class="hw-a">
+      <span class="hw-in inline-flex items-center gap-2 text-[12px] md:text-[13px] font-semibold tracking-[.18em] uppercase text-white/75"><span class="w-2 h-2 rounded-full bg-[#ff3b6b]"></span>Pracownia w Chorzowie</span>
+      <h1 class="hd hw-in text-[46px] leading-[.95] sm:text-[76px] lg:text-[96px] mt-3">Twoje zdjęcie <span class="hw-rot relative inline-block text-[#ff5c8a] italic" aria-live="polite"><span class="hw-n">{SLIDES[0].noun}</span></span>.</h1>
     </div>
-    <a href="odbitki-zdjec.html" class="hw-in mt-3 max-w-[560px] flex items-center justify-between gap-3 rounded-[20px] bg-white/10 backdrop-blur-md border border-white/25 px-4 py-3 transition-colors hover:bg-white/20"><span><b class="text-[15px]">Odbitki zdjęć od 1,20 zł</b><span class="block text-[12.5px] text-white/70">10×15 do 70×100 cm · zwykle w 24 h</span></span><span class="font-semibold whitespace-nowrap">Zamów →</span></a>
+    <div class="hw-b">
+      <p class="hw-in text-[16px] md:text-[19px] text-white/80 leading-relaxed mt-1 md:mt-4 max-w-[500px] hidden sm:block">Jedno zdjęcie – wiele pomysłów na prezent. Grawer, druk i nadruk na naszych maszynach, a zanim cokolwiek powstanie, pokazujemy Ci projekt.</p>
+      <div class="hw-in flex flex-wrap gap-2.5 md:gap-3 mt-1 md:mt-6">
+        <a href={SLIDES[0].href} class="hw-cta btn !h-[48px] md:!h-[52px] !px-5 md:!px-[30px] bg-[#d1196f] text-white">Zamów ten prezent →</a>
+        <a href="sklep.html" class="btn !h-[48px] md:!h-[52px] !px-5 md:!px-[30px] border border-white/30 text-white hover:bg-white/10">Wszystkie prezenty</a>
+      </div>
+      <div class="hw-in flex flex-wrap gap-2 mt-5 text-[13.5px]">
+        <a href="odbitki-zdjec.html" class="rounded-full bg-white/10 border border-white/25 px-3.5 py-1.5 hover:bg-white/20">Odbitki od 1,20 zł</a>
+        <a href="dla-fotografow.html" class="rounded-full border border-white/25 px-3.5 py-1.5 hover:bg-white/10">Fine art</a>
+        <a href="druk-3d.html" class="rounded-full border border-white/25 px-3.5 py-1.5 hover:bg-white/10">Druk 3D</a>
+        <a href="gotowe-prezenty.html" class="rounded-full border border-white/25 px-3.5 py-1.5 hover:bg-white/10">Gotowe prezenty</a>
+        <a href="dla-firm.html" class="rounded-full border border-white/25 px-3.5 py-1.5 hover:bg-white/10">Dla firm</a>
+        <a href="#uslugi" class="rounded-full border border-white/25 px-3.5 py-1.5 hover:bg-white/10">Usługi ↓</a>
+      </div>
+    </div>
+    <div class="hw-s hw-in">
+      <div class="hw-stage relative aspect-square w-full max-w-[420px] md:max-w-none mx-auto rounded-[28px] md:rounded-[32px] overflow-hidden bg-black" style="box-shadow:0 40px 120px #d1196f55">
+        {SLIDES.map((s, i) => (
+          <a href={s.href} class={`hw-sl absolute inset-0 ${i ? '' : 'on'}`} tabindex={i ? -1 : 0} aria-hidden={i ? 'true' : undefined}>
+            <picture><source srcset={`img/hero/zdjecie-${s.img}.webp`} type="image/webp" /><img src={`img/hero/zdjecie-${s.img}.jpg`} alt={`${s.label} – przykład`} width="800" height="800" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} class="w-full h-full object-cover" /></picture>
+            <span class="absolute left-3 md:left-5 bottom-3 md:bottom-5 rounded-[16px] bg-white/95 text-ink px-4 py-2.5 shadow-lg"><b class="block text-[14.5px] md:text-[16px] leading-tight">{s.label}</b><span class="text-[12.5px] md:text-[13px] text-mute">{s.price ? `${s.price} · ` : ''}{s.note}</span></span>
+          </a>))}
+        <div class="hw-dots absolute right-4 md:right-5 top-4 md:top-5 flex gap-1.5">
+          {SLIDES.map((s, i) => <button type="button" class={i ? '' : 'on'} aria-label={`Pokaż: ${s.label}`}></button>)}
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -55,25 +82,42 @@ const NOUNS = ['w krysztale', 'na drewnie', 'na banerze', 'na koszulce', 'na pap
   .hw-rev { animation-direction: reverse; animation-duration: 56s; }
   .hw-rail:hover .hw-track, .hw-rail:active .hw-track { animation-play-state: paused; }
   @keyframes hwScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  .hw-rot { overflow: hidden; vertical-align: top; line-height: 1; padding-bottom: .14em; margin-bottom: -.14em; }
-  .hw-rot .hw-w { line-height: 1; }
-  .hw-w { display: inline-block; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s; }
-  .hw-w.out { transform: translateY(-100%); opacity: 0; }
-  .hw-w.pre { transform: translateY(100%); opacity: 0; transition: none; }
+  .hw-rot { overflow: hidden; vertical-align: top; line-height: 1; padding: 0 .12em .14em 0; margin: 0 -.12em -.14em 0; }
+  .hw-n { display: inline-block; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s; }
+  .hw-n.out { transform: translateY(-100%); opacity: 0; }
+  .hw-n.pre { transform: translateY(100%); opacity: 0; transition: none; }
+  .hw-grid { display: grid; gap: 18px; grid-template-areas: "a" "s" "b"; }
+  .hw-a { grid-area: a; } .hw-s { grid-area: s; } .hw-b { grid-area: b; }
+  @media (min-width: 768px) { .hw-grid { grid-template-columns: 1.05fr 1fr; grid-template-rows: 1fr 1fr; column-gap: 48px; row-gap: 0; grid-template-areas: "a s" "b s"; align-items: center; } .hw-a { align-self: end; } .hw-b { align-self: start; } }
+  .hw-sl { opacity: 0; transition: opacity .9s ease; }
+  .hw-sl.on { opacity: 1; z-index: 1; }
+  .hw-sl img { transform: scale(1.04); transition: transform 4s ease-out; }
+  .hw-sl.on img { transform: scale(1); }
+  .hw-dots { z-index: 2; }
+  .hw-dots button { width: 8px; height: 8px; border-radius: 9px; background: #fff7; transition: width .3s, background .3s; }
+  .hw-dots button.on { width: 22px; background: #fff; }
   .hw-in { opacity: 0; transform: translateY(24px); animation: hwIn .9s cubic-bezier(.16,1,.3,1) forwards; }
   .hw-in:nth-child(2) { animation-delay: .08s; } .hw-in:nth-child(3) { animation-delay: .16s; } .hw-in:nth-child(4) { animation-delay: .24s; } .hw-in:nth-child(5) { animation-delay: .32s; }
   @keyframes hwIn { to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .hw-track { animation: none; } .hw-in { animation: none; opacity: 1; transform: none; } .hw-rail { overflow-x: auto; } }
+  @media (prefers-reduced-motion: reduce) { .hw-sl, .hw-sl img { transition: none; } .hw-track { animation: none; } .hw-in { animation: none; opacity: 1; transform: none; } .hw-rail { overflow-x: auto; } }
 </style>
-<script define:vars={{ WORDS, NOUNS }}>
+<script define:vars={{ SLIDES: SLIDES.map((s) => ({ noun: s.noun, href: s.href })) }}>
   (() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const w = document.querySelector('.hw-w'); const n = document.querySelector('.hw-n'); if (!w) return;
-    let i = 0;
-    setInterval(() => {
-      i = (i + 1) % WORDS.length;
-      w.classList.add('out');
-      setTimeout(() => { w.textContent = WORDS[i]; n.textContent = NOUNS[i]; w.classList.remove('out'); w.classList.add('pre'); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.remove('pre'))); }, 450);
-    }, 2400);
+    const sl = [...document.querySelectorAll('.hw-sl')]; const dots = [...document.querySelectorAll('.hw-dots button')];
+    const n = document.querySelector('.hw-n'); const cta = document.querySelector('.hw-cta'); if (!sl.length) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, t;
+    const show = (j) => {
+      sl[i].classList.remove('on'); dots[i].classList.remove('on'); sl[i].tabIndex = -1; sl[i].setAttribute('aria-hidden', 'true');
+      i = j; sl[i].classList.add('on'); dots[i].classList.add('on'); sl[i].tabIndex = 0; sl[i].removeAttribute('aria-hidden');
+      cta.href = SLIDES[i].href;
+      if (still) { n.textContent = SLIDES[i].noun; return; }
+      n.classList.add('out');
+      setTimeout(() => { n.textContent = SLIDES[i].noun; n.classList.remove('out'); n.classList.add('pre'); requestAnimationFrame(() => requestAnimationFrame(() => n.classList.remove('pre'))); }, 420);
+    };
+    const go = () => { clearInterval(t); if (!still) t = setInterval(() => show((i + 1) % sl.length), 3200); };
+    dots.forEach((d, j) => d.addEventListener('click', () => { if (j !== i) show(j); go(); }));
+    const st = document.querySelector('.hw-stage'); st.addEventListener('mouseenter', () => clearInterval(t)); st.addEventListener('mouseleave', go);
+    go();
   })();
 </script>
