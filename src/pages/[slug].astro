@@ -174,6 +174,14 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
           <div class="mt-8 grid gap-6" id="cfg" data-k={K} data-promo={p.promo ? `Promocja −${p.promo.pct}%` : ''} data-slug={p.slug} data-name={p.name} data-img={d.img} data-qt={JSON.stringify(d.qt)} data-unit={p.unit ? '1' : ''} data-m2={kind === 'prod' && isM2(p) ? '1' : ''} data-kind={kind === 'prod' ? p.kind : ''}>
             {d.opts && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">{d.opts.label}</b>
+                {pv?.th ? (
+                <div class="grid grid-cols-3 gap-2.5 mt-3">{d.opts.opts.flatMap((o) => o.k.endsWith(LEDK) ? [] : [o, ...d.opts.opts.filter((x) => x.k === o.k + LEDK)]).map((o, i) => { const t = pv.th.find((x) => o.k.includes(x.re)); return (
+                  <button class="seg opt rounded-2xl border border-line bg-white p-1.5 text-left text-[13px] font-medium leading-tight aria-pressed:border-ink aria-pressed:ring-1 aria-pressed:ring-ink" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o.k} data-p={o.p ?? ''}>
+                    {t && <img src={t.img} alt="" width="320" height="240" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-xl bg-[#1a1512]" />}
+                    <span class="block px-1 pt-2">{t ? t.label : o.k}</span>
+                    {o.p && <span class="sub block px-1 pb-1 pt-0.5 text-mute font-normal">{fmt(o.p * K)}</span>}
+                  </button>); })}</div>
+                ) : (<>
                 <div class="flex flex-wrap gap-2 mt-3">{d.opts.opts.filter((o) => !o.k.endsWith(LEDK)).map((o, i) => { const l = d.opts.opts.find((x) => x.k === o.k + LEDK); return <button class="seg opt h-12 px-5 rounded-2xl border border-line bg-white text-[14px] font-medium" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o.k} data-p={o.p ?? ''} data-led={l ? l.k : undefined}>{o.k}{o.p && <span class="sub text-mute font-normal ml-1.5">{fmt(o.p * K)}</span>}</button>; })}
                 {d.opts.opts.filter((o) => o.k.endsWith(LEDK)).map((o) => <button class="opt hidden" aria-hidden="true" tabindex="-1" data-k={o.k} data-p={o.p ?? ''} data-combo="1"></button>)}</div>
                 {d.opts.opts.some((o) => o.k.endsWith(LEDK)) && (() => { const a = d.opts.opts.find((o) => o.k.endsWith(LEDK)); const b = d.opts.opts.find((o) => o.k === a.k.slice(0, -LEDK.length)); return (
@@ -181,7 +189,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
                     <input id="led" type="checkbox" class="w-[18px] h-[18px] accent-[#141210]" />
                     <span class="flex-1"><b class="font-medium">Podstawka LED z drewna</b><span class="block text-[12.5px] text-mute">ciepłe światło od spodu podświetla grawer · zasilanie USB · do prostokąta 5×5×8 cm</span></span>
                     <b class="whitespace-nowrap">+{fmt((a.p - b.p) * K)}</b>
-                  </label>); })()}
+                  </label>); })()}</>)}
               </div>)}
             {p.papers && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Papier</b>

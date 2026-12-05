@@ -153,7 +153,8 @@
  "krysztal-pupil": {
   "gallery": [
    "img/hf/krysztal-pupil-1.jpg",
-   "img/hf/krysztal-pupil-2.jpg"
+   "img/hf/krysztal-wz-prostokat-pies.jpg",
+   "img/hf/krysztal-wz-kosc.jpg"
   ],
   "card": "img/hf/krysztal-pupil-1.jpg"
  },
@@ -1653,7 +1654,9 @@
  },
  "krysztal-slub": {
   "gallery": [
-   "img/f/krysztal-para.jpg",
+   "img/hf/krysztal-wz-led.jpg",
+   "img/hf/krysztal-wz-prostokat.jpg",
+   "img/hf/krysztal-wz-serce.jpg",
    "img/hf/krysztal-slub-2.jpg"
   ],
   "card": "img/f/krysztal-para-sq.jpg"
@@ -1886,5 +1889,13 @@
    "img/hf/kalendarz-adwentowy-mikolaj-6.jpg"
   ],
   "card": "img/hf/kalendarz-adwentowy-mikolaj-sq.jpg"
+ },
+ "krysztal-zdjecie": {
+  "gallery": [
+   "img/hf/krysztal-wz-prostokat.jpg",
+   "img/hf/krysztal-wz-led.jpg",
+   "img/hf/krysztal-wz-serce.jpg"
+  ],
+  "card": "img/f/krysztal-para-sq.jpg"
  }
 }

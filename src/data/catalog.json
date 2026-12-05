@@ -340,7 +340,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/f/krysztal-para.jpg",
+"img/hf/krysztal-wz-led.jpg",
+"img/hf/krysztal-wz-prostokat.jpg",
+"img/hf/krysztal-wz-serce.jpg",
 "img/hf/krysztal-slub-2.jpg"
 ],
 "also": [],
@@ -710,6 +712,83 @@
 }
 },
 {
+"slug": "krysztal-zdjecie",
+"name": "Kryształ 3D ze zdjęciem",
+"cat": "prezenty-ze-zdjeciem",
+"sub": "Prezenty ze zdjęciem",
+"variants": "Kryształ K9 5×5×8 cm stojący pionowo (front 5×8 cm) – zdjęcie wygrawerowane w środku szkła; podstawka LED z drewna (USB, ciepłe światło) +49 zł; serce fasetowane 9,5×8×4 cm",
+"priceText": "od 229 zł",
+"price": 229.0,
+"tiers": [
+{
+"k": "Prostokąt 5×5×8 cm",
+"p": 229.0
+},
+{
+"k": "Prostokąt 5×5×8 cm + podstawka LED",
+"p": 278.0
+},
+{
+"k": "Serce fasetowane 9,5×8 cm",
+"p": 299.0
+}
+],
+"machine": "xTool X1 (UV 5 W, grawer w szkle)",
+"score": 2711.0,
+"xmas": true,
+"img": "img/f/krysztal-para-sq.jpg",
+"fields": [
+"photo",
+"text"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/krysztal-wz-prostokat.jpg",
+"img/hf/krysztal-wz-led.jpg",
+"img/hf/krysztal-wz-serce.jpg"
+],
+"also": [],
+"kind": "gift",
+"tags": {
+"okazja": [
+"urodziny",
+"okragle-urodziny",
+"rocznica",
+"walentynki",
+"podziekowania",
+"dzien-mamy",
+"dzien-babci"
+],
+"dla": [
+"mama",
+"babcia-dziadek",
+"dla-niej",
+"para"
+],
+"pers": [
+"zdjecie",
+"grawer",
+"imie"
+],
+"mat": [
+"szklo",
+"3d"
+],
+"promo": [
+"5"
+]
+},
+"promo": {
+"pct": 5,
+"k": 0.95,
+"until": "2026-12-31",
+"name": "Na koniec roku −5%",
+"low30": 229,
+"regular": 229.0
+}
+},
+{
 "slug": "krysztal-pupil",
 "name": "Kryształ 3D z pupilem",
 "cat": "prezenty-z-grawerem",
@@ -743,7 +822,8 @@
 "unit": false,
 "gallery": [
 "img/hf/krysztal-pupil-1.jpg",
-"img/hf/krysztal-pupil-2.jpg"
+"img/hf/krysztal-wz-prostokat-pies.jpg",
+"img/hf/krysztal-wz-kosc.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -1894,81 +1974,6 @@
 "name": "Na koniec roku −5%",
 "low30": 36.0,
 "regular": 36.0
-}
-},
-{
-"slug": "krysztal-zdjecie",
-"name": "Kryształ 3D ze zdjęciem",
-"cat": "prezenty-ze-zdjeciem",
-"sub": "Prezenty ze zdjęciem",
-"variants": "Kryształ K9 5×5×8 cm stojący pionowo (front 5×8 cm) – zdjęcie wygrawerowane w środku szkła; podstawka LED z drewna (USB, ciepłe światło) +49 zł; serce fasetowane 9,5×8×4 cm",
-"priceText": "od 229 zł",
-"price": 229.0,
-"tiers": [
-{
-"k": "Prostokąt 5×5×8 cm",
-"p": 229.0
-},
-{
-"k": "Prostokąt 5×5×8 cm + podstawka LED",
-"p": 278.0
-},
-{
-"k": "Serce fasetowane 9,5×8 cm",
-"p": 299.0
-}
-],
-"machine": "xTool X1 (UV 5 W, grawer w szkle)",
-"score": 2611.0,
-"xmas": true,
-"img": "img/f/krysztal-para-sq.jpg",
-"fields": [
-"photo",
-"text"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/f/krysztal-para.jpg"
-],
-"also": [],
-"kind": "gift",
-"tags": {
-"okazja": [
-"urodziny",
-"okragle-urodziny",
-"rocznica",
-"walentynki",
-"podziekowania",
-"dzien-mamy",
-"dzien-babci"
-],
-"dla": [
-"mama",
-"babcia-dziadek",
-"dla-niej",
-"para"
-],
-"pers": [
-"zdjecie",
-"grawer",
-"imie"
-],
-"mat": [
-"szklo",
-"3d"
-],
-"promo": [
-"5"
-]
-},
-"promo": {
-"pct": 5,
-"k": 0.95,
-"until": "2026-12-31",
-"name": "Na koniec roku −5%",
-"low30": 229,
-"regular": 229.0
 }
 },
 {
