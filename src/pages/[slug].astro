@@ -287,7 +287,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
       cfg.querySelectorAll('.pap').forEach((b) => b.onclick = () => cfg.querySelectorAll('.pap').forEach((x) => x.setAttribute('aria-pressed', String(x === b))));
       const gal = $('gal'); const PVD = gal && gal.dataset.pv ? JSON.parse(gal.dataset.pv) : null;
       const setPv = (k) => { if (!PVD) return; const v = PVD.vars.find((x) => k.includes(x.re)) || PVD; const bg = $('pvBg');
-        if (!bg.src.endsWith(v.img)) { bg.style.opacity = '0'; setTimeout(() => { bg.src = v.img; bg.onload = () => { bg.style.opacity = '1'; }; }, 150); }
+        if (!(bg.currentSrc || bg.src).endsWith(v.img)) { bg.style.opacity = '0'; setTimeout(() => { bg.srcset = ''; bg.src = v.img; bg.onload = () => { bg.style.opacity = '1'; }; }, 150); }
         const ph = $('pvPh'); if (ph) Object.assign(ph.style, { left: v.photo.l + '%', top: v.photo.t + '%', width: v.photo.w + '%', height: v.photo.h + '%' });
         const tx = v.tx || PVD.tx; document.querySelectorAll('.pvTx').forEach((e) => { e.style.left = tx[0] + '%'; e.style.top = tx[1] + '%'; }); window.galleryFirst && window.galleryFirst(); };
       const led = $('led'); let baseBtn = opt;

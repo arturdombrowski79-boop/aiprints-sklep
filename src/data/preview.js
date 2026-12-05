@@ -2,14 +2,16 @@
 // Kryształy K9 (5.12): podgląd zmienia się z wariantem – bez podstawki / na podstawce LED / serce fasetowane. Prostokąt 5×5×8 stoi PIONOWO (front 5×8 cm).
 // vars: pierwszy pasujący fragment nazwy wariantu wybiera zdjęcie, strefę zdjęcia i miejsce napisu (wszystkie zdjęcia 16:9).
 const KRT = (x, y, ph) => ({ x, y, size: 1.45, color: '#f4f1ea', blend: 'screen', font: 'serif', ph });
-const KR = (ph) => ({ img: 'img/f/krysztal-bez.jpg', ratio: '16/9', photo: { l: 38.6, t: 23.5, w: 22.8, h: 51 }, text: KRT(50, 80.5, ph),
+const KR = (ph, more = []) => ({ img: 'img/f/krysztal-bez.jpg', ratio: '16/9', photo: { l: 42, t: 24, w: 18.5, h: 38 }, text: KRT(51.5, 70, ph),
   vars: [
-    { re: 'podstawka LED', img: 'img/f/krysztal-led.jpg', photo: { l: 39, t: 15, w: 22.6, h: 51.5 }, tx: [50.2, 70.5] },
-    { re: 'Serce', img: 'img/f/krysztal-serce.jpg', photo: { l: 38.5, t: 32, w: 23, h: 34 }, tx: [50.3, 71] },
+    { re: 'podstawka LED', img: 'img/f/krysztal-led.jpg', photo: { l: 43, t: 20, w: 17.5, h: 37 }, tx: [52, 64] },
+    { re: 'Serce', img: 'img/f/krysztal-serce.jpg', photo: { l: 37.5, t: 23, w: 25, h: 37 }, tx: [50, 67] },
+    ...more,
   ] });
 export const PREVIEW = {
   'krysztal-zdjecie': KR('Anna i Tomek · 2026'),
   'krysztal-slub': KR('Anna i Tomek · 14.06.2026'),
+  'krysztal-pupil': KR('Max', [{ re: 'kości', img: 'img/f/krysztal-kosc.jpg', photo: { l: 25, t: 27, w: 25, h: 44 }, tx: [63, 47] }]),
   'koperta-drewniana': { img: 'img/f/koperta-drewniana.jpg', ratio: '1408/768', text: { x: 31, y: 52, size: 4.2, color: '#6e4420', blend: 'multiply', font: 'script', ph: 'Ania' } },
   'bombka-akryl-zloty': { img: 'img/f/bombka-zlota.jpg', ratio: '1408/768', text: { x: 50.4, y: 60.6, size: 2.6, color: '#7a5a16', blend: 'multiply', font: 'script', ph: 'Zosia' } },
 };
