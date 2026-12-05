@@ -17,8 +17,9 @@ const vt = `view-transition-name:vt-${p.slug}`;
   <div class="relative rounded-[32px] overflow-hidden bg-paper2">
     <div id="track" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {pv && (
-        <div class="relative shrink-0 w-full snap-center" id="gal" style={`aspect-ratio:${ratio};container-type:inline-size`}>
-          <img src={pv.img} alt={p.name} class="absolute inset-0 w-full h-full object-cover" style={vt} />
+        <div class="relative shrink-0 w-full snap-center" id="gal" style={`aspect-ratio:${ratio};container-type:inline-size`} data-pv={pv.vars ? JSON.stringify({ img: pv.img, photo: pv.photo, tx: [pv.text.x, pv.text.y], vars: pv.vars }) : undefined}>
+          <img id="pvBg" src={pv.img} alt={p.name} class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300" style={vt} />
+          {(pv.vars || []).map((v) => <link rel="prefetch" href={v.img} as="image" />)}
           {pv.photo && <div id="pvPh" class="absolute hidden" style={`left:${pv.photo.l}%;top:${pv.photo.t}%;width:${pv.photo.w}%;height:${pv.photo.h}%`}>
             {pv.photo.mask !== false && <div class="absolute -inset-[4%]" style="background:#0a0c0f;-webkit-mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,#000 62%,transparent 100%)"></div>}
             <img id="pvImg" alt="Twoje zdjęcie" class="absolute inset-0 w-full h-full object-cover" style={pv.photo.mask !== false ? 'filter:grayscale(1) contrast(1.35) brightness(1.08);mix-blend-mode:screen;opacity:.9;-webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 58%,transparent 100%)' : `mix-blend-mode:${pv.photo.blend || 'multiply'};opacity:.95`} />

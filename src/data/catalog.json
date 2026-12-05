@@ -312,17 +312,21 @@
 "name": "Kryształ 3D z datą ślubu",
 "cat": "slub-i-okazje",
 "sub": "Ślub i wesele",
-"variants": "grawer zdjęcia pary, imion i daty w środku kryształu K9; prostokąt lub serce fasetowane 9,5×8 cm",
+"variants": "grawer zdjęcia pary, imion i daty w środku kryształu K9; prostokąt 5×5×8 cm (podstawka LED +49 zł) lub serce fasetowane 9,5×8 cm",
 "priceText": "od 289 zł",
 "price": 289.0,
 "tiers": [
 {
-"k": "Prostokąt",
+"k": "Prostokąt 5×5×8 cm",
 "p": 289.0
 },
 {
-"k": "Serce fasetowane",
+"k": "Serce fasetowane 9,5×8 cm",
 "p": 299.0
+},
+{
+"k": "Prostokąt 5×5×8 cm + podstawka LED",
+"p": 338.0
 }
 ],
 "machine": "xTool X1 (UV 5 W, grawer w szkle)",
@@ -710,7 +714,7 @@
 "name": "Kryształ 3D z pupilem",
 "cat": "prezenty-z-grawerem",
 "sub": "Zwierzaki",
-"variants": "grawer zdjęcia pupila w środku kryształu K9; kształt prostokątny lub kość; podstawka LED na zapytanie",
+"variants": "grawer zdjęcia pupila w środku kryształu K9; prostokąt 5×5×8 cm (podstawka LED +49 zł) lub kształt kości",
 "priceText": "od 229 zł",
 "price": 229.0,
 "tiers": [
@@ -721,6 +725,10 @@
 {
 "k": "Kształt kości",
 "p": 259.0
+},
+{
+"k": "Prostokąt 5×5×8 cm + podstawka LED",
+"p": 278.0
 }
 ],
 "machine": "xTool X1 (UV 5 W, grawer w szkle)",
@@ -1893,21 +1901,21 @@
 "name": "Kryształ 3D ze zdjęciem",
 "cat": "prezenty-ze-zdjeciem",
 "sub": "Prezenty ze zdjęciem",
-"variants": "S 5×5×8 cm, M 6×6×10 cm, L 8×8×12 cm; podstawka LED +49 zł",
-"priceText": "S 229 / M 289 / L 359 zł",
+"variants": "Kryształ K9 5×5×8 cm (front 8×5 cm) – zdjęcie wygrawerowane w środku szkła; podstawka LED z drewna (USB, ciepłe światło) +49 zł; serce fasetowane 9,5×8×4 cm",
+"priceText": "od 229 zł",
 "price": 229.0,
 "tiers": [
 {
-"k": "S",
-"p": 229
+"k": "Prostokąt 5×5×8 cm",
+"p": 229.0
 },
 {
-"k": "M",
-"p": 289
+"k": "Prostokąt 5×5×8 cm + podstawka LED",
+"p": 278.0
 },
 {
-"k": "L",
-"p": 359
+"k": "Serce fasetowane 9,5×8 cm",
+"p": 299.0
 }
 ],
 "machine": "xTool X1 (UV 5 W, grawer w szkle)",
@@ -1915,7 +1923,8 @@
 "xmas": true,
 "img": "img/f/krysztal-para-sq.jpg",
 "fields": [
-"photo"
+"photo",
+"text"
 ],
 "quote": false,
 "unit": false,
@@ -1959,7 +1968,7 @@
 "until": "2026-12-31",
 "name": "Na koniec roku −5%",
 "low30": 229,
-"regular": 229
+"regular": 229.0
 }
 },
 {
