@@ -29,6 +29,7 @@ const { kind, c, p, rec = false, re = '' } = Astro.props;
 const K = kind === 'prod' && p.promo ? p.promo.k : 1;
 const until = kind === 'prod' && p.promo ? new Date(p.promo.until).toLocaleDateString('pl-PL', { day: 'numeric', month: 'numeric' }) : '';
 const pv = kind === 'prod' ? PV[p.slug] : null;
+const LEDK = ' + podstawka LED'; // wariant „z podstawką” = osobna pozycja w cenniku (serwer liczy cenę po nazwie wariantu), na stronie jako pole wyboru
 const cr = kind === 'prod' ? CREATOR[p.slug] : null;
 const crOnly = kind === 'prod' && !!p.creatorOnly;
 const C = Object.fromEntries(cat.cats.map((x) => [x.slug, x]));
@@ -175,7 +176,15 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
           <div class="mt-8 grid gap-6" id="cfg" data-k={K} data-promo={p.promo ? `Promocja −${p.promo.pct}%` : ''} data-slug={p.slug} data-name={p.name} data-img={d.img} data-qt={JSON.stringify(d.qt)} data-unit={p.unit ? '1' : ''} data-m2={kind === 'prod' && isM2(p) ? '1' : ''} data-kind={kind === 'prod' ? p.kind : ''}>
             {d.opts && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">{d.opts.label}</b>
-                <div class="flex flex-wrap gap-2 mt-3">{d.opts.opts.map((o, i) => <button class="seg opt h-12 px-5 rounded-2xl border border-line bg-white text-[14px] font-medium" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o.k} data-p={o.p ?? ''}>{o.k}{o.p && <span class="sub text-mute font-normal ml-1.5">{fmt(o.p * K)}</span>}</button>)}</div></div>)}
+                <div class="flex flex-wrap gap-2 mt-3">{d.opts.opts.filter((o) => !o.k.endsWith(LEDK)).map((o, i) => { const l = d.opts.opts.find((x) => x.k === o.k + LEDK); return <button class="seg opt h-12 px-5 rounded-2xl border border-line bg-white text-[14px] font-medium" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o.k} data-p={o.p ?? ''} data-led={l ? l.k : undefined}>{o.k}{o.p && <span class="sub text-mute font-normal ml-1.5">{fmt(o.p * K)}</span>}</button>; })}
+                {d.opts.opts.filter((o) => o.k.endsWith(LEDK)).map((o) => <button class="opt hidden" aria-hidden="true" tabindex="-1" data-k={o.k} data-p={o.p ?? ''} data-combo="1"></button>)}</div>
+                {d.opts.opts.some((o) => o.k.endsWith(LEDK)) && (() => { const a = d.opts.opts.find((o) => o.k.endsWith(LEDK)); const b = d.opts.opts.find((o) => o.k === a.k.slice(0, -LEDK.length)); return (
+                  <label id="ledBox" class="mt-3 flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 cursor-pointer text-[14px] has-[:checked]:border-ink">
+                    <input id="led" type="checkbox" class="w-[18px] h-[18px] accent-[#141210]" />
+                    <span class="flex-1"><b class="font-medium">Podstawka LED z drewna</b><span class="block text-[12.5px] text-mute">ciepłe światło od spodu podświetla grawer · zasilanie USB · do prostokąta 5×5×8 cm</span></span>
+                    <b class="whitespace-nowrap">+{fmt((a.p - b.p) * K)}</b>
+                  </label>); })()}
+              </div>)}
             {p.papers && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Papier</b>
                 <div class="flex flex-wrap gap-2 mt-3">{p.papers.map((o, i) => <button class="seg pap h-12 px-5 rounded-2xl border border-line bg-white text-[14px] font-medium" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o}>{o}</button>)}</div>
@@ -278,7 +287,16 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
         if ($('priceReg') && K < 1 && opt && opt.dataset.p) $('priceReg').textContent = zl(r2(u / K)); };
       ['mw', 'mh'].forEach((id) => { if ($(id)) $(id).addEventListener('input', upd); });
       cfg.querySelectorAll('.pap').forEach((b) => b.onclick = () => cfg.querySelectorAll('.pap').forEach((x) => x.setAttribute('aria-pressed', String(x === b))));
-      cfg.querySelectorAll('.opt').forEach((b) => b.onclick = () => { opt = b; cfg.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); upd(); priceAnim('price'); });
+      const gal = $('gal'); const PVD = gal && gal.dataset.pv ? JSON.parse(gal.dataset.pv) : null;
+      const setPv = (k) => { if (!PVD) return; const v = PVD.vars.find((x) => k.includes(x.re)) || PVD; const bg = $('pvBg');
+        if (!bg.src.endsWith(v.img)) { bg.style.opacity = '0'; setTimeout(() => { bg.src = v.img; bg.onload = () => { bg.style.opacity = '1'; }; }, 150); }
+        const ph = $('pvPh'); if (ph) Object.assign(ph.style, { left: v.photo.l + '%', top: v.photo.t + '%', width: v.photo.w + '%', height: v.photo.h + '%' });
+        const tx = v.tx || PVD.tx; document.querySelectorAll('.pvTx').forEach((e) => { e.style.left = tx[0] + '%'; e.style.top = tx[1] + '%'; }); window.galleryFirst && window.galleryFirst(); };
+      const led = $('led'); let baseBtn = opt;
+      const pick = () => { const b = baseBtn; const lk = b && b.dataset.led; if ($('ledBox')) $('ledBox').classList.toggle('hidden', !lk);
+        opt = lk && led && led.checked ? cfg.querySelector(`.opt[data-k="${CSS.escape(lk)}"]`) : b; upd(); priceAnim('price'); if (opt) setPv(opt.dataset.k); };
+      cfg.querySelectorAll('.opt:not([data-combo])').forEach((b) => b.onclick = () => { baseBtn = b; cfg.querySelectorAll('.opt:not([data-combo])').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); pick(); });
+      if (led) led.onchange = pick;
       $('qm').onclick = () => { $('qty').value = Math.max(1, +$('qty').value - 1); upd(); };
       $('qp').onclick = () => { $('qty').value = +$('qty').value + 1; upd(); };
       $('qty').oninput = upd;

@@ -108,7 +108,6 @@ for r in sorted(rows,key=lambda r:(r['kategoria']!='Wspólnoty i spółdzielnie'
     im=IMG.get(r['slug'],'')
     if im=='' :
         st=toks(r['slug'])|toks(r['nazwa']); best=max(imgs,key=lambda i:len(toks(i)&st)); im='p/'+best if len(toks(best)&st)>=2 else None
-    if r['slug']=='krysztal-zdjecie': r['warianty']='S 5×5×8 cm, M 6×6×10 cm, L 8×8×12 cm; podstawka LED +49 zł'
     vt=None
     for src in ('nasza_cena','warianty'):
         if '=' in r[src] and '|' in r[src]:
