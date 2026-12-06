@@ -46,9 +46,9 @@ ${d.__tpl || d.items.some((i) => !i.pers) ? blk(d, 'RET', `<p style="font-size:1
 ${btn(d.orderUrl, 'Zobacz zamówienie')}`,
   },
   kod: {
-    name: 'Kod logowania do konta', when: 'gdy klient loguje się w /konto (e-mail z zamówienia)',
+    name: 'Kod logowania do konta', when: 'gdy klient loguje się w /konto (e-mail z zamówienia) albo w /przymierz-zdjecie (każdy e-mail)',
     subject: (d) => `Kod logowania: ${d.code} – AiPrints.pl`,
-    body: (d) => `<h1 style="font-size:24px;margin:10px 0 8px">Twój kod logowania</h1><p>Wpisz ten kod na stronie <b>Moje konto</b>, żeby zobaczyć swoje zamówienia, projekty do akceptacji i przesyłki:</p>
+    body: (d) => `<h1 style="font-size:24px;margin:10px 0 8px">Twój kod logowania</h1><p>Wpisz ten kod na stronie AiPrints.pl, żeby się zalogować – zobaczysz swoje zamówienia, projekty do akceptacji i przesyłki, a w <b>Przymierz zdjęcie</b> podgląd swojego zdjęcia na produktach:</p>
 <p style="font-size:38px;font-weight:700;letter-spacing:.22em;margin:18px 0;color:#121110">${esc(d.code)}</p>
 <p style="font-size:13.5px;color:#5c6064">Kod działa 10 minut. Jeśli to nie Ty próbujesz się zalogować – zignoruj tę wiadomość, nikt nie dostanie dostępu bez kodu z Twojej skrzynki. Nie mamy haseł, więc nie ma czego wykraść.</p>`,
   },
