@@ -1,0 +1,91 @@
+---
+// Usługa „agencja lokalna”: zdjęcia i rolki na miejscu + prowadzenie social media + druk z tych zdjęć. Ceny – propozycja Artura (6.12.2026).
+import Base from '../layouts/Base.astro';
+import ServiceHero from '../components/ServiceHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Faq from '../components/Faq.astro';
+const STEPS = [
+  ['Darmowa próbka', 'Przyjeżdżam do lokalu na ok. 45 minut i robię zdjęcia 2–3 dań (albo efektów w salonie) i krótką rolkę. Zostają u Was – bez zobowiązań.'],
+  ['Sesja startowa', 'Do 2 godzin u Was, przed otwarciem albo w spokojniejszej godzinie: karta dań lub usług, wnętrze, zespół i 2 rolki pionowe.'],
+  ['Druk z tych zdjęć', 'Menu, cenniki, plakaty do okna, vouchery i naklejki z kodem QR – drukujemy w naszej pracowni w Chorzowie, zwykle w 2–3 dni robocze.'],
+  ['Na bieżąco – abonament', 'Jeśli chcesz: raz w miesiącu wizyta z aparatem, posty i rolki co tydzień, nowe zdjęcia w Google i jeden druk w miesiącu.'],
+];
+const S = [
+  ['Zdjęcia dań i efektów', 'Każde danie albo metamorfoza w tym samym świetle i stylu – do menu, wizytówki Google, Booksy i aplikacji z dostawą.'],
+  ['Rolki 15–30 s', 'Nowe danie, lunch dnia, zabieg krok po kroku, kuchnia od kulis. Pionowo, z napisami – na Instagram, Facebook i TikTok.'],
+  ['Prowadzenie Instagrama i Facebooka', 'Posty i rolki co tydzień. Przygotowuję je i publikuję dopiero po Twojej akceptacji.'],
+  ['Wizytówka Google', 'Aktualne zdjęcia, wpisy i produkty w Profilu Firmy w Google – to tam klienci z okolicy szukają lokalu.'],
+  ['Menu i cenniki', 'Na stół, na ścianę i do okna – z Twoimi zdjęciami i kodem QR do menu lub rezerwacji online.'],
+  ['Plakaty, banery, witryny', 'Lunch dnia, nowa karta, wydarzenie. Od plakatu A3 po baner na ogródek i grafikę na szybę – na własnych maszynach.'],
+  ['Vouchery i karty podarunkowe', 'Numerowane, na grubym papierze – kolacja albo zabieg na prezent, zwłaszcza przed świętami i Walentynkami.'],
+  ['Naklejki z kodem QR', 'Kod do opinii w Google albo do menu online – na stoliki, ladę i drzwi.'],
+];
+const PACKS = [
+  { n: 'Darmowa próbka', p: '0 zł', u: 'bez zobowiązań', i: ['ok. 45 minut w lokalu', 'zdjęcia 2–3 dań lub efektów', '1 krótka rolka', 'zdjęcia zostają u Was'] },
+  { n: 'Sesja startowa', p: 'od 690 zł', u: 'netto, jednorazowo', i: ['do 2 godzin u Was', 'do 15 dań lub usług + wnętrze i zespół', '2 rolki pionowe z napisami', 'zdjęcia do menu, Google i aplikacji', 'do dowolnego użytku Twojego lokalu'] },
+  { n: 'Abonament', p: 'od 890 zł', u: 'netto / miesiąc', hl: true, i: ['1 wizyta z aparatem w miesiącu', '3 posty i 1–2 rolki tygodniowo', 'nowe zdjęcia w wizytówce Google', '1 druk w miesiącu z kodem QR', 'co miesiąc liczby: skany QR, wyświetlenia rolek', 'umowa miesięczna'] },
+];
+const REAL = [['rollup-festyn.jpg', 'Nasza pracownia przy Okrężnej – roll-up prosto z drukarki'], ['przedszkole-witryna.jpg', 'Oklejona witryna przedszkola w Chorzowie'], ['fototapeta-salon.jpg', 'Fototapeta na wymiar w salonie barberskim'], ['tapeta-salon-luk.jpg', 'Grafika w podświetlanej wnęce – salon kosmetyczny']];
+const faq = [
+  ['Czy darmowa próbka naprawdę nic nie kosztuje?', 'Tak. Przyjeżdżam na ok. 45 minut, robię zdjęcia 2–3 dań lub efektów i krótką rolkę. Zdjęcia zostają u Was i możecie z nich korzystać, nawet jeśli nic więcej nie zamówicie.'],
+  ['Gdzie dojeżdżacie?', 'Chorzów, Bytom, Świętochłowice, Siemianowice Śląskie i Katowice – dojazd w cenie. Dalej – zapytaj, ustalimy.'],
+  ['Czy muszę podpisać długą umowę?', 'Nie. Abonament jest miesięczny i można go zakończyć z miesięcznym wyprzedzeniem. Sesję i druk możesz zamówić bez abonamentu.'],
+  ['Czy obiecujecie konkretne zasięgi albo pełną salę?', 'Nie. Obiecujemy dobre, prawdziwe zdjęcia, regularne publikacje i druk na miejscu. Efekty mierzymy uczciwie: każdy wydruk ma własny kod QR, więc widać, ile osób z niego weszło.'],
+  ['Czy korzystacie z AI?', 'Tak, w tle – przy opisach, wariantach grafik i obróbce zdjęć. Jedzenie i efekty na zdjęciach są zawsze prawdziwe, bez zmieniania tego, co klient dostanie na talerzu czy w salonie.'],
+  ['Kto robi zdjęcia?', 'Artur Dombrowski, właściciel pracowni – na Sony A7R V i Sony ZV-E1, z lampami i mikrofonami DJI. Ta sama osoba potem drukuje menu i plakaty.'],
+];
+---
+<Base title="Zdjęcia, rolki i social media dla restauracji i salonów – Chorzów" description="Zdjęcia dań i efektów, rolki na Instagram, Facebook i TikTok, wizytówka Google oraz druk menu, plakatów i voucherów – z jednej pracowni w Chorzowie. Darmowa próbka bez zobowiązań." canonical="zdjecia-i-rolki-dla-lokali" service="Zdjęcia, rolki i social media dla lokali" active="zdjecia-i-rolki-dla-lokali">
+  <ServiceHero eyebrow="Dla restauracji, kawiarni i salonów · Chorzów i okolice" title={'Zdjęcia, rolki i druk <em class="text-gold">dla Twojego lokalu.</em>'} lead="Przyjeżdżam z aparatem do restauracji, kawiarni albo salonu, robię zdjęcia i rolki, prowadzę Instagram i Facebook – a potem drukuję z tych zdjęć menu, plakaty i vouchery we własnej pracowni w Chorzowie. Zaczynamy od darmowej próbki." img="img/realizacje/rollup-festyn.jpg" alt="Pracownia AiPrints.pl przy Okrężnej w Chorzowie – roll-up przy drukarkach" caption="Nasza pracownia przy Okrężnej w Chorzowie" cta="Zamów darmową próbkę" shop="#pakiety" shopLabel="Pakiety i ceny" />
+
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-20">
+    <div class="reveal rounded-[30px] bg-ink text-white p-7 md:p-10 grid md:grid-cols-[1.4fr_1fr] gap-6 items-center">
+      <div><p class="text-[12px] tracking-[.22em] uppercase font-semibold text-[#FFE600]">Na początek</p><h2 class="font-display text-[34px] md:text-[48px] leading-[1.02] mt-3">Zrobię Wam za darmo zdjęcia 2–3 dań i krótką rolkę.</h2><p class="text-white/75 text-[15.5px] leading-relaxed mt-4 max-w-[560px]">Ok. 45 minut, w godzinie, która Wam pasuje. Zdjęcia zostają u Was – bez zobowiązań. Jeśli się spodobają, porozmawiamy o reszcie.</p></div>
+      <div class="flex flex-col gap-3 md:items-end"><a href="sms:+48609040274?body=Dzień dobry, chcemy darmowe zdjęcia. Lokal: " class="btn bg-white text-ink">Napisz SMS →</a><a href="tel:+48609040274" class="btn border border-white/40" style="color:#fff">609 040 274</a><a href="#zapytanie" class="text-[14px] underline text-white/80">albo formularz</a></div>
+    </div>
+  </section>
+
+  <section id="jak" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28 scroll-mt-24">
+    <h2 class="reveal font-display text-[44px] md:text-[60px] leading-none">Jak to działa</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+      {STEPS.map(([t, d], i) => (
+        <div class="reveal rounded-[30px] bg-white border border-line p-7"><span class="w-10 h-10 rounded-full bg-ink text-white grid place-items-center font-semibold">{i + 1}</span><h3 class="font-display text-[26px] leading-tight mt-5">{t}</h3><p class="text-mute text-[14.5px] leading-relaxed mt-3">{d}</p></div>))}
+    </div>
+    <p class="reveal text-[13px] text-mute mt-5">Każdy krok jest osobno – możesz skończyć na próbce, na sesji albo na druku.</p>
+  </section>
+
+  <section id="uslugi" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28 scroll-mt-24">
+    <h2 class="reveal font-display text-[44px] md:text-[60px] leading-none">Co robimy dla lokali</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+      {S.map(([t, d]) => <div class="reveal rounded-[30px] bg-white border border-line p-7"><h3 class="font-display text-[26px] leading-tight">{t}</h3><p class="text-mute text-[14.5px] leading-relaxed mt-3">{d}</p></div>)}
+    </div>
+  </section>
+
+  <section id="pakiety" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28 scroll-mt-24">
+    <h2 class="reveal font-display text-[44px] md:text-[60px] leading-none">Pakiety i ceny</h2>
+    <div class="grid lg:grid-cols-3 gap-4 mt-10">
+      {PACKS.map((k) => (
+        <div class={`reveal rounded-[30px] p-7 border ${k.hl ? 'bg-ink text-white border-ink' : 'bg-white border-line'}`}>
+          <h3 class="font-display text-[30px] leading-tight">{k.n}</h3>
+          <p class="mt-3"><b class="text-[34px] font-bold">{k.p}</b> <span class={`text-[14px] ${k.hl ? 'text-white/70' : 'text-mute'}`}>{k.u}</span></p>
+          <ul class="mt-5 grid gap-2 text-[15px]">{k.i.map((x) => <li class="flex gap-2.5"><span class={k.hl ? 'text-[#FFE600]' : 'text-[#EC008C]'}>●</span><span>{x}</span></li>)}</ul>
+        </div>))}
+    </div>
+    <p class="reveal text-[13px] text-mute mt-5">Ceny netto (+23% VAT), faktura VAT. Druk wyceniamy po sesji – zależy od formatu i nakładu. Dojazd w Chorzowie, Bytomiu, Świętochłowicach, Siemianowicach i Katowicach w cenie.</p>
+  </section>
+
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28 grid md:grid-cols-2 gap-4">
+    <div class="reveal rounded-[30px] bg-white border border-line p-7 md:p-9"><h2 class="font-display text-[34px] leading-none">Co obiecujemy</h2><ul class="mt-6 grid gap-3 text-[15.5px]">{['Prawdziwe zdjęcia Twoich dań i Twojej pracy – nie zdjęcia z banku.', 'Regularność – posty co tydzień, bez proszenia się.', 'Druk na miejscu w Chorzowie, bez pośredników.', 'Każdy wydruk z własnym kodem QR – widać, ile osób z niego weszło.'].map((x) => <li class="flex gap-3"><b class="text-[#00a2de]">✓</b>{x}</li>)}</ul></div>
+    <div class="reveal rounded-[30px] bg-white border border-line p-7 md:p-9"><h2 class="font-display text-[34px] leading-none">Czego nie obiecujemy</h2><ul class="mt-6 grid gap-3 text-[15.5px]">{['„Viralowych” zasięgów ani pełnej sali w tydzień.', 'Kupowanych obserwujących ani fałszywych opinii.', 'Cudów od „ekspertów od lejków sprzedażowych”.'].map((x) => <li class="flex gap-3"><b class="text-[#EC008C]">✕</b>{x}</li>)}</ul></div>
+  </section>
+
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28">
+    <div class="flex flex-wrap items-end justify-between gap-4"><h2 class="reveal font-display text-[44px] md:text-[60px] leading-none">Z naszej pracowni</h2><p class="reveal text-mute text-[14.5px] max-w-[440px]">Prawdziwe realizacje AiPrints.pl. Zdjęć dań jeszcze tu nie ma – pierwsze zrobimy u Was.</p></div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+      {REAL.map(([f, c]) => <figure class="reveal"><img src={`img/realizacje/${f}`} alt={c} loading="lazy" class="w-full aspect-[3/4] object-cover rounded-[22px]" /><figcaption class="text-[13px] text-mute mt-2">{c}</figcaption></figure>)}
+    </div>
+  </section>
+
+  <section class="max-w-[960px] mx-auto px-5 md:px-10 mt-28"><QuoteForm about="Zdjęcia i rolki dla lokalu" title="Zamów darmową próbkę" hint="Nazwa i adres lokalu, czym się zajmujecie (restauracja, kawiarnia, salon…), kiedy najlepiej przyjechać. Możesz dodać link do Instagrama lub Facebooka." /></section>
+  <Faq items={faq} />
+</Base>
