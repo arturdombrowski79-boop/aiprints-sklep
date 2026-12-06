@@ -1,6 +1,6 @@
 {
- "_opis": "Kalkulator druku (opcja A, 7.12.2026). Ceny = printnet.pl poziom KOŃCOWY netto (bez logowania), odczyt 7.12.2026 → cena w sklepie = netto × marza × VAT, w górę do pełnych złotych (tools/catalog.py). Po zmianie cen printnet: odczytać kalkulator na printnet.pl i podmienić 'netto'. Klucze 'netto' = kody opcji w kolejności 'dims' (bez nakładu).",
- "marza": 1.1,
+ "_opis": "Kalkulator druku (opcja A, 7.12.2026). Ceny = printnet.pl poziom KOŃCOWY netto (bez logowania), odczyt 7.12.2026 → cena w sklepie = netto × marza × VAT, w górę do pełnych złotych (tools/catalog.py). Po zmianie cen printnet: odczytać kalkulator na printnet.pl i podmienić 'netto'. Klucze 'netto' = kody opcji w kolejności 'dims' (bez nakładu). Marża (decyzja Artura 7.12): DEALER +30% = cena KOŃCOWA printnet netto (KOŃCOWY = DEALER × 1,30, sprawdzone 7.12 na teczkach 419 → 545), czyli marza = 1.0.",
+ "marza": 1.0,
  "vat": 1.23,
  "zrodlo": "printnet.pl KOŃCOWY netto, 7.12.2026",
  "products": {
@@ -600,7 +600,7 @@
   },
   "teczki-firmowe-a4": {
    "name": "Teczki firmowe A4 z nadrukiem",
-   "variants": "teczka A4 z grzbietem 5 mm (mieści ok. 50 kartek), karton 250 g, nadruk jedno- lub dwustronny, folia błyszcząca, matowa lub soft touch, 100 lub 250 szt.",
+   "variants": "teczka A4 z grzbietem 5 mm (mieści ok. 50 kartek), karton 250 g lub 350 g, nadruk jedno- lub dwustronny, folia błyszcząca, matowa lub soft touch, 100 lub 250 szt.",
    "dims": [
     {
      "id": "z",
@@ -615,6 +615,24 @@
        "zewnątrz i w środku"
       ]
      ]
+    },
+    {
+     "id": "p",
+     "label": "Karton",
+     "opts": [
+      [
+       "250",
+       "250 g (środek niepowlekany)"
+      ],
+      [
+       "350",
+       "350 g (powlekany z obu stron)"
+      ]
+     ],
+     "hint": {
+      "250": "tańszy, środek matowy bez połysku",
+      "350": "sztywniejszy, ładniejszy nadruk w środku"
+     }
     },
     {
      "id": "u",
@@ -648,33 +666,58 @@
    ],
    "def": {
     "z": "40",
+    "p": "350",
     "u": "LM_10",
     "n": "100"
    },
    "netto": {
-    "40|LB_10": {
+    "40|250|LB_10": {
      "100": 415,
      "250": 720
     },
-    "40|LM_10": {
+    "40|250|LM_10": {
      "100": 419,
      "250": 725
     },
-    "40|LMST_10": {
+    "40|250|LMST_10": {
      "100": 613,
      "250": 892.5
     },
-    "44|LB_10": {
+    "44|250|LB_10": {
      "100": 507,
      "250": 967.5
     },
-    "44|LM_10": {
+    "44|250|LM_10": {
      "100": 512,
      "250": 977.5
     },
-    "44|LMST_10": {
+    "44|250|LMST_10": {
      "100": 705,
      "250": 1145
+    },
+    "40|350|LB_10": {
+     "100": 539,
+     "250": 937.5
+    },
+    "40|350|LM_10": {
+     "100": 545,
+     "250": 942.5
+    },
+    "40|350|LMST_10": {
+     "100": 797,
+     "250": 1160
+    },
+    "44|350|LB_10": {
+     "100": 660,
+     "250": 1257.5
+    },
+    "44|350|LM_10": {
+     "100": 665,
+     "250": 1272.5
+    },
+    "44|350|LMST_10": {
+     "100": 917,
+     "250": 1487.5
     }
    }
   }
