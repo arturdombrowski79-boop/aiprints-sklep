@@ -2,7 +2,7 @@
 // Wydruki zwijane (banery, fototapety, plakaty) mieszczą się, gdy krótszy bok ≤ 60 cm (rolka w tubie).
 // Sztywne płyty i ramy – gdy dłuższy bok ≤ 60 cm. Ta sama reguła jest w api/lib.php (too_big).
 export const RIGID = ['tablica-pcv-dibond', 'wydruk-wystawowy', 'wydruk-w-ramie', 'tablica-ogloszen', 'tablica-wejscie-zarzadca', 'tablica-dla-rodzicow', 'tablica-urzedowa-szkola', 'regulamin-porzadku'];
-export const ALWAYS = ['potykacz-a1', 'baner-rekrutacja', 'plakaty-edukacyjne', 'pakiet-budynek', 'grafika-drzwi-wejsciowe', 'naklejki-podlogowe-gry', 'postacie-zagladajace-drzwi'];
+export const ALWAYS = ['potykacz-a1', 'baner-rekrutacja', 'plakaty-edukacyjne', 'pakiet-budynek', 'grafika-drzwi-wejsciowe', 'naklejki-podlogowe-gry', 'postacie-zagladajace-drzwi', 'plakat-w-ramie-owz', 'tablica-suchoscieralna-nadruk'];
 export const LOCKER_MAX = 60;
 const ISO = { A2: [42, 59.4], A1: [59.4, 84.1], A0: [84.1, 118.9], B1: [70, 100], B0: [100, 141] };
 export function dimsOf(i) {

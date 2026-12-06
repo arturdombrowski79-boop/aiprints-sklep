@@ -110,7 +110,7 @@ function send_mail(string $to, string $subject, string $html, array $files = [],
 // Czy pozycja nie zmieści się w paczkomacie (gabaryt C 41×38×64 cm). Ta sama reguła co src/data/ship.js.
 function too_big(array $it): bool {
   $RIGID = ['tablica-pcv-dibond', 'wydruk-wystawowy', 'wydruk-w-ramie', 'tablica-ogloszen', 'tablica-wejscie-zarzadca', 'tablica-dla-rodzicow', 'tablica-urzedowa-szkola', 'regulamin-porzadku'];
-  $ALWAYS = ['potykacz-a1', 'baner-rekrutacja', 'plakaty-edukacyjne', 'pakiet-budynek', 'grafika-drzwi-wejsciowe', 'naklejki-podlogowe-gry', 'postacie-zagladajace-drzwi'];
+  $ALWAYS = ['potykacz-a1', 'baner-rekrutacja', 'plakaty-edukacyjne', 'pakiet-budynek', 'grafika-drzwi-wejsciowe', 'naklejki-podlogowe-gry', 'postacie-zagladajace-drzwi', 'plakat-w-ramie-owz', 'tablica-suchoscieralna-nadruk'];
   $ISO = ['A2' => [42, 59.4], 'A1' => [59.4, 84.1], 'A0' => [84.1, 118.9], 'B1' => [70, 100], 'B0' => [100, 141]];
   $slug = (string)($it['slug'] ?? ''); if (in_array($slug, $ALWAYS, true)) return true;
   $d = null;

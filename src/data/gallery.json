@@ -1897,5 +1897,19 @@
    "img/hf/krysztal-wz-serce.jpg"
   ],
   "card": "img/f/krysztal-para-sq.jpg"
+ },
+ "tablica-suchoscieralna-nadruk": {
+  "gallery": [
+   "img/hf/tablica-suchoscieralna-nadruk-1.jpg",
+   "img/hf/tablica-suchoscieralna-nadruk-2.jpg"
+  ],
+  "card": "img/hf/tablica-suchoscieralna-nadruk-1.jpg"
+ },
+ "plakat-w-ramie-owz": {
+  "gallery": [
+   "img/hf/plakat-w-ramie-owz-1.jpg",
+   "img/hf/plakat-w-ramie-owz-2.jpg"
+  ],
+  "card": "img/hf/plakat-w-ramie-owz-1.jpg"
  }
 }
