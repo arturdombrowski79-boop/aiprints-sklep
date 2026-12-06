@@ -148,7 +148,7 @@
 "Szkoły i kluby",
 "Upominki z logo"
 ],
-"count": 40
+"count": 41
 },
 {
 "slug": "salony-beauty",
@@ -14281,92 +14281,716 @@
 },
 {
 "slug": "ulotki-reklamowe",
-"name": "Ulotki reklamowe A6, A5, A4, DL",
+"name": "Ulotki reklamowe",
 "cat": "dla-firm",
 "sub": "Druk firmowy",
-"variants": "kreda błysk 130 g, druk dwustronny 4+4 (pełny kolor z obu stron), cięte do formatu; od 1000 szt. druk offsetowy; wyślij gotowy plik PDF ze spadem 2 mm – sprawdzimy go przed drukiem; realizacja 4–6 dni roboczych; inny papier (170 g, mat) lub nakład – zapytaj",
-"priceText": "od 73 zł",
-"price": 73.0,
+"variants": "A6, A5, A4 lub DL, kreda 130 g lub 170 g (błysk albo mat), druk jedno- lub dwustronny, 50–5000 szt.",
+"priceText": "od 54 zł",
+"price": 54,
 "tiers": [
 {
-"k": "A6 · 100 szt.",
-"p": 73.0
+"k": "A6 (105x148 mm) · kreda 130 g · błysk · jednostronny · 50 szt.",
+"p": 54
 },
 {
-"k": "A6 · 250 szt.",
-"p": 91.0
+"k": "A6 (105x148 mm) · kreda 130 g · mat · jednostronny · 50 szt.",
+"p": 54
 },
 {
-"k": "A6 · 500 szt.",
-"p": 105.0
+"k": "A6 (105x148 mm) · kreda 170 g · błysk · jednostronny · 50 szt.",
+"p": 56
 },
 {
-"k": "A6 · 1000 szt.",
-"p": 117.0
+"k": "A6 (105x148 mm) · kreda 170 g · mat · jednostronny · 50 szt.",
+"p": 56
 },
 {
-"k": "A6 · 5000 szt.",
-"p": 232.0
+"k": "DL (99x210 mm) · kreda 130 g · błysk · jednostronny · 50 szt.",
+"p": 58
 },
 {
-"k": "A5 · 100 szt.",
-"p": 90.0
+"k": "DL (99x210 mm) · kreda 130 g · mat · jednostronny · 50 szt.",
+"p": 58
 },
 {
-"k": "A5 · 250 szt.",
-"p": 126.0
+"k": "A5 (148x210 mm) · kreda 130 g · błysk · jednostronny · 50 szt.",
+"p": 61
 },
 {
-"k": "A5 · 500 szt.",
-"p": 155.0
+"k": "A5 (148x210 mm) · kreda 130 g · mat · jednostronny · 50 szt.",
+"p": 61
 },
 {
-"k": "A5 · 1000 szt.",
-"p": 201.0
+"k": "DL (99x210 mm) · kreda 170 g · błysk · jednostronny · 50 szt.",
+"p": 61
 },
 {
-"k": "A5 · 5000 szt.",
-"p": 435.0
+"k": "DL (99x210 mm) · kreda 170 g · mat · jednostronny · 50 szt.",
+"p": 61
 },
 {
-"k": "A4 · 100 szt.",
-"p": 135.0
+"k": "A6 (105x148 mm) · kreda 130 g · błysk · jednostronny · 100 szt.",
+"p": 62
 },
 {
-"k": "A4 · 250 szt.",
-"p": 208.0
+"k": "A6 (105x148 mm) · kreda 130 g · mat · jednostronny · 100 szt.",
+"p": 62
 },
 {
-"k": "A4 · 500 szt.",
-"p": 265.0
+"k": "A6 (105x148 mm) · kreda 130 g · błysk · dwustronny · 50 szt.",
+"p": 64
 },
 {
-"k": "A4 · 1000 szt.",
-"p": 373.0
+"k": "A6 (105x148 mm) · kreda 130 g · mat · dwustronny · 50 szt.",
+"p": 64
 },
 {
-"k": "A4 · 5000 szt.",
-"p": 869.0
+"k": "A5 (148x210 mm) · kreda 170 g · błysk · jednostronny · 50 szt.",
+"p": 65
 },
 {
-"k": "DL · 100 szt.",
-"p": 81.0
+"k": "A5 (148x210 mm) · kreda 170 g · mat · jednostronny · 50 szt.",
+"p": 65
 },
 {
-"k": "DL · 250 szt.",
-"p": 105.0
+"k": "A6 (105x148 mm) · kreda 170 g · błysk · dwustronny · 50 szt.",
+"p": 66
 },
 {
-"k": "DL · 500 szt.",
-"p": 124.0
+"k": "A6 (105x148 mm) · kreda 170 g · mat · dwustronny · 50 szt.",
+"p": 66
 },
 {
-"k": "DL · 1000 szt.",
-"p": 151.0
+"k": "A6 (105x148 mm) · kreda 170 g · błysk · jednostronny · 100 szt.",
+"p": 67
 },
 {
-"k": "DL · 5000 szt.",
-"p": 357.0
+"k": "A6 (105x148 mm) · kreda 170 g · mat · jednostronny · 100 szt.",
+"p": 67
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · błysk · dwustronny · 50 szt.",
+"p": 68
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · mat · dwustronny · 50 szt.",
+"p": 68
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · błysk · jednostronny · 100 szt.",
+"p": 69
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · mat · jednostronny · 100 szt.",
+"p": 69
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · błysk · dwustronny · 50 szt.",
+"p": 71
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · mat · dwustronny · 50 szt.",
+"p": 71
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · błysk · dwustronny · 50 szt.",
+"p": 72
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · mat · dwustronny · 50 szt.",
+"p": 72
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · błysk · dwustronny · 100 szt.",
+"p": 73
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · mat · dwustronny · 100 szt.",
+"p": 73
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · błysk · dwustronny · 50 szt.",
+"p": 76
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · mat · dwustronny · 50 szt.",
+"p": 76
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · błysk · jednostronny · 100 szt.",
+"p": 76
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · mat · jednostronny · 100 szt.",
+"p": 76
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · błysk · jednostronny · 100 szt.",
+"p": 77
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · mat · jednostronny · 100 szt.",
+"p": 77
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · błysk · jednostronny · 250 szt.",
+"p": 78
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · mat · jednostronny · 250 szt.",
+"p": 78
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · błysk · dwustronny · 100 szt.",
+"p": 79
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · mat · dwustronny · 100 szt.",
+"p": 79
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · błysk · dwustronny · 100 szt.",
+"p": 81
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · mat · dwustronny · 100 szt.",
+"p": 81
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · błysk · jednostronny · 250 szt.",
+"p": 84
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · mat · jednostronny · 250 szt.",
+"p": 84
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · błysk · jednostronny · 50 szt.",
+"p": 84
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · mat · jednostronny · 50 szt.",
+"p": 84
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · błysk · jednostronny · 100 szt.",
+"p": 87
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · mat · jednostronny · 100 szt.",
+"p": 87
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · błysk · jednostronny · 250 szt.",
+"p": 89
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · mat · jednostronny · 250 szt.",
+"p": 89
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · błysk · dwustronny · 100 szt.",
+"p": 89
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · mat · dwustronny · 100 szt.",
+"p": 89
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · błysk · jednostronny · 500 szt.",
+"p": 90
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · mat · jednostronny · 500 szt.",
+"p": 90
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · błysk · dwustronny · 100 szt.",
+"p": 90
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · mat · dwustronny · 100 szt.",
+"p": 90
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · błysk · dwustronny · 250 szt.",
+"p": 91
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · mat · dwustronny · 250 szt.",
+"p": 91
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · błysk · jednostronny · 50 szt.",
+"p": 92
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · mat · jednostronny · 50 szt.",
+"p": 92
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · błysk · dwustronny · 50 szt.",
+"p": 98
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · mat · dwustronny · 50 szt.",
+"p": 98
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · błysk · jednostronny · 250 szt.",
+"p": 98
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · mat · jednostronny · 250 szt.",
+"p": 98
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · błysk · dwustronny · 250 szt.",
+"p": 99
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · mat · dwustronny · 250 szt.",
+"p": 99
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · błysk · jednostronny · 500 szt.",
+"p": 100
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · mat · jednostronny · 500 szt.",
+"p": 100
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · błysk · dwustronny · 100 szt.",
+"p": 103
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · mat · dwustronny · 100 szt.",
+"p": 103
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · błysk · dwustronny · 500 szt.",
+"p": 105
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · mat · dwustronny · 500 szt.",
+"p": 105
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · błysk · jednostronny · 500 szt.",
+"p": 105
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · mat · jednostronny · 500 szt.",
+"p": 105
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · błysk · dwustronny · 250 szt.",
+"p": 105
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · mat · dwustronny · 250 szt.",
+"p": 105
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · błysk · jednostronny · 250 szt.",
+"p": 107
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · mat · jednostronny · 250 szt.",
+"p": 107
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · błysk · dwustronny · 50 szt.",
+"p": 108
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · mat · dwustronny · 50 szt.",
+"p": 108
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · błysk · jednostronny · 100 szt.",
+"p": 115
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · mat · jednostronny · 100 szt.",
+"p": 115
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · błysk · dwustronny · 250 szt.",
+"p": 116
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · mat · dwustronny · 250 szt.",
+"p": 116
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · błysk · jednostronny · 1000 szt.",
+"p": 117
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · mat · jednostronny · 1000 szt.",
+"p": 117
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · błysk · dwustronny · 1000 szt.",
+"p": 117
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · mat · dwustronny · 1000 szt.",
+"p": 117
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · błysk · dwustronny · 500 szt.",
+"p": 117
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · mat · dwustronny · 500 szt.",
+"p": 117
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · błysk · jednostronny · 500 szt.",
+"p": 118
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · mat · jednostronny · 500 szt.",
+"p": 118
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · błysk · jednostronny · 250 szt.",
+"p": 121
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · mat · jednostronny · 250 szt.",
+"p": 121
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · błysk · dwustronny · 500 szt.",
+"p": 124
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · mat · dwustronny · 500 szt.",
+"p": 124
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · błysk · dwustronny · 250 szt.",
+"p": 126
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · mat · dwustronny · 250 szt.",
+"p": 126
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · błysk · jednostronny · 500 szt.",
+"p": 132
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · mat · jednostronny · 500 szt.",
+"p": 132
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · błysk · dwustronny · 100 szt.",
+"p": 135
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · mat · dwustronny · 100 szt.",
+"p": 135
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · błysk · jednostronny · 100 szt.",
+"p": 136
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · mat · jednostronny · 100 szt.",
+"p": 136
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · błysk · dwustronny · 500 szt.",
+"p": 139
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · mat · dwustronny · 500 szt.",
+"p": 139
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · błysk · dwustronny · 250 szt.",
+"p": 143
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · mat · dwustronny · 250 szt.",
+"p": 143
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · błysk · jednostronny · 500 szt.",
+"p": 151
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · mat · jednostronny · 500 szt.",
+"p": 151
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · błysk · jednostronny · 1000 szt.",
+"p": 151
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · mat · jednostronny · 1000 szt.",
+"p": 151
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · błysk · dwustronny · 1000 szt.",
+"p": 151
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · mat · dwustronny · 1000 szt.",
+"p": 151
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · błysk · dwustronny · 500 szt.",
+"p": 155
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · mat · dwustronny · 500 szt.",
+"p": 155
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · błysk · dwustronny · 100 szt.",
+"p": 160
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · mat · dwustronny · 100 szt.",
+"p": 160
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · błysk · jednostronny · 1000 szt.",
+"p": 168
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · mat · jednostronny · 1000 szt.",
+"p": 168
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · błysk · dwustronny · 1000 szt.",
+"p": 168
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · mat · dwustronny · 1000 szt.",
+"p": 168
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · błysk · jednostronny · 250 szt.",
+"p": 177
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · mat · jednostronny · 250 szt.",
+"p": 177
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · błysk · dwustronny · 500 szt.",
+"p": 178
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · mat · dwustronny · 500 szt.",
+"p": 178
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · błysk · jednostronny · 1000 szt.",
+"p": 201
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · mat · jednostronny · 1000 szt.",
+"p": 201
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · błysk · dwustronny · 1000 szt.",
+"p": 201
+},
+{
+"k": "A5 (148x210 mm) · kreda 130 g · mat · dwustronny · 1000 szt.",
+"p": 201
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · błysk · jednostronny · 1000 szt.",
+"p": 201
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · mat · jednostronny · 1000 szt.",
+"p": 201
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · błysk · dwustronny · 1000 szt.",
+"p": 201
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · mat · dwustronny · 1000 szt.",
+"p": 201
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · błysk · jednostronny · 250 szt.",
+"p": 205
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · mat · jednostronny · 250 szt.",
+"p": 205
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · błysk · dwustronny · 250 szt.",
+"p": 208
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · mat · dwustronny · 250 szt.",
+"p": 208
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · błysk · jednostronny · 500 szt.",
+"p": 225
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · mat · jednostronny · 500 szt.",
+"p": 225
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · błysk · jednostronny · 5000 szt.",
+"p": 232
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · mat · jednostronny · 5000 szt.",
+"p": 232
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · błysk · dwustronny · 5000 szt.",
+"p": 232
+},
+{
+"k": "A6 (105x148 mm) · kreda 130 g · mat · dwustronny · 5000 szt.",
+"p": 232
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · błysk · dwustronny · 250 szt.",
+"p": 241
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · mat · dwustronny · 250 szt.",
+"p": 241
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · błysk · dwustronny · 500 szt.",
+"p": 265
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · mat · dwustronny · 500 szt.",
+"p": 265
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · błysk · jednostronny · 500 szt.",
+"p": 265
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · mat · jednostronny · 500 szt.",
+"p": 265
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · błysk · jednostronny · 1000 szt.",
+"p": 273
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · mat · jednostronny · 1000 szt.",
+"p": 273
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · błysk · dwustronny · 1000 szt.",
+"p": 273
+},
+{
+"k": "A5 (148x210 mm) · kreda 170 g · mat · dwustronny · 1000 szt.",
+"p": 273
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · błysk · dwustronny · 500 szt.",
+"p": 311
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · mat · dwustronny · 500 szt.",
+"p": 311
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · błysk · jednostronny · 5000 szt.",
+"p": 357
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · mat · jednostronny · 5000 szt.",
+"p": 357
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · błysk · dwustronny · 5000 szt.",
+"p": 357
+},
+{
+"k": "DL (99x210 mm) · kreda 130 g · mat · dwustronny · 5000 szt.",
+"p": 357
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · błysk · jednostronny · 5000 szt.",
+"p": 369
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · mat · jednostronny · 5000 szt.",
+"p": 369
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · błysk · dwustronny · 5000 szt.",
+"p": 369
+},
+{
+"k": "A6 (105x148 mm) · kreda 170 g · mat · dwustronny · 5000 szt.",
+"p": 369
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · błysk · jednostronny · 1000 szt.",
+"p": 373
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · mat · jednostronny · 1000 szt.",
+"p": 373
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · błysk · dwustronny · 1000 szt.",
+"p": 373
+},
+{
+"k": "A4 (210x297 mm) · kreda 130 g · mat · dwustronny · 1000 szt.",
+"p": 373
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · błysk · jednostronny · 5000 szt.",
+"p": 478
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · mat · jednostronny · 5000 szt.",
+"p": 478
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · błysk · dwustronny · 5000 szt.",
+"p": 478
+},
+{
+"k": "DL (99x210 mm) · kreda 170 g · mat · dwustronny · 5000 szt.",
+"p": 478
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · błysk · jednostronny · 1000 szt.",
+"p": 485
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · mat · jednostronny · 1000 szt.",
+"p": 485
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · błysk · dwustronny · 1000 szt.",
+"p": 485
+},
+{
+"k": "A4 (210x297 mm) · kreda 170 g · mat · dwustronny · 1000 szt.",
+"p": 485
 }
 ],
 "machine": "podwykonawca (printnet.pl)",
@@ -14382,6 +15006,325 @@
 "img/hf/ulotki-reklamowe-1.jpg"
 ],
 "also": [],
+"calc": {
+"dims": [
+{
+"id": "f",
+"label": "Format",
+"opts": [
+[
+"A6",
+"A6 (105x148 mm)"
+],
+[
+"A5",
+"A5 (148x210 mm)"
+],
+[
+"A4",
+"A4 (210x297 mm)"
+],
+[
+"DL",
+"DL (99x210 mm)"
+]
+],
+"hint": {},
+"same": false
+},
+{
+"id": "g",
+"label": "Papier",
+"opts": [
+[
+"130",
+"kreda 130 g"
+],
+[
+"170",
+"kreda 170 g"
+]
+],
+"hint": {
+"130": "standardowa ulotka",
+"170": "grubsza, sztywniejsza w dłoni"
+},
+"same": false
+},
+{
+"id": "k",
+"label": "Powierzchnia",
+"opts": [
+[
+"blysk",
+"błysk"
+],
+[
+"mat",
+"mat"
+]
+],
+"hint": {},
+"same": true
+},
+{
+"id": "z",
+"label": "Druk",
+"opts": [
+[
+"1",
+"jednostronny"
+],
+[
+"2",
+"dwustronny"
+]
+],
+"hint": {},
+"same": false
+},
+{
+"id": "n",
+"label": "Nakład",
+"opts": [
+[
+"50",
+"50 szt."
+],
+[
+"100",
+"100 szt."
+],
+[
+"250",
+"250 szt."
+],
+[
+"500",
+"500 szt."
+],
+[
+"1000",
+"1000 szt."
+],
+[
+"5000",
+"5000 szt."
+]
+],
+"hint": {},
+"same": false
+}
+],
+"prices": {
+"A6|130|blysk|1|50": 54,
+"A6|130|blysk|1|100": 62,
+"A6|130|blysk|1|250": 78,
+"A6|130|blysk|1|500": 90,
+"A6|130|blysk|1|1000": 117,
+"A6|130|blysk|1|5000": 232,
+"A6|130|mat|1|50": 54,
+"A6|130|mat|1|100": 62,
+"A6|130|mat|1|250": 78,
+"A6|130|mat|1|500": 90,
+"A6|130|mat|1|1000": 117,
+"A6|130|mat|1|5000": 232,
+"A6|130|blysk|2|50": 64,
+"A6|130|blysk|2|100": 73,
+"A6|130|blysk|2|250": 91,
+"A6|130|blysk|2|500": 105,
+"A6|130|blysk|2|1000": 117,
+"A6|130|blysk|2|5000": 232,
+"A6|130|mat|2|50": 64,
+"A6|130|mat|2|100": 73,
+"A6|130|mat|2|250": 91,
+"A6|130|mat|2|500": 105,
+"A6|130|mat|2|1000": 117,
+"A6|130|mat|2|5000": 232,
+"A6|170|blysk|1|50": 56,
+"A6|170|blysk|1|100": 67,
+"A6|170|blysk|1|250": 84,
+"A6|170|blysk|1|500": 100,
+"A6|170|blysk|1|1000": 168,
+"A6|170|blysk|1|5000": 369,
+"A6|170|mat|1|50": 56,
+"A6|170|mat|1|100": 67,
+"A6|170|mat|1|250": 84,
+"A6|170|mat|1|500": 100,
+"A6|170|mat|1|1000": 168,
+"A6|170|mat|1|5000": 369,
+"A6|170|blysk|2|50": 66,
+"A6|170|blysk|2|100": 79,
+"A6|170|blysk|2|250": 99,
+"A6|170|blysk|2|500": 117,
+"A6|170|blysk|2|1000": 168,
+"A6|170|blysk|2|5000": 369,
+"A6|170|mat|2|50": 66,
+"A6|170|mat|2|100": 79,
+"A6|170|mat|2|250": 99,
+"A6|170|mat|2|500": 117,
+"A6|170|mat|2|1000": 168,
+"A6|170|mat|2|5000": 369,
+"A5|130|blysk|1|50": 61,
+"A5|130|blysk|1|100": 77,
+"A5|130|blysk|1|250": 107,
+"A5|130|blysk|1|500": 132,
+"A5|130|blysk|1|1000": 201,
+"A5|130|mat|1|50": 61,
+"A5|130|mat|1|100": 77,
+"A5|130|mat|1|250": 107,
+"A5|130|mat|1|500": 132,
+"A5|130|mat|1|1000": 201,
+"A5|130|blysk|2|50": 72,
+"A5|130|blysk|2|100": 90,
+"A5|130|blysk|2|250": 126,
+"A5|130|blysk|2|500": 155,
+"A5|130|blysk|2|1000": 201,
+"A5|130|mat|2|50": 72,
+"A5|130|mat|2|100": 90,
+"A5|130|mat|2|250": 126,
+"A5|130|mat|2|500": 155,
+"A5|130|mat|2|1000": 201,
+"A5|170|blysk|1|50": 65,
+"A5|170|blysk|1|100": 87,
+"A5|170|blysk|1|250": 121,
+"A5|170|blysk|1|500": 151,
+"A5|170|blysk|1|1000": 273,
+"A5|170|mat|1|50": 65,
+"A5|170|mat|1|100": 87,
+"A5|170|mat|1|250": 121,
+"A5|170|mat|1|500": 151,
+"A5|170|mat|1|1000": 273,
+"A5|170|blysk|2|50": 76,
+"A5|170|blysk|2|100": 103,
+"A5|170|blysk|2|250": 143,
+"A5|170|blysk|2|500": 178,
+"A5|170|blysk|2|1000": 273,
+"A5|170|mat|2|50": 76,
+"A5|170|mat|2|100": 103,
+"A5|170|mat|2|250": 143,
+"A5|170|mat|2|500": 178,
+"A5|170|mat|2|1000": 273,
+"A4|130|blysk|1|50": 84,
+"A4|130|blysk|1|100": 115,
+"A4|130|blysk|1|250": 177,
+"A4|130|blysk|1|500": 225,
+"A4|130|blysk|1|1000": 373,
+"A4|130|mat|1|50": 84,
+"A4|130|mat|1|100": 115,
+"A4|130|mat|1|250": 177,
+"A4|130|mat|1|500": 225,
+"A4|130|mat|1|1000": 373,
+"A4|130|blysk|2|50": 98,
+"A4|130|blysk|2|100": 135,
+"A4|130|blysk|2|250": 208,
+"A4|130|blysk|2|500": 265,
+"A4|130|blysk|2|1000": 373,
+"A4|130|mat|2|50": 98,
+"A4|130|mat|2|100": 135,
+"A4|130|mat|2|250": 208,
+"A4|130|mat|2|500": 265,
+"A4|130|mat|2|1000": 373,
+"A4|170|blysk|1|50": 92,
+"A4|170|blysk|1|100": 136,
+"A4|170|blysk|1|250": 205,
+"A4|170|blysk|1|500": 265,
+"A4|170|blysk|1|1000": 485,
+"A4|170|mat|1|50": 92,
+"A4|170|mat|1|100": 136,
+"A4|170|mat|1|250": 205,
+"A4|170|mat|1|500": 265,
+"A4|170|mat|1|1000": 485,
+"A4|170|blysk|2|50": 108,
+"A4|170|blysk|2|100": 160,
+"A4|170|blysk|2|250": 241,
+"A4|170|blysk|2|500": 311,
+"A4|170|blysk|2|1000": 485,
+"A4|170|mat|2|50": 108,
+"A4|170|mat|2|100": 160,
+"A4|170|mat|2|250": 241,
+"A4|170|mat|2|500": 311,
+"A4|170|mat|2|1000": 485,
+"DL|130|blysk|1|50": 58,
+"DL|130|blysk|1|100": 69,
+"DL|130|blysk|1|250": 89,
+"DL|130|blysk|1|500": 105,
+"DL|130|blysk|1|1000": 151,
+"DL|130|blysk|1|5000": 357,
+"DL|130|mat|1|50": 58,
+"DL|130|mat|1|100": 69,
+"DL|130|mat|1|250": 89,
+"DL|130|mat|1|500": 105,
+"DL|130|mat|1|1000": 151,
+"DL|130|mat|1|5000": 357,
+"DL|130|blysk|2|50": 68,
+"DL|130|blysk|2|100": 81,
+"DL|130|blysk|2|250": 105,
+"DL|130|blysk|2|500": 124,
+"DL|130|blysk|2|1000": 151,
+"DL|130|blysk|2|5000": 357,
+"DL|130|mat|2|50": 68,
+"DL|130|mat|2|100": 81,
+"DL|130|mat|2|250": 105,
+"DL|130|mat|2|500": 124,
+"DL|130|mat|2|1000": 151,
+"DL|130|mat|2|5000": 357,
+"DL|170|blysk|1|50": 61,
+"DL|170|blysk|1|100": 76,
+"DL|170|blysk|1|250": 98,
+"DL|170|blysk|1|500": 118,
+"DL|170|blysk|1|1000": 201,
+"DL|170|blysk|1|5000": 478,
+"DL|170|mat|1|50": 61,
+"DL|170|mat|1|100": 76,
+"DL|170|mat|1|250": 98,
+"DL|170|mat|1|500": 118,
+"DL|170|mat|1|1000": 201,
+"DL|170|mat|1|5000": 478,
+"DL|170|blysk|2|50": 71,
+"DL|170|blysk|2|100": 89,
+"DL|170|blysk|2|250": 116,
+"DL|170|blysk|2|500": 139,
+"DL|170|blysk|2|1000": 201,
+"DL|170|blysk|2|5000": 478,
+"DL|170|mat|2|50": 71,
+"DL|170|mat|2|100": 89,
+"DL|170|mat|2|250": 116,
+"DL|170|mat|2|500": 139,
+"DL|170|mat|2|1000": 201,
+"DL|170|mat|2|5000": 478
+},
+"default": {
+"f": "A5",
+"g": "130",
+"k": "blysk",
+"z": "2",
+"n": "500"
+},
+"tpl": {
+"A6": [
+105,
+148
+],
+"A5": [
+148,
+210
+],
+"A4": [
+210,
+297
+],
+"DL": [
+99,
+210
+]
+},
+"spad": 2,
+"pages": {
+"1": 1,
+"2": 2
+}
+},
 "kind": "files",
 "tags": {
 "okazja": [
@@ -14398,52 +15341,332 @@
 },
 {
 "slug": "wizytowki-firmowe",
-"name": "Wizytówki firmowe 90×50 mm",
+"name": "Wizytówki firmowe",
 "cat": "dla-firm",
 "sub": "Druk firmowy",
-"variants": "karton 350 g, druk dwustronny 4+4, bez folii lub z folią matową / soft touch (aksamitną w dotyku); wyślij gotowy plik PDF ze spadem 2 mm albo zamów projekt; realizacja 3–5 dni roboczych",
-"priceText": "od 31 zł",
-"price": 31.0,
+"variants": "90x50 lub 85x55 mm, kreda 350 g albo karton 400 g, druk jedno- lub dwustronny, bez folii, folia matowa, błyszcząca lub soft touch, 100–2000 szt.",
+"priceText": "od 28 zł",
+"price": 28,
 "tiers": [
 {
-"k": "bez folii · 100 szt.",
-"p": 31.0
+"k": "90x50 mm · kreda 350 g · jednostronny · bez folii · 100 szt.",
+"p": 28
 },
 {
-"k": "bez folii · 250 szt.",
-"p": 46.0
+"k": "85x55 mm · kreda 350 g · jednostronny · bez folii · 100 szt.",
+"p": 28
 },
 {
-"k": "bez folii · 500 szt.",
-"p": 72.0
+"k": "90x50 mm · kreda 350 g · dwustronny · bez folii · 100 szt.",
+"p": 35
 },
 {
-"k": "bez folii · 1000 szt.",
-"p": 135.0
+"k": "85x55 mm · kreda 350 g · dwustronny · bez folii · 100 szt.",
+"p": 35
 },
 {
-"k": "folia mat · 250 szt.",
-"p": 80.0
+"k": "90x50 mm · karton 400 g (niepowlekany) · jednostronny · bez folii · 100 szt.",
+"p": 38
 },
 {
-"k": "folia mat · 500 szt.",
-"p": 112.0
+"k": "85x55 mm · karton 400 g (niepowlekany) · jednostronny · bez folii · 100 szt.",
+"p": 38
 },
 {
-"k": "folia mat · 1000 szt.",
-"p": 169.0
+"k": "90x50 mm · kreda 350 g · jednostronny · bez folii · 250 szt.",
+"p": 41
 },
 {
-"k": "soft touch · 250 szt.",
-"p": 127.0
+"k": "85x55 mm · kreda 350 g · jednostronny · bez folii · 250 szt.",
+"p": 41
 },
 {
-"k": "soft touch · 500 szt.",
-"p": 144.0
+"k": "90x50 mm · karton 400 g (niepowlekany) · dwustronny · bez folii · 100 szt.",
+"p": 49
 },
 {
-"k": "soft touch · 1000 szt.",
-"p": 258.0
+"k": "85x55 mm · karton 400 g (niepowlekany) · dwustronny · bez folii · 100 szt.",
+"p": 49
+},
+{
+"k": "90x50 mm · kreda 350 g · dwustronny · bez folii · 250 szt.",
+"p": 53
+},
+{
+"k": "85x55 mm · kreda 350 g · dwustronny · bez folii · 250 szt.",
+"p": 53
+},
+{
+"k": "90x50 mm · karton 400 g (niepowlekany) · jednostronny · bez folii · 250 szt.",
+"p": 56
+},
+{
+"k": "85x55 mm · karton 400 g (niepowlekany) · jednostronny · bez folii · 250 szt.",
+"p": 56
+},
+{
+"k": "90x50 mm · kreda 350 g · jednostronny · bez folii · 500 szt.",
+"p": 61
+},
+{
+"k": "85x55 mm · kreda 350 g · jednostronny · bez folii · 500 szt.",
+"p": 61
+},
+{
+"k": "90x50 mm · karton 400 g (niepowlekany) · dwustronny · bez folii · 250 szt.",
+"p": 73
+},
+{
+"k": "85x55 mm · karton 400 g (niepowlekany) · dwustronny · bez folii · 250 szt.",
+"p": 73
+},
+{
+"k": "90x50 mm · kreda 350 g · jednostronny · folia matowa · 250 szt.",
+"p": 83
+},
+{
+"k": "90x50 mm · kreda 350 g · dwustronny · bez folii · 500 szt.",
+"p": 83
+},
+{
+"k": "85x55 mm · kreda 350 g · dwustronny · bez folii · 500 szt.",
+"p": 83
+},
+{
+"k": "90x50 mm · karton 400 g (niepowlekany) · jednostronny · bez folii · 500 szt.",
+"p": 85
+},
+{
+"k": "85x55 mm · karton 400 g (niepowlekany) · jednostronny · bez folii · 500 szt.",
+"p": 85
+},
+{
+"k": "85x55 mm · kreda 350 g · jednostronny · folia matowa · 250 szt.",
+"p": 88
+},
+{
+"k": "90x50 mm · kreda 350 g · dwustronny · folia matowa · 250 szt.",
+"p": 92
+},
+{
+"k": "85x55 mm · kreda 350 g · dwustronny · folia matowa · 250 szt.",
+"p": 92
+},
+{
+"k": "90x50 mm · karton 400 g (niepowlekany) · dwustronny · bez folii · 500 szt.",
+"p": 115
+},
+{
+"k": "85x55 mm · karton 400 g (niepowlekany) · dwustronny · bez folii · 500 szt.",
+"p": 115
+},
+{
+"k": "90x50 mm · kreda 350 g · jednostronny · folia matowa · 500 szt.",
+"p": 116
+},
+{
+"k": "90x50 mm · kreda 350 g · jednostronny · bez folii · 1000 szt.",
+"p": 118
+},
+{
+"k": "85x55 mm · kreda 350 g · jednostronny · bez folii · 1000 szt.",
+"p": 118
+},
+{
+"k": "90x50 mm · kreda 350 g · jednostronny · folia błyszcząca · 500 szt.",
+"p": 129
+},
+{
+"k": "90x50 mm · kreda 350 g · dwustronny · folia matowa · 500 szt.",
+"p": 129
+},
+{
+"k": "90x50 mm · kreda 350 g · dwustronny · folia błyszcząca · 500 szt.",
+"p": 129
+},
+{
+"k": "85x55 mm · kreda 350 g · jednostronny · folia matowa · 500 szt.",
+"p": 135
+},
+{
+"k": "85x55 mm · kreda 350 g · jednostronny · folia błyszcząca · 500 szt.",
+"p": 135
+},
+{
+"k": "85x55 mm · kreda 350 g · dwustronny · folia matowa · 500 szt.",
+"p": 135
+},
+{
+"k": "85x55 mm · kreda 350 g · dwustronny · folia błyszcząca · 500 szt.",
+"p": 135
+},
+{
+"k": "90x50 mm · kreda 350 g · jednostronny · folia soft touch · 250 szt.",
+"p": 146
+},
+{
+"k": "90x50 mm · kreda 350 g · dwustronny · folia soft touch · 250 szt.",
+"p": 146
+},
+{
+"k": "85x55 mm · kreda 350 g · jednostronny · folia soft touch · 250 szt.",
+"p": 146
+},
+{
+"k": "85x55 mm · kreda 350 g · dwustronny · folia soft touch · 250 szt.",
+"p": 146
+},
+{
+"k": "90x50 mm · kreda 350 g · dwustronny · bez folii · 1000 szt.",
+"p": 155
+},
+{
+"k": "85x55 mm · kreda 350 g · dwustronny · bez folii · 1000 szt.",
+"p": 155
+},
+{
+"k": "90x50 mm · karton 400 g (niepowlekany) · jednostronny · bez folii · 1000 szt.",
+"p": 163
+},
+{
+"k": "85x55 mm · karton 400 g (niepowlekany) · jednostronny · bez folii · 1000 szt.",
+"p": 163
+},
+{
+"k": "90x50 mm · kreda 350 g · jednostronny · folia soft touch · 500 szt.",
+"p": 166
+},
+{
+"k": "90x50 mm · kreda 350 g · dwustronny · folia soft touch · 500 szt.",
+"p": 166
+},
+{
+"k": "85x55 mm · kreda 350 g · jednostronny · folia soft touch · 500 szt.",
+"p": 166
+},
+{
+"k": "85x55 mm · kreda 350 g · dwustronny · folia soft touch · 500 szt.",
+"p": 166
+},
+{
+"k": "90x50 mm · kreda 350 g · jednostronny · folia matowa · 1000 szt.",
+"p": 175
+},
+{
+"k": "85x55 mm · kreda 350 g · jednostronny · folia matowa · 1000 szt.",
+"p": 186
+},
+{
+"k": "85x55 mm · kreda 350 g · jednostronny · folia błyszcząca · 1000 szt.",
+"p": 186
+},
+{
+"k": "85x55 mm · kreda 350 g · dwustronny · folia matowa · 1000 szt.",
+"p": 186
+},
+{
+"k": "85x55 mm · kreda 350 g · dwustronny · folia błyszcząca · 1000 szt.",
+"p": 186
+},
+{
+"k": "90x50 mm · kreda 350 g · jednostronny · folia błyszcząca · 1000 szt.",
+"p": 195
+},
+{
+"k": "90x50 mm · kreda 350 g · dwustronny · folia matowa · 1000 szt.",
+"p": 195
+},
+{
+"k": "90x50 mm · kreda 350 g · dwustronny · folia błyszcząca · 1000 szt.",
+"p": 195
+},
+{
+"k": "90x50 mm · karton 400 g (niepowlekany) · dwustronny · bez folii · 1000 szt.",
+"p": 215
+},
+{
+"k": "85x55 mm · karton 400 g (niepowlekany) · dwustronny · bez folii · 1000 szt.",
+"p": 215
+},
+{
+"k": "90x50 mm · kreda 350 g · jednostronny · bez folii · 2000 szt.",
+"p": 227
+},
+{
+"k": "85x55 mm · kreda 350 g · jednostronny · bez folii · 2000 szt.",
+"p": 227
+},
+{
+"k": "90x50 mm · kreda 350 g · jednostronny · folia soft touch · 1000 szt.",
+"p": 298
+},
+{
+"k": "90x50 mm · kreda 350 g · dwustronny · folia soft touch · 1000 szt.",
+"p": 298
+},
+{
+"k": "85x55 mm · kreda 350 g · jednostronny · folia soft touch · 1000 szt.",
+"p": 298
+},
+{
+"k": "85x55 mm · kreda 350 g · dwustronny · folia soft touch · 1000 szt.",
+"p": 298
+},
+{
+"k": "90x50 mm · kreda 350 g · dwustronny · bez folii · 2000 szt.",
+"p": 308
+},
+{
+"k": "85x55 mm · kreda 350 g · dwustronny · bez folii · 2000 szt.",
+"p": 308
+},
+{
+"k": "90x50 mm · karton 400 g (niepowlekany) · jednostronny · bez folii · 2000 szt.",
+"p": 314
+},
+{
+"k": "85x55 mm · karton 400 g (niepowlekany) · jednostronny · bez folii · 2000 szt.",
+"p": 314
+},
+{
+"k": "90x50 mm · kreda 350 g · jednostronny · folia matowa · 2000 szt.",
+"p": 344
+},
+{
+"k": "85x55 mm · kreda 350 g · jednostronny · folia matowa · 2000 szt.",
+"p": 368
+},
+{
+"k": "85x55 mm · kreda 350 g · jednostronny · folia błyszcząca · 2000 szt.",
+"p": 368
+},
+{
+"k": "85x55 mm · kreda 350 g · dwustronny · folia matowa · 2000 szt.",
+"p": 368
+},
+{
+"k": "85x55 mm · kreda 350 g · dwustronny · folia błyszcząca · 2000 szt.",
+"p": 368
+},
+{
+"k": "90x50 mm · kreda 350 g · jednostronny · folia błyszcząca · 2000 szt.",
+"p": 383
+},
+{
+"k": "90x50 mm · kreda 350 g · dwustronny · folia matowa · 2000 szt.",
+"p": 383
+},
+{
+"k": "90x50 mm · kreda 350 g · dwustronny · folia błyszcząca · 2000 szt.",
+"p": 383
+},
+{
+"k": "90x50 mm · karton 400 g (niepowlekany) · dwustronny · bez folii · 2000 szt.",
+"p": 427
+},
+{
+"k": "85x55 mm · karton 400 g (niepowlekany) · dwustronny · bez folii · 2000 szt.",
+"p": 427
 }
 ],
 "machine": "podwykonawca (printnet.pl)",
@@ -14459,6 +15682,222 @@
 "img/hf/wizytowki-firmowe-1.jpg"
 ],
 "also": [],
+"calc": {
+"dims": [
+{
+"id": "f",
+"label": "Format",
+"opts": [
+[
+"90x50",
+"90x50 mm"
+],
+[
+"85x55",
+"85x55 mm"
+]
+],
+"hint": {},
+"same": false
+},
+{
+"id": "m",
+"label": "Papier",
+"opts": [
+[
+"0",
+"kreda 350 g"
+],
+[
+"1",
+"karton 400 g (niepowlekany)"
+]
+],
+"hint": {
+"0": "gładki, kolory najbardziej nasycone",
+"1": "matowy, można pisać długopisem; bez folii"
+},
+"same": false
+},
+{
+"id": "z",
+"label": "Druk",
+"opts": [
+[
+"40",
+"jednostronny"
+],
+[
+"44",
+"dwustronny"
+]
+],
+"hint": {},
+"same": false
+},
+{
+"id": "u",
+"label": "Wykończenie",
+"opts": [
+[
+"L_BRAK",
+"bez folii"
+],
+[
+"LM",
+"folia matowa"
+],
+[
+"LB",
+"folia błyszcząca"
+],
+[
+"LST",
+"folia soft touch"
+]
+],
+"hint": {
+"L_BRAK": "druk cyfrowy, najtańsze przy małym nakładzie",
+"LM": "elegancki mat, odporne na zarysowania",
+"LB": "połysk, żywe kolory",
+"LST": "aksamitna w dotyku, efekt premium"
+},
+"same": false
+},
+{
+"id": "n",
+"label": "Nakład",
+"opts": [
+[
+"100",
+"100 szt."
+],
+[
+"250",
+"250 szt."
+],
+[
+"500",
+"500 szt."
+],
+[
+"1000",
+"1000 szt."
+],
+[
+"2000",
+"2000 szt."
+]
+],
+"hint": {},
+"same": false
+}
+],
+"prices": {
+"90x50|0|40|L_BRAK|100": 28,
+"90x50|0|40|L_BRAK|250": 41,
+"90x50|0|40|L_BRAK|500": 61,
+"90x50|0|40|L_BRAK|1000": 118,
+"90x50|0|40|L_BRAK|2000": 227,
+"90x50|0|40|LM|250": 83,
+"90x50|0|40|LM|500": 116,
+"90x50|0|40|LM|1000": 175,
+"90x50|0|40|LM|2000": 344,
+"90x50|0|40|LB|500": 129,
+"90x50|0|40|LB|1000": 195,
+"90x50|0|40|LB|2000": 383,
+"90x50|0|40|LST|250": 146,
+"90x50|0|40|LST|500": 166,
+"90x50|0|40|LST|1000": 298,
+"90x50|0|44|L_BRAK|100": 35,
+"90x50|0|44|L_BRAK|250": 53,
+"90x50|0|44|L_BRAK|500": 83,
+"90x50|0|44|L_BRAK|1000": 155,
+"90x50|0|44|L_BRAK|2000": 308,
+"90x50|0|44|LM|250": 92,
+"90x50|0|44|LM|500": 129,
+"90x50|0|44|LM|1000": 195,
+"90x50|0|44|LM|2000": 383,
+"90x50|0|44|LB|500": 129,
+"90x50|0|44|LB|1000": 195,
+"90x50|0|44|LB|2000": 383,
+"90x50|0|44|LST|250": 146,
+"90x50|0|44|LST|500": 166,
+"90x50|0|44|LST|1000": 298,
+"90x50|1|40|L_BRAK|100": 38,
+"90x50|1|40|L_BRAK|250": 56,
+"90x50|1|40|L_BRAK|500": 85,
+"90x50|1|40|L_BRAK|1000": 163,
+"90x50|1|40|L_BRAK|2000": 314,
+"90x50|1|44|L_BRAK|100": 49,
+"90x50|1|44|L_BRAK|250": 73,
+"90x50|1|44|L_BRAK|500": 115,
+"90x50|1|44|L_BRAK|1000": 215,
+"90x50|1|44|L_BRAK|2000": 427,
+"85x55|0|40|L_BRAK|100": 28,
+"85x55|0|40|L_BRAK|250": 41,
+"85x55|0|40|L_BRAK|500": 61,
+"85x55|0|40|L_BRAK|1000": 118,
+"85x55|0|40|L_BRAK|2000": 227,
+"85x55|0|40|LM|250": 88,
+"85x55|0|40|LM|500": 135,
+"85x55|0|40|LM|1000": 186,
+"85x55|0|40|LM|2000": 368,
+"85x55|0|40|LB|500": 135,
+"85x55|0|40|LB|1000": 186,
+"85x55|0|40|LB|2000": 368,
+"85x55|0|40|LST|250": 146,
+"85x55|0|40|LST|500": 166,
+"85x55|0|40|LST|1000": 298,
+"85x55|0|44|L_BRAK|100": 35,
+"85x55|0|44|L_BRAK|250": 53,
+"85x55|0|44|L_BRAK|500": 83,
+"85x55|0|44|L_BRAK|1000": 155,
+"85x55|0|44|L_BRAK|2000": 308,
+"85x55|0|44|LM|250": 92,
+"85x55|0|44|LM|500": 135,
+"85x55|0|44|LM|1000": 186,
+"85x55|0|44|LM|2000": 368,
+"85x55|0|44|LB|500": 135,
+"85x55|0|44|LB|1000": 186,
+"85x55|0|44|LB|2000": 368,
+"85x55|0|44|LST|250": 146,
+"85x55|0|44|LST|500": 166,
+"85x55|0|44|LST|1000": 298,
+"85x55|1|40|L_BRAK|100": 38,
+"85x55|1|40|L_BRAK|250": 56,
+"85x55|1|40|L_BRAK|500": 85,
+"85x55|1|40|L_BRAK|1000": 163,
+"85x55|1|40|L_BRAK|2000": 314,
+"85x55|1|44|L_BRAK|100": 49,
+"85x55|1|44|L_BRAK|250": 73,
+"85x55|1|44|L_BRAK|500": 115,
+"85x55|1|44|L_BRAK|1000": 215,
+"85x55|1|44|L_BRAK|2000": 427
+},
+"default": {
+"f": "90x50",
+"m": "0",
+"z": "44",
+"u": "LM",
+"n": "250"
+},
+"tpl": {
+"90x50": [
+90,
+50
+],
+"85x55": [
+85,
+55
+]
+},
+"spad": 2,
+"pages": {
+"40": 1,
+"44": 2
+}
+},
 "kind": "files",
 "tags": {
 "okazja": [
@@ -14594,6 +16033,174 @@
 "imie"
 ],
 "mat": []
+}
+},
+{
+"slug": "teczki-firmowe-a4",
+"name": "Teczki firmowe A4 z nadrukiem",
+"cat": "dla-firm",
+"sub": "Druk firmowy",
+"variants": "teczka A4 z grzbietem 5 mm (mieści ok. 50 kartek), karton 250 g, nadruk jedno- lub dwustronny, folia błyszcząca, matowa lub soft touch, 100 lub 250 szt.",
+"priceText": "od 562 zł",
+"price": 562,
+"tiers": [
+{
+"k": "zewnętrzny · folia błyszcząca · 100 szt.",
+"p": 562
+},
+{
+"k": "zewnętrzny · folia matowa · 100 szt.",
+"p": 567
+},
+{
+"k": "zewnątrz i w środku · folia błyszcząca · 100 szt.",
+"p": 686
+},
+{
+"k": "zewnątrz i w środku · folia matowa · 100 szt.",
+"p": 693
+},
+{
+"k": "zewnętrzny · folia soft touch · 100 szt.",
+"p": 830
+},
+{
+"k": "zewnątrz i w środku · folia soft touch · 100 szt.",
+"p": 954
+},
+{
+"k": "zewnętrzny · folia błyszcząca · 250 szt.",
+"p": 975
+},
+{
+"k": "zewnętrzny · folia matowa · 250 szt.",
+"p": 981
+},
+{
+"k": "zewnętrzny · folia soft touch · 250 szt.",
+"p": 1208
+},
+{
+"k": "zewnątrz i w środku · folia błyszcząca · 250 szt.",
+"p": 1310
+},
+{
+"k": "zewnątrz i w środku · folia matowa · 250 szt.",
+"p": 1323
+},
+{
+"k": "zewnątrz i w środku · folia soft touch · 250 szt.",
+"p": 1550
+}
+],
+"machine": "podwykonawca (printnet.pl)",
+"score": 0.0,
+"xmas": false,
+"img": "img/hf/teczki-firmowe-a4-1.jpg",
+"fields": [
+"files"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/teczki-firmowe-a4-1.jpg"
+],
+"also": [],
+"calc": {
+"dims": [
+{
+"id": "z",
+"label": "Nadruk",
+"opts": [
+[
+"40",
+"zewnętrzny"
+],
+[
+"44",
+"zewnątrz i w środku"
+]
+],
+"hint": {},
+"same": false
+},
+{
+"id": "u",
+"label": "Wykończenie",
+"opts": [
+[
+"LB_10",
+"folia błyszcząca"
+],
+[
+"LM_10",
+"folia matowa"
+],
+[
+"LMST_10",
+"folia soft touch"
+]
+],
+"hint": {
+"LMST_10": "aksamitna w dotyku, efekt premium"
+},
+"same": false
+},
+{
+"id": "n",
+"label": "Nakład",
+"opts": [
+[
+"100",
+"100 szt."
+],
+[
+"250",
+"250 szt."
+]
+],
+"hint": {},
+"same": false
+}
+],
+"prices": {
+"40|LB_10|100": 562,
+"40|LB_10|250": 975,
+"40|LM_10|100": 567,
+"40|LM_10|250": 981,
+"40|LMST_10|100": 830,
+"40|LMST_10|250": 1208,
+"44|LB_10|100": 686,
+"44|LB_10|250": 1310,
+"44|LM_10|100": 693,
+"44|LM_10|250": 1323,
+"44|LMST_10|100": 954,
+"44|LMST_10|250": 1550
+},
+"default": {
+"z": "40",
+"u": "LM_10",
+"n": "100"
+},
+"tpl": null,
+"spad": null,
+"pages": null
+},
+"kind": "files",
+"tags": {
+"okazja": [
+"firma"
+],
+"dla": [
+"pracownik"
+],
+"pers": [
+"zdjecie",
+"logo"
+],
+"mat": [
+"druk"
+]
 }
 }
 ],
