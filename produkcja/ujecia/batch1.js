@@ -38,3 +38,5 @@ let ok=0, err=[];
 for (const [slug,name,kind,noref] of B) { const P = prompts(name, kind, noref); let i=0;
   for (const shot of ['packshot','wnetrze','detal']) { const r = await submit(fluxWf(slug, shot, P[shot], noref, 7000+(i++))); if (r[0]==200 && !r[1].includes('"node_errors": {"')) ok++; else err.push(slug+':'+shot+':'+r[1]); } }
 console.log('queued', ok, 'errors', JSON.stringify(err).slice(0,800));
+// 6.12 00:31 – poprawka: bez polskich nazw w promptach (model pisał zniekształcony napis na produkcie),
+// + "Do not add any text…"; noref = opis po angielsku (EN); kryształy pominięte (mają nowe zdjęcia krysztal-wz-*).
