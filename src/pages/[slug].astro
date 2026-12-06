@@ -239,13 +239,13 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
         )}
 
         {PRODUCT_VIDEO[p.slug] && (
-          <div class="mt-10 grid sm:grid-cols-[minmax(200px,300px)_1fr] gap-6 items-center">
-            <figure class="relative rounded-[24px] overflow-hidden bg-ink aspect-[9/16] w-full max-w-[300px] mx-auto">
+          <div class={`mt-10 grid gap-6 items-center ${PRODUCT_VIDEO[p.slug].ai ? 'max-w-[560px]' : 'sm:grid-cols-[minmax(200px,300px)_1fr]'}`}>
+            <figure class={`relative rounded-[24px] overflow-hidden bg-ink w-full mx-auto ${PRODUCT_VIDEO[p.slug].ai ? 'aspect-[4/3]' : 'aspect-[9/16] max-w-[300px]'}`}>
               <video id="pVid" class="absolute inset-0 w-full h-full object-cover" muted loop playsinline preload="none" poster={PRODUCT_VIDEO[p.slug].poster} aria-label={`Film: ${p.name}`}><source src={PRODUCT_VIDEO[p.slug].src} type="video/mp4" /></video>
-              <button type="button" id="pVidS" class="absolute right-3 top-3 rounded-full bg-black/60 text-white text-[12.5px] font-semibold px-3 h-8 backdrop-blur">🔇 Dźwięk</button>
+              {!PRODUCT_VIDEO[p.slug].ai && <button type="button" id="pVidS" class="absolute right-3 top-3 rounded-full bg-black/60 text-white text-[12.5px] font-semibold px-3 h-8 backdrop-blur">🔇 Dźwięk</button>}
               <button type="button" id="pVidBuy" class="absolute left-3 right-3 bottom-3 h-12 rounded-full bg-white text-ink font-semibold text-[15px] shadow-lg">Kup teraz · {p.price.toLocaleString('pl-PL')} zł</button>
             </figure>
-            <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Film z pracowni</b><p class="text-mute leading-relaxed mt-2">Zobacz, jak działa – prawdziwy wydruk z naszej pracowni w Chorzowie. Kliknij „Kup teraz” na filmie, a produkt trafi od razu do koszyka.</p></div>
+            {PRODUCT_VIDEO[p.slug].ai ? <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Zobacz z bliska</b><p class="text-mute leading-relaxed mt-2">Krótka animacja poglądowa (wygenerowana przez AI na podstawie projektu) – tak produkt wygląda w świetle. Twój egzemplarz wykonamy w pracowni w Chorzowie z Twoją personalizacją.</p></div> : <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Film z pracowni</b><p class="text-mute leading-relaxed mt-2">Zobacz, jak działa – prawdziwy wydruk z naszej pracowni w Chorzowie. Kliknij „Kup teraz” na filmie, a produkt trafi od razu do koszyka.</p></div>}
           </div>
         )}
         <!-- opis -->
@@ -342,7 +342,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
     const slow = (navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!slow) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { pv.preload = 'auto'; pv.play().catch(() => {}); } else pv.pause(); }), { threshold: 0.35 }).observe(pv);
     const sb = document.getElementById('pVidS');
-    sb.addEventListener('click', () => { pv.muted = !pv.muted; if (!pv.muted) { pv.currentTime = 0; pv.play().catch(() => {}); } sb.textContent = pv.muted ? '🔇 Dźwięk' : '🔊 Wycisz'; });
+    if (sb) sb.addEventListener('click', () => { pv.muted = !pv.muted; if (!pv.muted) { pv.currentTime = 0; pv.play().catch(() => {}); } sb.textContent = pv.muted ? '🔇 Dźwięk' : '🔊 Wycisz'; });
     document.getElementById('pVidBuy').addEventListener('click', () => { const a = document.getElementById('add'); if (a) a.click(); });
   }
 </script>

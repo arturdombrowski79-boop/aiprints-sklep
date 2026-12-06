@@ -1636,7 +1636,10 @@
  },
  "wizytowki-metalowe": {
   "gallery": [
-   "img/hf/wizytowki-metalowe-1.jpg"
+   "img/hf/wizytowki-metalowe-1.jpg",
+   "img/hf/wizytowki-metalowe-f1.jpg",
+   "img/hf/wizytowki-metalowe-f2.jpg",
+   "img/hf/wizytowki-metalowe-f3.jpg"
   ],
   "card": "img/hf/wizytowki-metalowe-1.jpg"
  },
@@ -1655,7 +1658,9 @@
  "zawieszka-krysztal-choinka": {
   "gallery": [
    "img/hf/zawieszka-krysztal-choinka-1.jpg",
-   "img/hf/zawieszka-krysztal-choinka-f1.jpg"
+   "img/hf/zawieszka-krysztal-choinka-f1.jpg",
+   "img/hf/zawieszka-krysztal-choinka-f2.jpg",
+   "img/hf/zawieszka-krysztal-choinka-f3.jpg"
   ],
   "card": "img/hf/zawieszka-krysztal-choinka-1.jpg"
  },
