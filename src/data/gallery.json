@@ -202,7 +202,10 @@
  },
  "statuetka-krysztal": {
   "gallery": [
-   "img/hf/statuetka-krysztal-1.jpg"
+   "img/hf/statuetka-krysztal-1.jpg",
+   "img/hf/statuetka-krysztal-f1.jpg",
+   "img/hf/statuetka-krysztal-f2.jpg",
+   "img/hf/statuetka-krysztal-f3.jpg"
   ],
   "card": "img/hf/statuetka-krysztal-1.jpg"
  },
@@ -833,7 +836,10 @@
  "medale-grawer": {
   "gallery": [
    "img/hf/medale-grawer-2.jpg",
-   "img/hf/medale-grawer-1.jpg"
+   "img/hf/medale-grawer-1.jpg",
+   "img/hf/medale-grawer-f1.jpg",
+   "img/hf/medale-grawer-f2.jpg",
+   "img/hf/medale-grawer-f3.jpg"
   ],
   "card": "img/hf/medale-grawer-2.jpg"
  },
@@ -1648,7 +1654,8 @@
  },
  "zawieszka-krysztal-choinka": {
   "gallery": [
-   "img/hf/zawieszka-krysztal-choinka-1.jpg"
+   "img/hf/zawieszka-krysztal-choinka-1.jpg",
+   "img/hf/zawieszka-krysztal-choinka-f1.jpg"
   ],
   "card": "img/hf/zawieszka-krysztal-choinka-1.jpg"
  },
