@@ -19,7 +19,10 @@
    "img/hf/niesmiertelnik-1.jpg",
    "img/hf/niesmiertelnik-2.jpg",
    "img/hf/niesmiertelnik-3.jpg",
-   "img/hf/niesmiertelnik-4.jpg"
+   "img/hf/niesmiertelnik-4.jpg",
+   "img/hf/niesmiertelnik-f1.jpg",
+   "img/hf/niesmiertelnik-f2.jpg",
+   "img/hf/niesmiertelnik-f3.jpg"
   ],
   "card": "img/hf/niesmiertelnik-sq.jpg"
  },
@@ -27,7 +30,9 @@
   "gallery": [
    "img/hf/naszyjnik-grawer-1.jpg",
    "img/hf/naszyjnik-grawer-2.jpg",
-   "img/hf/naszyjnik-grawer-3.jpg"
+   "img/hf/naszyjnik-grawer-3.jpg",
+   "img/hf/naszyjnik-grawer-f1.jpg",
+   "img/hf/naszyjnik-grawer-f2.jpg"
   ],
   "card": "img/hf/naszyjnik-grawer-sq.jpg"
  },
@@ -178,7 +183,9 @@
  },
  "bransoletka-stal": {
   "gallery": [
-   "img/hf/bransoletka-stal-1.jpg"
+   "img/hf/bransoletka-stal-1.jpg",
+   "img/hf/bransoletka-stal-f1.jpg",
+   "img/hf/bransoletka-stal-f2.jpg"
   ],
   "card": "img/hf/bransoletka-stal-1.jpg"
  },
@@ -655,7 +662,10 @@
  },
  "kubek-termiczny-grawer": {
   "gallery": [
-   "img/hf/kubek-termiczny-grawer-1.jpg"
+   "img/hf/kubek-termiczny-grawer-1.jpg",
+   "img/hf/kubek-termiczny-grawer-f1.jpg",
+   "img/hf/kubek-termiczny-grawer-f2.jpg",
+   "img/hf/kubek-termiczny-grawer-f3.jpg"
   ],
   "card": "img/hf/kubek-termiczny-grawer-1.jpg"
  },
@@ -1645,13 +1655,19 @@
  },
  "moneta-pamiatkowa": {
   "gallery": [
-   "img/hf/moneta-pamiatkowa-1.jpg"
+   "img/hf/moneta-pamiatkowa-1.jpg",
+   "img/hf/moneta-pamiatkowa-f1.jpg",
+   "img/hf/moneta-pamiatkowa-f2.jpg",
+   "img/hf/moneta-pamiatkowa-f3.jpg"
   ],
   "card": "img/hf/moneta-pamiatkowa-1.jpg"
  },
  "otwieracz-karta": {
   "gallery": [
-   "img/hf/otwieracz-karta-1.jpg"
+   "img/hf/otwieracz-karta-1.jpg",
+   "img/hf/otwieracz-karta-f1.jpg",
+   "img/hf/otwieracz-karta-f2.jpg",
+   "img/hf/otwieracz-karta-f3.jpg"
   ],
   "card": "img/hf/otwieracz-karta-1.jpg"
  },
@@ -1845,7 +1861,8 @@
    "img/hf/lampka-led-grawer-4.jpg",
    "img/hf/lampka-led-grawer-5.jpg",
    "img/hf/lampka-led-grawer-2.jpg",
-   "img/hf/lampka-led-grawer-6.jpg"
+   "img/hf/lampka-led-grawer-6.jpg",
+   "img/hf/lampka-led-grawer-f1.jpg"
   ],
   "card": "img/hf/lampka-led-grawer-sq.jpg"
  },
@@ -1923,5 +1940,11 @@
    "img/hf/plakat-w-ramie-owz-2.jpg"
   ],
   "card": "img/hf/plakat-w-ramie-owz-1.jpg"
+ },
+ "cenowki-akryl": {
+  "gallery": [
+   "img/hf/cenowki-akryl-f1.jpg"
+  ],
+  "card": "img/hf/cenowki-akryl-f1.jpg"
  }
 }
