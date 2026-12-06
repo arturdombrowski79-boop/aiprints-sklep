@@ -52,13 +52,14 @@ T = {
 
 REAL_GASTRO = [('lunchtime-potykacz.jpg', 'Potykacz „Pizza – zadzwoń i zamów” – restauracja LunchTime, Bytom'),
                ('lunchtime-numery-komplet.jpg', 'Numery stolików z akrylu z nadrukiem UV – LunchTime'),
+               ('lunchtime-menu-gofry.jpg', 'Menu z nadrukiem UV na drewnianej podstawce – LunchTime'),
                ('lunchtime-koszulka.jpg', 'Koszulki obsługi z imieniem i logo – LunchTime')]
 REAL = [('rollup-festyn.jpg', 'Nasza pracownia przy Okrężnej – roll-up prosto z drukarki'),
         ('przedszkole-witryna.jpg', 'Oklejona witryna przedszkola w Chorzowie'),
         ('fototapeta-salon.jpg', 'Fototapeta na wymiar w salonie barberskim'),
         ('tapeta-salon-luk.jpg', 'Grafika w podświetlanej wnęce – salon kosmetyczny')]
 
-if BR == 'restauracje': REAL = REAL_GASTRO + REAL[:1]  # realizacje LunchTime (zgoda lokalu 6.12)
+if BR == 'restauracje': REAL = REAL_GASTRO  # realizacje LunchTime (zgoda lokalu 6.12)
 logo = open(os.path.join(IMG, 'logo.svg')).read()
 qr = qr_svg(f'SMSTO:{TEL.replace(" ", "")}:{T["sms"]}')
 CMY = '<div class="cmy"><i style="background:#00AEEF"></i><i style="background:#EC008C"></i><i style="background:#FFE600"></i></div>'
@@ -78,7 +79,7 @@ if FMT == 'a5':
   <div class="k" style="color:#EC008C">Kim jestem</div>
   <h2>Pracownia druku w Chorzowie – <i>wszystko robimy u siebie.</i></h2>
   <p class="intro">Drukarki wielkoformatowe, druk UV, grawer laserowy, aparat i światło. Kilka prawdziwych realizacji:</p>
-  <div class="grid">{''.join(f'<figure><div class="im" style="background-image:url(file://{IMG}/realizacje/{f})"></div><figcaption>{esc(c)}</figcaption></figure>' for f, c in REAL)}</div>
+  <div class="grid">{''.join(f'<figure><div class="im" style="background-image:url(file://{IMG}/realizacje/{f});background-position:center {'12%' if 'gofry' in f else '50%'}"></div><figcaption>{esc(c)}</figcaption></figure>' for f, c in REAL)}</div>
   <div class="bk"><div><b>{esc(T["bk"])}</b> – pierwsze zrobimy razem, za darmo.</div><div class="tel2">{TEL}</div></div>'''
 else:
     front = f'''
@@ -93,7 +94,7 @@ else:
     back = f'''
   <div class="k" style="color:#EC008C">Prawdziwe realizacje</div>
   <h2>Wszystko robimy <i>u siebie.</i></h2>
-  {''.join(f'<figure><div class="im" style="background-image:url(file://{IMG}/realizacje/{f})"></div><figcaption>{esc(c)}</figcaption></figure>' for f, c in REAL[:3])}
+  {''.join(f'<figure><div class="im" style="background-image:url(file://{IMG}/realizacje/{f});background-position:center {'12%' if 'gofry' in f else '50%'}"></div><figcaption>{esc(c)}</figcaption></figure>' for f, c in REAL[:3])}
   <div class="sig"><span class="sn">AiPrints.pl</span><span>ul. Okrężna 98B, Chorzów<br>firmy@aiprints.pl · aiprints.pl</span></div>'''
 
 PW, PH = W + 2 * B, H + 2 * B
