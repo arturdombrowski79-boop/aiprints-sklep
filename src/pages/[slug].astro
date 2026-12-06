@@ -174,6 +174,14 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
           <div class="mt-8 grid gap-6" id="cfg" data-k={K} data-promo={p.promo ? `Promocja −${p.promo.pct}%` : ''} data-slug={p.slug} data-name={p.name} data-img={d.img} data-qt={JSON.stringify(d.qt)} data-unit={p.unit ? '1' : ''} data-m2={kind === 'prod' && isM2(p) ? '1' : ''} data-kind={kind === 'prod' ? p.kind : ''}>
             {d.opts && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">{d.opts.label}</b>
+                {pv?.th ? (
+                <div class="grid grid-cols-3 gap-2.5 mt-3">{d.opts.opts.flatMap((o) => o.k.endsWith(LEDK) ? [] : [o, ...d.opts.opts.filter((x) => x.k === o.k + LEDK)]).map((o, i) => { const t = pv.th.find((x) => o.k.includes(x.re)); return (
+                  <button class="seg opt rounded-2xl border border-line bg-white p-1.5 text-left text-[13px] font-medium leading-tight aria-pressed:border-ink aria-pressed:ring-1 aria-pressed:ring-ink" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o.k} data-p={o.p ?? ''}>
+                    {t && <img src={t.img} alt="" width="320" height="240" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-xl bg-[#1a1512]" />}
+                    <span class="block px-1 pt-2">{t ? t.label : o.k}</span>
+                    {o.p && <span class="sub block px-1 pb-1 pt-0.5 text-mute font-normal">{fmt(o.p * K)}</span>}
+                  </button>); })}</div>
+                ) : (<>
                 <div class="flex flex-wrap gap-2 mt-3">{d.opts.opts.filter((o) => !o.k.endsWith(LEDK)).map((o, i) => { const l = d.opts.opts.find((x) => x.k === o.k + LEDK); return <button class="seg opt h-12 px-5 rounded-2xl border border-line bg-white text-[14px] font-medium" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o.k} data-p={o.p ?? ''} data-led={l ? l.k : undefined}>{o.k}{o.p && <span class="sub text-mute font-normal ml-1.5">{fmt(o.p * K)}</span>}</button>; })}
                 {d.opts.opts.filter((o) => o.k.endsWith(LEDK)).map((o) => <button class="opt hidden" aria-hidden="true" tabindex="-1" data-k={o.k} data-p={o.p ?? ''} data-combo="1"></button>)}</div>
                 {d.opts.opts.some((o) => o.k.endsWith(LEDK)) && (() => { const a = d.opts.opts.find((o) => o.k.endsWith(LEDK)); const b = d.opts.opts.find((o) => o.k === a.k.slice(0, -LEDK.length)); return (
@@ -181,7 +189,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
                     <input id="led" type="checkbox" class="w-[18px] h-[18px] accent-[#141210]" />
                     <span class="flex-1"><b class="font-medium">Podstawka LED z drewna</b><span class="block text-[12.5px] text-mute">ciepłe światło od spodu podświetla grawer · zasilanie USB · do prostokąta 5×5×8 cm</span></span>
                     <b class="whitespace-nowrap">+{fmt((a.p - b.p) * K)}</b>
-                  </label>); })()}
+                  </label>); })()}</>)}
               </div>)}
             {p.papers && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Papier</b>
@@ -231,13 +239,13 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
         )}
 
         {PRODUCT_VIDEO[p.slug] && (
-          <div class="mt-10 grid sm:grid-cols-[minmax(200px,300px)_1fr] gap-6 items-center">
-            <figure class="relative rounded-[24px] overflow-hidden bg-ink aspect-[9/16] w-full max-w-[300px] mx-auto">
+          <div class={`mt-10 grid gap-6 items-center ${PRODUCT_VIDEO[p.slug].ai ? 'max-w-[560px]' : 'sm:grid-cols-[minmax(200px,300px)_1fr]'}`}>
+            <figure class={`relative rounded-[24px] overflow-hidden bg-ink w-full mx-auto ${PRODUCT_VIDEO[p.slug].ai ? 'aspect-[4/3]' : 'aspect-[9/16] max-w-[300px]'}`}>
               <video id="pVid" class="absolute inset-0 w-full h-full object-cover" muted loop playsinline preload="none" poster={PRODUCT_VIDEO[p.slug].poster} aria-label={`Film: ${p.name}`}><source src={PRODUCT_VIDEO[p.slug].src} type="video/mp4" /></video>
-              <button type="button" id="pVidS" class="absolute right-3 top-3 rounded-full bg-black/60 text-white text-[12.5px] font-semibold px-3 h-8 backdrop-blur">🔇 Dźwięk</button>
+              {!PRODUCT_VIDEO[p.slug].ai && <button type="button" id="pVidS" class="absolute right-3 top-3 rounded-full bg-black/60 text-white text-[12.5px] font-semibold px-3 h-8 backdrop-blur">🔇 Dźwięk</button>}
               <button type="button" id="pVidBuy" class="absolute left-3 right-3 bottom-3 h-12 rounded-full bg-white text-ink font-semibold text-[15px] shadow-lg">Kup teraz · {p.price.toLocaleString('pl-PL')} zł</button>
             </figure>
-            <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Film z pracowni</b><p class="text-mute leading-relaxed mt-2">Zobacz, jak działa – prawdziwy wydruk z naszej pracowni w Chorzowie. Kliknij „Kup teraz” na filmie, a produkt trafi od razu do koszyka.</p></div>
+            {PRODUCT_VIDEO[p.slug].ai ? <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Zobacz z bliska</b><p class="text-mute leading-relaxed mt-2">Krótka animacja poglądowa (wygenerowana przez AI na podstawie projektu) – tak produkt wygląda w świetle. Twój egzemplarz wykonamy w pracowni w Chorzowie z Twoją personalizacją.</p></div> : <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Film z pracowni</b><p class="text-mute leading-relaxed mt-2">Zobacz, jak działa – prawdziwy wydruk z naszej pracowni w Chorzowie. Kliknij „Kup teraz” na filmie, a produkt trafi od razu do koszyka.</p></div>}
           </div>
         )}
         <!-- opis -->
@@ -287,7 +295,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
       cfg.querySelectorAll('.pap').forEach((b) => b.onclick = () => cfg.querySelectorAll('.pap').forEach((x) => x.setAttribute('aria-pressed', String(x === b))));
       const gal = $('gal'); const PVD = gal && gal.dataset.pv ? JSON.parse(gal.dataset.pv) : null;
       const setPv = (k) => { if (!PVD) return; const v = PVD.vars.find((x) => k.includes(x.re)) || PVD; const bg = $('pvBg');
-        if (!bg.src.endsWith(v.img)) { bg.style.opacity = '0'; setTimeout(() => { bg.src = v.img; bg.onload = () => { bg.style.opacity = '1'; }; }, 150); }
+        if (!(bg.currentSrc || bg.src).endsWith(v.img)) { bg.style.opacity = '0'; setTimeout(() => { bg.srcset = ''; bg.src = v.img; bg.onload = () => { bg.style.opacity = '1'; }; }, 150); }
         const ph = $('pvPh'); if (ph) Object.assign(ph.style, { left: v.photo.l + '%', top: v.photo.t + '%', width: v.photo.w + '%', height: v.photo.h + '%' });
         const tx = v.tx || PVD.tx; document.querySelectorAll('.pvTx').forEach((e) => { e.style.left = tx[0] + '%'; e.style.top = tx[1] + '%'; }); window.galleryFirst && window.galleryFirst(); };
       const led = $('led'); let baseBtn = opt;
@@ -334,7 +342,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
     const slow = (navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!slow) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { pv.preload = 'auto'; pv.play().catch(() => {}); } else pv.pause(); }), { threshold: 0.35 }).observe(pv);
     const sb = document.getElementById('pVidS');
-    sb.addEventListener('click', () => { pv.muted = !pv.muted; if (!pv.muted) { pv.currentTime = 0; pv.play().catch(() => {}); } sb.textContent = pv.muted ? '🔇 Dźwięk' : '🔊 Wycisz'; });
+    if (sb) sb.addEventListener('click', () => { pv.muted = !pv.muted; if (!pv.muted) { pv.currentTime = 0; pv.play().catch(() => {}); } sb.textContent = pv.muted ? '🔇 Dźwięk' : '🔊 Wycisz'; });
     document.getElementById('pVidBuy').addEventListener('click', () => { const a = document.getElementById('add'); if (a) a.click(); });
   }
 </script>

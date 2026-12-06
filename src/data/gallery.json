@@ -153,7 +153,8 @@
  "krysztal-pupil": {
   "gallery": [
    "img/hf/krysztal-pupil-1.jpg",
-   "img/hf/krysztal-pupil-2.jpg"
+   "img/hf/krysztal-wz-prostokat-pies.jpg",
+   "img/hf/krysztal-wz-kosc.jpg"
   ],
   "card": "img/hf/krysztal-pupil-1.jpg"
  },
@@ -201,7 +202,10 @@
  },
  "statuetka-krysztal": {
   "gallery": [
-   "img/hf/statuetka-krysztal-1.jpg"
+   "img/hf/statuetka-krysztal-1.jpg",
+   "img/hf/statuetka-krysztal-f1.jpg",
+   "img/hf/statuetka-krysztal-f2.jpg",
+   "img/hf/statuetka-krysztal-f3.jpg"
   ],
   "card": "img/hf/statuetka-krysztal-1.jpg"
  },
@@ -832,7 +836,10 @@
  "medale-grawer": {
   "gallery": [
    "img/hf/medale-grawer-2.jpg",
-   "img/hf/medale-grawer-1.jpg"
+   "img/hf/medale-grawer-1.jpg",
+   "img/hf/medale-grawer-f1.jpg",
+   "img/hf/medale-grawer-f2.jpg",
+   "img/hf/medale-grawer-f3.jpg"
   ],
   "card": "img/hf/medale-grawer-2.jpg"
  },
@@ -1629,7 +1636,10 @@
  },
  "wizytowki-metalowe": {
   "gallery": [
-   "img/hf/wizytowki-metalowe-1.jpg"
+   "img/hf/wizytowki-metalowe-1.jpg",
+   "img/hf/wizytowki-metalowe-f1.jpg",
+   "img/hf/wizytowki-metalowe-f2.jpg",
+   "img/hf/wizytowki-metalowe-f3.jpg"
   ],
   "card": "img/hf/wizytowki-metalowe-1.jpg"
  },
@@ -1647,13 +1657,18 @@
  },
  "zawieszka-krysztal-choinka": {
   "gallery": [
-   "img/hf/zawieszka-krysztal-choinka-1.jpg"
+   "img/hf/zawieszka-krysztal-choinka-1.jpg",
+   "img/hf/zawieszka-krysztal-choinka-f1.jpg",
+   "img/hf/zawieszka-krysztal-choinka-f2.jpg",
+   "img/hf/zawieszka-krysztal-choinka-f3.jpg"
   ],
   "card": "img/hf/zawieszka-krysztal-choinka-1.jpg"
  },
  "krysztal-slub": {
   "gallery": [
-   "img/f/krysztal-para.jpg",
+   "img/hf/krysztal-wz-led.jpg",
+   "img/hf/krysztal-wz-prostokat.jpg",
+   "img/hf/krysztal-wz-serce.jpg",
    "img/hf/krysztal-slub-2.jpg"
   ],
   "card": "img/f/krysztal-para-sq.jpg"
@@ -1886,5 +1901,27 @@
    "img/hf/kalendarz-adwentowy-mikolaj-6.jpg"
   ],
   "card": "img/hf/kalendarz-adwentowy-mikolaj-sq.jpg"
+ },
+ "krysztal-zdjecie": {
+  "gallery": [
+   "img/hf/krysztal-wz-prostokat.jpg",
+   "img/hf/krysztal-wz-led.jpg",
+   "img/hf/krysztal-wz-serce.jpg"
+  ],
+  "card": "img/f/krysztal-para-sq.jpg"
+ },
+ "tablica-suchoscieralna-nadruk": {
+  "gallery": [
+   "img/hf/tablica-suchoscieralna-nadruk-1.jpg",
+   "img/hf/tablica-suchoscieralna-nadruk-2.jpg"
+  ],
+  "card": "img/hf/tablica-suchoscieralna-nadruk-1.jpg"
+ },
+ "plakat-w-ramie-owz": {
+  "gallery": [
+   "img/hf/plakat-w-ramie-owz-1.jpg",
+   "img/hf/plakat-w-ramie-owz-2.jpg"
+  ],
+  "card": "img/hf/plakat-w-ramie-owz-1.jpg"
  }
 }

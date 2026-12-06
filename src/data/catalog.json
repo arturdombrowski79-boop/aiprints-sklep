@@ -84,7 +84,7 @@
 "Zegary ścienne",
 "Zwierzaki"
 ],
-"count": 52
+"count": 53
 },
 {
 "slug": "slub-i-okazje",
@@ -132,7 +132,7 @@
 "Plakaty i tablice",
 "Witryny i folie"
 ],
-"count": 54
+"count": 56
 },
 {
 "slug": "dla-firm",
@@ -148,7 +148,7 @@
 "Szkoły i kluby",
 "Upominki z logo"
 ],
-"count": 39
+"count": 40
 },
 {
 "slug": "salony-beauty",
@@ -160,7 +160,7 @@
 "Oznakowanie gabinetu",
 "Szyldy i logo"
 ],
-"count": 31
+"count": 33
 },
 {
 "slug": "wspolnoty-i-spoldzielnie",
@@ -340,7 +340,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/f/krysztal-para.jpg",
+"img/hf/krysztal-wz-led.jpg",
+"img/hf/krysztal-wz-prostokat.jpg",
+"img/hf/krysztal-wz-serce.jpg",
 "img/hf/krysztal-slub-2.jpg"
 ],
 "also": [],
@@ -710,6 +712,83 @@
 }
 },
 {
+"slug": "krysztal-zdjecie",
+"name": "Kryształ 3D ze zdjęciem",
+"cat": "prezenty-ze-zdjeciem",
+"sub": "Prezenty ze zdjęciem",
+"variants": "Kryształ K9 5×5×8 cm stojący pionowo (front 5×8 cm) – zdjęcie wygrawerowane w środku szkła; podstawka LED z drewna (USB, ciepłe światło) +49 zł; serce fasetowane 9,5×8×4 cm",
+"priceText": "od 229 zł",
+"price": 229.0,
+"tiers": [
+{
+"k": "Prostokąt 5×5×8 cm",
+"p": 229.0
+},
+{
+"k": "Prostokąt 5×5×8 cm + podstawka LED",
+"p": 278.0
+},
+{
+"k": "Serce fasetowane 9,5×8 cm",
+"p": 299.0
+}
+],
+"machine": "xTool X1 (UV 5 W, grawer w szkle)",
+"score": 2711.0,
+"xmas": true,
+"img": "img/f/krysztal-para-sq.jpg",
+"fields": [
+"photo",
+"text"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/krysztal-wz-prostokat.jpg",
+"img/hf/krysztal-wz-led.jpg",
+"img/hf/krysztal-wz-serce.jpg"
+],
+"also": [],
+"kind": "gift",
+"tags": {
+"okazja": [
+"urodziny",
+"okragle-urodziny",
+"rocznica",
+"walentynki",
+"podziekowania",
+"dzien-mamy",
+"dzien-babci"
+],
+"dla": [
+"mama",
+"babcia-dziadek",
+"dla-niej",
+"para"
+],
+"pers": [
+"zdjecie",
+"grawer",
+"imie"
+],
+"mat": [
+"szklo",
+"3d"
+],
+"promo": [
+"5"
+]
+},
+"promo": {
+"pct": 5,
+"k": 0.95,
+"until": "2026-12-31",
+"name": "Na koniec roku −5%",
+"low30": 229,
+"regular": 229.0
+}
+},
+{
 "slug": "krysztal-pupil",
 "name": "Kryształ 3D z pupilem",
 "cat": "prezenty-z-grawerem",
@@ -743,7 +822,8 @@
 "unit": false,
 "gallery": [
 "img/hf/krysztal-pupil-1.jpg",
-"img/hf/krysztal-pupil-2.jpg"
+"img/hf/krysztal-wz-prostokat-pies.jpg",
+"img/hf/krysztal-wz-kosc.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -892,10 +972,27 @@
 "name": "Naszyjnik stalowy z grawerem",
 "cat": "prezenty-z-grawerem",
 "sub": "Grawer",
-"variants": "serce, krążek, imiona/data",
-"priceText": "89 zł",
+"variants": "Serce, Krążek, Blaszka (bar), Koperta z ukrytym napisem",
+"priceText": "od 89 zł",
 "price": 89.0,
-"tiers": null,
+"tiers": [
+{
+"k": "Serce",
+"p": 89.0
+},
+{
+"k": "Krążek",
+"p": 89.0
+},
+{
+"k": "Blaszka (bar)",
+"p": 89.0
+},
+{
+"k": "Koperta z ukrytym napisem",
+"p": 99.0
+}
+],
 "machine": "xTool X1 (MOPA 60 W)",
 "score": 2700.0,
 "xmas": true,
@@ -1894,81 +1991,6 @@
 "name": "Na koniec roku −5%",
 "low30": 36.0,
 "regular": 36.0
-}
-},
-{
-"slug": "krysztal-zdjecie",
-"name": "Kryształ 3D ze zdjęciem",
-"cat": "prezenty-ze-zdjeciem",
-"sub": "Prezenty ze zdjęciem",
-"variants": "Kryształ K9 5×5×8 cm stojący pionowo (front 5×8 cm) – zdjęcie wygrawerowane w środku szkła; podstawka LED z drewna (USB, ciepłe światło) +49 zł; serce fasetowane 9,5×8×4 cm",
-"priceText": "od 229 zł",
-"price": 229.0,
-"tiers": [
-{
-"k": "Prostokąt 5×5×8 cm",
-"p": 229.0
-},
-{
-"k": "Prostokąt 5×5×8 cm + podstawka LED",
-"p": 278.0
-},
-{
-"k": "Serce fasetowane 9,5×8 cm",
-"p": 299.0
-}
-],
-"machine": "xTool X1 (UV 5 W, grawer w szkle)",
-"score": 2611.0,
-"xmas": true,
-"img": "img/f/krysztal-para-sq.jpg",
-"fields": [
-"photo",
-"text"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/f/krysztal-para.jpg"
-],
-"also": [],
-"kind": "gift",
-"tags": {
-"okazja": [
-"urodziny",
-"okragle-urodziny",
-"rocznica",
-"walentynki",
-"podziekowania",
-"dzien-mamy",
-"dzien-babci"
-],
-"dla": [
-"mama",
-"babcia-dziadek",
-"dla-niej",
-"para"
-],
-"pers": [
-"zdjecie",
-"grawer",
-"imie"
-],
-"mat": [
-"szklo",
-"3d"
-],
-"promo": [
-"5"
-]
-},
-"promo": {
-"pct": 5,
-"k": 0.95,
-"until": "2026-12-31",
-"name": "Na koniec roku −5%",
-"low30": 229,
-"regular": 229.0
 }
 },
 {
@@ -12764,6 +12786,110 @@
 }
 },
 {
+"slug": "tablica-suchoscieralna-nadruk",
+"name": "Tablica suchościeralna 90×60 z nadrukiem – planer, grafik, logo",
+"cat": "dla-firm",
+"sub": "Oznakowanie pomieszczeń",
+"variants": "magnetyczna tablica suchościeralna 90×60 cm w ramie aluminiowej; trwały nadruk linii, nagłówków i logo (folia z plotera i druk lateksowy) – w polach piszesz i ścierasz markerem jak na zwykłej tablicy; planer tygodniowy, grafik pracy salonu, plan zajęć, tablica obowiązków dla dzieci; projekt w cenie, przed wykonaniem podgląd do akceptacji; uchwyty do powieszenia w komplecie",
+"priceText": "od 169 zł",
+"price": 169.0,
+"tiers": [
+{
+"k": "Planer tygodniowy z logo",
+"p": 169.0
+},
+{
+"k": "Grafik pracy / plan zajęć z logo",
+"p": 169.0
+},
+{
+"k": "Własny projekt",
+"p": 189.0
+}
+],
+"machine": "Summa S3 (ploter tnący) + HP Latex 375",
+"score": 1000.0,
+"xmas": true,
+"img": "img/hf/tablica-suchoscieralna-nadruk-1.jpg",
+"fields": [
+"logo",
+"text"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/tablica-suchoscieralna-nadruk-1.jpg",
+"img/hf/tablica-suchoscieralna-nadruk-2.jpg"
+],
+"also": [
+"druk-wielkoformatowy"
+],
+"kind": "b2b",
+"tags": {
+"okazja": [
+"firma"
+],
+"dla": [
+"pracownik"
+],
+"pers": [
+"zdjecie",
+"imie",
+"logo"
+],
+"mat": [
+"akryl",
+"druk"
+]
+}
+},
+{
+"slug": "plakat-w-ramie-owz",
+"name": "Plakat w ramie zatrzaskowej (antyrama aluminiowa)",
+"cat": "druk-wielkoformatowy",
+"sub": "Plakaty i tablice",
+"variants": "Twoje zdjęcie, grafika albo plakat wydrukowany na papierze satynowym 200 g i oprawiony w aluminiową ramę zatrzaskową OWZ – front z pleksi, plakat wymienisz w minutę bez zdejmowania ramy ze ściany; do domu, biura, sklepu i na korytarz; wyślij plik (JPG/PDF), dopasujemy kadr i wyślemy podgląd",
+"priceText": "od 149 zł",
+"price": 149.0,
+"tiers": [
+{
+"k": "A1 (59,4×84,1 cm) w ramie",
+"p": 149.0
+},
+{
+"k": "70×100 cm w ramie",
+"p": 199.0
+}
+],
+"machine": "HP Latex 375",
+"score": 1000.0,
+"xmas": true,
+"img": "img/hf/plakat-w-ramie-owz-1.jpg",
+"fields": [
+"files"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/plakat-w-ramie-owz-1.jpg",
+"img/hf/plakat-w-ramie-owz-2.jpg"
+],
+"also": [],
+"kind": "files",
+"tags": {
+"okazja": [
+"firma"
+],
+"dla": [],
+"pers": [
+"logo"
+],
+"mat": [
+"druk"
+]
+}
+},
+{
 "slug": "tablica-powitalna",
 "name": "Tablica powitalna plexi 60×80 + sztaluga",
 "cat": "slub-i-okazje",
@@ -14301,6 +14427,144 @@
 "mat": [
 "druk"
 ]
+}
+},
+{
+"slug": "stojak-akryl-nadruk",
+"name": "Stojak akrylowy z nadrukiem – menu, cennik, logo",
+"cat": "salony-beauty",
+"sub": "Druk dla salonów",
+"variants": "przezroczysta pleksi w kształcie litery L, stoi na ladzie lub stole; nadruk UV w pełnym kolorze z białym podkładem: cennik, menu, oferta, kod QR, godziny otwarcia; projekt w cenie",
+"priceText": "od 39 zł",
+"price": 39.0,
+"tiers": [
+{
+"k": "A6 (10,5×14,8 cm)",
+"p": 39.0
+},
+{
+"k": "A5 (14,8×21 cm)",
+"p": 49.0
+},
+{
+"k": "A4 (21×29,7 cm)",
+"p": 69.0
+}
+],
+"machine": "GoArt UV A3",
+"score": 0.0,
+"xmas": true,
+"img": "img/hf/stojak-akryl-nadruk-1.jpg",
+"fields": [
+"logo"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/stojak-akryl-nadruk-1.jpg"
+],
+"also": [],
+"kind": "b2b",
+"tags": {
+"okazja": [
+"firma"
+],
+"dla": [
+"pracownik"
+],
+"pers": [
+"zdjecie",
+"logo"
+],
+"mat": [
+"akryl",
+"druk"
+]
+}
+},
+{
+"slug": "cenowki-akryl",
+"name": "Cenówki akrylowe z nadrukiem – 10 sztuk",
+"cat": "salony-beauty",
+"sub": "Druk dla salonów",
+"variants": "stojące cenówki z pleksi na półkę i ladę, nadruk UV: nazwa, cena, logo; 10 sztuk w komplecie, każda z innym napisem",
+"priceText": "od 49 zł",
+"price": 49.0,
+"tiers": [
+{
+"k": "40×30 mm, 10 szt.",
+"p": 49.0
+},
+{
+"k": "60×40 mm, 10 szt.",
+"p": 59.0
+}
+],
+"machine": "GoArt UV A3",
+"score": 0.0,
+"xmas": true,
+"img": "img/hf/cenowki-akryl-1.jpg",
+"fields": [
+"logo",
+"text"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/cenowki-akryl-1.jpg"
+],
+"also": [],
+"kind": "b2b",
+"tags": {
+"okazja": [
+"firma"
+],
+"dla": [
+"pracownik"
+],
+"pers": [
+"zdjecie",
+"imie",
+"logo"
+],
+"mat": [
+"akryl",
+"druk"
+]
+}
+},
+{
+"slug": "dlugopis-led-grawer",
+"name": "Długopis podświetlany LED z grawerem",
+"cat": "prezenty-z-grawerem",
+"sub": "Grawer",
+"variants": "metalowy długopis z diodą – wygrawerowane imię, napis albo logo świeci po włączeniu; w etui; od 10 szt. 29 zł/szt., zapytaj o wycenę",
+"priceText": "35 zł",
+"price": 35.0,
+"tiers": null,
+"machine": "xTool X1 (MOPA 60 W)",
+"score": 0.0,
+"xmas": true,
+"img": "img/hf/dlugopis-led-grawer-1.jpg",
+"fields": [
+"logo",
+"text"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/dlugopis-led-grawer-1.jpg"
+],
+"also": [],
+"kind": "gift",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [
+"grawer",
+"imie"
+],
+"mat": []
 }
 }
 ],

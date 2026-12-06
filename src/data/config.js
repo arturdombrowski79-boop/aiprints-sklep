@@ -35,5 +35,8 @@ export const GOOGLE_RATING = { score: '5,0', count: 12, checked: '2026-11-27', u
 
 // Film (rolka 9:16) na karcie produktu z przyciskiem „Kup teraz” na filmie. {slug: {src, poster}}
 export const PRODUCT_VIDEO = {
+  'statuetka-krysztal': { src: 'video/produkty/statuetka-krysztal.mp4', poster: 'img/hf/statuetka-krysztal-f1.jpg', ai: true },
+  'medale-grawer': { src: 'video/produkty/medale-grawer.mp4', poster: 'img/hf/medale-grawer-f1.jpg', ai: true },
+  'zawieszka-krysztal-choinka': { src: 'video/produkty/zawieszka-krysztal-choinka.mp4', poster: 'img/hf/zawieszka-krysztal-choinka-f1.jpg', ai: true },
   'kalendarz-adwentowy-mikolaj': { src: 'pliki/rolki/kalendarz-adwentowy.mp4', poster: 'img/hf/kalendarz-adwentowy-mikolaj-film.jpg' },
 };
