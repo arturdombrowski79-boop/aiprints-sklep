@@ -14,7 +14,7 @@ const STEPS = [
 const PROD = [
   { t: 'Zdjęcia', c: '#EC008C', d: 'Sony A7R V (61 Mpx) z obiektywami G Master, lampy studyjne na miejscu.', i: ['dania, napoje, desery – w jednym stylu i świetle', 'efekty zabiegów, metamorfozy przed i po', 'wnętrze, ogródek, witryna', 'zespół i portrety właściciela', 'gotowe formaty: menu, Google, Booksy, aplikacje z dostawą'] },
   { t: 'Wideo i rolki', c: '#00a2de', d: 'Sony ZV-E1 4K, gimbal DJI Osmo, mikrofony bezprzewodowe DJI Mic 3.', i: ['rolki pionowe 15–30 s z napisami', 'kuchnia i zaplecze od kulis', 'krótkie wypowiedzi szefa kuchni lub stylistki', 'film o lokalu 60–90 s (strona, Google, YouTube)', 'relacje z wydarzeń, degustacji, otwarcia'] },
-  { t: 'Dron', c: '#1a1a1a', d: 'Ujęcia z powietrza – lokal na tle okolicy, ogródek, parking, dojazd.', i: ['zdjęcia i krótkie przeloty do rolek', 'otwarcie rolki albo filmu o lokalu', 'przelot FPV przez cały lokal – z wejścia, przez salę, aż do kuchni (z naszym pilotem FPV)', 'zdjęcie główne w wizytówce Google', 'loty zgodnie z przepisami ULC – w strefach lotniska i nad tłumem tylko za zgodą lub wcale'] },
+  { t: 'Dron', c: '#1a1a1a', d: 'Ujęcia z powietrza – lokal na tle okolicy, ogródek, parking, dojazd.', i: ['zdjęcia i krótkie przeloty do rolek', 'otwarcie rolki albo filmu o lokalu', 'przelot FPV przez cały lokal – z wejścia, przez salę, aż do kuchni', 'zdjęcie główne w wizytówce Google', 'loty zgodnie z przepisami ULC – w strefach lotniska i nad tłumem tylko za zgodą lub wcale'] },
   { t: 'Publikacja i Google', c: '#d4a300', d: 'Wszystko, co nagram, trafia tam, gdzie szukają Was klienci.', i: ['kalendarz publikacji na cały miesiąc z góry', 'publikujemy dopiero po Twojej akceptacji', 'wpisy, zdjęcia i produkty w wizytówce Google', 'akcje sezonowe: Walentynki, Dzień Matki, święta, lato', 'bez kupowania obserwujących; reklamy płatne tylko za Twoją zgodą, z osobnego budżetu'] },
 ];
 const CH = [
@@ -32,7 +32,7 @@ const ONE = [
   { n: 'Sesja startowa', p: '690 zł', u: 'netto, jednorazowo', i: ['do 2 godzin u Was', 'do 15 dań lub usług + wnętrze i zespół', '2 rolki pionowe z napisami', 'zdjęcia do menu, Google i aplikacji'] },
   { n: 'Film o lokalu', p: '990 zł', u: 'netto, jednorazowo', i: ['pół dnia zdjęć wideo', 'film 60–90 s (poziomy) + 3 rolki pionowe', 'wypowiedź właściciela z mikrofonem', 'muzyka z licencją'] },
   { n: 'Ujęcia z drona', p: '+290 zł', u: 'netto, do sesji lub filmu', i: ['zdjęcia lokalu z powietrza', 'krótkie przeloty do rolek', 'zdjęcie główne do Google', 'tylko tam, gdzie wolno latać'] },
-  { n: 'Przelot FPV przez lokal', p: 'wycena', u: 'indywidualnie', i: ['jedno ujęcie bez cięć: wejście, sala, bar, kuchnia', 'pilot FPV z dużym doświadczeniem', 'idealne na otwarcie, nową kartę, film o lokalu', 'nagrywamy przed otwarciem, bez gości'] },
+  { n: 'Przelot FPV przez lokal', p: 'wycena', u: 'indywidualnie', i: ['jedno ujęcie bez cięć: wejście, sala, bar, kuchnia', 'idealne na otwarcie, nową kartę, film o lokalu', 'nagrywamy przed otwarciem, bez gości'] },
 ];
 const MONTH = [
   { n: 'Start', p: '890 zł', f: 'kawiarnia, mały salon, bistro', i: ['1 wizyta z aparatem w miesiącu (do 2 h)', '8 postów + 4 rolki miesięcznie', 'relacje 2× w tygodniu', 'Instagram i Facebook', '4 wpisy i nowe zdjęcia w Google', 'druk w pakiecie: plakat A3 albo 100 ulotek A5', 'krótkie podsumowanie miesiąca'] },
@@ -53,7 +53,7 @@ const faq = [
   ['Czy muszę podawać hasła do Instagrama i Facebooka?', 'Nie. Dodajesz mnie jako osobę z dostępem w Meta Business Suite i jako menedżera w wizytówce Google. Konta zostają Twoje i w każdej chwili możesz dostęp odebrać.'],
   ['Do kogo należą zdjęcia i filmy?', 'Możesz z nich korzystać bez ograniczeń w swoim lokalu: social media, strona, Google, aplikacje, druk. My możemy pokazać wybrane w naszym portfolio – jeśli się zgodzisz.'],
   ['Co nie jest w cenie?', 'Budżet na płatne reklamy (płacisz bezpośrednio Meta lub Google), druk ponad limit pakietu, sesje poza strefą dojazdu i dodatkowe wizyty poza pakietem.'],
-  ['Co to jest przelot FPV?', 'Mały dron, który przelatuje przez wnętrze lokalu jednym płynnym ujęciem – od drzwi, przez salę, aż do kuchni. Robi go doświadczony pilot FPV, przed otwarciem i bez gości. Cenę ustalamy po obejrzeniu lokalu.'],
+  ['Co to jest przelot FPV?', 'Mały dron, który przelatuje przez wnętrze lokalu jednym płynnym ujęciem – od drzwi, przez salę, aż do kuchni. Nagrywamy go przed otwarciem, bez gości. Cenę ustalamy po obejrzeniu lokalu.'],
   ['Czy dron wszędzie poleci?', 'Nie. Część Chorzowa i Katowic leży w strefach, gdzie latanie wymaga zgody, a nad ludźmi latać nie wolno. Sprawdzamy to przed sesją – jeśli się nie da, nie płacisz za drona.'],
   ['Czy obiecujecie zasięgi albo pełną salę?', 'Nie. Obiecujemy dobre, prawdziwe zdjęcia, regularne publikacje i druk na miejscu. Efekty mierzymy uczciwie – każdy wydruk ma własny kod QR.'],
   ['Czy korzystacie z AI?', 'Tak, w tle – przy opisach, napisach do rolek i obróbce. Jedzenie i efekty na zdjęciach są zawsze prawdziwe.'],
