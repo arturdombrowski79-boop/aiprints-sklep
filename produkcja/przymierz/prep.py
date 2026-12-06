@@ -61,8 +61,26 @@ def studio(name, out, area, shade=False, gloss=False):
 print('plotno', studio('plotno', 'plotno', [18.5, 8.3, 54.8, 80.1], shade=True))
 print('fotopanel', studio('fotopanel', 'fotopanel', [8, 20.6, 84, 58.8], gloss=True))
 print('puzzle', studio('puzzle', 'puzzle', [8, 18.4, 84, 63.1], shade=True))
-print('poduszka', studio('poduszka', 'poduszka', [8.4, 8.5, 83.1, 82.8], shade=True))
-# poduszka – kształt z kanału alfa makiety (zwężony o 4 px, żeby nie wychodzić na szwy)
-_p = Image.open(MK + 'poduszka.webp').convert('RGBA').resize((1024, 1024), Image.LANCZOS).split()[3]
-_p = _p.point(lambda v: 255 if v > 128 else 0).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(2))
-_m = Image.new('RGBA', _p.size, (0, 0, 0, 255)); _m.putalpha(_p); _m.save(OUT + 'poduszka-mask.png', optimize=True)
+# poduszka (6.12) – prawdziwa scena z fałdami (Magnific 3zLZ8mqREY, maska SAM MBNpqRJDCm):
+# shade = ciemne fałdy (multiply), hi = jasne grzbiety (screen), disp = mapa wysokości do wyginania zdjęcia
+def fabric(src, msk, name, shrink=7, fold=2.6, bulge=1.0):
+  im = Image.open(SRC + src).convert('RGB').resize((1024, 1024), Image.LANCZOS); im.save(OUT + name + '.jpg', quality=86)
+  m = Image.open(SRC + msk).convert('L').resize((1024, 1024), Image.LANCZOS).point(lambda v: 255 if v > 128 else 0)
+  m = m.filter(ImageFilter.MinFilter(shrink)).filter(ImageFilter.GaussianBlur(2))
+  mk = Image.new('RGBA', m.size, (0, 0, 0, 255)); mk.putalpha(m); mk.save(OUT + name + '-mask.png', optimize=True)
+  g = np.asarray(im.convert('L'), float); M = np.asarray(m, float) / 255 > .5
+  ref = np.percentile(g[M], 97)
+  # światło ogólne (duża skala) + fałdy (mała skala), fałdy wzmocnione
+  gi = Image.fromarray(np.clip(np.where(M, g, ref), 0, 255).astype(np.uint8))
+  low = np.asarray(gi.filter(ImageFilter.GaussianBlur(28)), float)
+  fine = g - low
+  light = np.clip(low / ref, 0, 1) ** 1.5
+  sh = np.ones_like(g); sh[M] = np.clip(light[M] * (1 + fold * np.minimum(fine[M], 0) / ref), 0.25, 1); save_shade(sh, name)
+  hi = np.zeros_like(g); hi[M] = np.clip(fold * np.maximum(fine[M], 0) / ref * 1.6, 0, 1)
+  Image.fromarray((hi * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1)).save(OUT + name + '-hi.jpg', quality=80)
+  # mapa wysokości: wybrzuszenie poduszki (rozmyta maska) + fałdy
+  bul = np.asarray(m.filter(ImageFilter.GaussianBlur(60)), float)
+  d = np.clip(bul * 0.55 * bulge + (low + fine * 1.5 - ref) * 0.5 + 110, 0, 255)
+  Image.fromarray(d.astype(np.uint8)).filter(ImageFilter.GaussianBlur(6)).save(OUT + name + '-disp.jpg', quality=88)
+  ys, xs = np.where(M); return [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
+print('poduszka', fabric('poduszka2.jpg', 'poduszka2_m.jpg', 'poduszka'))

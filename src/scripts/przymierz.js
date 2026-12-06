@@ -52,7 +52,7 @@ function engrave(img, w, h, view) {
 
 export async function render(cv, sc, photo, view = {}, opt = {}) {
   const base = await loadImg(sc.img);
-  const [shade, front, mask] = await Promise.all([sc.shade && loadImg(sc.shade), sc.front && loadImg(sc.front), sc.mask && loadImg(sc.mask)]);
+  const [shade, front, mask, hi, disp] = await Promise.all([sc.shade && loadImg(sc.shade), sc.front && loadImg(sc.front), sc.mask && loadImg(sc.mask), sc.hi && loadImg(sc.hi), sc.disp && loadImg(sc.disp)]);
   cv.width = sc.w; cv.height = sc.h; const ctx = cv.getContext('2d');
   ctx.drawImage(base, 0, 0, sc.w, sc.h);
   if (photo) {
@@ -75,8 +75,10 @@ export async function render(cv, sc, photo, view = {}, opt = {}) {
       const L = layer(sc.w, sc.h), x = L.getContext('2d');
       x.save(); x.beginPath(); if (sc.quad) { sc.quad.forEach(([a, b], k) => k ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); } else x.rect(x1, y1, w, h); x.clip();
       if (sc.quad) { const f = layer(Math.round(w), Math.round(h)); cover(f.getContext('2d'), photo, 0, 0, f.width, f.height, view); warp(x, f, sc.quad); }
+      else if (disp) { const f = layer(Math.round(w), Math.round(h)); cover(f.getContext('2d'), photo, 0, 0, f.width, f.height, view); x.drawImage(displace(f, disp, x1, y1, sc.dk || 6), x1, y1); }
       else cover(x, photo, x1, y1, w, h, view);
       if (shade) { x.globalCompositeOperation = 'multiply'; x.drawImage(shade, 0, 0, sc.w, sc.h); }
+      if (hi) { x.globalCompositeOperation = 'screen'; x.globalAlpha = 0.55; x.drawImage(hi, 0, 0, sc.w, sc.h); x.globalAlpha = 1; }
       x.restore();
       if (mask) { x.globalCompositeOperation = 'destination-in'; x.drawImage(mask, 0, 0, sc.w, sc.h); }
       ctx.drawImage(L, 0, 0);
@@ -88,6 +90,22 @@ export async function render(cv, sc, photo, view = {}, opt = {}) {
     ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillText('Podgląd · AiPrints.pl', sc.w - s * 0.9 + 1, sc.h - s * 0.9 + 1);
     ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillText('Podgląd · AiPrints.pl', sc.w - s * 0.9, sc.h - s * 0.9);
   }
+}
+
+// wygięcie zdjęcia na fałdach: przesunięcie pikseli wg spadku mapy wysokości (disp, skala szarości)
+function displace(src, dimg, x1, y1, k) {
+  const w = src.width, h = src.height, D = layer(w, h), dx = D.getContext('2d');
+  dx.drawImage(dimg, -x1, -y1); const dm = dx.getImageData(0, 0, w, h).data;
+  const s = src.getContext('2d').getImageData(0, 0, w, h), sd = s.data, o = dx.createImageData(w, h), od = o.data;
+  const L = (x, y) => dm[(Math.min(h - 1, Math.max(0, y)) * w + Math.min(w - 1, Math.max(0, x))) * 4];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const gx = (L(x + 2, y) - L(x - 2, y)) / 4, gy = (L(x, y + 2) - L(x, y - 2)) / 4;
+    const fx = Math.min(w - 1.001, Math.max(0, x - gx * k)), fy = Math.min(h - 1.001, Math.max(0, y - gy * k));
+    const x0 = fx | 0, y0 = fy | 0, ax = fx - x0, ay = fy - y0, i = (y * w + x) * 4;
+    const a = (y0 * w + x0) * 4, b = a + 4, c = a + w * 4, d = c + 4;
+    for (let ch = 0; ch < 4; ch++) od[i + ch] = (sd[a + ch] * (1 - ax) + sd[b + ch] * ax) * (1 - ay) + (sd[c + ch] * (1 - ax) + sd[d + ch] * ax) * ay;
+  }
+  dx.putImageData(o, 0, 0); return D;
 }
 
 // wczytanie zdjęcia z dysku/telefonu, zmniejszone do 2400 px (szybciej, mniej pamięci)

@@ -13,5 +13,5 @@ export const SCENES = [
   { id: 'plotno', name: 'Obraz na płótnie', slug: 'obraz-plotno', img: P + 'plotno.jpg', w: 1024, h: 1024, box: [190, 85, 750, 905], quad: [[190, 120], [748, 85], [750, 905], [195, 845]], shade: P + 'plotno-shade.jpg', note: 'Płótno na blejtramie, gotowe do powieszenia.' },
   { id: 'fotopanel', name: 'Fotopanel na aluminium', slug: 'fotopanel-aluminium', img: P + 'fotopanel.jpg', w: 1024, h: 1024, box: [81, 210, 942, 813], front: P + 'fotopanel-front.webp', note: 'Sztywny panel z połyskiem.' },
   { id: 'puzzle', name: 'Puzzle ze zdjęciem', slug: 'puzzle-zdjecie', img: P + 'puzzle.jpg', w: 1024, h: 1024, box: [81, 188, 942, 834], shade: P + 'puzzle-shade.jpg', note: 'Puzzle z Twojego zdjęcia.' },
-  { id: 'poduszka', name: 'Poduszka ze zdjęciem', slug: 'poduszka-zdjecie', img: P + 'poduszka.jpg', w: 1024, h: 1024, box: [86, 87, 938, 936], shade: P + 'poduszka-shade.jpg', mask: P + 'poduszka-mask.png', note: 'Poszewka z nadrukiem, miękka w dotyku.' },
+  { id: 'poduszka', name: 'Poduszka ze zdjęciem', slug: 'poduszka-zdjecie', img: P + 'poduszka.jpg', w: 1024, h: 1024, box: [43, 71, 992, 948], shade: P + 'poduszka-shade.jpg', hi: P + 'poduszka-hi.jpg', disp: P + 'poduszka-disp.jpg', dk: 7, mask: P + 'poduszka-mask.png', note: 'Poszewka z nadrukiem, miękka w dotyku.' },
 ];
