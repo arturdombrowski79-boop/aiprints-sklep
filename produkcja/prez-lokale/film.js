@@ -377,19 +377,20 @@ S.google = (ctx, t, d, IMG) => {
     text(ctx, 'Dziękujemy! Zapraszamy na nowe menu w piątek.', x + 48, y + 152, fU(24, 500), '#333');
   }
 };
-const PRINT = [['cennik', 'Menu i cenniki'], ['rollup', 'Roll-upy i plakaty'], ['stojak', 'Stojaki z kodem QR'], ['qrsoc', 'Naklejki na witrynę'], ['witryna', 'Folie na szyby']];
+const PRINT = [['ltkomplet', 'Numery stolików · LunchTime', 0.4], ['ltkosz', 'Koszulki obsługi · LunchTime', 0.35], ['ltpot', 'Potykacz · LunchTime', 0.35], ['stojak', 'Stojaki z kodem QR', 0.5], ['witryna', 'Folie na szyby', 0.5]];
 S.druk = (ctx, t, d, IMG) => {
   bg(ctx, t);
   rise(ctx, 'Druk z własnej pracowni.', 120, 165, fD(88), C.ink, t, 0.1);
   const r = SLOTS.tv.druk, k = sp(t, 0.3);
   phone(ctx, r.x - 12, lerp(H + 40, r.y, k) - 12, r.w + 24, r.h + 24, (c, sx, sy, sw, sh) => { const im = IMG['poster-druk']; if (im) cover(c, im, sx, sy, sw, sh); });
   text(ctx, 'Pracownia AiPrints.pl · Chorzów, Okrężna 98B', r.x, r.y + r.h + 56, fU(24, 600), C.mute);
-  PRINT.forEach(([key, lab], i) => {
+  PRINT.forEach(([key, lab, fy], i) => {
     const q = sp(t, 1.2 + i * 0.7); if (q <= 0) return;
     const col = i % 3, row = Math.floor(i / 3), w = 360, h = 270;
     const x = 700 + col * (w + 24) + (row ? (w + 24) / 2 : 0), y = 250 + row * (h + 80) + (1 - Math.min(1, q)) * 80;
-    ctx.globalAlpha = Math.min(1, q); photo(ctx, IMG, key, x, y, w, h, { radius: 20, zoom: 1.04 + 0.03 * Math.sin(t * 0.5 + i) });
-    text(ctx, lab, x + 4, y + h + 42, fU(30, 700), '#fff'); ctx.globalAlpha = 1;
+    ctx.globalAlpha = Math.min(1, q); photo(ctx, IMG, key, x, y, w, h, { radius: 20, fy, zoom: 1.04 + 0.03 * Math.sin(t * 0.5 + i) });
+    if (i < 3) chip(ctx, 'prawdziwa realizacja', x + 14, y + 14, { bgc: C.green, size: 18 });
+    text(ctx, lab, x + 4, y + h + 40, fU(i < 3 ? 24 : 28, 700), '#fff'); ctx.globalAlpha = 1;
   });
   const p = ein(t, 5.8, 6.2); if (p > 0) chip(ctx, 'W tym samym stylu co Wasze posty', 1290, 112, { bgc: C.yel, col: '#111', size: 28, a: p });
 };
@@ -533,7 +534,7 @@ M.film({
     logo: 'assets/img/logo-white.svg', qrsms: 'assets/img/qr-sms.png', qr: 'assets/img/qr.png',
     cafe: 'assets/img/folia-owv-witryna-1.jpg', coffee: 'assets/img/stojak-akryl-nadruk-1.jpg', rollup: 'assets/img/rollup-salon-1.jpg',
     cennik: 'assets/img/cennik-salon-1.jpg', stojak: 'assets/img/stojak-akryl-nadruk-1.jpg', qrsoc: 'assets/img/naklejki-qr-social-1.jpg', witryna: 'assets/img/folia-owv-witryna-1.jpg',
-    uv: 'assets/img/p-uv.jpg',
+    uv: 'assets/img/p-uv.jpg', ltkosz: 'assets/img/lt-koszulka.jpg', ltkomplet: 'assets/img/lt-komplet.jpg', ltpot: 'assets/img/lt-potykacz.jpg',
     'poster-r1': 'assets/img/poster-r1.jpg', 'poster-r2': 'assets/img/poster-r2.jpg', 'poster-r3': 'assets/img/poster-r3.jpg', 'poster-druk': 'assets/img/poster-druk.jpg',
     // zdjęcia przykładowe (AI, Magnific) – gdy dotrą; do tego czasu FALL
     food1: 'assets/img/ai-food1.jpg', food2: 'assets/img/ai-food2.jpg', food3: 'assets/img/ai-food3.jpg', food4: 'assets/img/ai-food4.jpg',

@@ -46,7 +46,7 @@ const MFLOW = [
   ['Publikacja i druk', 'Publikuję według kalendarza, odświeżam Google, drukuję to, co jest w pakiecie.'],
   ['Podsumowanie', 'Na koniec miesiąca liczby: wyświetlenia, obserwujący, skany kodów QR, telefony i trasy z Google.'],
 ];
-const REAL = [['rollup-festyn.jpg', 'Nasza pracownia przy Okrężnej – roll-up prosto z drukarki'], ['przedszkole-witryna.jpg', 'Oklejona witryna przedszkola w Chorzowie'], ['fototapeta-salon.jpg', 'Fototapeta na wymiar w salonie barberskim'], ['tapeta-salon-luk.jpg', 'Grafika w podświetlanej wnęce – salon kosmetyczny']];
+const REAL = [['lunchtime-potykacz.jpg', 'Potykacz „Pizza – zadzwoń i zamów” – restauracja LunchTime, Bytom'], ['lunchtime-numery-komplet.jpg', 'Komplet numerów stolików z akrylu z nadrukiem UV – LunchTime'], ['lunchtime-koszulka.jpg', 'Koszulki obsługi z imieniem i logo – LunchTime'], ['fototapeta-salon.jpg', 'Fototapeta na wymiar w salonie barberskim']];
 const faq = [
   ['Czy darmowa próbka naprawdę nic nie kosztuje?', 'Tak. Przyjeżdżam na ok. 45 minut, robię zdjęcia 2–3 dań lub efektów i krótką rolkę. Zdjęcia zostają u Was, nawet jeśli nic więcej nie zamówicie.'],
   ['Jak długa jest umowa?', 'Abonament jest miesięczny, z miesięcznym wypowiedzeniem. Pakiet można zmienić z miesiąca na miesiąc. Sesję, film i druk zamówisz też bez abonamentu.'],
@@ -136,7 +136,7 @@ const box = 'reveal rounded-[30px] bg-white border border-line p-7';
   </section>
 
   <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28">
-    <div class="flex flex-wrap items-end justify-between gap-4"><h2 class="reveal font-display text-[44px] md:text-[60px] leading-none">Z naszej pracowni</h2><p class="reveal text-mute text-[14.5px] max-w-[440px]">Prawdziwe realizacje AiPrints.pl. Zdjęć dań jeszcze tu nie ma – pierwsze zrobimy u Was.</p></div>
+    <div class="flex flex-wrap items-end justify-between gap-4"><h2 class="reveal font-display text-[44px] md:text-[60px] leading-none">Z naszej pracowni</h2><p class="reveal text-mute text-[14.5px] max-w-[440px]">Prawdziwe realizacje AiPrints.pl – także dla gastronomii. Zdjęć dań jeszcze tu nie ma – pierwsze zrobimy u Was.</p></div>
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
       {REAL.map(([f, c]) => <figure class="reveal"><img src={`img/realizacje/${f}`} alt={c} loading="lazy" class="w-full aspect-[3/4] object-cover rounded-[22px]" /><figcaption class="text-[13px] text-mute mt-2">{c}</figcaption></figure>)}
     </div>

@@ -1005,7 +1005,9 @@
 "gallery": [
 "img/hf/naszyjnik-grawer-1.jpg",
 "img/hf/naszyjnik-grawer-2.jpg",
-"img/hf/naszyjnik-grawer-3.jpg"
+"img/hf/naszyjnik-grawer-3.jpg",
+"img/hf/naszyjnik-grawer-f1.jpg",
+"img/hf/naszyjnik-grawer-f2.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -1059,7 +1061,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/bransoletka-stal-1.jpg"
+"img/hf/bransoletka-stal-1.jpg",
+"img/hf/bransoletka-stal-f1.jpg",
+"img/hf/bransoletka-stal-f2.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -1919,7 +1923,8 @@
 "img/hf/lampka-led-grawer-4.jpg",
 "img/hf/lampka-led-grawer-5.jpg",
 "img/hf/lampka-led-grawer-2.jpg",
-"img/hf/lampka-led-grawer-6.jpg"
+"img/hf/lampka-led-grawer-6.jpg",
+"img/hf/lampka-led-grawer-f1.jpg"
 ],
 "also": [
 "dla-firm"
@@ -4802,7 +4807,10 @@
 "img/hf/niesmiertelnik-1.jpg",
 "img/hf/niesmiertelnik-2.jpg",
 "img/hf/niesmiertelnik-3.jpg",
-"img/hf/niesmiertelnik-4.jpg"
+"img/hf/niesmiertelnik-4.jpg",
+"img/hf/niesmiertelnik-f1.jpg",
+"img/hf/niesmiertelnik-f2.jpg",
+"img/hf/niesmiertelnik-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -8571,7 +8579,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/otwieracz-karta-1.jpg"
+"img/hf/otwieracz-karta-1.jpg",
+"img/hf/otwieracz-karta-f1.jpg",
+"img/hf/otwieracz-karta-f2.jpg",
+"img/hf/otwieracz-karta-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -9207,7 +9218,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/kubek-termiczny-grawer-1.jpg"
+"img/hf/kubek-termiczny-grawer-1.jpg",
+"img/hf/kubek-termiczny-grawer-f1.jpg",
+"img/hf/kubek-termiczny-grawer-f2.jpg",
+"img/hf/kubek-termiczny-grawer-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -10635,7 +10649,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/moneta-pamiatkowa-1.jpg"
+"img/hf/moneta-pamiatkowa-1.jpg",
+"img/hf/moneta-pamiatkowa-f1.jpg",
+"img/hf/moneta-pamiatkowa-f2.jpg",
+"img/hf/moneta-pamiatkowa-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -12798,6 +12815,57 @@
 }
 },
 {
+"slug": "cenowki-akryl",
+"name": "Cenówki akrylowe z nadrukiem – 10 sztuk",
+"cat": "salony-beauty",
+"sub": "Druk dla salonów",
+"variants": "stojące cenówki z pleksi na półkę i ladę, nadruk UV: nazwa, cena, logo; 10 sztuk w komplecie, każda z innym napisem",
+"priceText": "od 49 zł",
+"price": 49.0,
+"tiers": [
+{
+"k": "40×30 mm, 10 szt.",
+"p": 49.0
+},
+{
+"k": "60×40 mm, 10 szt.",
+"p": 59.0
+}
+],
+"machine": "GoArt UV A3",
+"score": 1000.0,
+"xmas": true,
+"img": "img/hf/cenowki-akryl-f1.jpg",
+"fields": [
+"logo",
+"text"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/cenowki-akryl-f1.jpg"
+],
+"also": [],
+"kind": "b2b",
+"tags": {
+"okazja": [
+"firma"
+],
+"dla": [
+"pracownik"
+],
+"pers": [
+"zdjecie",
+"imie",
+"logo"
+],
+"mat": [
+"akryl",
+"druk"
+]
+}
+},
+{
 "slug": "tablica-suchoscieralna-nadruk",
 "name": "Tablica suchościeralna 90×60 z nadrukiem – planer, grafik, logo",
 "cat": "dla-firm",
@@ -14486,57 +14554,6 @@
 ],
 "pers": [
 "zdjecie",
-"logo"
-],
-"mat": [
-"akryl",
-"druk"
-]
-}
-},
-{
-"slug": "cenowki-akryl",
-"name": "Cenówki akrylowe z nadrukiem – 10 sztuk",
-"cat": "salony-beauty",
-"sub": "Druk dla salonów",
-"variants": "stojące cenówki z pleksi na półkę i ladę, nadruk UV: nazwa, cena, logo; 10 sztuk w komplecie, każda z innym napisem",
-"priceText": "od 49 zł",
-"price": 49.0,
-"tiers": [
-{
-"k": "40×30 mm, 10 szt.",
-"p": 49.0
-},
-{
-"k": "60×40 mm, 10 szt.",
-"p": 59.0
-}
-],
-"machine": "GoArt UV A3",
-"score": 0.0,
-"xmas": true,
-"img": "img/hf/cenowki-akryl-1.jpg",
-"fields": [
-"logo",
-"text"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/cenowki-akryl-1.jpg"
-],
-"also": [],
-"kind": "b2b",
-"tags": {
-"okazja": [
-"firma"
-],
-"dla": [
-"pracownik"
-],
-"pers": [
-"zdjecie",
-"imie",
 "logo"
 ],
 "mat": [

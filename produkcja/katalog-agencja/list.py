@@ -50,11 +50,15 @@ T = {
    bk='Zdjęć Waszych metamorfoz jeszcze tu nie ma',
  )}[BR]
 
+REAL_GASTRO = [('lunchtime-potykacz.jpg', 'Potykacz „Pizza – zadzwoń i zamów” – restauracja LunchTime, Bytom'),
+               ('lunchtime-numery-komplet.jpg', 'Numery stolików z akrylu z nadrukiem UV – LunchTime'),
+               ('lunchtime-koszulka.jpg', 'Koszulki obsługi z imieniem i logo – LunchTime')]
 REAL = [('rollup-festyn.jpg', 'Nasza pracownia przy Okrężnej – roll-up prosto z drukarki'),
         ('przedszkole-witryna.jpg', 'Oklejona witryna przedszkola w Chorzowie'),
         ('fototapeta-salon.jpg', 'Fototapeta na wymiar w salonie barberskim'),
         ('tapeta-salon-luk.jpg', 'Grafika w podświetlanej wnęce – salon kosmetyczny')]
 
+if BR == 'restauracje': REAL = REAL_GASTRO + REAL[:1]  # realizacje LunchTime (zgoda lokalu 6.12)
 logo = open(os.path.join(IMG, 'logo.svg')).read()
 qr = qr_svg(f'SMSTO:{TEL.replace(" ", "")}:{T["sms"]}')
 CMY = '<div class="cmy"><i style="background:#00AEEF"></i><i style="background:#EC008C"></i><i style="background:#FFE600"></i></div>'
