@@ -27,26 +27,26 @@ def qr_svg(data):
 T = {
  'restauracje': dict(
    who='szefa lub szefowej lokalu',
-   head='Zrobię Wam za darmo zdjęcia 2–3 dań <i>i krótką rolkę.</i>',
-   head_dl='Zdjęcia 2–3 dań <i>i rolka – za darmo.</i>',
+   head='Zdjęcia 2–3 dań i krótka rolka <i>za 89 zł na próbę.</i>',
+   head_dl='Zdjęcia 2–3 dań <i>i rolka – za 89 zł.</i>',
    intro='Nazywam się Artur Dombrowski i prowadzę pracownię AiPrints.pl na Okrężnej w Chorzowie. Robię zdjęcia i rolki dla lokali, a potem drukuję z nich menu, plakaty i vouchery – u siebie, bez pośredników.',
    pts=['Przyjadę, kiedy Wam pasuje – przed otwarciem albo w spokojniejszej godzinie. Zajmie to ok. 45 minut.',
-        'Zdjęcia i rolka zostają u Was. Możecie z nich korzystać, nawet jeśli nic więcej nie zamówicie.',
-        'Jeśli się spodobają, porozmawiamy o reszcie. Jeśli nie – nic się nie dzieje.'],
-   pts_dl=['ok. 45 minut, w dogodnej godzinie', 'zdjęcia zostają u Was – bez zobowiązań', 'spodoba się? porozmawiamy o reszcie'],
-   sms='Dzien dobry, chcemy darmowe zdjecia dan. Lokal: ',
+        'Próbka kosztuje 89 zł netto. Zdjęcia i rolka zostają u Was, nawet jeśli nic więcej nie zamówicie.',
+        'Jeśli zamówicie potem sesję albo abonament, te 89 zł odliczę od ceny.'],
+   pts_dl=['ok. 45 minut, w dogodnej godzinie', '89 zł netto, zdjęcia zostają u Was', '89 zł odliczam od sesji lub abonamentu'],
+   sms='Dzien dobry, chcemy probke zdjec dan. Lokal: ',
    bk='Zdjęć Waszych dań jeszcze tu nie ma',
  ),
  'salony': dict(
    who='właścicielki lub właściciela salonu',
-   head='Zrobię Wam za darmo zdjęcia 2–3 metamorfoz <i>i krótką rolkę.</i>',
-   head_dl='Zdjęcia efektów <i>i rolka – za darmo.</i>',
+   head='Zdjęcia 2–3 metamorfoz i krótka rolka <i>za 89 zł na próbę.</i>',
+   head_dl='Zdjęcia efektów <i>i rolka – za 89 zł.</i>',
    intro='Nazywam się Artur Dombrowski i prowadzę pracownię AiPrints.pl na Okrężnej w Chorzowie. Robię zdjęcia i rolki dla salonów, a potem drukuję z nich cenniki, plakaty i karty podarunkowe – u siebie, bez pośredników.',
    pts=['Przyjadę, kiedy Wam pasuje – w spokojniejszej godzinie. Zajmie to ok. 45 minut.',
-        'Zdjęcia i rolka zostają u Was. Możecie z nich korzystać, nawet jeśli nic więcej nie zamówicie.',
-        'Jeśli się spodobają, porozmawiamy o reszcie. Jeśli nie – nic się nie dzieje.'],
-   pts_dl=['ok. 45 minut, w dogodnej godzinie', 'zdjęcia zostają u Was – bez zobowiązań', 'spodoba się? porozmawiamy o reszcie'],
-   sms='Dzien dobry, chcemy darmowe zdjecia. Salon: ',
+        'Próbka kosztuje 89 zł netto. Zdjęcia i rolka zostają u Was, nawet jeśli nic więcej nie zamówicie.',
+        'Jeśli zamówicie potem sesję albo abonament, te 89 zł odliczę od ceny.'],
+   pts_dl=['ok. 45 minut, w dogodnej godzinie', '89 zł netto, zdjęcia zostają u Was', '89 zł odliczam od sesji lub abonamentu'],
+   sms='Dzien dobry, chcemy probke zdjec. Salon: ',
    bk='Zdjęć Waszych metamorfoz jeszcze tu nie ma',
  )}[BR]
 
@@ -80,7 +80,7 @@ if FMT == 'a5':
   <h2>Pracownia druku w Chorzowie – <i>wszystko robimy u siebie.</i></h2>
   <p class="intro">Drukarki wielkoformatowe, druk UV, grawer laserowy, aparat i światło. Kilka prawdziwych realizacji:</p>
   <div class="grid">{''.join(f'<figure><div class="im" style="background-image:url(file://{IMG}/realizacje/{f});background-position:center {'12%' if 'gofry' in f else '50%'}"></div><figcaption>{esc(c)}</figcaption></figure>' for f, c in REAL)}</div>
-  <div class="bk"><div><b>{esc(T["bk"])}</b> – pierwsze zrobimy razem, za darmo.</div><div class="tel2">{TEL}</div></div>'''
+  <div class="bk"><div><b>{esc(T["bk"])}</b> – pierwsze zrobimy razem.</div><div class="tel2">{TEL}</div></div>'''
 else:
     front = f'''
   <div class="logo">{logo}</div>

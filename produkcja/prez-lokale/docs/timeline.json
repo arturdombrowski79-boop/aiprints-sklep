@@ -254,22 +254,27 @@
    {
     "id": "cta",
     "t0": 135.15,
-    "d": 13,
+    "d": 14.67,
     "vo": 135.65,
     "subs": [
      {
       "a": 0.5,
-      "b": 2.6,
+      "b": 2.25,
       "s": "Zacznijmy od próby."
      },
      {
-      "a": 2.35,
-      "b": 8.53,
-      "s": "Zrobię Wam za darmo zdjęcia dwóch, trzech dań i krótką rolkę."
+      "a": 2.0,
+      "b": 6.58,
+      "s": "Za osiemdziesiąt dziewięć złotych zrobię zdjęcia dwóch,"
      },
      {
-      "a": 8.28,
-      "b": 10.86,
+      "a": 6.33,
+      "b": 12.02,
+      "s": "trzech dań i krótką rolkę, a tę kwotę odliczę, jeśli zamówicie sesję."
+     },
+     {
+      "a": 11.77,
+      "b": 13.92,
       "s": "Napiszcie SMS, przyjadę."
      }
     ]
@@ -359,17 +364,22 @@
    {
     "id": "cta",
     "t0": 36.08,
-    "d": 9,
+    "d": 10.83,
     "vo": 36.58,
     "subs": [
      {
       "a": 0.5,
-      "b": 5.69,
-      "s": "A na początek zrobię za darmo zdjęcia dwóch, trzech dań i krótką rolkę."
+      "b": 5.15,
+      "s": "Na początek próbka: za osiemdziesiąt dziewięć złotych zdjęcia dwóch,"
      },
      {
-      "a": 5.44,
-      "b": 7.36,
+      "a": 4.9,
+      "b": 8.52,
+      "s": "trzech dań i krótka rolka, a kwotę odliczę od sesji."
+     },
+     {
+      "a": 8.27,
+      "b": 10.08,
       "s": "Napiszcie SMS, przyjadę."
      }
     ]

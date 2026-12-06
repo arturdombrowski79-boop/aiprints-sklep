@@ -1,12 +1,13 @@
 ---
 // Usługa „agencja lokalna”: zdjęcia, wideo, dron na miejscu + prowadzenie social media i Google + druk z tych zdjęć.
+// 6.12 (Artur): próbka 89 zł netto, odliczana od sesji/abonamentu.
 // Struktura 6.12.2026 (v2): jednorazowe (próbka / sesja / film / dron) + 3 abonamenty miesięczne. Ceny – propozycja do akceptacji Artura.
 import Base from '../layouts/Base.astro';
 import ServiceHero from '../components/ServiceHero.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import Faq from '../components/Faq.astro';
 const STEPS = [
-  ['Darmowa próbka', 'Przyjeżdżam na ok. 45 minut: zdjęcia 2–3 dań (albo efektów w salonie) i krótka rolka. Zostają u Was – bez zobowiązań.'],
+  ['Próbka za 89 zł', 'Przyjeżdżam na ok. 45 minut: zdjęcia 2–3 dań (albo efektów w salonie) i krótka rolka. Zostają u Was, a 89 zł odliczam, gdy zamówicie sesję lub abonament.'],
   ['Sesja startowa', 'Do 2 godzin w lokalu: cała karta lub cennik, wnętrze, zespół, 2 rolki. To baza zdjęć do menu, Google i social mediów.'],
   ['Druk z tych zdjęć', 'Menu, cenniki, plakaty, vouchery, naklejki z kodem QR – z naszej pracowni w Chorzowie, zwykle w 2–3 dni robocze.'],
   ['Abonament miesięczny', 'Co miesiąc nowe zdjęcia i nagrania u Was, publikacje według kalendarza, wizytówka Google i druk w pakiecie.'],
@@ -28,7 +29,7 @@ const CH = [
   ['Druk w lokalu', 'menu, plakaty, QR, vouchery'],
 ];
 const ONE = [
-  { n: 'Darmowa próbka', p: '0 zł', u: 'bez zobowiązań', i: ['ok. 45 minut w lokalu', 'zdjęcia 2–3 dań lub efektów', '1 krótka rolka', 'zdjęcia zostają u Was'] },
+  { n: 'Próbka', p: '89 zł', u: 'netto, odliczamy od sesji', i: ['ok. 45 minut w lokalu', 'zdjęcia 2–3 dań lub efektów', '1 krótka rolka', 'zdjęcia zostają u Was', '89 zł odliczamy od sesji lub abonamentu'] },
   { n: 'Sesja startowa', p: '690 zł', u: 'netto, jednorazowo', i: ['do 2 godzin u Was', 'do 15 dań lub usług + wnętrze i zespół', '2 rolki pionowe z napisami', 'zdjęcia do menu, Google i aplikacji'] },
   { n: 'Film o lokalu', p: '990 zł', u: 'netto, jednorazowo', i: ['pół dnia zdjęć wideo', 'film 60–90 s (poziomy) + 3 rolki pionowe', 'wypowiedź właściciela z mikrofonem', 'muzyka z licencją'] },
   { n: 'Ujęcia z drona', p: '+290 zł', u: 'netto, do sesji lub filmu', i: ['zdjęcia lokalu z powietrza', 'krótkie przeloty do rolek', 'zdjęcie główne do Google', 'tylko tam, gdzie wolno latać'] },
@@ -48,7 +49,7 @@ const MFLOW = [
 ];
 const REAL = [['lunchtime-potykacz.jpg', 'Potykacz „Pizza – zadzwoń i zamów” – restauracja LunchTime, Bytom'], ['lunchtime-numery-komplet.jpg', 'Komplet numerów stolików z akrylu z nadrukiem UV – LunchTime'], ['lunchtime-menu-gofry.jpg', 'Menu z nadrukiem UV na drewnianej podstawce – LunchTime'], ['lunchtime-koszulka.jpg', 'Koszulki obsługi z imieniem i logo – LunchTime']];
 const faq = [
-  ['Czy darmowa próbka naprawdę nic nie kosztuje?', 'Tak. Przyjeżdżam na ok. 45 minut, robię zdjęcia 2–3 dań lub efektów i krótką rolkę. Zdjęcia zostają u Was, nawet jeśli nic więcej nie zamówicie.'],
+  ['Ile kosztuje próbka?', '89 zł netto. Przyjeżdżam na ok. 45 minut, robię zdjęcia 2–3 dań lub efektów i krótką rolkę. Zdjęcia zostają u Was, a jeśli potem zamówicie sesję albo abonament, te 89 zł odliczam od ceny.'],
   ['Jak długa jest umowa?', 'Abonament jest miesięczny, z miesięcznym wypowiedzeniem. Pakiet można zmienić z miesiąca na miesiąc. Sesję, film i druk zamówisz też bez abonamentu.'],
   ['Czy muszę podawać hasła do Instagrama i Facebooka?', 'Nie. Dodajesz mnie jako osobę z dostępem w Meta Business Suite i jako menedżera w wizytówce Google. Konta zostają Twoje i w każdej chwili możesz dostęp odebrać.'],
   ['Do kogo należą zdjęcia i filmy?', 'Możesz z nich korzystać bez ograniczeń w swoim lokalu: social media, strona, Google, aplikacje, druk. My możemy pokazać wybrane w naszym portfolio – jeśli się zgodzisz.'],
@@ -61,13 +62,13 @@ const faq = [
 ];
 const box = 'reveal rounded-[30px] bg-white border border-line p-7';
 ---
-<Base title="Zdjęcia, rolki, dron i social media dla restauracji i salonów – Chorzów" description="Zdjęcia dań i efektów, rolki, film i ujęcia z drona, prowadzenie Instagrama, Facebooka, TikToka i wizytówki Google oraz druk menu i plakatów – z jednej pracowni w Chorzowie. Abonament od 890 zł netto, darmowa próbka." canonical="zdjecia-i-rolki-dla-lokali" service="Zdjęcia, rolki i social media dla lokali" active="zdjecia-i-rolki-dla-lokali">
-  <ServiceHero eyebrow="Dla restauracji, kawiarni i salonów · Chorzów i okolice" title={'Zdjęcia, rolki i druk <em class="text-gold">dla Twojego lokalu.</em>'} lead="Przyjeżdżam z aparatem, kamerą i dronem do restauracji, kawiarni albo salonu. Co miesiąc nowe zdjęcia i rolki, publikacje na Instagramie, Facebooku, TikToku i w Google – a z tych samych zdjęć drukuję menu, plakaty i vouchery we własnej pracowni. Zaczynamy od darmowej próbki." img="img/realizacje/rollup-festyn.jpg" alt="Pracownia AiPrints.pl przy Okrężnej w Chorzowie – roll-up przy drukarkach" caption="Nasza pracownia przy Okrężnej w Chorzowie" cta="Zamów darmową próbkę" shop="#abonament" shopLabel="Pakiety miesięczne" />
+<Base title="Zdjęcia, rolki, dron i social media dla restauracji i salonów – Chorzów" description="Zdjęcia dań i efektów, rolki, film i ujęcia z drona, prowadzenie Instagrama, Facebooka, TikToka i wizytówki Google oraz druk menu i plakatów – z jednej pracowni w Chorzowie. Abonament od 890 zł netto, próbka 89 zł." canonical="zdjecia-i-rolki-dla-lokali" service="Zdjęcia, rolki i social media dla lokali" active="zdjecia-i-rolki-dla-lokali">
+  <ServiceHero eyebrow="Dla restauracji, kawiarni i salonów · Chorzów i okolice" title={'Zdjęcia, rolki i druk <em class="text-gold">dla Twojego lokalu.</em>'} lead="Przyjeżdżam z aparatem, kamerą i dronem do restauracji, kawiarni albo salonu. Co miesiąc nowe zdjęcia i rolki, publikacje na Instagramie, Facebooku, TikToku i w Google – a z tych samych zdjęć drukuję menu, plakaty i vouchery we własnej pracowni. Zaczynamy od próbki za 89 zł." img="img/realizacje/rollup-festyn.jpg" alt="Pracownia AiPrints.pl przy Okrężnej w Chorzowie – roll-up przy drukarkach" caption="Nasza pracownia przy Okrężnej w Chorzowie" cta="Zamów próbkę" shop="#abonament" shopLabel="Pakiety miesięczne" />
 
   <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-20">
     <div class="reveal rounded-[30px] bg-ink text-white p-7 md:p-10 grid md:grid-cols-[1.4fr_1fr] gap-6 items-center">
-      <div><p class="text-[12px] tracking-[.22em] uppercase font-semibold text-[#FFE600]">Na początek</p><h2 class="font-display text-[34px] md:text-[48px] leading-[1.02] mt-3">Zrobię Wam za darmo zdjęcia 2–3 dań i krótką rolkę.</h2><p class="text-white/75 text-[15.5px] leading-relaxed mt-4 max-w-[560px]">Ok. 45 minut, w godzinie, która Wam pasuje. Zdjęcia zostają u Was – bez zobowiązań. Jeśli się spodobają, porozmawiamy o reszcie.</p></div>
-      <div class="flex flex-col gap-3 md:items-end"><a href="sms:+48609040274?body=Dzień dobry, chcemy darmowe zdjęcia. Lokal: " class="btn bg-white text-ink">Napisz SMS →</a><a href="tel:+48609040274" class="btn border border-white/40" style="color:#fff">609 040 274</a><a href="#zapytanie" class="text-[14px] underline text-white/80">albo formularz</a></div>
+      <div><p class="text-[12px] tracking-[.22em] uppercase font-semibold text-[#FFE600]">Na początek</p><h2 class="font-display text-[34px] md:text-[48px] leading-[1.02] mt-3">Zdjęcia 2–3 dań i krótka rolka za 89 zł.</h2><p class="text-white/75 text-[15.5px] leading-relaxed mt-4 max-w-[560px]">Ok. 45 minut, w godzinie, która Wam pasuje. Zdjęcia zostają u Was. Jeśli się spodobają i zamówicie sesję lub abonament, 89 zł odliczam od ceny.</p></div>
+      <div class="flex flex-col gap-3 md:items-end"><a href="sms:+48609040274?body=Dzień dobry, chcemy próbkę zdjęć. Lokal: " class="btn bg-white text-ink">Napisz SMS →</a><a href="tel:+48609040274" class="btn border border-white/40" style="color:#fff">609 040 274</a><a href="#zapytanie" class="text-[14px] underline text-white/80">albo formularz</a></div>
     </div>
   </section>
 
@@ -142,6 +143,6 @@ const box = 'reveal rounded-[30px] bg-white border border-line p-7';
     </div>
   </section>
 
-  <section class="max-w-[960px] mx-auto px-5 md:px-10 mt-28"><QuoteForm about="Zdjęcia i rolki dla lokalu" title="Zamów darmową próbkę" hint="Nazwa i adres lokalu, czym się zajmujecie (restauracja, kawiarnia, salon…), kiedy najlepiej przyjechać, który pakiet Cię interesuje. Możesz dodać link do Instagrama lub Facebooka." /></section>
+  <section class="max-w-[960px] mx-auto px-5 md:px-10 mt-28"><QuoteForm about="Zdjęcia i rolki dla lokalu" title="Zamów próbkę" hint="Nazwa i adres lokalu, czym się zajmujecie (restauracja, kawiarnia, salon…), kiedy najlepiej przyjechać, który pakiet Cię interesuje. Możesz dodać link do Instagrama lub Facebooka." /></section>
   <Faq items={faq} />
 </Base>

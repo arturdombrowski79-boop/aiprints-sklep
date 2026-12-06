@@ -403,7 +403,7 @@ S.pakiety = (ctx, t, d, IMG) => {
   bg(ctx, t);
   rise(ctx, 'Pakiety', 120, 160, fD(96), C.ink, t, 0.1);
   // jednorazowo
-  const one = [['Próbka', '0 zł'], ['Sesja zdjęć + rolki', '690 zł'], ['Film o lokalu', '990 zł']];
+  const one = [['Próbka', '89 zł'], ['Sesja zdjęć + rolki', '690 zł'], ['Film o lokalu', '990 zł']];
   text(ctx, 'JEDNORAZOWO', 120, 250, fU(24, 800), C.mute, 'left', 3);
   one.forEach(([a, b], i) => { const p = sp(t, 0.5 + i * 0.25); if (p <= 0) return; ctx.globalAlpha = Math.min(1, p);
     rrect(ctx, 120, 280 + i * 118, 420, 98, 20); ctx.fillStyle = i === 0 ? C.green : C.card; ctx.fill();
@@ -426,7 +426,7 @@ S.cta = (ctx, t, d, IMG) => {
   bg(ctx, t);
   rise(ctx, 'Zacznijmy od próby.', 120, 260, fD(130), C.ink, t, 0.2, { step: 0.1 });
   const p1 = ein(t, 1.6, 2.1);
-  ctx.globalAlpha = p1; para(ctx, 'Zdjęcia 2–3 dań i krótka rolka – za darmo, bez zobowiązań.', 125, 360, fU(46, 600), '#fff', 980, 60); ctx.globalAlpha = 1;
+  ctx.globalAlpha = p1; para(ctx, 'Zdjęcia 2–3 dań i krótka rolka za 89 zł – odliczamy je potem od sesji.', 125, 360, fU(46, 600), '#fff', 980, 60); ctx.globalAlpha = 1;
   const k = sp(t, 4.0);
   if (k > 0) {
     const x = 125, y = lerp(H, 520, k);
@@ -512,8 +512,8 @@ V.ceny = (ctx, t, d, IMG) => {
 V.cta = (ctx, t, d, IMG) => {
   bg(ctx, t);
   rise(ctx, 'Na początek', PX, 400, fD(118), C.ink, t, 0.1);
-  rise(ctx, 'za darmo:', PX, 530, fD(118), C.mag, t, 0.5);
-  const p1 = ein(t, 1.4, 1.9); ctx.globalAlpha = p1; para(ctx, 'zdjęcia 2–3 dań i krótka rolka, bez zobowiązań.', PX, 640, fU(52, 700), '#fff', W - 2 * PX, 66); ctx.globalAlpha = 1;
+  rise(ctx, 'próbka za 89 zł:', PX, 530, fD(118), C.mag, t, 0.5);
+  const p1 = ein(t, 1.4, 1.9); ctx.globalAlpha = p1; para(ctx, 'zdjęcia 2–3 dań i krótka rolka. Kwotę odliczamy od sesji.', PX, 640, fU(52, 700), '#fff', W - 2 * PX, 66); ctx.globalAlpha = 1;
   const k = sp(t, 3.2);
   if (k > 0) { const y = lerp(H, 830, k); rrect(ctx, PX, y, W - 2 * PX, 200, 40); ctx.fillStyle = C.mag; ctx.fill();
     text(ctx, 'Napisz SMS – przyjadę', PX + 44, y + 70, fU(38, 700), '#fff'); text(ctx, '609 040 274', PX + 44, y + 160, fU(86, 800), '#fff'); }
