@@ -84,7 +84,7 @@
 "Zegary ścienne",
 "Zwierzaki"
 ],
-"count": 52
+"count": 53
 },
 {
 "slug": "slub-i-okazje",
@@ -160,7 +160,7 @@
 "Oznakowanie gabinetu",
 "Szyldy i logo"
 ],
-"count": 31
+"count": 33
 },
 {
 "slug": "wspolnoty-i-spoldzielnie",
@@ -972,10 +972,27 @@
 "name": "Naszyjnik stalowy z grawerem",
 "cat": "prezenty-z-grawerem",
 "sub": "Grawer",
-"variants": "serce, krążek, imiona/data",
-"priceText": "89 zł",
+"variants": "Serce, Krążek, Blaszka (bar), Koperta z ukrytym napisem",
+"priceText": "od 89 zł",
 "price": 89.0,
-"tiers": null,
+"tiers": [
+{
+"k": "Serce",
+"p": 89.0
+},
+{
+"k": "Krążek",
+"p": 89.0
+},
+{
+"k": "Blaszka (bar)",
+"p": 89.0
+},
+{
+"k": "Koperta z ukrytym napisem",
+"p": 99.0
+}
+],
 "machine": "xTool X1 (MOPA 60 W)",
 "score": 2700.0,
 "xmas": true,
@@ -14306,6 +14323,144 @@
 "mat": [
 "druk"
 ]
+}
+},
+{
+"slug": "stojak-akryl-nadruk",
+"name": "Stojak akrylowy z nadrukiem – menu, cennik, logo",
+"cat": "salony-beauty",
+"sub": "Druk dla salonów",
+"variants": "przezroczysta pleksi w kształcie litery L, stoi na ladzie lub stole; nadruk UV w pełnym kolorze z białym podkładem: cennik, menu, oferta, kod QR, godziny otwarcia; projekt w cenie",
+"priceText": "od 39 zł",
+"price": 39.0,
+"tiers": [
+{
+"k": "A6 (10,5×14,8 cm)",
+"p": 39.0
+},
+{
+"k": "A5 (14,8×21 cm)",
+"p": 49.0
+},
+{
+"k": "A4 (21×29,7 cm)",
+"p": 69.0
+}
+],
+"machine": "GoArt UV A3",
+"score": 0.0,
+"xmas": true,
+"img": "img/hf/stojak-akryl-nadruk-1.jpg",
+"fields": [
+"logo"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/stojak-akryl-nadruk-1.jpg"
+],
+"also": [],
+"kind": "b2b",
+"tags": {
+"okazja": [
+"firma"
+],
+"dla": [
+"pracownik"
+],
+"pers": [
+"zdjecie",
+"logo"
+],
+"mat": [
+"akryl",
+"druk"
+]
+}
+},
+{
+"slug": "cenowki-akryl",
+"name": "Cenówki akrylowe z nadrukiem – 10 sztuk",
+"cat": "salony-beauty",
+"sub": "Druk dla salonów",
+"variants": "stojące cenówki z pleksi na półkę i ladę, nadruk UV: nazwa, cena, logo; 10 sztuk w komplecie, każda z innym napisem",
+"priceText": "od 49 zł",
+"price": 49.0,
+"tiers": [
+{
+"k": "40×30 mm, 10 szt.",
+"p": 49.0
+},
+{
+"k": "60×40 mm, 10 szt.",
+"p": 59.0
+}
+],
+"machine": "GoArt UV A3",
+"score": 0.0,
+"xmas": true,
+"img": "img/hf/cenowki-akryl-1.jpg",
+"fields": [
+"logo",
+"text"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/cenowki-akryl-1.jpg"
+],
+"also": [],
+"kind": "b2b",
+"tags": {
+"okazja": [
+"firma"
+],
+"dla": [
+"pracownik"
+],
+"pers": [
+"zdjecie",
+"imie",
+"logo"
+],
+"mat": [
+"akryl",
+"druk"
+]
+}
+},
+{
+"slug": "dlugopis-led-grawer",
+"name": "Długopis podświetlany LED z grawerem",
+"cat": "prezenty-z-grawerem",
+"sub": "Grawer",
+"variants": "metalowy długopis z diodą – wygrawerowane imię, napis albo logo świeci po włączeniu; w etui; od 10 szt. 29 zł/szt., zapytaj o wycenę",
+"priceText": "35 zł",
+"price": 35.0,
+"tiers": null,
+"machine": "xTool X1 (MOPA 60 W)",
+"score": 0.0,
+"xmas": true,
+"img": "img/hf/dlugopis-led-grawer-1.jpg",
+"fields": [
+"logo",
+"text"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/dlugopis-led-grawer-1.jpg"
+],
+"also": [],
+"kind": "gift",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [
+"grawer",
+"imie"
+],
+"mat": []
 }
 }
 ],
