@@ -44,6 +44,12 @@ Object.assign(PREVIEW, {
   'mapa-nieba': { img: 'img/hf/mapa-nieba-1.jpg', ratio: '4/3', stars: { x: 50, y: 30.5, d: 15.8 }, text: T(50, 46, 1.0, { ph: 'Kraków · 14.06.2019', color: '#ffffff', blend: 'normal', font: 'serif' }) },
   'poduszka-zdjecie': { img: 'img/hf/poduszka-zdjecie-1.jpg', ratio: '4/3', photo: { l: 31, t: 33, w: 38, h: 50, blend: 'multiply', mask: false } },
   // 7.12: zdjęcie klienta na płótnie, filtr stylu (orientacyjny) nakłada [slug].astro – STYLE_FX
-  'zdjecie-jako-obraz': { img: 'img/hf/zdjecie-jako-obraz-1.jpg', ratio: '4/3', photo: { l: 31.2, t: 1.6, w: 39, h: 65.4, blend: 'normal', mask: false } },
+  // Obraz na płótnie (7.12): ta sama ściana, rozmiar płótna w skali (5,5 px/cm na 1024 px) – większy format = większy obraz nad komodą.
+  'zdjecie-jako-obraz': { img: 'img/f/obraz-30x40.jpg', ratio: '4/3', photo: { l: 46.67, t: 24.78, w: 16.08, h: 28.67, blend: 'normal', mask: false },
+    vars: [
+      { re: '40×60', img: 'img/f/obraz-40x60.jpg', photo: { l: 43.92, t: 17.56, w: 21.5, h: 43 } },
+      { re: '60×90', img: 'img/f/obraz-60x90.jpg', photo: { l: 38.58, t: 6.89, w: 32.25, h: 64.44 } },
+      { re: '30×40', img: 'img/f/obraz-30x40.jpg', photo: { l: 46.67, t: 24.78, w: 16.08, h: 28.67 } },
+    ] },
   'obraz-plotno': { img: 'img/hf/obraz-plotno-1.jpg', ratio: '4/3', photo: { l: 40, t: 8, w: 25, h: 38, blend: 'multiply', mask: false } },
 });

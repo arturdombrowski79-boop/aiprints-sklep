@@ -314,11 +314,11 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
       const setPv = (k) => { if (!PVD) return; const v = PVD.vars.find((x) => k.includes(x.re)) || PVD; const bg = $('pvBg');
         if (!(bg.currentSrc || bg.src).endsWith(v.img)) { bg.style.opacity = '0'; setTimeout(() => { bg.srcset = ''; bg.src = v.img; bg.onload = () => { bg.style.opacity = '1'; }; }, 150); }
         const ph = $('pvPh'); if (ph) Object.assign(ph.style, { left: v.photo.l + '%', top: v.photo.t + '%', width: v.photo.w + '%', height: v.photo.h + '%' });
-        const tx = v.tx || PVD.tx; document.querySelectorAll('.pvTx').forEach((e) => { e.style.left = tx[0] + '%'; e.style.top = tx[1] + '%'; }); window.galleryFirst && window.galleryFirst(); };
+        const tx = v.tx || PVD.tx; if (tx) document.querySelectorAll('.pvTx').forEach((e) => { e.style.left = tx[0] + '%'; e.style.top = tx[1] + '%'; }); window.galleryFirst && window.galleryFirst(); };
       const led = $('led'); let baseBtn = opt;
       const pick = () => { const b = baseBtn; const lk = b && b.dataset.led; if ($('ledBox')) $('ledBox').classList.toggle('hidden', !lk);
         opt = lk && led && led.checked ? cfg.querySelector(`.opt[data-k="${CSS.escape(lk)}"]`) : b; upd(); priceAnim('price'); if (opt) setPv(opt.dataset.k); };
-      cfg.querySelectorAll('.opt:not([data-combo])').forEach((b) => b.onclick = () => { baseBtn = b; cfg.querySelectorAll('.opt:not([data-combo])').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); pick(); });
+      cfg.querySelectorAll('.opt:not([data-combo])').forEach((b) => b.onclick = () => { baseBtn = b; cfg.querySelectorAll('.opt:not([data-combo])').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); pick(); if (cfg.querySelector('.sty')) toGal(); });
       if (led) led.onchange = pick;
       $('qm').onclick = () => { $('qty').value = Math.max(1, +$('qty').value - 1); upd(); };
       $('qp').onclick = () => { $('qty').value = +$('qty').value + 1; upd(); };

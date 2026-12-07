@@ -17,7 +17,7 @@ const vt = `view-transition-name:vt-${p.slug}`;
   <div class="relative rounded-[32px] overflow-hidden bg-paper2">
     <div id="track" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {pv && (
-        <div class="relative shrink-0 w-full snap-center" id="gal" style={`aspect-ratio:${ratio};container-type:inline-size`} data-pv={pv.vars ? JSON.stringify({ img: pv.img, photo: pv.photo, tx: [pv.text.x, pv.text.y], vars: pv.vars }) : undefined}>
+        <div class="relative shrink-0 w-full snap-center" id="gal" style={`aspect-ratio:${ratio};container-type:inline-size`} data-pv={pv.vars ? JSON.stringify({ img: pv.img, photo: pv.photo, tx: pv.text ? [pv.text.x, pv.text.y] : null, vars: pv.vars }) : undefined}>
           <img id="pvBg" src={pv.img} alt={p.name} class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300" style={vt} />
           {(pv.vars || []).map((v) => <link rel="prefetch" href={v.img} as="image" />)}
           {pv.photo && <div id="pvPh" class="absolute hidden" style={`left:${pv.photo.l}%;top:${pv.photo.t}%;width:${pv.photo.w}%;height:${pv.photo.h}%`}>
