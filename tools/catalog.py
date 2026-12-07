@@ -23,6 +23,8 @@ CATS=[
 NADRUK='koszulki-kubki-gadzety'
 # 28.11: zwykłe odbitki (D1000) i powiększenia (P9500, papiery Epson/ImPrime) osobno od fine art/Digigraphie
 ODB={'odbitki-polaroid','magnesy-zdjecia'}
+# styl obrazu (7.12.2026) – pole „Styl” → uwagi zamówienia, cena bez zmian
+STYLES={'zdjecie-jako-obraz':['Obraz olejny','Akwarela','Szkic ołówkiem','Pop-art','Plakat retro']}
 PAPERS={'odbitki-drylab':['Błyszczący','Satynowy (luster)','Matowy'],'powiekszenia-zdjec':['Epson błyszczący','Epson satynowy','Epson matowy','ImPrime matowy']}
 NSUBS=['Koszulki i odzież','Kubki','Tekstylia do domu','Gadżety']
 def nsub(sl):
@@ -169,6 +171,7 @@ for p in prods:
     if re.search('P9500|fine art',m+p['slug']) and p['cat']!='odbitki-zdjec' and p['slug'] not in ODB: a.append('dla-fotografow')
     if p['slug'] in ODB: a.append('prezenty-ze-zdjeciem')
     if p['slug'] in PAPERS: p['papers']=PAPERS[p['slug']]
+    if p['slug'] in STYLES: p['styles']=STYLES[p['slug']]
     if re.search('Latex|Summa',m): a.append('druk-wielkoformatowy')
     if 'Bambu' in m: a.append('wydruki-3d')
     if p['slug'] in ('zawieszki-na-prezent-12','wianek-na-drzwi-wesolych-swiat','dekoracja-warstwowa-kwiat','tabliczka-listy-do-mikolaja','dekoracje-lustrzane'): a.append('gotowe-prezenty'); p.setdefault('alsoSub',{})['gotowe-prezenty']='Z drewna i lustra (laser)'

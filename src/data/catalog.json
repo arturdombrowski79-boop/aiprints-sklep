@@ -37,7 +37,7 @@
 "Pamiątki ze zdjęciem",
 "Prezenty ze zdjęciem"
 ],
-"count": 39
+"count": 40
 },
 {
 "slug": "odbitki-zdjec",
@@ -132,7 +132,7 @@
 "Plakaty i tablice",
 "Witryny i folie"
 ],
-"count": 56
+"count": 57
 },
 {
 "slug": "dla-firm",
@@ -8062,6 +8062,69 @@
 ],
 "mat": [
 "szklo"
+]
+}
+},
+{
+"slug": "zdjecie-jako-obraz",
+"name": "Twoje zdjęcie jako obraz na płótnie – portret malarski",
+"cat": "prezenty-ze-zdjeciem",
+"sub": "Prezenty ze zdjęciem",
+"variants": "wgrywasz zdjęcie (osoba, para, pupil, widok z podróży) i wybierasz styl; z pomocą AI przygotujemy 2–3 propozycje w stylu obrazu (każdą sprawdzamy i poprawiamy ręcznie) i wyślemy je do akceptacji w Twoim koncie – drukujemy dopiero po Twoim „akceptuję”; płótno na drewnianym krośnie, druk lateksowy odporny na blaknięcie",
+"priceText": "od 99 zł",
+"price": 99.0,
+"tiers": [
+{
+"k": "30×40",
+"p": 99.0
+},
+{
+"k": "40×60",
+"p": 129.0
+},
+{
+"k": "60×90",
+"p": 199.0
+}
+],
+"machine": "HP Latex 375",
+"score": 1103.0,
+"xmas": false,
+"img": "img/hf/zdjecie-jako-obraz-sq.jpg",
+"fields": [
+"photo"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/zdjecie-jako-obraz-1.jpg",
+"img/hf/zdjecie-jako-obraz-2.jpg"
+],
+"styles": [
+"Obraz olejny",
+"Akwarela",
+"Szkic ołówkiem",
+"Pop-art",
+"Plakat retro"
+],
+"also": [
+"druk-wielkoformatowy"
+],
+"kind": "gift",
+"tags": {
+"okazja": [
+"urodziny",
+"dzien-babci"
+],
+"dla": [
+"babcia-dziadek"
+],
+"pers": [
+"zdjecie",
+"imie"
+],
+"mat": [
+"druk"
 ]
 }
 },

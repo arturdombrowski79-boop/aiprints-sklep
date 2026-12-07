@@ -197,6 +197,10 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
                     <b class="whitespace-nowrap">+{fmt((a.p - b.p) * K)}</b>
                   </label>); })()}</>)}
               </div>)}
+            {p.styles && (
+              <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Styl obrazu</b>
+                <div class="flex flex-wrap gap-2 mt-3">{p.styles.map((o, i) => <button class="seg sty h-12 px-5 rounded-2xl border border-line bg-white text-[14px] font-medium" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o}>{o}</button>)}</div>
+                <p class="text-[12.5px] text-mute mt-1.5">Ta sama cena dla każdego stylu. Przygotujemy 2–3 propozycje i wyślemy je do akceptacji – drukujemy dopiero, gdy wybierzesz. Możesz poprosić o poprawkę.</p></div>)}
             {p.papers && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Papier</b>
                 <div class="flex flex-wrap gap-2 mt-3">{p.papers.map((o, i) => <button class="seg pap h-12 px-5 rounded-2xl border border-line bg-white text-[14px] font-medium" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o}>{o}</button>)}</div>
@@ -299,6 +303,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
         if ($('priceReg') && K < 1 && opt && opt.dataset.p) $('priceReg').textContent = zl(r2(u / K)); };
       ['mw', 'mh'].forEach((id) => { if ($(id)) $(id).addEventListener('input', upd); });
       cfg.querySelectorAll('.pap').forEach((b) => b.onclick = () => cfg.querySelectorAll('.pap').forEach((x) => x.setAttribute('aria-pressed', String(x === b))));
+      cfg.querySelectorAll('.sty').forEach((b) => b.onclick = () => cfg.querySelectorAll('.sty').forEach((x) => x.setAttribute('aria-pressed', String(x === b))));
       const gal = $('gal'); const PVD = gal && gal.dataset.pv ? JSON.parse(gal.dataset.pv) : null;
       const setPv = (k) => { if (!PVD) return; const v = PVD.vars.find((x) => k.includes(x.re)) || PVD; const bg = $('pvBg');
         if (!(bg.currentSrc || bg.src).endsWith(v.img)) { bg.style.opacity = '0'; setTimeout(() => { bg.srcset = ''; bg.src = v.img; bg.onload = () => { bg.style.opacity = '1'; }; }, 150); }
@@ -332,9 +337,9 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
         const n = +$('qty').value, u = unitPrice();
         const hasLogo = !!(lg && lg.files[0]);
         const pers = KIND === 'ready' ? !!(t && t.value.trim()) : KIND === 'files' ? true : !!((t && t.value.trim()) || photoUrl || hasLogo || later || M2);
-        const pap = cfg.querySelector('.pap[aria-pressed=true]');
-        const lines = [opt ? opt.dataset.k : '', pap ? 'papier ' + pap.dataset.k : '', M2 ? `${dim('mw')} × ${dim('mh')} cm (${String(area()).replace('.', ',')} m²)` : '', t && t.value.trim() ? `„${t.value.trim()}”` : '', photoUrl ? 'ze zdjęciem' : '', fl.length ? `${fl.length} ${fl.length === 1 ? 'plik' : fl.length < 5 ? 'pliki' : 'plików'} (${mb(fl.reduce((a, f) => a + f.size, 0))})` : '', flink ? 'pliki z linku' : '', later ? (fi ? 'pliki prześle później' : 'zdjęcie dośle mailem') : '', hasLogo ? 'z logo' : '', $('notes').value.trim() ? 'z uwagami' : '', K < 1 ? cfg.dataset.promo : ''].filter(Boolean);
-        addItem({ title: cfg.dataset.name, slug: cfg.dataset.slug, opt: opt ? opt.dataset.k : null, w: M2 ? dim('mw') : undefined, h: M2 ? dim('mh') : undefined, text: t ? t.value.trim() : '', notes: ((pap ? 'Papier: ' + pap.dataset.k + '\n' : '') + $('notes').value.trim() + (flink ? '\nLink do plików: ' + flink : '') + (later ? (fi ? '\n[Klient prześle pliki później]' : '\n[Klient dośle zdjęcie mailem]') : '')).trim(), kind: KIND, uplFiles: fl.length ? fl : undefined, lines, price: u, qty: n, img: photoUrl || cfg.dataset.img, boxable: KIND === 'gift', pers, photo: photoUrl, logo: logoUrl }, $("gal"));
+        const pap = cfg.querySelector('.pap[aria-pressed=true]'); const sty = cfg.querySelector('.sty[aria-pressed=true]');
+        const lines = [opt ? opt.dataset.k : '', pap ? 'papier ' + pap.dataset.k : '', sty ? 'styl: ' + sty.dataset.k : '', M2 ? `${dim('mw')} × ${dim('mh')} cm (${String(area()).replace('.', ',')} m²)` : '', t && t.value.trim() ? `„${t.value.trim()}”` : '', photoUrl ? 'ze zdjęciem' : '', fl.length ? `${fl.length} ${fl.length === 1 ? 'plik' : fl.length < 5 ? 'pliki' : 'plików'} (${mb(fl.reduce((a, f) => a + f.size, 0))})` : '', flink ? 'pliki z linku' : '', later ? (fi ? 'pliki prześle później' : 'zdjęcie dośle mailem') : '', hasLogo ? 'z logo' : '', $('notes').value.trim() ? 'z uwagami' : '', K < 1 ? cfg.dataset.promo : ''].filter(Boolean);
+        addItem({ title: cfg.dataset.name, slug: cfg.dataset.slug, opt: opt ? opt.dataset.k : null, w: M2 ? dim('mw') : undefined, h: M2 ? dim('mh') : undefined, text: t ? t.value.trim() : '', notes: ((pap ? 'Papier: ' + pap.dataset.k + '\n' : '') + (sty ? 'Styl: ' + sty.dataset.k + '\n' : '') + $('notes').value.trim() + (flink ? '\nLink do plików: ' + flink : '') + (later ? (fi ? '\n[Klient prześle pliki później]' : '\n[Klient dośle zdjęcie mailem]') : '')).trim(), kind: KIND, uplFiles: fl.length ? fl : undefined, lines, price: u, qty: n, img: photoUrl || cfg.dataset.img, boxable: KIND === 'gift', pers, photo: photoUrl, logo: logoUrl }, $("gal"));
       };
       // ——— kalkulator druku (DrukCalc.astro): wybór opcji → wariant + cena, tabela nakładów, sprawdzanie plików ———
       const CE = $('calc');
