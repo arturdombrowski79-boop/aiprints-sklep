@@ -5,7 +5,7 @@ CATS=[
  ('na-swieta','Na święta','Bombki z imieniem, kryształy z zimowym motywem i kalendarze 2027. Ozdoby z imieniem i zdjęciem na kolejny sezon.','#7a2e2a'),
  ('gotowe-prezenty','Gotowe prezenty – szybka wysyłka','Bez personalizacji i bez czekania na projekt: ozdoby świąteczne, figurki i gadżety z druku 3D i z drewna. Drukujemy i wycinamy od ręki – wysyłka w 1–3 dni robocze, Paczkomat 5 zł.','#5c4a7a'),
  ('prezenty-ze-zdjeciem','Prezenty ze zdjęciem','Wasze zdjęcie w szkle, na akrylu, płótnie i drewnie. Przed produkcją wysyłamy podgląd do akceptacji.','#2f4a6b'),
- ('odbitki-zdjec','Odbitki i wydruki zdjęć','Zdjęcia z telefonu i aparatu od 10×15 do 70×100 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,20 zł, gotowe zwykle w 24 h.','#5a4636'),
+ ('odbitki-zdjec','Odbitki i wydruki zdjęć','Zdjęcia z telefonu i aparatu od 10×15 do 70×100 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,80 zł, gotowe zwykle w 24 h.','#5a4636'),
  ('dla-fotografow','Fine art i Digigraphie®','Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i Canson – Epson P9500, 12 tuszów, soft proof na EIZO, edycje certyfikowane Digigraphie®.','#3b3a36'),
  ('sesje-i-zdjecia','Fotografia i sesje','Zdjęcia do dokumentów, sesje portretowe, rodzinne i plenerowe, fotografia produktowa, architektury i z drona. Termin i zakres ustalamy indywidualnie.','#4a4038'),
  ('prezenty-z-grawerem','Prezenty z grawerem','Imię, data albo dedykacja wypalona laserem w drewnie, szkle i stali. Na lata, nie do szuflady.','#6b4a2a'),

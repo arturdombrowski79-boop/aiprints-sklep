@@ -42,7 +42,7 @@
 {
 "slug": "odbitki-zdjec",
 "name": "Odbitki i wydruki zdjęć",
-"lead": "Zdjęcia z telefonu i aparatu od 10×15 do 70×100 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,20 zł, gotowe zwykle w 24 h.",
+"lead": "Zdjęcia z telefonu i aparatu od 10×15 do 70×100 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,80 zł, gotowe zwykle w 24 h.",
 "color": "#5a4636",
 "subs": [
 "Odbitki i powiększenia",
@@ -6246,24 +6246,24 @@
 "cat": "odbitki-zdjec",
 "sub": "Odbitki i powiększenia",
 "variants": "papier fotograficzny Epson: błyszczący, satynowy (luster) lub matowy, od 1 szt., zwykle gotowe w 24 h",
-"priceText": "od 1,20 zł/szt",
-"price": 1.2,
+"priceText": "od 1,80 zł/szt",
+"price": 1.8,
 "tiers": [
 {
 "k": "10×15",
-"p": 1.2
+"p": 1.8
 },
 {
 "k": "13×18",
-"p": 2.0
+"p": 2.4
 },
 {
 "k": "15×21",
-"p": 2.8
+"p": 2.9
 },
 {
 "k": "20×30",
-"p": 6.0
+"p": 14.9
 }
 ],
 "machine": "Epson SureLab D1000 (DryLab)",
