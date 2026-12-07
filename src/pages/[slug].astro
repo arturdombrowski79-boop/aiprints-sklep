@@ -13,6 +13,7 @@ import cat from '../data/catalog.json';
 import Pakiety from '../components/Pakiety.astro';
 import FineArtCennik from '../components/FineArtCennik.astro';
 import QuoteForm from '../components/QuoteForm.astro';
+import DrukCalc from '../components/DrukCalc.astro';
 import { machineText, describe, optionsOf, qtyTiers, B2B, isM2 } from '../data/copy.js';
 import { SEASON, LEAD, PREVIEW, BREAK, PROMO, GOOGLE_RATING, XMAS, PRODUCT_VIDEO } from '../data/config.js';
 import { PREVIEW as PV, RECIPIENTS } from '../data/preview.js';
@@ -55,7 +56,7 @@ const SEO = {
   'koszulki-kubki-gadzety': { t: 'Koszulki z nadrukiem, kubki i gadżety ze zdjęciem – Chorzów, Katowice', h: 'Koszulki, kubki i gadżety', d: 'Koszulki i bluzy z logo lub imieniem (folia flex, sublimacja), kubki ze zdjęciem, poduszki, torby i gadżety z nadrukiem. Kreator online, projekt do akceptacji, pracownia w Chorzowie.' },
   'druk-wielkoformatowy': { t: 'Wydruki wielkoformatowe Katowice i Chorzów', h: 'Wydruki wielkoformatowe', d: 'Wydruki wielkoformatowe na HP Latex w Chorzowie, blisko Katowic: banery, fototapety na wymiar, plakaty, zdjęcia wielkoformatowe, naklejki i folie. Podgląd przed drukiem, odbiór lub wysyłka.' },
   'gotowe-prezenty': { t: 'Gotowe prezenty – szybka wysyłka | AiPrints.pl Chorzów', h: 'Gotowe prezenty', d: 'Prezenty bez personalizacji: ozdoby świąteczne i figurki z druku 3D, dekoracje z drewna. Bez czekania na projekt – wysyłka w 1–3 dni robocze, Paczkomat 5 zł.' },
-  'odbitki-zdjec': { t: 'Odbitki zdjęć i powiększenia 10×15–70×100 – Chorzów, Katowice', h: 'Odbitki zdjęć', d: 'Odbitki zdjęć z telefonu i aparatu od 1,20 zł: 10×15, 13×18, 15×21, 20×30 na papierze fotograficznym Epson (błyszczący, satynowy, matowy) i powiększenia 30×40–70×100, także na matowym ImPrime. Zwykle gotowe w 24 h. Odbiór w Chorzowie lub wysyłka.' },
+  'odbitki-zdjec': { t: 'Odbitki zdjęć i powiększenia 10×15–70×100 – Chorzów, Katowice', h: 'Odbitki zdjęć', d: 'Odbitki zdjęć z telefonu i aparatu od 1,80 zł: 10×15, 13×18, 15×21, 20×30 na papierze fotograficznym Epson (błyszczący, satynowy, matowy) i powiększenia 30×40–70×100, także na matowym ImPrime. Zwykle gotowe w 24 h. Odbiór w Chorzowie lub wysyłka.' },
   'dla-fotografow': { t: 'Druk fine art i druk pigmentowy (giclée) – Katowice, Chorzów', h: 'Druk fine art i fotografia', d: 'Druk pigmentowy fine art (giclée) na papierach Hahnemühle i Canson: Epson SureColor P9500, 12 tuszów pigmentowych, soft proof na EIZO, edycje Digigraphie®. Cennik papierów A4–A0 online. Chorzów, 10 minut od Katowic.' },
   'wydruki-3d': { t: 'Wydruki 3D na zamówienie – Katowice, Chorzów', h: 'Wydruki 3D', d: 'Gotowe wydruki 3D i druk 3D na zamówienie z Twojego pliku STL/3MF – kalkulator ceny online. PLA, PETG, ASA, TPU, wielokolor do 8 kolorów. Pracownia w Chorzowie.' },
 };
@@ -100,7 +101,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
 
   {c.slug === 'wspolnoty-i-spoldzielnie' && <Realizacje g="wspolnoty" title="Realizacja: oznakowanie budynków DOMIX" lead="Dla DOMIX Zarządzanie Nieruchomościami wykonujemy oznakowanie wspólnot w Chorzowie i Gliwicach: tablice adresowe przy wejściu z danymi zarządcy, regulaminy porządku domowego i tablice informacyjne – wszystko w jednym stylu, z logo i kontaktem zarządcy." more={false} />}
   {c.slug === 'cmentarz-i-pogrzeb' && <RolkaVideo src="video/rolka-pamiec.mp4" poster="video/rolka-pamiec.jpg" label="Film: tabliczki i pamiątki na grób z pracowni AiPrints.pl" title="Pamięć, która zostaje" lead="Tabliczki na krzyż i nagrobek, zdjęcia na porcelanie i pamiątki z grawerem – robimy je spokojnie i z szacunkiem, a projekt zawsze pokazujemy przed wykonaniem." />}
-  {c.slug === 'dla-fotografow' && <Twin links={[['druk-dla-artystow.html', 'Jak drukujemy fine art', 'Proces, Digigraphie®, kalibracja EIZO, papiery Hahnemühle'], ['odbitki-zdjec.html', 'Szukasz zwykłych odbitek?', '10×15 do 70×100 na papierze Epson lub ImPrime – od 1,20 zł']]} />}
+  {c.slug === 'dla-fotografow' && <Twin links={[['druk-dla-artystow.html', 'Jak drukujemy fine art', 'Proces, Digigraphie®, kalibracja EIZO, papiery Hahnemühle'], ['odbitki-zdjec.html', 'Szukasz zwykłych odbitek?', '10×15 do 70×100 na papierze Epson lub ImPrime – od 1,80 zł']]} />}
   {c.slug === 'sesje-i-zdjecia' && <Twin links={[['fotografia.html', 'Fotografia w AiPrints.pl', 'Sprzęt, przykładowe zdjęcia, sesje w pracowni i plenerze'], ['odbitki-zdjec.html', 'Odbitki i powiększenia', 'Wydrukuj zdjęcia z sesji – 10×15 do 70×100 cm']]} />}
   {c.slug === 'odbitki-zdjec' && (() => { const T = ['odbitki-drylab', 'powiekszenia-zdjec'].map((s) => cat.products.find((x) => x.slug === s)).filter(Boolean); return (
   <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-10">
@@ -172,7 +173,8 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
           </form>
         ) : (
           <div class="mt-8 grid gap-6" id="cfg" data-k={K} data-promo={p.promo ? `Promocja −${p.promo.pct}%` : ''} data-slug={p.slug} data-name={p.name} data-img={d.img} data-qt={JSON.stringify(d.qt)} data-unit={p.unit ? '1' : ''} data-m2={kind === 'prod' && isM2(p) ? '1' : ''} data-kind={kind === 'prod' ? p.kind : ''}>
-            {d.opts && (
+            {p.calc && <DrukCalc p={p} />}
+            {d.opts && !p.calc && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">{d.opts.label}</b>
                 {pv?.th ? (
                 <div class="grid grid-cols-3 gap-2.5 mt-3">{d.opts.opts.flatMap((o) => o.k.endsWith(LEDK) ? [] : [o, ...d.opts.opts.filter((x) => x.k === o.k + LEDK)]).map((o, i) => { const t = pv.th.find((x) => o.k.includes(x.re)); return (
@@ -330,6 +332,62 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
         const lines = [opt ? opt.dataset.k : '', pap ? 'papier ' + pap.dataset.k : '', M2 ? `${dim('mw')} × ${dim('mh')} cm (${String(area()).replace('.', ',')} m²)` : '', t && t.value.trim() ? `„${t.value.trim()}”` : '', photoUrl ? 'ze zdjęciem' : '', fl.length ? `${fl.length} ${fl.length === 1 ? 'plik' : fl.length < 5 ? 'pliki' : 'plików'} (${mb(fl.reduce((a, f) => a + f.size, 0))})` : '', flink ? 'pliki z linku' : '', later ? (fi ? 'pliki prześle później' : 'zdjęcie dośle mailem') : '', hasLogo ? 'z logo' : '', $('notes').value.trim() ? 'z uwagami' : '', K < 1 ? cfg.dataset.promo : ''].filter(Boolean);
         addItem({ title: cfg.dataset.name, slug: cfg.dataset.slug, opt: opt ? opt.dataset.k : null, w: M2 ? dim('mw') : undefined, h: M2 ? dim('mh') : undefined, text: t ? t.value.trim() : '', notes: ((pap ? 'Papier: ' + pap.dataset.k + '\n' : '') + $('notes').value.trim() + (flink ? '\nLink do plików: ' + flink : '') + (later ? (fi ? '\n[Klient prześle pliki później]' : '\n[Klient dośle zdjęcie mailem]') : '')).trim(), kind: KIND, uplFiles: fl.length ? fl : undefined, lines, price: u, qty: n, img: photoUrl || cfg.dataset.img, boxable: KIND === 'gift', pers, photo: photoUrl, logo: logoUrl }, $("gal"));
       };
+      // ——— kalkulator druku (DrukCalc.astro): wybór opcji → wariant + cena, tabela nakładów, sprawdzanie plików ———
+      const CE = $('calc');
+      if (CE) {
+        const C = JSON.parse(CE.dataset.c); const D = C.dims; const sel = { ...C.def };
+        const lab = (id, v) => { const d = D.find((x) => x.id === id); const o = d.opts.find((x) => x[0] === v); return o ? o[1] : v; };
+        const key = (s) => D.map((d) => s[d.id]).join('|');
+        const pk = (s) => C.prices[key(s)];
+        const W = { n: 1, k: 1, u: 2, g: 2, m: 3, z: 3, f: 4 };
+        const fix = (keep) => { if (pk(sel)) return; let best = null, bc = 1e9;
+          for (const k of Object.keys(C.prices)) { const v = k.split('|'); if (keep && v[D.findIndex((d) => d.id === keep)] !== sel[keep]) continue;
+            let c = 0; D.forEach((d, i) => { if (v[i] !== sel[d.id]) c += (W[d.id] || 2) * 10 + (d.id === 'n' ? Math.abs(Math.log(+v[i] / +sel.n)) : 0); });
+            if (c < bc) { bc = c; best = v; } }
+          if (best) D.forEach((d, i) => { sel[d.id] = best[i]; }); };
+        const nums = () => D.find((d) => d.id === 'n').opts.map((o) => o[0]).filter((n) => C.prices[key({ ...sel, n })]);
+        const render = () => {
+          fix();
+          CE.querySelectorAll('.cbtn').forEach((b) => { b.setAttribute('aria-pressed', String(sel[b.dataset.d] === b.dataset.v)); b.classList.toggle('opacity-50', !Object.keys(C.prices).some((k) => k.split('|')[D.findIndex((d) => d.id === b.dataset.d)] === b.dataset.v && D.every((d, i) => d.id === b.dataset.d || d.id === 'n' || k.split('|')[i] === sel[d.id]))); });
+          CE.querySelectorAll('.chint').forEach((h) => { const d = D.find((x) => x.id === h.dataset.d); h.textContent = (d.hint || {})[sel[d.id]] || ''; });
+          const N = $('calcN'); N.innerHTML = nums().map((n) => { const pr = C.prices[key({ ...sel, n })]; const on = n === sel.n;
+            return `<button type="button" role="radio" aria-checked="${on}" data-n="${n}" class="w-full flex items-center gap-3 px-4 py-3 text-left text-[14.5px] border-b border-line last:border-0 transition ${on ? 'bg-ink text-white' : 'hover:bg-paper'}"><span class="w-4 h-4 rounded-full border-2 ${on ? 'border-white bg-white/30' : 'border-line'}"></span><b class="font-semibold flex-1">${(+n).toLocaleString('pl-PL')} szt.</b><span class="text-[12.5px] ${on ? 'text-white/75' : 'text-mute'}">${zl(pr / +n).replace(' zł', '')} zł/szt.</span><b class="w-[84px] text-right">${zl(pr)}</b></button>`; }).join('');
+          N.querySelectorAll('button').forEach((b) => b.onclick = () => { sel.n = b.dataset.n; render(); });
+          const k = D.map((d) => d.id === 'n' ? sel.n + ' szt.' : lab(d.id, sel[d.id])).join(' · ');
+          opt = { dataset: { k, p: String(pk(sel)) } };
+          if (C.tpl && sel.f && C.tpl[sel.f]) { const [w, h] = C.tpl[sel.f]; const s = C.spad || 0;
+            $('calcSz').textContent = `${w + 2 * s}x${h + 2 * s} mm`; $('calcTpl').href = `/pliki/szablony/${C.slug}-${sel.f.toLowerCase()}.pdf`; $('calcTpl').textContent = `↓ Pobierz szablon PDF ${w}x${h} mm`;
+            const pg = C.pages && C.pages[sel.z]; $('calcPg').textContent = pg ? (pg === 2 ? ' Druk dwustronny: PDF z 2 stronami (przód, tył).' : ' Druk jednostronny: PDF z 1 stroną.') : ''; }
+          upd(); priceAnim('price'); if (fl && fl.length) preflight(); };
+        CE.querySelectorAll('.cbtn').forEach((b) => b.onclick = () => { sel[b.dataset.d] = b.dataset.v; fix(b.dataset.d); render(); });
+        // sprawdzanie plików: wymiar PDF (MediaBox/TrimBox) i rozdzielczość zdjęć względem formatu ze spadem
+        const out = document.createElement('div'); out.id = 'pf'; out.className = 'mt-2.5 grid gap-1.5 text-[13px]'; if (fi) fi.closest('label').after(out);
+        const want = () => { if (!C.tpl || !sel.f || !C.tpl[sel.f]) return null; const [w, h] = C.tpl[sel.f]; const s = C.spad || 0; return { w, h, s, W: w + 2 * s, H: h + 2 * s, pages: (C.pages || {})[sel.z] || 0 }; };
+        const near = (a, b, t = 1.2) => Math.abs(a - b) <= t;
+        const fits = (x, y, W, H) => (near(x, W) && near(y, H)) || (near(x, H) && near(y, W));
+        const pdfInfo = async (f) => { if (f.size > 80 * 1048576) return null; const t = new TextDecoder('latin1').decode(await f.arrayBuffer());
+          const box = (n) => { const m = t.match(new RegExp('/' + n + '\\s*\\[\\s*([-\\d.]+)\\s+([-\\d.]+)\\s+([-\\d.]+)\\s+([-\\d.]+)\\s*\\]')); return m ? [(m[3] - m[1]) * 25.4 / 72, (m[4] - m[2]) * 25.4 / 72] : null; };
+          const pages = (t.match(/\/Type\s*\/Page(?!s)\b/g) || []).length; const cnt = t.match(/\/Type\s*\/Pages[^>]*?\/Count\s+(\d+)/); return { media: box('MediaBox'), trim: box('TrimBox'), pages: cnt ? +cnt[1] : pages }; };
+        const imgInfo = (f) => new Promise((ok) => { const u = URL.createObjectURL(f); const im = new Image(); im.onload = () => { ok([im.naturalWidth, im.naturalHeight]); URL.revokeObjectURL(u); }; im.onerror = () => ok(null); im.src = u; });
+        const row = (ok, t) => `<p class="flex gap-2 ${ok === true ? 'text-[#1f6b3a]' : ok === false ? 'text-[#a3471a]' : 'text-mute'}"><span>${ok === true ? '✓' : ok === false ? '⚠' : '•'}</span><span>${t}</span></p>`;
+        const mm = (a) => a.map((x) => Math.round(x * 10) / 10).join('x') + ' mm';
+        var preflight = async () => { const w = want(); if (!w || !fl.length) { out.innerHTML = ''; return; } let h = '';
+          for (const f of fl.slice(0, 10)) { const n = f.name.length > 34 ? f.name.slice(0, 31) + '…' : f.name;
+            if (/\.pdf$/i.test(f.name)) { const i = await pdfInfo(f); const b = i && (i.trim && fits(...i.trim, w.w, w.h) && i.media ? i.media : i.media);
+              if (!i || !b) { h += row(null, `${n}: nie udało się odczytać wymiaru – sprawdzimy plik ręcznie.`); continue; }
+              if (fits(...b, w.W, w.H) || (i.trim && fits(...i.trim, w.w, w.h) && b[0] >= w.W - 1.2)) h += row(true, `${n}: ${mm(b)} – format ze spadem OK`);
+              else if (fits(...b, w.w, w.h)) h += row(false, `${n}: ${mm(b)} – brak spadu ${w.s} mm. Tło przy krawędzi może zostać ucięte z białym paskiem – najlepiej wyślij plik ${w.W}x${w.H} mm.`);
+              else h += row(false, `${n}: ${mm(b)} – inny wymiar niż wybrany format (${w.W}x${w.H} mm ze spadem). Sprawdź format albo napisz w uwagach, a dopasujemy plik.`);
+              if (w.pages && i.pages && i.pages !== w.pages) h += row(false, `${n}: ${i.pages} ${i.pages === 1 ? 'strona' : i.pages < 5 ? 'strony' : 'stron'} w pliku – przy tym wyborze oczekujemy ${w.pages}.`);
+            } else if (/^image\/(jpeg|png|webp)$/.test(f.type)) { const d = await imgInfo(f); if (!d) { h += row(null, `${n}: sprawdzimy plik ręcznie.`); continue; }
+              const L = Math.max(w.W, w.H), S = Math.min(w.W, w.H); const dpi = Math.round(Math.min(Math.max(...d) / (L / 25.4), Math.min(...d) / (S / 25.4)));
+              const ar = Math.abs(Math.max(...d) / Math.min(...d) - L / S) < 0.04;
+              h += row(dpi >= 250 && ar, `${n}: ${d[0]}x${d[1]} px ≈ ${dpi} dpi${dpi < 250 ? ' – za mało do druku (zalecane 300 dpi), wydruk może być nieostry' : ''}${ar ? '' : ' – proporcje inne niż format, część obrazu zostanie przycięta'}`);
+            } else h += row(null, `${n}: sprawdzimy plik ręcznie przed drukiem.`); }
+          out.innerHTML = h ? h + '<p class="text-mute text-[12px]">Każdy plik i tak sprawdzamy przed drukiem – przy problemie napiszemy do Ciebie.</p>' : ''; };
+        if (fi) fi.addEventListener('change', () => preflight());
+        render();
+      }
       upd();
     }
   </script>
