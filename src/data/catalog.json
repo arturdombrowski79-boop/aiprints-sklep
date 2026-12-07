@@ -8071,20 +8071,20 @@
 "cat": "prezenty-ze-zdjeciem",
 "sub": "Prezenty ze zdjęciem",
 "variants": "wgrywasz zdjęcie (osoba, para, pupil, widok z podróży) i wybierasz styl; z pomocą AI przygotujemy 2–3 propozycje w stylu obrazu (każdą sprawdzamy i poprawiamy ręcznie) i wyślemy je do akceptacji w Twoim koncie – drukujemy dopiero po Twoim „akceptuję”; płótno na drewnianym krośnie, druk lateksowy odporny na blaknięcie",
-"priceText": "od 119 zł",
-"price": 119.0,
+"priceText": "od 99 zł",
+"price": 99.0,
 "tiers": [
 {
 "k": "30×40",
-"p": 119.0
+"p": 99.0
 },
 {
 "k": "40×60",
-"p": 149.0
+"p": 129.0
 },
 {
 "k": "60×90",
-"p": 229.0
+"p": 199.0
 }
 ],
 "machine": "HP Latex 375",
