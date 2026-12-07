@@ -107,13 +107,16 @@ cover = f'''
   <figure style="margin-top:4mm">{im(T["cover_img"], 52)}<figcaption>{esc(T["cover_cap"])}</figcaption></figure>'''
 
 # ---------- strona 2: w środku [list | realizacje | cennik]
+# portret Artura (Magnific z jego zdjęć, wybrany 7.12) – poza repo; env PORTRET=… nadpisuje
+PORTRET = os.environ.get('PORTRET', '/mnt/project-files/katalog-agencja/portret/portret-B.jpg')
+PORT = f'<div class="ph" style="background-image:url(file://{PORTRET})"></div>' if os.path.exists(PORTRET) else ''
 letter = f'''
   <div class="k" style="color:#EC008C">Dzień dobry!</div>
   <h2>Byłem u Was – <i>zostawiam kilka słów.</i></h2>
   <p class="intro">{esc(T["intro"])}</p>
   <ol class="pts">{''.join(f"<li>{esc(x)}</li>" for x in T["pts"])}</ol>
   <p class="intro">Bez umowy na rok – abonament przedłuża się z miesiąca na miesiąc. Reklamy płatne to osobny budżet, tylko jeśli chcecie.</p>
-  <div class="sig2"><span class="sn">Artur Dombrowski</span><span>{TEL}</span></div>'''
+  <div class="sig2">{PORT}<div><span class="sn">Artur Dombrowski</span><span>{TEL}</span></div></div>'''
 real = f'''
   <div class="k">Prawdziwe realizacje</div>
   <h2>Wszystko robimy <i>u siebie.</i></h2>
@@ -162,7 +165,7 @@ figcaption{{font-size:6.5pt;color:#5a554d;margin-top:1mm;line-height:1.3}}
 .ck{{font-size:7pt;color:#e6e0d6}}.tel{{font-size:17pt;font-weight:800;line-height:1.15}}.cs{{font-size:6.2pt;color:#bdb6aa}}
 .foot{{position:absolute;left:0;right:0;bottom:2mm;font-size:6.8pt;color:#6a645a;line-height:1.4}}.foot span{{display:block}}
 .sn{{font-family:IS;font-style:italic;font-size:15pt;color:#141414}}.area{{margin-top:1.5mm;color:#141414;font-weight:600}}
-.sig2{{position:absolute;left:0;bottom:2mm;font-size:8pt;font-weight:700}}.sig2 span{{display:block}}
+.sig2{{position:absolute;left:0;bottom:2mm;font-size:8pt;font-weight:700;display:flex;align-items:center;gap:3.5mm}}.sig2 .ph{{width:28mm;height:35mm;border-radius:2mm;background-size:cover;background-position:center 30%}}.sig2 span{{display:block}}
 .one{{margin-top:3mm}}.row{{display:flex;justify-content:space-between;align-items:center;gap:2mm;border-bottom:.25mm solid #e4ded3;padding:1.7mm 0}}
 .row b{{display:block;font-size:8.6pt}}.row span{{display:block;font-size:6.6pt;color:#6a645a}}.row .p{{font-size:11pt;font-weight:800;white-space:nowrap}}
 .row.hl{{color:#141414;background:#FFE600;border-radius:1.4mm;padding:1.7mm 2mm;border:none}}

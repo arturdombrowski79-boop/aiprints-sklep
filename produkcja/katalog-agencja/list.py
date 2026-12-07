@@ -63,6 +63,9 @@ if BR == 'restauracje': REAL = REAL_GASTRO  # realizacje LunchTime (zgoda lokalu
 logo = open(os.path.join(IMG, 'logo.svg')).read()
 qr = qr_svg(f'SMSTO:{TEL.replace(" ", "")}:{T["sms"]}')
 CMY = '<div class="cmy"><i style="background:#00AEEF"></i><i style="background:#EC008C"></i><i style="background:#FFE600"></i></div>'
+# portret Artura (Magnific z jego zdjęć, wybrany 7.12) – poza repo; env PORTRET=… nadpisuje
+PORTRET = os.environ.get('PORTRET', '/mnt/project-files/katalog-agencja/portret/portret-B.jpg')
+PORT = f'<div class="ph" style="background-image:url(file://{PORTRET})"></div>' if os.path.exists(PORTRET) else ''
 lines = lambda n: ''.join('<div class="line"></div>' for _ in range(n))
 
 if FMT == 'a5':
@@ -74,7 +77,7 @@ if FMT == 'a5':
   <ol class="pts">{''.join(f"<li>{esc(x)}</li>" for x in T["pts"])}</ol>
   <div class="cta"><div class="q">{qr}</div><div><div class="ck">Wystarczy SMS albo telefon – umówimy termin</div><div class="tel">{TEL}</div>
     <div class="cs">Zeskanuj kod – SMS do mnie napisze się sam.</div></div></div>
-  <div class="sig"><span class="sn">Artur Dombrowski</span><span>AiPrints.pl · ul. Okrężna 98B, Chorzów · firmy@aiprints.pl</span></div>'''
+  <div class="sig sp">{PORT}<div><span class="sn">Artur Dombrowski</span><span>AiPrints.pl · ul. Okrężna 98B, Chorzów · firmy@aiprints.pl</span></div></div>'''
     back = f'''
   <div class="k" style="color:#EC008C">Kim jestem</div>
   <h2>Pracownia druku w Chorzowie – <i>wszystko robimy u siebie.</i></h2>
@@ -90,7 +93,7 @@ else:
   <p class="intro">Artur Dombrowski, pracownia AiPrints.pl na Okrężnej w Chorzowie. Zdjęcia i rolki dla lokali – i druk z nich: menu, plakaty, vouchery.</p>
   <ul class="pts">{''.join(f"<li>{esc(x)}</li>" for x in T["pts_dl"])}</ul>
   <div class="cta"><div class="q">{qr}</div><div><div class="ck">SMS albo telefon</div><div class="tel">{TEL}</div><div class="cs">Zeskanuj – SMS napisze się sam.</div></div></div>
-  <div class="sig"><span class="sn">Artur Dombrowski</span><span>AiPrints.pl · ul. Okrężna 98B, Chorzów</span></div>'''
+  <div class="sig sp">{PORT}<div><span class="sn">Artur Dombrowski</span><span>AiPrints.pl · ul. Okrężna 98B, Chorzów</span></div></div>'''
     back = f'''
   <div class="k" style="color:#EC008C">Prawdziwe realizacje</div>
   <h2>Wszystko robimy <i>u siebie.</i></h2>
@@ -126,7 +129,7 @@ ul.pts li:before{{content:"✓";position:absolute;left:0;font-weight:800;color:#
 .cta{{margin-top:{4 if small else 5}mm;display:grid;grid-template-columns:{22 if small else 25}mm 1fr;gap:4mm;align-items:center;background:#111;color:#fff;border-radius:2mm;padding:3.5mm}}
 .cta .q{{background:#fff;padding:1.4mm;border-radius:1mm;aspect-ratio:1}}
 .ck{{font-size:{6.6 if small else 7.4}pt;color:#e6e0d6}}.tel{{font-size:{15 if small else 20}pt;font-weight:800;letter-spacing:.01em;line-height:1.15}}.cs{{font-size:6.2pt;color:#bdb6aa}}
-.sig{{position:absolute;left:0;right:0;bottom:0;font-size:6.8pt;color:#7a746a;line-height:1.35}}.sig span{{display:block}}.sig .sn{{font-family:IS;font-style:italic;font-size:15pt;color:#141414}}
+.sig{{position:absolute;left:0;right:0;bottom:0;font-size:6.8pt;color:#7a746a;line-height:1.35}}.sig span{{display:block}}.sig.sp{{display:flex;align-items:flex-end;gap:3mm}}.sig .ph{{flex:none;width:15mm;height:19mm;border-radius:1.5mm;background-size:cover;background-position:center 30%}}.sig .sn{{font-family:IS;font-style:italic;font-size:15pt;color:#141414}}
 .grid{{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm;margin-top:4mm}}
 figure .im{{height:{45 if small else 52}mm;border-radius:1.6mm;background-size:cover;background-position:center}}
 figure{{margin-top:{3 if small else 0}mm}}figcaption{{font-size:6.6pt;color:#5a554d;margin-top:1mm;line-height:1.3}}
