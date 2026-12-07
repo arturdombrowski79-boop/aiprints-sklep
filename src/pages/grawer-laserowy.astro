@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ServiceHero from '../components/ServiceHero.astro';
+import Twin from '../components/Twin.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import Faq from '../components/Faq.astro';
 import Card from '../components/Card.astro';
@@ -33,6 +34,7 @@ const faq = [
 ---
 <Base title="Grawer laserowy Chorzów – grawerowanie i cięcie laserem" description="Grawer i cięcie laserowe w Chorzowie: drewno, akryl, stal, aluminium, szkło, skóra. Serie z logo dla firm, tabliczki, prezenty, cięcie na wymiar z pliku. Wycena w 24 h." canonical="grawer-laserowy" service="Grawerowanie i cięcie laserowe" active="grawer-laserowy">
   <ServiceHero eyebrow="Grawer i cięcie laserem · Chorzów" title={'Grawer laserowy <em class="text-gold">na miejscu</em> w Chorzowie.'} lead="Grawerujemy i tniemy laserem drewno, akryl, stal, aluminium, szkło i skórę – pojedyncze prezenty, serie z logo dla firm, tabliczki i elementy wycinane z Twojego pliku. Lasery xTool: CO₂, MOPA 60 W i UV, z przystawką do przedmiotów okrągłych." img="img/hf/karafka-grawer-sq.jpg" alt="Karafka z grawerowanym monogramem" cta="Zapytaj o wycenę" shop="prezenty-z-grawerem.html" shopLabel="Prezenty z grawerem" />
+  <Twin links={[['grawer-laserowy-chorzow.html', 'Grawer laserowy w Chorzowie – ceny', 'Breloki, długopisy, nieśmiertelniki, kryształy'], ['pieczatki-chorzow.html', 'Pieczątki w Chorzowie', 'Firmowe, imienne, okrągłe, wymiana gumek']]} />
   <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28">
     <h2 class="reveal font-display text-[44px] md:text-[60px] leading-none">Na czym grawerujemy</h2>
     <p class="reveal text-mute mt-4 max-w-[640px]">Do każdego materiału dobieramy odpowiedni laser i ustawienia – próbę robimy na skrawku, zanim zaczniemy na Twoim przedmiocie.</p>

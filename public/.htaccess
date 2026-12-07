@@ -12,9 +12,10 @@ RewriteRule ^(sublimacja|koszulki-i-odziez)(\.html)?/?$ /koszulki-kubki-gadzety 
 RewriteRule ^podglad(\.html)?/?$ / [L,R=301]
 RewriteRule ^(bluza-z-nadrukiem|koc-ze-zdjeciem|recznik-ze-zdjeciem|fartuch-z-nadrukiem|koszulka-sportowa-sublimacja)(\.html)?/?$ /koszulki-kubki-gadzety [L,R=301]
 RewriteRule ^fototapety(-chorzow)?/?$ /fototapeta [L,R=301]
-RewriteRule ^grawer(-chorzow)?/?$ /grawer-laserowy [L,R=301]
-RewriteRule ^grawer-laserowy-chorzow/?$ /grawer-laserowy [L,R=301]
-RewriteRule ^druk-wielkoformatowy-chorzow/?$ /druk-wielkoformatowy [L,R=301]
+RewriteRule ^grawer/?$ /grawer-laserowy [L,R=301]
+RewriteRule ^grawer-chorzow/?$ /grawer-laserowy-chorzow [L,R=301]
+# lokalne strony usług w Chorzowie (src/pages/*-chorzow.astro) – obsługiwane normalnie; pozostałe stare adresy *-chorzow -> /sklep
+RewriteCond %{REQUEST_URI} !/(ksero|zdjecia-do-dowodu|odbitki-zdjec|wizytowki-ulotki|grawer-laserowy|druk-uv|druk-fine-art|koszulki-z-nadrukiem|oklejanie-witryn|druk-wielkoformatowy|druk-3d|pieczatki)-chorzow(\.html)?/?$
 RewriteRule ^[a-z0-9-]+-chorzow/?$ /sklep [L,R=301]
 # /strona.html -> /strona
 RewriteCond %{THE_REQUEST} \s(/[^.\s?]*?)([^/.\s?]+)\.html[\s?]

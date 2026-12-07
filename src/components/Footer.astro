@@ -1,6 +1,7 @@
 ---
 import cat from '../data/catalog.json';
 import { SEASON, SOCIAL, NL_PCT } from '../data/config.js';
+import { LOKALNE } from '../data/lokalne.js';
 ---
 <footer class="bg-night text-[#c9ced2] mt-36">
   <div class="max-w-[1360px] mx-auto px-5 md:px-10 pt-20 pb-10">
@@ -49,7 +50,8 @@ import { SEASON, SOCIAL, NL_PCT } from '../data/config.js';
         </div>
       </div>
     </div>
-    <div class="mt-16 pt-6 border-t border-white/10 flex flex-wrap gap-4 justify-between text-[12.5px] text-[#9aa0a6]">
+    <nav aria-label="Usługi w Chorzowie" class="mt-14 pt-6 border-t border-white/10 text-[13.5px] leading-relaxed"><b class="text-white text-[13px] tracking-[.14em] uppercase mr-3">W Chorzowie</b>{LOKALNE.map((x, i) => <>{i > 0 && <span class="text-white/25"> · </span>}<a class="hover:text-white" href={`${x.slug}.html`}>{x.nav}</a></>)}</nav>
+    <div class="mt-6 pt-6 border-t border-white/10 flex flex-wrap gap-4 justify-between text-[12.5px] text-[#9aa0a6]">
       <span>© 2026 AiPrints.pl · Producent wszystkich wyrobów: AiPrints.pl Artur Dombrowski, ul. Okrężna 98B, 41-500 Chorzów</span>
       <button id="ckSet" class="underline hover:text-white">Ustawienia cookies</button>
     </div>
