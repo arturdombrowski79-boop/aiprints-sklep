@@ -2,6 +2,8 @@
 // Po każdej nowej rolce dopisz NA GÓRZE listy temat z produktami z filmu (slugi z catalog.json).
 // link: strona usługi z opisem; slugs: produkty do kupienia od razu.
 export const BIO = [
+  { t: 'Kalkulator druku online', sub: 'ulotki od 55 zł, wizytówki od 25 zł, teczki A4 – cena od razu', date: '7.12', link: 'dla-firm',
+    slugs: ['ulotki-reklamowe', 'wizytowki-firmowe', 'teczki-firmowe-a4'] },
   { t: 'Kalendarz adwentowy – Mikołaj schodzi kominem', sub: 'druk 3D, 24 prezenty, świeczka LED – 149 zł z darmową dostawą', date: '3.12', link: 'kalendarz-adwentowy-mikolaj',
     slugs: ['kalendarz-adwentowy-mikolaj', 'kapibary-mikolaj-zawieszki', 'piernikowy-domek-zawieszka', 'bombka-azurowa-3d'] },
   { t: 'Gotowe prezenty – wysyłka 1–3 dni', sub: 'kapibary, domek, żaba, mały wąż, wianek – od 12 zł', date: '29.11', link: 'gotowe-prezenty',
