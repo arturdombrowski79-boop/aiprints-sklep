@@ -1946,5 +1946,12 @@
    "img/hf/cenowki-akryl-f1.jpg"
   ],
   "card": "img/hf/cenowki-akryl-f1.jpg"
+ },
+ "zdjecie-jako-obraz": {
+  "gallery": [
+   "img/hf/zdjecie-jako-obraz-1.jpg",
+   "img/hf/zdjecie-jako-obraz-2.jpg"
+  ],
+  "card": "img/hf/zdjecie-jako-obraz-sq.jpg"
  }
 }
