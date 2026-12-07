@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import { SCENES } from '../data/przymierz.js';
+import cat from '../data/catalog.json';
+// cena „od” z katalogu przy każdym produkcie
+const PRICE = Object.fromEntries(cat.products.map((p) => [p.slug, p.price]));
+const S = SCENES.map((s) => ({ ...s, price: PRICE[s.slug] || null }));
+---
+<Base title="Przymierz zdjęcie – zobacz je na produktach" description="Wgraj swoje zdjęcie i zobacz je od razu na krysztale K9, fototapecie, szkle, łupku, naklejce, płótnie i poduszce. Zdjęcie zostaje w Twojej przeglądarce." canonical="przymierz-zdjecie" active="przymierz">
+  <section id="pzRoot" data-s={JSON.stringify(S)} class="max-w-[1360px] mx-auto px-5 md:px-10 pt-10 pb-20 min-h-[70vh]">
+    <div class="max-w-[760px]">
+      <span class="inline-block rounded-full bg-acc/10 text-acc px-3 py-1 text-[12px] font-semibold">Dla zalogowanych klientów</span>
+      <h1 class="hd text-[48px] md:text-[76px] mt-4 leading-[.95]">Przymierz swoje zdjęcie</h1>
+      <p class="text-ink/65 mt-5 text-[17px] leading-relaxed">Wgraj zdjęcie i zobacz je w kilka sekund na {S.length} produktach – od kryształu K9 z grawerem 3D po fototapetę na całą ścianę. Zdjęcie nie jest nigdzie wysyłane: podgląd powstaje w Twojej przeglądarce.</p>
+    </div>
+
+    <!-- logowanie (bez hasła, kod na e-mail) -->
+    <div id="pzLogin" class="hidden mt-10 max-w-[560px] rounded-[28px] bg-white border border-line p-7">
+      <b class="text-[19px]">Zaloguj się, żeby przymierzyć zdjęcie</b>
+      <p class="text-ink/65 text-[14.5px] mt-1">Podaj e-mail – wyślemy 6-cyfrowy kod. Bez hasła i bez zakładania konta.</p>
+      <form id="pzLf" class="mt-5 flex flex-wrap gap-3"><input id="pzEm" type="email" required placeholder="twoj@email.pl" aria-label="Twój e-mail" autocomplete="email" class="inp flex-1 min-w-[220px]" /><button id="pzLb" class="btn btn-ink">Wyślij kod</button></form>
+      <div id="pzCode" class="hidden mt-5">
+        <p class="text-[14px] text-ink/65">Kod wysłany na <b id="pzTo" class="text-ink"></b> (działa 10 minut). Sprawdź też spam.</p>
+        <div class="flex gap-3 mt-3"><input id="pzC" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" aria-label="Kod z e-maila" class="inp w-40 text-center text-[22px] tracking-[.3em] font-semibold" /><button id="pzCb" class="btn btn-ink">Zaloguj</button></div>
+        <p id="pzErr" class="hidden text-[#c8102e] text-[13.5px] mt-3"></p>
+      </div>
+    </div>
+
+    <!-- podgląd -->
+    <div id="pzApp" class="hidden mt-10">
+      <label id="pzDrop" class="block rounded-[28px] border-2 border-dashed border-ink/20 bg-white p-8 md:p-10 text-center cursor-pointer hover:border-acc transition">
+        <input id="pzFile" type="file" accept="image/*" class="sr-only" />
+        <span class="text-[34px]">⇪</span>
+        <b class="block text-[19px] mt-2" id="pzDropT">Wybierz zdjęcie albo przeciągnij je tutaj</b>
+        <span class="block text-[13.5px] text-mute mt-1">JPG lub PNG z telefonu lub komputera. Najlepiej wychodzą wyraźne zdjęcia osób, zwierząt i krajobrazów.</span>
+      </label>
+      <div id="pzGrid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5 mt-8">
+        {S.map((s, i) => (
+          <button data-i={i} class="pzCard text-left rounded-[26px] bg-white border border-line overflow-hidden hover:border-ink/40 transition">
+            <canvas class="block w-full aspect-[4/3] object-cover bg-paper2" width={s.w} height={s.h} aria-label={s.name}></canvas>
+            <span class="flex items-baseline justify-between gap-3 p-4"><b class="text-[15.5px]">{s.name}</b>{s.price && <span class="text-[13.5px] text-mute whitespace-nowrap">od {String(s.price).replace('.', ',').replace(/,0$/, '')} zł</span>}</span>
+          </button>
+        ))}
+      </div>
+      <p class="text-[13px] text-mute mt-6">Podgląd jest poglądowy – kolory i kadr ustalimy w projekcie, który dostaniesz do akceptacji przed produkcją.</p>
+    </div>
+
+    <!-- duży podgląd -->
+    <dialog id="pzDlg" class="m-auto rounded-[28px] p-0 w-[min(1100px,96vw)] max-h-[94vh] backdrop:bg-black/60">
+      <div class="p-4 md:p-6">
+        <div class="flex items-start justify-between gap-4"><div><b id="pzName" class="text-[20px]"></b><p id="pzNote" class="text-[13.5px] text-mute mt-0.5"></p></div><button id="pzX" class="w-10 h-10 rounded-full hover:bg-black/5 text-[22px]" aria-label="Zamknij">×</button></div>
+        <canvas id="pzBig" class="block mx-auto max-w-full max-h-[64vh] w-auto h-auto mt-4 rounded-[18px] bg-paper2 touch-none cursor-grab"></canvas>
+        <div class="flex flex-wrap items-center gap-4 mt-4">
+          <label class="flex items-center gap-3 text-[14px]">Przybliż <input id="pzZ" type="range" min="1" max="3" step="0.01" value="1" class="w-40" /></label>
+          <span class="text-[12.5px] text-mute">Przeciągnij zdjęcie, żeby zmienić kadr.</span>
+          <span class="flex-1"></span>
+          <button id="pzDl" class="btn btn-out h-11">Pobierz podgląd</button>
+          <a id="pzGo" href="#" class="btn btn-ink h-11">Zamów ten produkt →</a>
+        </div>
+      </div>
+    </dialog>
+  </section>
+  <script>
+    import { render, readPhoto } from '../scripts/przymierz.js';
+    import { toast } from '../scripts/common.js';
+    const $ = (i) => document.getElementById(i);
+    const S = JSON.parse($('pzRoot').dataset.s);
+    const api = async (a, body) => { const r = await fetch(`api/account.php?a=${a}`, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin' } : { cache: 'no-store', credentials: 'same-origin' }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Coś poszło nie tak – spróbuj za chwilę.'); return j; };
+    let PHOTO = null, CUR = -1; const VIEW = S.map(() => ({ z: 1, x: 0, y: 0 }));
+    const cards = [...document.querySelectorAll('.pzCard')];
+    const drawAll = () => cards.forEach((b, i) => render(b.querySelector('canvas'), S[i], PHOTO, VIEW[i]));
+
+    async function setPhoto(f) {
+      if (!f || !/^image\//.test(f.type || 'image/')) return toast('Wybierz plik ze zdjęciem');
+      try { PHOTO = await readPhoto(f); VIEW.forEach((v) => Object.assign(v, { z: 1, x: 0, y: 0 })); $('pzDropT').textContent = 'Zmień zdjęcie'; drawAll(); track('Przymierz – zdjęcie'); } catch (e) { toast(e.message); }
+    }
+    $('pzFile').onchange = (e) => setPhoto(e.target.files[0]);
+    const dz = $('pzDrop'); ['dragover', 'dragenter'].forEach((t) => dz.addEventListener(t, (e) => { e.preventDefault(); dz.classList.add('border-acc'); }));
+    dz.addEventListener('dragleave', () => dz.classList.remove('border-acc'));
+    dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('border-acc'); setPhoto(e.dataTransfer.files[0]); });
+
+    // duży podgląd: przybliżenie i przeciąganie kadru
+    const big = $('pzBig'); const dlg = $('pzDlg');
+    const redraw = () => CUR >= 0 && render(big, S[CUR], PHOTO, VIEW[CUR]);
+    function open(i) {
+      if (!PHOTO) { toast('Najpierw wybierz zdjęcie'); $('pzFile').click(); return; }
+      CUR = i; const s = S[i]; $('pzName').textContent = s.name; $('pzNote').textContent = s.note || ''; $('pzGo').href = s.slug + '.html'; $('pzZ').value = VIEW[i].z;
+      redraw(); dlg.showModal(); track('Przymierz – ' + s.id);
+    }
+    cards.forEach((b, i) => b.onclick = () => open(i));
+    $('pzX').onclick = () => { dlg.close(); drawAll(); };
+    dlg.addEventListener('close', () => { CUR = -1; drawAll(); });
+    $('pzZ').oninput = (e) => { VIEW[CUR].z = +e.target.value; redraw(); };
+    let drag = null;
+    big.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, v: { ...VIEW[CUR] } }; big.setPointerCapture(e.pointerId); });
+    big.addEventListener('pointermove', (e) => { if (!drag) return; const k = 2.2 / big.clientWidth; const v = VIEW[CUR]; v.x = Math.max(-1, Math.min(1, drag.v.x + (e.clientX - drag.x) * k)); v.y = Math.max(-1, Math.min(1, drag.v.y + (e.clientY - drag.y) * k)); redraw(); });
+    big.addEventListener('pointerup', () => drag = null);
+    $('pzDl').onclick = async () => { const c = document.createElement('canvas'); await render(c, S[CUR], PHOTO, VIEW[CUR], { mark: true }); c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `podglad-${S[CUR].id}.jpg`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/jpeg', 0.9); };
+    function track(n) { try { window.track && window.track('ViewContent', { content_name: n }); } catch (e) { } }
+
+    // logowanie: każdy e-mail (join) – kod na 10 minut
+    let EM = '';
+    $('pzLf').onsubmit = async (e) => { e.preventDefault(); EM = $('pzEm').value.trim(); $('pzLb').disabled = true; try { await api('code', { email: EM, join: true }); $('pzTo').textContent = EM; $('pzCode').classList.remove('hidden'); $('pzC').focus(); } catch (er) { toast(er.message); } $('pzLb').disabled = false; };
+    const verify = async () => { $('pzErr').classList.add('hidden'); try { await api('verify', { email: EM, code: $('pzC').value }); toast('Zalogowano ✓'); show(true); } catch (er) { $('pzErr').textContent = er.message; $('pzErr').classList.remove('hidden'); } };
+    $('pzCb').onclick = verify; $('pzC').oninput = (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); if (e.target.value.length === 6) verify(); };
+    function show(logged) { $('pzLogin').classList.toggle('hidden', logged); $('pzApp').classList.toggle('hidden', !logged); if (logged) drawAll(); }
+    (async () => { let ok = false; try { ok = !!(await api('me')).email; } catch (e) { } if (!ok && /localhost|127\.0\.0\.1/.test(location.hostname) && location.search.includes('demo')) ok = true; show(ok); })();
+  </script>
+</Base>
