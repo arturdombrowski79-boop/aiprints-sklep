@@ -1,0 +1,133 @@
+---
+// Lokalna strona usługi w Chorzowie – treść w src/data/lokalne.js, ceny z catalog.json (w czasie budowania).
+import Base from '../layouts/Base.astro';
+import ServiceHero from './ServiceHero.astro';
+import Faq from './Faq.astro';
+import Card from './Card.astro';
+import cat from '../data/catalog.json';
+import REAL from '../data/realizacje.json';
+import { LOKALNE, AREA, zl } from '../data/lokalne.js';
+import { BREAK } from '../data/config.js';
+const { slug } = Astro.props;
+const L = LOKALNE.find((x) => x.slug === slug);
+if (!L) throw new Error('LocalLanding: brak danych dla ' + slug);
+const P = Object.fromEntries(cat.products.map((p) => [p.slug, p]));
+const site = 'https://aiprints.pl/';
+const strip = (h) => h.replace(/<[^>]+>/g, '');
+
+// wiersze cennika: [nazwa, cena regularna (liczba lub tekst), cena promocyjna|null, slug]
+const rowsOf = (T) => {
+  if (T.extra) return T.extra.map(([k, v]) => [k, v, null, T.s[0]]);
+  const out = [];
+  for (const s of T.s) {
+    const p = P[s]; if (!p) continue;
+    const k = p.promo ? p.promo.k : 1;
+    if (T.flat || !(p.tiers && p.tiers.length)) {
+      if (p.price == null) { out.push([p.name, p.priceText || 'wycena', null, s]); continue; }
+      const ti = p.tiers && p.tiers.length;
+      const reg = ti ? 'od ' + zl(p.tiers[0].p) : p.priceText;
+      const u = ((p.priceText || '').match(/\/\s*(m²|szt\.?)\s*$/) || [''])[0].replace(/\s+/g, '');
+      const pr = p.promo ? (ti || /^od/.test(p.priceText || '') ? 'od ' : '') + zl((ti ? p.tiers[0].p : p.price) * k) + u : null;
+      out.push([p.name, reg, pr, s]);
+    } else {
+      let t = p.tiers; if (T.re) { const r = new RegExp(T.re); const f = t.filter((x) => r.test(x.k)); if (f.length) t = f; }
+      if (T.max) t = t.slice(0, T.max);
+      for (const x of t) out.push([(T.s.length > 1 ? p.name.replace(/\s+[A-Z]?\d[\d×,–A-Z]*$/, '') + ' – ' : '') + (T.lab ? x.k.replace(new RegExp(T.lab), '') : x.k) + (T.suf || ''), zl(x.p), p.promo ? zl(x.p * k) : null, s]);
+    }
+  }
+  return out;
+};
+// tabela „papier × format” (fine art)
+const colsOf = (T) => { const ps = T.s.map((s) => P[s]).filter((p) => p && p.tiers); const keys = ps.length ? ps[0].tiers.map((t) => t.k) : []; return { keys, ps }; };
+const promos = [...new Set(L.tables.flatMap((T) => T.s))].map((s) => P[s]).filter((p) => p && p.promo);
+const real = (L.real || []).map((n) => REAL.find((r) => r.f === `img/realizacje/${n}.jpg`)).filter(Boolean);
+const prods = (L.prods || []).map((s) => P[s]).filter(Boolean);
+const sibs = (L.sibs || []).map((s) => LOKALNE.find((x) => x.slug === s)).filter(Boolean);
+const today = new Date().toISOString().slice(0, 10);
+const brk = BREAK && today >= BREAK.show && today <= BREAK.to;
+const fmtD = (d) => new Date(d).toLocaleDateString('pl-PL', { day: 'numeric', month: 'numeric' });
+
+const schema = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'AiPrints.pl', item: site },
+    { '@type': 'ListItem', position: 2, name: 'Usługi', item: site + 'uslugi' },
+    { '@type': 'ListItem', position: 3, name: strip(L.h1), item: site + L.slug },
+  ] },
+  { '@type': 'Service', name: L.service + ' – Chorzów', serviceType: L.service, description: L.desc, url: site + L.slug, image: site + L.img,
+    areaServed: AREA.map((n) => ({ '@type': 'City', name: n })),
+    provider: { '@type': 'LocalBusiness', '@id': site + '#pracownia', name: 'AiPrints.pl', telephone: '+48609040274', address: { '@type': 'PostalAddress', streetAddress: 'ul. Okrężna 98B', postalCode: '41-500', addressLocality: 'Chorzów', addressCountry: 'PL' } } },
+] };
+---
+<Base title={L.title} description={L.desc} canonical={L.slug} schema={schema} image={L.img} active="uslugi">
+  <ServiceHero eyebrow={L.eyebrow} title={L.h1} lead={L.lead} img={L.img} alt={L.alt} caption={L.caption} cta="Cennik" href="#cennik" shop={L.more[0][0]} shopLabel={L.more[0][1]} />
+
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-20 grid md:grid-cols-3 gap-4">
+    {L.points.map(([t, d]) => <div class="reveal rounded-[28px] bg-white border border-line p-7"><h2 class="font-display text-[26px] leading-tight">{t}</h2><p class="text-mute text-[14.5px] leading-relaxed mt-2">{d}</p></div>)}
+  </section>
+
+  <section id="cennik" class="max-w-[1100px] mx-auto px-5 md:px-10 mt-24 scroll-mt-24">
+    <p class="text-[12px] tracking-[.2em] uppercase text-gold font-semibold">Cennik · ceny brutto</p>
+    <div class="grid gap-8 mt-4">
+      {L.tables.map((T) => T.cols ? (() => { const { keys, ps } = colsOf(T); return (
+        <div class="reveal rounded-[28px] bg-white border border-line p-6 md:p-8 overflow-x-auto">
+          <h2 class="font-display text-[30px] md:text-[36px] leading-tight">{T.h}</h2>
+          {T.note && <p class="text-mute text-[14px] mt-1">{T.note}</p>}
+          <table class="w-full text-[14.5px] mt-5 min-w-[560px]">
+            <thead><tr class="text-left text-mute"><th class="py-2 pr-3 font-medium">Papier</th>{keys.map((k) => <th class="py-2 px-2 text-right font-medium">{k}</th>)}</tr></thead>
+            <tbody>{ps.map((p) => <tr class="border-t border-line"><td class="py-2 pr-3"><a class="underline underline-offset-4" href={`${p.slug}.html`}>{p.name.replace(/^Wydruk fine art na (papierze )?/, '').replace(/^./, (c) => c.toUpperCase())}</a></td>{keys.map((k) => { const t = p.tiers.find((x) => x.k === k); return <td class="py-2 px-2 text-right tabular whitespace-nowrap">{t ? (p.promo ? <><span class="promo-on text-[#c8102e] font-semibold">{zl(t.p * p.promo.k)}</span><span class="promo-reg font-semibold">{zl(t.p)}</span></> : <b class="font-semibold">{zl(t.p)}</b>) : '–'}</td>; })}</tr>)}</tbody>
+          </table>
+        </div>); })() : (
+        <div class="reveal rounded-[28px] bg-white border border-line p-6 md:p-8">
+          <h2 class="font-display text-[30px] md:text-[36px] leading-tight">{T.h}</h2>
+          {T.note && <p class="text-mute text-[14px] mt-1">{T.note}</p>}
+          <table class="w-full text-[15px] mt-5">
+            <tbody>{rowsOf(T).map(([k, reg, pr, s]) => (
+              <tr class="border-t border-line align-top">
+                <td class="py-2.5 pr-4"><a class="hover:underline underline-offset-4" href={`${s}.html`}>{k}</a></td>
+                <td class="py-2.5 text-right tabular whitespace-nowrap">{pr ? <><span class="promo-on"><b class="text-[#c8102e] font-semibold">{pr}</b> <s class="text-mute text-[13px]">{reg}</s></span><b class="promo-reg font-semibold">{reg}</b></> : <b class="font-semibold">{reg}</b>}</td>
+              </tr>))}</tbody>
+          </table>
+        </div>))}
+    </div>
+    {promos.length > 0 && <p class="promo-on text-[12.5px] text-mute mt-4">Ceny na czerwono – promocja do {fmtD(promos[0].promo.until)}. Najniższa cena z 30 dni przed obniżką: {promos.map((p) => `${p.name} – ${p.tiers && p.tiers.length ? 'od ' : ''}${zl(p.promo.low30)}`).join('; ')}.</p>}
+    <p class="text-[13.5px] text-mute mt-4">Ceny brutto (z VAT). Nie widzisz tego, czego szukasz? <a class="underline" href="kontakt.html#wycena">Napisz</a> albo zadzwoń: <a class="underline" href="tel:+48609040274">609 040 274</a>.</p>
+  </section>
+
+  {real.length > 0 && <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-24">
+    <h2 class="reveal font-display text-[40px] md:text-[52px] leading-none">Z naszej pracowni</h2>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">{real.map((r) => <figure class="reveal"><img src={r.f} alt={r.t} width={r.w} height={r.h} loading="lazy" class="w-full aspect-[3/4] object-cover rounded-[22px]" /><figcaption class="text-[12.5px] text-mute mt-2 leading-snug">{r.t}</figcaption></figure>)}</div>
+  </section>}
+
+  {prods.length > 0 && <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-24"><h2 class="reveal font-display text-[40px] md:text-[52px] leading-none">Zamów online</h2><p class="text-mute text-[15px] mt-3 max-w-[640px]">Możesz zamówić przez stronę i odebrać w pracowni (0 zł) albo dostać przesyłką.</p><div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 mt-8">{prods.map((p) => <Card p={p} c={p.cat} />)}</div></section>}
+
+  <section id="gdzie" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-24 scroll-mt-24">
+    <div class="reveal rounded-[32px] bg-ink text-white p-7 md:p-12 grid md:grid-cols-[1.2fr_1fr] gap-10">
+      <div>
+        <p class="text-[12px] tracking-[.2em] uppercase text-white/60 font-semibold">Gdzie jesteśmy</p>
+        <h2 class="font-display text-[36px] md:text-[48px] leading-tight mt-2">Pracownia AiPrints.pl w Chorzowie</h2>
+        <address class="not-italic text-[16px] leading-relaxed mt-5 text-white/85">
+          AiPrints.pl<br />ul. Okrężna 98B, 41-500 Chorzów<br />
+          Tel. <a class="underline underline-offset-4" href="tel:+48609040274">609 040 274</a><br />
+          <a class="underline underline-offset-4" href="mailto:kontakt@aiprints.pl">kontakt@aiprints.pl</a>
+        </address>
+        <p class="mt-4 text-white/85"><b class="text-white">Godziny otwarcia:</b> poniedziałek–piątek 9:00–17:00</p>
+        {brk && <p class="mt-2 text-white/70 text-[14px]">Przerwa świąteczna: {fmtD(BREAK.from)}–{fmtD(BREAK.to)}, wracamy {BREAK.resume}.</p>}
+        <div class="flex flex-wrap gap-3 mt-7"><a href="tel:+48609040274" class="btn bg-white text-ink">Zadzwoń</a><a href="https://www.google.com/maps/place/?q=place_id:ChIJxS3jtSfTFkcRKZ--r8yWHqA" target="_blank" rel="noopener" class="btn border border-white/30 text-white">Dojazd w Google Maps</a><a href="kontakt.html" class="btn border border-white/30 text-white">Kontakt</a></div>
+      </div>
+      <div class="text-white/80 text-[15px] leading-relaxed">
+        <p>Obsługujemy klientów z Chorzowa i okolic – {AREA.slice(1).join(', ').replace(/, ([^,]+)$/, ' i $1')}. Możesz przyjechać do pracowni albo zamówić online i odebrać na miejscu.</p>
+        <p class="mt-4">Wysyłamy też w całej Polsce: Paczkomat InPost 5 zł, darmowa dostawa od 149 zł.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-16">
+    <h2 class="font-display text-[30px] md:text-[36px] leading-tight">Zobacz też</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-5">
+      {[...L.more.map(([h, t, d]) => [h, t, d]), ...sibs.map((x) => [`${x.slug}.html`, `${x.nav} – Chorzów`, strip(x.h1).replace(/^[^–]+–\s*/, '')])].map(([h, t, d]) => (
+        <a href={h} class="flex items-center justify-between gap-4 rounded-2xl bg-white border border-line px-5 py-4 hover:border-ink transition"><span><b class="text-[15.5px]">{t}</b><span class="block text-[13px] text-mute leading-snug">{d}</span></span><span class="shrink-0 font-semibold">→</span></a>))}
+    </div>
+  </section>
+
+  <Faq items={L.faq} title="Pytania" />
+</Base>
