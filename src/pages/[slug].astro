@@ -200,7 +200,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
             {p.styles && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Styl obrazu</b>
                 <div class="flex flex-wrap gap-2 mt-3">{p.styles.map((o, i) => <button class="seg sty h-12 px-5 rounded-2xl border border-line bg-white text-[14px] font-medium" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o}>{o}</button>)}</div>
-                <p class="text-[12.5px] text-mute mt-1.5">Ta sama cena dla każdego stylu. Przygotujemy 2–3 propozycje i wyślemy je do akceptacji – drukujemy dopiero, gdy wybierzesz. Możesz poprosić o poprawkę.</p></div>)}
+                <p class="text-[12.5px] text-mute mt-1.5">Ta sama cena dla każdego stylu. Podgląd na płótnie po wgraniu zdjęcia jest orientacyjny – prawdziwy obraz przygotujemy w 2–3 propozycjach i wyślemy je do akceptacji – drukujemy dopiero, gdy wybierzesz. Możesz poprosić o poprawkę.</p></div>)}
             {p.papers && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Papier</b>
                 <div class="flex flex-wrap gap-2 mt-3">{p.papers.map((o, i) => <button class="seg pap h-12 px-5 rounded-2xl border border-line bg-white text-[14px] font-medium" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o}>{o}</button>)}</div>
@@ -303,7 +303,13 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
         if ($('priceReg') && K < 1 && opt && opt.dataset.p) $('priceReg').textContent = zl(r2(u / K)); };
       ['mw', 'mh'].forEach((id) => { if ($(id)) $(id).addEventListener('input', upd); });
       cfg.querySelectorAll('.pap').forEach((b) => b.onclick = () => cfg.querySelectorAll('.pap').forEach((x) => x.setAttribute('aria-pressed', String(x === b))));
-      cfg.querySelectorAll('.sty').forEach((b) => b.onclick = () => cfg.querySelectorAll('.sty').forEach((x) => x.setAttribute('aria-pressed', String(x === b))));
+      // styl obrazu (zdjecie-jako-obraz): orientacyjny filtr na podglądzie zdjęcia klienta na płótnie
+      const STYLE_FX = { 'Obraz olejny': 'saturate(1.35) contrast(1.12) sepia(.18) blur(.4px)', 'Akwarela': 'saturate(1.5) brightness(1.14) contrast(.82) blur(.7px)', 'Szkic ołówkiem': 'grayscale(1) contrast(1.9) brightness(1.18)', 'Pop-art': 'saturate(3.2) contrast(1.7) brightness(1.05)', 'Plakat retro': 'sepia(.65) saturate(1.5) contrast(1.2) hue-rotate(-12deg)' };
+      const toGal = () => { if (innerWidth < 1024) scrollTo({ top: $('galWrap').getBoundingClientRect().top + scrollY - 90, behavior: 'smooth' }); };
+      const styFx = () => { const s = cfg.querySelector('.sty[aria-pressed=true]'); const im = $('pvImg'); if (s && im) im.style.filter = STYLE_FX[s.dataset.k] || ''; };
+      cfg.querySelectorAll('.sty').forEach((b) => b.onclick = () => { cfg.querySelectorAll('.sty').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); styFx();
+        if (!photoUrl) { toast('Wgraj zdjęcie – pokażemy je na płótnie w tym stylu'); return; }
+        window.galleryFirst && window.galleryFirst(); toGal(); });
       const gal = $('gal'); const PVD = gal && gal.dataset.pv ? JSON.parse(gal.dataset.pv) : null;
       const setPv = (k) => { if (!PVD) return; const v = PVD.vars.find((x) => k.includes(x.re)) || PVD; const bg = $('pvBg');
         if (!(bg.currentSrc || bg.src).endsWith(v.img)) { bg.style.opacity = '0'; setTimeout(() => { bg.srcset = ''; bg.src = v.img; bg.onload = () => { bg.style.opacity = '1'; }; }, 150); }
@@ -317,7 +323,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
       $('qm').onclick = () => { $('qty').value = Math.max(1, +$('qty').value - 1); upd(); };
       $('qp').onclick = () => { $('qty').value = +$('qty').value + 1; upd(); };
       $('qty').oninput = upd;
-      const ph = $('photo'); if (ph) ph.onchange = () => { const f = ph.files[0]; if (!f) return; $('photoName').textContent = f.name; const r = new FileReader(); r.onload = () => { photoUrl = r.result; if ($('pvPh')) { $('pvImg').src = photoUrl; $('pvPh').classList.remove('hidden'); window.galleryFirst && window.galleryFirst(); } else { const pv = $('photoPrev'); pv.querySelector('img').src = photoUrl; pv.classList.remove('hidden'); } }; r.readAsDataURL(f); };
+      const ph = $('photo'); if (ph) ph.onchange = () => { const f = ph.files[0]; if (!f) return; $('photoName').textContent = f.name; const r = new FileReader(); r.onload = () => { photoUrl = r.result; if ($('pvPh')) { $('pvImg').src = photoUrl; $('pvPh').classList.remove('hidden'); window.galleryFirst && window.galleryFirst(); if (cfg.querySelector('.sty')) { styFx(); toGal(); } } else { const pv = $('photoPrev'); pv.querySelector('img').src = photoUrl; pv.classList.remove('hidden'); } }; r.readAsDataURL(f); };
       const txs = [...document.querySelectorAll('.pvTx')]; if (txs.length && $('txt')) $('txt').addEventListener('input', (e) => { txs.forEach((tx) => tx.textContent = e.target.value.trim() || tx.dataset.ph); window.galleryFirst && window.galleryFirst(); });
       const eta = $('eta'); if (eta) { const bf = eta.dataset.bfrom, bt = eta.dataset.bto; const iso = (d) => d.toISOString().slice(0, 10);
         const add = (d, n) => { d = new Date(d); while (n > 0) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w && w < 6 && !(iso(d) >= bf && iso(d) <= bt)) n--; } return d; };
