@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Kolejka ujęć produktów do ComfyUI (FLUX.2 [dev] + ReferenceLatent) – uruchamiać NA MACU.
 
-  python3 kolejka.py [--max N] [--dry]
+  python3 kolejka.py [--max N] [--skip K] [--dry]          # dodaje do kolejki
+  python3 kolejka.py --pobierz KATALOG                      # pobiera gotowe obrazy z /history (np. z koparki)
+  COMFY=http://192.168.55.29:8180 python3 kolejka.py ...    # inny serwer (koparka, RTX 3090)
+- --skip K: pomija pierwszych K produktów z listy (Mac bierze początek, koparka dalszą część),
+- referencja jest wysyłana przez /upload/image, więc działa też na zdalnym serwerze,
 
 - kolejność: reszta partii 2 (od litofania-lampka), potem manifest.json (bez kryształów),
 - referencja = zdjęcie -1 produktu z aiprints.pl → ~/ComfyUI-Shared/input/ujecia/u_<slug>.jpg,
@@ -9,7 +13,7 @@
 - pomija ujęcia, które już są w output (można uruchamiać ponownie po zamknięciu Comfy),
 - same zdjęcia, bez animacji (decyzja Artura 6.12).
 """
-import json, os, sys, glob, urllib.request
+import json, os, sys, glob, uuid, urllib.request, urllib.parse
 
 COMFY = os.environ.get('COMFY', 'http://127.0.0.1:8188')
 ROOT = os.path.expanduser(os.environ.get('COMFY_ROOT', '~/ComfyUI-Shared'))
@@ -68,18 +72,47 @@ def wf(slug, shot, text, seed):
      'save': {'class_type': 'SaveImage', 'inputs': {'images': ['dec', 0], 'filename_prefix': f'ujecia/{slug}__{shot}'}}}
 
 
+def arg(name, dflt=None):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else dflt
+
+
+def upload(path, slug):
+    b = uuid.uuid4().hex
+    data = open(path, 'rb').read()
+    body = (f'--{b}\r\nContent-Disposition: form-data; name="image"; filename="u_{slug}.jpg"\r\nContent-Type: image/jpeg\r\n\r\n').encode() + data + \
+        (f'\r\n--{b}\r\nContent-Disposition: form-data; name="subfolder"\r\n\r\nujecia\r\n--{b}\r\nContent-Disposition: form-data; name="overwrite"\r\n\r\ntrue\r\n--{b}--\r\n').encode()
+    urllib.request.urlopen(urllib.request.Request(COMFY + '/upload/image', body, {'Content-Type': f'multipart/form-data; boundary={b}'})).read()
+
+
+def pobierz(dest):
+    os.makedirs(dest, exist_ok=True)
+    h = json.load(urllib.request.urlopen(COMFY + '/history?max_items=100000'))
+    n = 0
+    for v in h.values():
+        for o in v.get('outputs', {}).values():
+            for im in o.get('images', []):
+                if im.get('subfolder') != 'ujecia' or im.get('type') != 'output': continue
+                f = f"{dest}/{im['filename']}"
+                if os.path.exists(f): continue
+                q = urllib.parse.urlencode({'filename': im['filename'], 'subfolder': 'ujecia', 'type': 'output'})
+                open(f, 'wb').write(urllib.request.urlopen(f'{COMFY}/view?{q}').read()); n += 1
+    print('pobrano', n, 'do', dest)
+
+
 def main():
-    mx = int(sys.argv[sys.argv.index('--max') + 1]) if '--max' in sys.argv else 10**9
+    if '--pobierz' in sys.argv: return pobierz(os.path.expanduser(arg('--pobierz')))
+    mx = int(arg('--max', 10**9)); sk = int(arg('--skip', 0))
+    done = [OUT] + [os.path.expanduser(d) for d in (arg('--done'),) if d]
     dry = '--dry' in sys.argv
     man = {j['slug']: j for j in json.load(open(HERE + '/manifest.json'))}
     order = [s for s in B2 if s in man] + [s for s in man if s not in B2]
-    order = [s for s in order if s not in SKIP and not s.startswith('krysztal-')]
+    order = [s for s in order if s not in SKIP and not s.startswith('krysztal-')][sk:]
     os.makedirs(IN, exist_ok=True)
     n = 0; miss = []
     for slug in order:
         if n >= mx: break
         j = man[slug]
-        todo = [sh for sh in ('packshot', 'wnetrze', 'detal') if not glob.glob(f'{OUT}/{slug}__{sh}_*.png')]
+        todo = [sh for sh in ('packshot', 'wnetrze', 'detal') if not any(glob.glob(f'{d}/{slug}__{sh}_*.png') for d in done)]
         if not todo: continue
         ref = f'{IN}/u_{slug}.jpg'
         if not os.path.exists(ref):
@@ -87,6 +120,7 @@ def main():
                 urllib.request.urlretrieve(SITE + j['src'], ref)
             except Exception as e:
                 miss.append(f'{slug}: {e}'); continue
+        if not dry and not COMFY.startswith('http://127.0.0.1'): upload(ref, slug)
         P = prompts(j['kind'])
         for i, sh in enumerate(('packshot', 'wnetrze', 'detal')):
             if sh not in todo: continue
