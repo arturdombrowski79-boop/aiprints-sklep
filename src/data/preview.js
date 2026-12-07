@@ -43,5 +43,7 @@ Object.assign(PREVIEW, {
   'termos-logo': { img: 'img/hf/termos-logo-1.jpg', ratio: '4/3', texts: [[35.5, 57], [50.5, 57], [66.3, 57]], text: T(0, 0, 1.2, { ph: 'TEAM', color: '#d9dde2', blend: 'screen', font: 'sans', weight: 700 }) },
   'mapa-nieba': { img: 'img/hf/mapa-nieba-1.jpg', ratio: '4/3', stars: { x: 50, y: 30.5, d: 15.8 }, text: T(50, 46, 1.0, { ph: 'Kraków · 14.06.2019', color: '#ffffff', blend: 'normal', font: 'serif' }) },
   'poduszka-zdjecie': { img: 'img/hf/poduszka-zdjecie-1.jpg', ratio: '4/3', photo: { l: 31, t: 33, w: 38, h: 50, blend: 'multiply', mask: false } },
+  // 7.12: zdjęcie klienta na płótnie, filtr stylu (orientacyjny) nakłada [slug].astro – STYLE_FX
+  'zdjecie-jako-obraz': { img: 'img/hf/zdjecie-jako-obraz-1.jpg', ratio: '4/3', photo: { l: 31.2, t: 1.6, w: 39, h: 65.4, blend: 'normal', mask: false } },
   'obraz-plotno': { img: 'img/hf/obraz-plotno-1.jpg', ratio: '4/3', photo: { l: 40, t: 8, w: 25, h: 38, blend: 'multiply', mask: false } },
 });
