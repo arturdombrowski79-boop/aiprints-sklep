@@ -19,6 +19,7 @@ import { SCENES } from '../data/przymierz.js';
 const PZ = new Set(SCENES.map((s) => s.slug));
 import { SEASON, LEAD, PREVIEW, BREAK, PROMO, GOOGLE_RATING, XMAS, PRODUCT_VIDEO } from '../data/config.js';
 import { PREVIEW as PV, RECIPIENTS } from '../data/preview.js';
+import { seoTitle, seoDesc, recTitle, CAT_SEO } from '../data/seo.js';
 export function getStaticPaths() {
   return [
     ...cat.cats.filter((c) => SEASON || c.slug !== 'na-swieta').map((c) => ({ params: { slug: c.slug }, props: { kind: 'cat', c } })),
@@ -52,7 +53,7 @@ const crumbs = kind === 'cat' ? [['Sklep', 'sklep.html'], [c.name, `${c.slug}.ht
 const bc = { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: site + u })) };
 const schema = kind === 'cat'
   ? { '@context': 'https://schema.org', '@graph': [bc, { '@type': 'CollectionPage', name: c.name, description: c.lead }] }
-  : { '@context': 'https://schema.org', '@graph': [bc, p.price ? null : { '@type': 'Service', name: p.name, description: d.desc.join(' '), image: site + d.img, url: site + p.slug + '.html', areaServed: 'PL', provider: { '@type': 'LocalBusiness', '@id': site + '#pracownia', name: 'AiPrints.pl' } }, p.price ? { '@type': 'Product', name: p.name, description: d.desc.join(' '), image: site + d.img, sku: p.slug, brand: { '@type': 'Brand', name: 'AiPrints.pl' }, ...(p.price ? { offers: { '@type': 'Offer', price: ((p.tiers ? p.tiers[0].p : p.price) * K).toFixed(2), ...(p.promo ? { validFrom: (p.promo.from || PROMO.from) + 'T00:00:00+01:00', priceValidUntil: p.promo.until } : {}), hasMerchantReturnPolicy: p.kind === 'ready' ? { '@type': 'MerchantReturnPolicy', applicableCountry: 'PL', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 14, returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility' } : { '@type': 'MerchantReturnPolicy', applicableCountry: 'PL', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' }, priceCurrency: 'PLN', availability: 'https://schema.org/InStock', url: site + p.slug + '.html', seller: { '@type': 'Organization', name: 'AiPrints.pl' }, shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: '5.00', currency: 'PLN' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'PL' }, deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: HT[0], maxValue: HT[1], unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' } } } } } : {}) } : null].filter(Boolean) };
+  : { '@context': 'https://schema.org', '@graph': [bc, p.price ? null : { '@type': 'Service', name: p.name, description: d.desc.join(' '), image: site + d.img, url: site + p.slug + '.html', areaServed: 'PL', provider: { '@type': 'LocalBusiness', '@id': site + '#pracownia', name: 'AiPrints.pl' } }, p.price ? { '@type': 'Product', name: p.name, description: d.desc.join(' '), image: [...new Set([d.img, ...(p.gallery || [])])].filter((x) => !x.endsWith('.svg')).slice(0, 4).map((x) => site + x).concat(d.img.endsWith('.svg') ? [site + d.img] : []), sku: p.slug, category: d.cc.name, brand: { '@type': 'Brand', name: 'AiPrints.pl' }, ...(p.price ? { offers: { '@type': 'Offer', price: ((p.tiers ? p.tiers[0].p : p.price) * K).toFixed(2), ...(p.promo ? { validFrom: (p.promo.from || PROMO.from) + 'T00:00:00+01:00', priceValidUntil: p.promo.until } : {}), hasMerchantReturnPolicy: p.kind === 'ready' ? { '@type': 'MerchantReturnPolicy', applicableCountry: 'PL', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 14, returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility' } : { '@type': 'MerchantReturnPolicy', applicableCountry: 'PL', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' }, priceCurrency: 'PLN', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', url: site + p.slug + '.html', seller: { '@type': 'Organization', name: 'AiPrints.pl' }, shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: '5.00', currency: 'PLN' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'PL' }, deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: HT[0], maxValue: HT[1], unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' } } } } } : {}) } : null].filter(Boolean) };
 // SEO kategorii usługowych: tytuł/H1/opis pod frazy, których szukają klienci (Katowice, Chorzów, Śląsk)
 const SEO = {
   'koszulki-kubki-gadzety': { t: 'Koszulki z nadrukiem, kubki i gadżety ze zdjęciem – Chorzów, Katowice', h: 'Koszulki, kubki i gadżety', d: 'Koszulki i bluzy z logo lub imieniem (folia flex, sublimacja), kubki ze zdjęciem, poduszki, torby i gadżety z nadrukiem. Kreator online, projekt do akceptacji, pracownia w Chorzowie.' },
@@ -61,11 +62,12 @@ const SEO = {
   'odbitki-zdjec': { t: 'Odbitki zdjęć i powiększenia 10×15–70×100 – Chorzów, Katowice', h: 'Odbitki zdjęć', d: 'Odbitki zdjęć z telefonu i aparatu od 1,80 zł: 10×15, 13×18, 15×21, 20×30 na papierze fotograficznym Epson (błyszczący, satynowy, matowy) i powiększenia 30×40–70×100, także na matowym ImPrime. Zwykle gotowe w 24 h. Odbiór w Chorzowie lub wysyłka.' },
   'dla-fotografow': { t: 'Druk fine art i druk pigmentowy (giclée) – Katowice, Chorzów', h: 'Druk fine art i fotografia', d: 'Druk pigmentowy fine art (giclée) na papierach Hahnemühle i Canson: Epson SureColor P9500, 12 tuszów pigmentowych, soft proof na EIZO, edycje Digigraphie®. Cennik papierów A4–A0 online. Chorzów, 10 minut od Katowic.' },
   'wydruki-3d': { t: 'Wydruki 3D na zamówienie – Katowice, Chorzów', h: 'Wydruki 3D', d: 'Gotowe wydruki 3D i druk 3D na zamówienie z Twojego pliku STL/3MF – kalkulator ceny online. PLA, PETG, ASA, TPU, wielokolor do 8 kolorów. Pracownia w Chorzowie.' },
+  ...CAT_SEO,
 };
 const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').replace(',00', '') + ' zł';
 ---
 {kind === 'cat' ? (
-<Base title={SEO[c.slug]?.t || `${c.name} – pracownia w Chorzowie`} description={SEO[c.slug]?.d || c.lead} canonical={`${c.slug}`} schema={schema} active={c.slug}>
+<Base title={SEO[c.slug]?.t || (rec ? recTitle(c.name) : `${c.name} – pracownia w Chorzowie`)} description={SEO[c.slug]?.d || c.lead} canonical={`${c.slug}`} schema={schema} active={c.slug}>
   <section class="max-w-[1360px] mx-auto px-5 md:px-10 pt-8">
     <div class="relative rounded-[40px] overflow-hidden px-7 md:px-14 pt-10 pb-12 md:py-16" style={`background:${({ 'gotowe-prezenty': '#ebe6f2', 'odbitki-zdjec': '#efe8df', 'prezenty-ze-zdjeciem': '#e9eef5', 'prezenty-z-grawerem': '#f1e7da', 'slub-i-okazje': '#f3e9ea', 'dla-firm': '#e7e7e4', 'wspolnoty-i-spoldzielnie': '#e3ece7', 'salony-beauty': '#f4e6ee', 'na-swieta': '#f2e4e1' })[c.slug] || '#efe7ee'}`}>
       <nav class="text-[13px] text-ink/75 relative z-10" aria-label="Okruszki">{crumbs.map(([n, u], i) => <>{i > 0 && <span class="mx-2">/</span>}<a href={u} class="hover:text-ink">{n}</a></>)}</nav>
@@ -75,7 +77,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
         {c.slug === 'gotowe-prezenty' && <><p id="xmasCat" hidden data-xto={XMAS.to} class="inline-block mt-6 rounded-full bg-acc text-white text-[15px] font-semibold px-5 py-2.5">Zamów do {XMAS.label} – wyślemy przed świętami</p><script is:inline>(function(){var e=document.getElementById("xmasCat");if(new Date().toISOString().slice(0,10)<=e.dataset.xto)e.hidden=false;})()</script></>}
       </div>
       <div class="hidden lg:block absolute right-10 top-1/2 -translate-y-1/2 w-[40%] h-[86%]">
-        {d.items.filter((x) => x.img).slice(0, 3).map((x, i) => <img src={x.img} alt="" class="absolute rounded-[26px] object-cover shadow-[0_30px_60px_-20px_rgba(0,0,0,.35)]" style={['right:0;top:0;width:52%;aspect-ratio:1;transform:rotate(6deg)', 'left:4%;top:14%;width:46%;aspect-ratio:1;transform:rotate(-7deg)', 'left:30%;bottom:0;width:44%;aspect-ratio:1;transform:rotate(2deg)'][i]} />)}
+        {d.items.filter((x) => x.img).slice(0, 3).map((x, i) => <img src={x.img} alt={x.name} class="absolute rounded-[26px] object-cover shadow-[0_30px_60px_-20px_rgba(0,0,0,.35)]" style={['right:0;top:0;width:52%;aspect-ratio:1;transform:rotate(6deg)', 'left:4%;top:14%;width:46%;aspect-ratio:1;transform:rotate(-7deg)', 'left:30%;bottom:0;width:44%;aspect-ratio:1;transform:rotate(2deg)'][i]} />)}
       </div>
     </div>
   </section>
@@ -135,7 +137,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
 
 </Base>
 ) : (
-<Base title={`${p.name}${p.price ? ' – ' + (p.promo ? 'od ' + String((Math.round((p.tiers ? p.tiers[0].p : p.price) * p.promo.k * 100) / 100).toFixed(2)).replace('.', ',').replace(',00', '') + ' zł (−' + p.promo.pct + '%)' : p.tiers ? 'od ' + p.tiers[0].p + ' zł' : p.priceText) : ''}`} description={`${d.desc[0]} Robimy w pracowni w Chorzowie, podgląd przed produkcją, wysyłka w całej Polsce.`.slice(0, 300)} canonical={p.slug} schema={schema} image={d.img} active={p.cat}>
+<Base title={seoTitle(p)} description={seoDesc(p, d.desc[0]).slice(0, 300)} canonical={p.slug} schema={schema} image={d.img} active={p.cat}>
   <section class="max-w-[1360px] mx-auto px-5 md:px-10 pt-10">
     <nav class="text-[13px] text-mute" aria-label="Okruszki">{crumbs.map(([n, u], i) => <>{i > 0 && <span class="mx-2">/</span>}<a href={u} class="hover:text-ink">{n}</a></>)}</nav>
     <div class="grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-16 mt-6">
@@ -181,7 +183,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
                 {pv?.th ? (
                 <div class="grid grid-cols-3 gap-2.5 mt-3">{d.opts.opts.flatMap((o) => o.k.endsWith(LEDK) ? [] : [o, ...d.opts.opts.filter((x) => x.k === o.k + LEDK)]).map((o, i) => { const t = pv.th.find((x) => o.k.includes(x.re)); return (
                   <button class="seg opt rounded-2xl border border-line bg-white p-1.5 text-left text-[13px] font-medium leading-tight aria-pressed:border-ink aria-pressed:ring-1 aria-pressed:ring-ink" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o.k} data-p={o.p ?? ''}>
-                    {t && <img src={t.img} alt="" width="320" height="240" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-xl bg-[#1a1512]" />}
+                    {t && <img src={t.img} alt="" aria-hidden="true" width="320" height="240" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-xl bg-[#1a1512]" />}
                     <span class="block px-1 pt-2">{t ? t.label : o.k}</span>
                     {o.p && <span class="sub block px-1 pb-1 pt-0.5 text-mute font-normal">{fmt(o.p * K)}</span>}
                   </button>); })}</div>
@@ -272,7 +274,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
 
   {!(p.quote || !p.price) && (
   <div id="sticky" style="transform:translateY(110%)" class="fixed bottom-0 left-0 right-0 z-30 glass border-t border-white/70 transition-transform duration-500">
-    <div class="max-w-[1320px] mx-auto px-6 py-3 flex items-center gap-4"><img src={d.img} alt="" class="w-12 h-12 rounded-xl object-cover" /><b class="flex-1 text-[15px] font-medium line-clamp-1">{p.name}</b><button onclick="document.getElementById('add').scrollIntoView({behavior:'smooth',block:'center'})" class="h-11 px-6 rounded-full bg-ink text-white font-semibold text-[14px]">Personalizuj</button></div>
+    <div class="max-w-[1320px] mx-auto px-6 py-3 flex items-center gap-4"><img src={d.img} alt="" aria-hidden="true" class="w-12 h-12 rounded-xl object-cover" /><b class="flex-1 text-[15px] font-medium line-clamp-1">{p.name}</b><button onclick="document.getElementById('add').scrollIntoView({behavior:'smooth',block:'center'})" class="h-11 px-6 rounded-full bg-ink text-white font-semibold text-[14px]">Personalizuj</button></div>
   </div>)}
   <script>
     import { addItem, zl } from '../scripts/cart.js';
