@@ -1,9 +1,10 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
-const P = '/home/claude/aiprints-sklep/public/';
+const P = (process.env.REPO || '/home/claude/aiprints-sklep') + '/public/';
 const logo = fs.readFileSync(P+'img/logo-white.svg','utf8');
 const img = f => 'data:image/jpeg;base64,' + fs.readFileSync(P+f).toString('base64');
 const T = [
+ {id:'2ONaMZRLNCM', imgs:['img/hf/ulotki-reklamowe-1.jpg','img/hf/wizytowki-firmowe-1.jpg','img/hf/teczki-firmowe-a4-1.jpg','img/hf/wizytowki-lakier-3d-1.jpg'], tag:'KALKULATOR', h:'DRUKU ONLINE', sub:'1000 ulotek A5 · 182 zł z VAT', badge:''},
  {id:'MV7XDGjTkA4', imgs:['img/hf/kalendarz-adwentowy-mikolaj-2.jpg','img/hf/kalendarz-adwentowy-mikolaj-4.jpg'], tag:'ADWENT', h:'MIKOŁAJ SCHODZI KOMINEM', sub:'kalendarz z druku 3D · 24 prezenty', badge:'149 zł'},
  {id:'k0s2p02-4nU', imgs:['img/hf/kapibary-mikolaj-zawieszki-sq.jpg','img/hf/doniczka-zaba-3d-sq.jpg','img/hf/piernikowy-domek-zawieszka-sq.jpg','img/hf/wazek-gietki-3d-sq.jpg'], tag:'GOTOWE', h:'PREZENTY 3D', sub:'wysyłka 1–3 dni · Paczkomat 5 zł', badge:'od<br>12 zł'},
  {id:'XVX_SyQnSk8', imgs:['img/hf/wizytowki-metalowe-1.jpg','img/hf/krysztal-pupil-2.jpg','img/hf/medale-grawer-2.jpg','img/hf/moneta-pamiatkowa-1.jpg'], tag:'NOWOŚCI', h:'Z GRAWERA', sub:'wizytówki metalowe · kryształy · medale', badge:'od<br>29 zł'},

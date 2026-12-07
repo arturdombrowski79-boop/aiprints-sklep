@@ -14,3 +14,4 @@ art/
 # broszury do druku (Xerox C75) – generowane lokalnie, nie na stronę
 public/pliki/druk/
 public/pliki/*-a5.pdf
+produkcja/out/

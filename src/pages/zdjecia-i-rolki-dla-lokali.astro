@@ -1,0 +1,148 @@
+---
+// Usługa „agencja lokalna”: zdjęcia, wideo, dron na miejscu + prowadzenie social media i Google + druk z tych zdjęć.
+// 6.12 (Artur): próbka 89 zł netto, odliczana od sesji/abonamentu.
+// Struktura 6.12.2026 (v2): jednorazowe (próbka / sesja / film / dron) + 3 abonamenty miesięczne. Ceny – propozycja do akceptacji Artura.
+import Base from '../layouts/Base.astro';
+import ServiceHero from '../components/ServiceHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Faq from '../components/Faq.astro';
+const STEPS = [
+  ['Próbka za 89 zł', 'Przyjeżdżam na ok. 45 minut: zdjęcia 2–3 dań (albo efektów w salonie) i krótka rolka. Zostają u Was, a 89 zł odliczam, gdy zamówicie sesję lub abonament.'],
+  ['Sesja startowa', 'Do 2 godzin w lokalu: cała karta lub cennik, wnętrze, zespół, 2 rolki. To baza zdjęć do menu, Google i social mediów.'],
+  ['Druk z tych zdjęć', 'Menu, cenniki, plakaty, vouchery, naklejki z kodem QR – z naszej pracowni w Chorzowie, zwykle w 2–3 dni robocze.'],
+  ['Abonament miesięczny', 'Co miesiąc nowe zdjęcia i nagrania u Was, publikacje według kalendarza, wizytówka Google i druk w pakiecie.'],
+];
+const PROD = [
+  { t: 'Zdjęcia', c: '#EC008C', d: 'Sony A7R V (61 Mpx) z obiektywami G Master, lampy studyjne na miejscu.', i: ['dania, napoje, desery – w jednym stylu i świetle', 'efekty zabiegów, metamorfozy przed i po', 'wnętrze, ogródek, witryna', 'zespół i portrety właściciela', 'gotowe formaty: menu, Google, Booksy, aplikacje z dostawą'] },
+  { t: 'Wideo i rolki', c: '#00a2de', d: 'Sony ZV-E1 4K, gimbal DJI Osmo, mikrofony bezprzewodowe DJI Mic 3.', i: ['rolki pionowe 15–30 s z napisami', 'kuchnia i zaplecze od kulis', 'krótkie wypowiedzi szefa kuchni lub stylistki', 'film o lokalu 60–90 s (strona, Google, YouTube)', 'relacje z wydarzeń, degustacji, otwarcia'] },
+  { t: 'Dron', c: '#1a1a1a', d: 'Ujęcia z powietrza – lokal na tle okolicy, ogródek, parking, dojazd.', i: ['zdjęcia i krótkie przeloty do rolek', 'otwarcie rolki albo filmu o lokalu', 'przelot FPV przez cały lokal – z wejścia, przez salę, aż do kuchni', 'zdjęcie główne w wizytówce Google', 'loty zgodnie z przepisami ULC – w strefach lotniska i nad tłumem tylko za zgodą lub wcale'] },
+  { t: 'Publikacja i Google', c: '#d4a300', d: 'Wszystko, co nagram, trafia tam, gdzie szukają Was klienci.', i: ['kalendarz publikacji na cały miesiąc z góry', 'publikujemy dopiero po Twojej akceptacji', 'wpisy, zdjęcia i produkty w wizytówce Google', 'akcje sezonowe: Walentynki, Dzień Matki, święta, lato', 'bez kupowania obserwujących; reklamy płatne tylko za Twoją zgodą, z osobnego budżetu'] },
+];
+const CH = [
+  ['Instagram', 'posty, rolki, relacje'],
+  ['Facebook', 'te same treści + wydarzenia'],
+  ['TikTok', 'rolki (pakiet od 1290 zł)'],
+  ['YouTube Shorts', 'rolki (pakiet Premium)'],
+  ['Wizytówka Google', 'zdjęcia, wpisy, produkty'],
+  ['Booksy, Pyszne, Glovo, Wolt', 'zdjęcia dań i usług'],
+  ['Twoja strona www', 'zdjęcia i film do podmiany'],
+  ['Druk w lokalu', 'menu, plakaty, QR, vouchery'],
+];
+const ONE = [
+  { n: 'Próbka', p: '89 zł', u: 'netto, odliczamy od sesji', i: ['ok. 45 minut w lokalu', 'zdjęcia 2–3 dań lub efektów', '1 krótka rolka', 'zdjęcia zostają u Was', '89 zł odliczamy od sesji lub abonamentu'] },
+  { n: 'Sesja startowa', p: '690 zł', u: 'netto, jednorazowo', i: ['do 2 godzin u Was', 'do 15 dań lub usług + wnętrze i zespół', '2 rolki pionowe z napisami', 'zdjęcia do menu, Google i aplikacji'] },
+  { n: 'Film o lokalu', p: '990 zł', u: 'netto, jednorazowo', i: ['pół dnia zdjęć wideo', 'film 60–90 s (poziomy) + 3 rolki pionowe', 'wypowiedź właściciela z mikrofonem', 'muzyka z licencją'] },
+  { n: 'Ujęcia z drona', p: '+290 zł', u: 'netto, do sesji lub filmu', i: ['zdjęcia lokalu z powietrza', 'krótkie przeloty do rolek', 'zdjęcie główne do Google', 'tylko tam, gdzie wolno latać'] },
+  { n: 'Przelot FPV przez lokal', p: 'wycena', u: 'indywidualnie', i: ['jedno ujęcie bez cięć: wejście, sala, bar, kuchnia', 'idealne na otwarcie, nową kartę, film o lokalu', 'nagrywamy przed otwarciem, bez gości'] },
+];
+const MONTH = [
+  { n: 'Start', p: '890 zł', f: 'kawiarnia, mały salon, bistro', i: ['1 wizyta z aparatem w miesiącu (do 2 h)', '8 postów + 4 rolki miesięcznie', 'relacje 2× w tygodniu', 'Instagram i Facebook', '4 wpisy i nowe zdjęcia w Google', 'druk w pakiecie: plakat A3 albo 100 ulotek A5', 'krótkie podsumowanie miesiąca'] },
+  { n: 'Lokal na bieżąco', p: '1290 zł', f: 'restauracja, większy salon', hl: true, i: ['2 wizyty w miesiącu', '12 postów + 8 rolek miesięcznie', 'relacje 3× w tygodniu', 'Instagram, Facebook i TikTok', 'wpis w Google co tydzień', 'druk w pakiecie do 250 zł (menu, plakaty, vouchery)', 'odpowiedzi na komentarze', 'podsumowanie + 15 min rozmowy'] },
+  { n: 'Premium', p: '1990 zł', f: 'restauracja z eventami, 2–3 lokale', i: ['wizyta co tydzień', '16 postów + 12 rolek miesięcznie', 'relacje codziennie', '+ YouTube Shorts', 'Google + pomoc w odpowiedziach na opinie', 'druk w pakiecie do 500 zł', 'co kwartał: dron + film o lokalu', 'akcje sezonowe i obsługa reklam (budżet osobno)'] },
+];
+const MFLOW = [
+  ['Do 25. dnia', 'Wysyłam plan na kolejny miesiąc: tematy, daty wizyt, akcje (np. nowa karta, Walentynki).'],
+  ['Wizyty', 'Przyjeżdżam w umówionej godzinie – zdjęcia, rolki, czasem dron. Wy pracujecie normalnie.'],
+  ['Akceptacja', 'Gotowe posty i rolki widzisz przed publikacją – na telefonie, jednym kliknięciem.'],
+  ['Publikacja i druk', 'Publikuję według kalendarza, odświeżam Google, drukuję to, co jest w pakiecie.'],
+  ['Podsumowanie', 'Na koniec miesiąca liczby: wyświetlenia, obserwujący, skany kodów QR, telefony i trasy z Google.'],
+];
+const REAL = [['lunchtime-potykacz.jpg', 'Potykacz „Pizza – zadzwoń i zamów” – restauracja LunchTime, Bytom'], ['lunchtime-numery-komplet.jpg', 'Komplet numerów stolików z akrylu z nadrukiem UV – LunchTime'], ['lunchtime-menu-gofry.jpg', 'Menu z nadrukiem UV na drewnianej podstawce – LunchTime'], ['lunchtime-koszulka.jpg', 'Koszulki obsługi z imieniem i logo – LunchTime']];
+const faq = [
+  ['Ile kosztuje próbka?', '89 zł netto. Przyjeżdżam na ok. 45 minut, robię zdjęcia 2–3 dań lub efektów i krótką rolkę. Zdjęcia zostają u Was, a jeśli potem zamówicie sesję albo abonament, te 89 zł odliczam od ceny.'],
+  ['Jak długa jest umowa?', 'Abonament jest miesięczny, z miesięcznym wypowiedzeniem. Pakiet można zmienić z miesiąca na miesiąc. Sesję, film i druk zamówisz też bez abonamentu.'],
+  ['Czy muszę podawać hasła do Instagrama i Facebooka?', 'Nie. Dodajesz mnie jako osobę z dostępem w Meta Business Suite i jako menedżera w wizytówce Google. Konta zostają Twoje i w każdej chwili możesz dostęp odebrać.'],
+  ['Do kogo należą zdjęcia i filmy?', 'Możesz z nich korzystać bez ograniczeń w swoim lokalu: social media, strona, Google, aplikacje, druk. My możemy pokazać wybrane w naszym portfolio – jeśli się zgodzisz.'],
+  ['Co nie jest w cenie?', 'Budżet na płatne reklamy (płacisz bezpośrednio Meta lub Google), druk ponad limit pakietu, sesje poza strefą dojazdu i dodatkowe wizyty poza pakietem.'],
+  ['Co to jest przelot FPV?', 'Mały dron, który przelatuje przez wnętrze lokalu jednym płynnym ujęciem – od drzwi, przez salę, aż do kuchni. Nagrywamy go przed otwarciem, bez gości. Cenę ustalamy po obejrzeniu lokalu.'],
+  ['Czy dron wszędzie poleci?', 'Nie. Część Chorzowa i Katowic leży w strefach, gdzie latanie wymaga zgody, a nad ludźmi latać nie wolno. Sprawdzamy to przed sesją – jeśli się nie da, nie płacisz za drona.'],
+  ['Czy obiecujecie zasięgi albo pełną salę?', 'Nie. Obiecujemy dobre, prawdziwe zdjęcia, regularne publikacje i druk na miejscu. Efekty mierzymy uczciwie – każdy wydruk ma własny kod QR.'],
+  ['Czy korzystacie z AI?', 'Tak, w tle – przy opisach, napisach do rolek i obróbce. Jedzenie i efekty na zdjęciach są zawsze prawdziwe.'],
+  ['Gdzie dojeżdżacie?', 'Chorzów, Bytom, Świętochłowice, Siemianowice Śląskie i Katowice – dojazd w cenie. Dalej – zapytaj.'],
+];
+const box = 'reveal rounded-[30px] bg-white border border-line p-7';
+---
+<Base title="Zdjęcia, rolki, dron i social media dla restauracji i salonów – Chorzów" description="Zdjęcia dań i efektów, rolki, film i ujęcia z drona, prowadzenie Instagrama, Facebooka, TikToka i wizytówki Google oraz druk menu i plakatów – z jednej pracowni w Chorzowie. Abonament od 890 zł netto, próbka 89 zł." canonical="zdjecia-i-rolki-dla-lokali" service="Zdjęcia, rolki i social media dla lokali" active="zdjecia-i-rolki-dla-lokali">
+  <ServiceHero eyebrow="Dla restauracji, kawiarni i salonów · Chorzów i okolice" title={'Zdjęcia, rolki i druk <em class="text-gold">dla Twojego lokalu.</em>'} lead="Przyjeżdżam z aparatem, kamerą i dronem do restauracji, kawiarni albo salonu. Co miesiąc nowe zdjęcia i rolki, publikacje na Instagramie, Facebooku, TikToku i w Google – a z tych samych zdjęć drukuję menu, plakaty i vouchery we własnej pracowni. Zaczynamy od próbki za 89 zł." img="img/realizacje/rollup-festyn.jpg" alt="Pracownia AiPrints.pl przy Okrężnej w Chorzowie – roll-up przy drukarkach" caption="Nasza pracownia przy Okrężnej w Chorzowie" cta="Zamów próbkę" shop="#abonament" shopLabel="Pakiety miesięczne" />
+
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-20">
+    <div class="reveal rounded-[30px] bg-ink text-white p-7 md:p-10 grid md:grid-cols-[1.4fr_1fr] gap-6 items-center">
+      <div><p class="text-[12px] tracking-[.22em] uppercase font-semibold text-[#FFE600]">Na początek</p><h2 class="font-display text-[34px] md:text-[48px] leading-[1.02] mt-3">Zdjęcia 2–3 dań i krótka rolka za 89 zł.</h2><p class="text-white/75 text-[15.5px] leading-relaxed mt-4 max-w-[560px]">Ok. 45 minut, w godzinie, która Wam pasuje. Zdjęcia zostają u Was. Jeśli się spodobają i zamówicie sesję lub abonament, 89 zł odliczam od ceny.</p></div>
+      <div class="flex flex-col gap-3 md:items-end"><a href="sms:+48609040274?body=Dzień dobry, chcemy próbkę zdjęć. Lokal: " class="btn bg-white text-ink">Napisz SMS →</a><a href="tel:+48609040274" class="btn border border-white/40" style="color:#fff">609 040 274</a><a href="#zapytanie" class="text-[14px] underline text-white/80">albo formularz</a></div>
+    </div>
+  </section>
+
+  <section id="jak" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28 scroll-mt-24">
+    <h2 class="reveal font-display text-[44px] md:text-[60px] leading-none">Jak to działa</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+      {STEPS.map(([t, d], i) => (
+        <div class={box}><span class="w-10 h-10 rounded-full bg-ink text-white grid place-items-center font-semibold">{i + 1}</span><h3 class="font-display text-[26px] leading-tight mt-5">{t}</h3><p class="text-mute text-[14.5px] leading-relaxed mt-3">{d}</p></div>))}
+    </div>
+    <p class="reveal text-[13px] text-mute mt-5">Każdy krok jest osobno – możesz skończyć na próbce, na sesji albo na druku.</p>
+  </section>
+
+  <section id="co-robimy" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28 scroll-mt-24">
+    <h2 class="reveal font-display text-[44px] md:text-[60px] leading-none">Co robimy u Was na miejscu</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+      {PROD.map((k) => (
+        <div class={box}><span class="block w-10 h-1.5 rounded-full" style={`background:${k.c}`}></span><h3 class="font-display text-[28px] leading-tight mt-4">{k.t}</h3><p class="text-mute text-[14px] leading-relaxed mt-2">{k.d}</p>
+          <ul class="mt-4 grid gap-2 text-[14.5px]">{k.i.map((x) => <li class="flex gap-2.5"><span style={`color:${k.c}`}>●</span><span>{x}</span></li>)}</ul></div>))}
+    </div>
+  </section>
+
+  <section id="gdzie" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28 scroll-mt-24">
+    <h2 class="reveal font-display text-[44px] md:text-[60px] leading-none">Gdzie to publikujemy</h2>
+    <p class="reveal text-mute text-[15px] mt-4 max-w-[640px]">Jedna wizyta z aparatem daje materiał na wszystkie kanały naraz – i na druk w lokalu.</p>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-8">
+      {CH.map(([t, d]) => <div class="reveal rounded-[22px] bg-white border border-line px-5 py-4"><b class="text-[16px]">{t}</b><p class="text-mute text-[13.5px] mt-1">{d}</p></div>)}
+    </div>
+  </section>
+
+  <section id="jednorazowo" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28 scroll-mt-24">
+    <h2 class="reveal font-display text-[44px] md:text-[60px] leading-none">Jednorazowo</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+      {ONE.map((k) => (
+        <div class={box}><h3 class="font-display text-[26px] leading-tight">{k.n}</h3><p class="mt-3"><b class="text-[30px] font-bold">{k.p}</b> <span class="text-[13.5px] text-mute">{k.u}</span></p>
+          <ul class="mt-4 grid gap-2 text-[14.5px]">{k.i.map((x) => <li class="flex gap-2.5"><span class="text-[#EC008C]">●</span><span>{x}</span></li>)}</ul></div>))}
+    </div>
+  </section>
+
+  <section id="abonament" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28 scroll-mt-24">
+    <h2 class="reveal font-display text-[44px] md:text-[60px] leading-none">Pakiety miesięczne</h2>
+    <p class="reveal text-mute text-[15px] mt-4 max-w-[680px]">Umowa miesięczna, bez długich zobowiązań. Pakiet możesz zmienić z miesiąca na miesiąc. Na start polecamy sesję startową – wtedy od pierwszego miesiąca jest z czego publikować.</p>
+    <div class="grid lg:grid-cols-3 gap-4 mt-10">
+      {MONTH.map((k) => (
+        <div class={`reveal rounded-[30px] p-7 border ${k.hl ? 'bg-ink text-white border-ink' : 'bg-white border-line'}`}>
+          {k.hl && <p class="text-[12px] tracking-[.18em] uppercase font-semibold text-[#FFE600] mb-2">Najczęściej wybierany</p>}
+          <h3 class="font-display text-[30px] leading-tight">{k.n}</h3>
+          <p class={`text-[14px] mt-1 ${k.hl ? 'text-white/70' : 'text-mute'}`}>dla: {k.f}</p>
+          <p class="mt-3"><b class="text-[34px] font-bold">{k.p}</b> <span class={`text-[14px] ${k.hl ? 'text-white/70' : 'text-mute'}`}>netto / miesiąc</span></p>
+          <ul class="mt-5 grid gap-2 text-[15px]">{k.i.map((x) => <li class="flex gap-2.5"><span class={k.hl ? 'text-[#FFE600]' : 'text-[#EC008C]'}>●</span><span>{x}</span></li>)}</ul>
+        </div>))}
+    </div>
+    <p class="reveal text-[13px] text-mute mt-5">Ceny netto (+23% VAT), faktura VAT. Budżet na płatne reklamy nie jest wliczony – płacisz go bezpośrednio Meta lub Google, tylko jeśli chcesz. Dojazd w Chorzowie, Bytomiu, Świętochłowicach, Siemianowicach i Katowicach w cenie.</p>
+  </section>
+
+  <section id="miesiac" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28 scroll-mt-24">
+    <h2 class="reveal font-display text-[44px] md:text-[60px] leading-none">Jak wygląda miesiąc</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-4 mt-10">
+      {MFLOW.map(([t, d], i) => (
+        <div class={box}><span class="w-10 h-10 rounded-full bg-ink text-white grid place-items-center font-semibold">{i + 1}</span><h3 class="font-display text-[24px] leading-tight mt-5">{t}</h3><p class="text-mute text-[14px] leading-relaxed mt-3">{d}</p></div>))}
+    </div>
+  </section>
+
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28 grid md:grid-cols-2 gap-4">
+    <div class="reveal rounded-[30px] bg-white border border-line p-7 md:p-9"><h2 class="font-display text-[34px] leading-none">Co obiecujemy</h2><ul class="mt-6 grid gap-3 text-[15.5px]">{['Prawdziwe zdjęcia Twoich dań i Twojej pracy – nie zdjęcia z banku.', 'Regularność – publikacje według kalendarza, bez proszenia się.', 'Twoje konta zostają Twoje – bez podawania haseł.', 'Druk na miejscu w Chorzowie, bez pośredników.', 'Każdy wydruk z własnym kodem QR – widać, ile osób z niego weszło.'].map((x) => <li class="flex gap-3"><b class="text-[#00a2de]">✓</b>{x}</li>)}</ul></div>
+    <div class="reveal rounded-[30px] bg-white border border-line p-7 md:p-9"><h2 class="font-display text-[34px] leading-none">Czego nie obiecujemy</h2><ul class="mt-6 grid gap-3 text-[15.5px]">{['„Viralowych” zasięgów ani pełnej sali w tydzień.', 'Kupowanych obserwujących ani fałszywych opinii.', 'Cudów od „ekspertów od lejków sprzedażowych”.'].map((x) => <li class="flex gap-3"><b class="text-[#EC008C]">✕</b>{x}</li>)}</ul></div>
+  </section>
+
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28">
+    <div class="flex flex-wrap items-end justify-between gap-4"><h2 class="reveal font-display text-[44px] md:text-[60px] leading-none">Z naszej pracowni</h2><p class="reveal text-mute text-[14.5px] max-w-[440px]">Prawdziwe realizacje AiPrints.pl – także dla gastronomii. Zdjęć dań jeszcze tu nie ma – pierwsze zrobimy u Was.</p></div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+      {REAL.map(([f, c]) => <figure class="reveal"><img src={`img/realizacje/${f}`} alt={c} loading="lazy" class="w-full aspect-[3/4] object-cover rounded-[22px]" /><figcaption class="text-[13px] text-mute mt-2">{c}</figcaption></figure>)}
+    </div>
+  </section>
+
+  <section class="max-w-[960px] mx-auto px-5 md:px-10 mt-28"><QuoteForm about="Zdjęcia i rolki dla lokalu" title="Zamów próbkę" hint="Nazwa i adres lokalu, czym się zajmujecie (restauracja, kawiarnia, salon…), kiedy najlepiej przyjechać, który pakiet Cię interesuje. Możesz dodać link do Instagrama lub Facebooka." /></section>
+  <Faq items={faq} />
+</Base>

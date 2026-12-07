@@ -5,7 +5,7 @@ CATS=[
  ('na-swieta','Na święta','Bombki z imieniem, kryształy z zimowym motywem i kalendarze 2027. Ozdoby z imieniem i zdjęciem na kolejny sezon.','#7a2e2a'),
  ('gotowe-prezenty','Gotowe prezenty – szybka wysyłka','Bez personalizacji i bez czekania na projekt: ozdoby świąteczne, figurki i gadżety z druku 3D i z drewna. Drukujemy i wycinamy od ręki – wysyłka w 1–3 dni robocze, Paczkomat 5 zł.','#5c4a7a'),
  ('prezenty-ze-zdjeciem','Prezenty ze zdjęciem','Wasze zdjęcie w szkle, na akrylu, płótnie i drewnie. Przed produkcją wysyłamy podgląd do akceptacji.','#2f4a6b'),
- ('odbitki-zdjec','Odbitki i wydruki zdjęć','Zdjęcia z telefonu i aparatu od 10×15 do 70×100 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,20 zł, gotowe zwykle w 24 h.','#5a4636'),
+ ('odbitki-zdjec','Odbitki i wydruki zdjęć','Zdjęcia z telefonu i aparatu od 10×15 do 70×100 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,80 zł, gotowe zwykle w 24 h.','#5a4636'),
  ('dla-fotografow','Fine art i Digigraphie®','Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i Canson – Epson P9500, 12 tuszów, soft proof na EIZO, edycje certyfikowane Digigraphie®.','#3b3a36'),
  ('sesje-i-zdjecia','Fotografia i sesje','Zdjęcia do dokumentów, sesje portretowe, rodzinne i plenerowe, fotografia produktowa, architektury i z drona. Termin i zakres ustalamy indywidualnie.','#4a4038'),
  ('prezenty-z-grawerem','Prezenty z grawerem','Imię, data albo dedykacja wypalona laserem w drewnie, szkle i stali. Na lata, nie do szuflady.','#6b4a2a'),
@@ -177,6 +177,25 @@ for p in prods:
     if p['slug'] in ('zegar-scienny-zdjecie','fotoblok-mdf-zdjecie','kubek-z-nadrukiem','podkladki-pod-kubek-zdjecie','zdjecie-na-kamieniu','zawieszka-zapachowa-auto'): p.setdefault('alsoSub',{})['prezenty-ze-zdjeciem']='Prezenty ze zdjęciem'
     if p['slug'] in ('worek-na-kapcie-imie','kubek-dziecko-nietlukacy'): p.setdefault('alsoSub',{})['szkoly-i-przedszkola']='Dyplomy i odzież'
     if p['slug'] in ('statuetka-akrylowa-zdjecie','zawieszka-zapachowa-auto','lampka-led-grawer'): p.setdefault('alsoSub',{})['dla-firm']='Upominki z logo'
+# ——— kalkulator druku (7.12.2026): produkty od podwykonawcy z ceną z wielu opcji (format × papier × druk × folia × nakład) ———
+# data/druk-online.json: ceny printnet KOŃCOWY netto → brutto = netto × marża × VAT, w górę do pełnych zł; wariant = etykiety opcji złączone „ · ”
+import math
+DRUK=json.load(open(B+'/data/druk-online.json',encoding='utf-8'))
+def druk_key(cfg,codes):
+    return ' · '.join(dict(d['opts'])[c] if d['id']!='n' else c+' szt.' for d,c in zip(cfg['dims'],codes))
+for p in prods:
+    cfg=DRUK['products'].get(p['slug'])
+    if not cfg: continue
+    dims=[d for d in cfg['dims'] if d['id']!='n']; tiers=[]; pmap={}
+    for k,ns in cfg['netto'].items():
+        codes=k.split('|')
+        for n,v in ns.items():
+            br=math.ceil(round(v*DRUK['marza']*DRUK['vat'],2))
+            tiers.append({'k':druk_key(cfg,codes+[n]),'p':br}); pmap['|'.join(codes+[n])]=br
+    tiers.sort(key=lambda t:t['p'])
+    p['tiers']=tiers; p['price']=tiers[0]['p']; p['priceText']='od %d zł'%tiers[0]['p']; p['variants']=cfg['variants']; p['name']=cfg.get('name',p['name'])
+    p['calc']=dict(dims=[dict(id=d['id'],label=d['label'],opts=[[o,o+' szt.'] for o in d['opts']] if d['id']=='n' else d['opts'],hint=d.get('hint',{}),same=d.get('same',False)) for d in cfg['dims']],
+                   prices=pmap,default=cfg['def'],tpl=cfg.get('tpl'),spad=cfg.get('spad'),pages=cfg.get('strony'))
 # ——— rodzaj produktu: decyduje o polach, dodatkach prezentowych, zwrotach i tekstach „co dalej” ———
 # gift  – prezent personalizowany (tekst/zdjęcie), podgląd do akceptacji, pudełko i kartka
 # files – usługa z plików klienta (odbitki, druk fine art, banery, folie z gotowej grafiki), wiele i duże pliki
@@ -185,12 +204,12 @@ for p in prods:
 KIND_READY={'zawieszki-na-prezent-12','wianek-na-drzwi-wesolych-swiat','dekoracja-warstwowa-kwiat','tabliczka-listy-do-mikolaja','mechanizm-cichy','indeksy-wskazowki','zestaw-montazowy','pchac-ciagnac','folia-dekor-kropki','dystanse','piktogram-wc','piktogramy-info',
   'cyfry-zegar','dekoracje-lustrzane','smok-flexi','kliker-3d','ruchomy-szkielet','znaki-ppoz','znaki-zakazu','oznakowanie-piwnic','segregacja-odpadow',
   'instrukcja-ppoz','tablica-ogloszen','regulamin-porzadku','zegar-diy-komplet','napisy-maz-zona','topper-ihs','ihs-litery','medalik-ihs'}
-KIND_FILES={'ulotki-reklamowe','wizytowki-firmowe','odbitki-drylab','powiekszenia-zdjec','fine-art-druk','fine-art-bawelna','fine-art-imprime','wydruk-w-ramie','wydruk-wystawowy','digigraphie-edycja',
+KIND_FILES={'ulotki-reklamowe','wizytowki-firmowe','teczki-firmowe-a4','odbitki-drylab','powiekszenia-zdjec','fine-art-druk','fine-art-bawelna','fine-art-imprime','wydruk-w-ramie','wydruk-wystawowy','digigraphie-edycja',
   'reprodukcja-obrazu','retusz-starych-zdjec','wydruk-probny','plakat-wielkoformatowy','siatka-mesh','baner-reklamowy','baner-blockout','baner-tekstylny',
   'wydruk-backlit','folia-samoprzylepna-druk','folia-owv-witryna','tablica-pcv-dibond','naklejki-po-obrysie','fototapeta','tapeta-samoprzylepna-pasy','fotoksiazka-a5',
   'kalendarz-scienny-zdjecia','kalendarz-2027-a3','kalendarz-biurkowy','odbitki-polaroid','magnesy-zdjecia','koc-ze-zdjeciem','portfolio-box',
   'obraz-plotno','fotopanel-aluminium','folia-mrozona-nadruk','potykacz-a1','obrazki-pamiatkowe-pogrzeb','naklejki-promocyjne',
-  'druk-cyfrowy-arkusz','druk-uv-na-plycie','naklejki-uv-dtf'}
+  'druk-cyfrowy-arkusz','druk-uv-na-plycie','naklejki-uv-dtf','plakat-w-ramie-owz'}
 KIND_B2B_CATS={'dla-firm','salony-beauty','druk-wielkoformatowy','wspolnoty-i-spoldzielnie','szkoly-i-przedszkola'}
 # ile zdjęć zwykle potrzeba (opis przy polu plików)
 MANY={'fotoksiazka-a5':'24–48 zdjęć','kalendarz-scienny-zdjecia':'13 zdjęć (12 miesięcy + okładka)','kalendarz-2027-a3':'13 zdjęć','kalendarz-biurkowy':'13 zdjęć',
