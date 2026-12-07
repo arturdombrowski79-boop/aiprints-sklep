@@ -51,7 +51,7 @@ const MEGA = [['okazja', 'Okazje', cat.facets.okazja], ['dla', 'Dla kogo', cat.f
           <div class="w-[720px] rounded-[28px] bg-white border border-line shadow-[0_30px_80px_rgba(18,17,16,.14)] p-3 grid grid-cols-3 gap-1.5">
             {cats.map((c) => (
               <a href={`${c.slug}.html`} class="group flex items-center gap-3.5 rounded-2xl p-2.5 hover:bg-paper transition">
-                <img src={thumb(c.slug)} alt="" class="w-14 h-14 rounded-xl object-cover bg-paper2" loading="lazy" />
+                <img src={thumb(c.slug)} alt="" aria-hidden="true" class="w-14 h-14 rounded-xl object-cover bg-paper2" loading="lazy" />
                 <span><b class="block text-[14.5px] font-semibold leading-tight">{c.name}</b><span class="text-[12.5px] text-mute">{c.count} produktów</span></span>
               </a>))}
             <a href="kontakt.html#wycena" class="col-span-3 mt-1 rounded-2xl bg-paper px-5 py-4 flex items-center justify-between text-[14px]"><span><b>Nie widzisz tego, czego szukasz?</b> <span class="text-mute">Zrobimy to na zamówienie.</span></span><span class="font-semibold">Zapytaj o wycenę →</span></a>

@@ -4,7 +4,7 @@ import cat from '../data/catalog.json';
 // miniatury produktów do listy zamówień (slug → zdjęcie)
 const IMG = Object.fromEntries(cat.products.map((p) => [p.slug, p.card || p.img || '']));
 ---
-<Base title="Moje konto" description="Zamówienia, projekty do akceptacji i śledzenie przesyłek w AiPrints.pl. Logowanie bez hasła – link na e-mail." canonical="konto" active="konto">
+<Base title="Moje konto" description="Zamówienia, projekty do akceptacji i śledzenie przesyłek w AiPrints.pl. Logowanie bez hasła – link na e-mail." canonical="konto" active="konto" noindex>
   <section data-img={JSON.stringify(IMG)} id="kontoRoot" class="max-w-[1360px] mx-auto px-5 md:px-10 pt-10 min-h-[70vh]">
     <!-- logowanie bez hasła -->
     <div id="login" class="hidden max-w-[520px] mx-auto pt-10">
