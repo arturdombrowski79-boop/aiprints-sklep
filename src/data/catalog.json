@@ -8374,10 +8374,27 @@
 "name": "Tabliczka „Plakat filmowy” z Waszym zdjęciem",
 "cat": "prezenty-ze-zdjeciem",
 "sub": "Pamiątki ze zdjęciem",
-"variants": "akryl 15×20 / 20×30, podstawka lub LED; tytuł, opis, „odcinek”",
-"priceText": "79 zł",
+"variants": "",
+"priceText": "od 79 zł",
 "price": 79.0,
-"tiers": null,
+"tiers": [
+{
+"k": "15×20 cm",
+"p": 79.0
+},
+{
+"k": "20×30 cm",
+"p": 99.0
+},
+{
+"k": "15×20 cm + podstawka LED",
+"p": 102.0
+},
+{
+"k": "20×30 cm + podstawka LED",
+"p": 122.0
+}
+],
 "machine": "GoArt UV A3 + xTool X1 (CO₂)",
 "score": 1101.0,
 "xmas": true,
