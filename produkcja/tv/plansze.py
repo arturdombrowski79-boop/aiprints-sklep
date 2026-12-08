@@ -24,7 +24,7 @@ def edge_color(im):
     cs = [ImageStat.Stat(s).median for s in strips]
     return tuple(int(sum(c[i] for c in cs) / 4) for i in range(3))
 
-ZW, ZH = 2400, 2160
+ZW, ZH = 2520, 2160
 MOTYW = os.environ.get('MOTYW', 'jasny')  # jasny | ciemny | pomarancz
 TH = {'jasny': dict(bg='#ffffff', fg='#111111', mut='#5a5a5a', lab='#E85D24', logo='logo.svg', qrb='#f1f1f1'),
       'ciemny': dict(bg='#0b0b0b', fg='#ffffff', mut='#bdbdbd', lab='#E85D24', logo='logo-white.svg', qrb='#ffffff'),
@@ -38,8 +38,8 @@ def zone(im, bg, cfg):
     bb = diff.getbbox() or (0, 0, w, h)
     if cfg.get('bbox'): bb = cfg['bbox']
     bw, bh = bb[2]-bb[0], bb[3]-bb[1]
-    fill = cfg.get('fill', 0.86)
-    k = min(ZH*fill/bh, ZW*0.92/bw, cfg.get('maxk', 4.0))
+    fill = cfg.get('fill', 0.94)
+    k = min(ZH*fill/bh, ZW*0.96/bw, cfg.get('maxk', 5.0))
     k = max(k, min(ZW/w, ZH/h))  # nie mniej niż całe zdjęcie w strefie
     sw, sh = int(w*k), int(h*k)
     big = im.resize((sw, sh), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 60, 2))
@@ -84,7 +84,7 @@ body{{width:3840px;height:2160px;overflow:hidden;font-family:IT,sans-serif;backg
 .pn{{position:absolute;left:{ZW}px;top:0;width:{3840-ZW}px;height:2160px;padding:140px 120px 160px 130px;background:{TH['bg']};color:{TH['fg']};display:flex;flex-direction:column}}
 .logo{{width:620px}}
 .lab{{margin-top:170px;font-size:58px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:{TH['lab']}}}
-.nm{{margin-top:34px;font-size:{cfg.get('fs',140)}px;line-height:1.02;font-weight:800;letter-spacing:-.02em;text-wrap:balance}}
+.nm{{margin-top:34px;font-size:{cfg.get('fs',128)}px;line-height:1.02;font-weight:800;letter-spacing:-.02em;text-wrap:balance}}
 .sub{{margin-top:34px;font-size:66px;line-height:1.15;color:{TH['mut']};font-weight:500;text-wrap:balance}}
 .pr{{margin-top:auto;display:flex;align-items:baseline;gap:30px}}
 .pr .od{{font-size:96px;font-weight:600;color:{TH['mut']}}}

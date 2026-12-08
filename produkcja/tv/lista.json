@@ -9,7 +9,7 @@
    870,
    860
   ],
-  "fill": 0.8
+  "fill": 0.92
  },
  "kubek-termiczny-grawer": {
   "img": "img/hf/kubek-termiczny-grawer-f1.jpg",
@@ -20,6 +20,6 @@
   "img": "img/hf/moneta-pamiatkowa-f1.jpg",
   "name": "Moneta pamiątkowa",
   "sub": "Na ślub, rocznicę, chrzest – w etui",
-  "fill": 0.64
+  "fill": 0.78
  }
 }
