@@ -24,7 +24,11 @@ def edge_color(im):
     cs = [ImageStat.Stat(s).median for s in strips]
     return tuple(int(sum(c[i] for c in cs) / 4) for i in range(3))
 
-ZW, ZH = 2280, 2160
+ZW, ZH = 2400, 2160
+MOTYW = os.environ.get('MOTYW', 'jasny')  # jasny | ciemny | pomarancz
+TH = {'jasny': dict(bg='#ffffff', fg='#111111', mut='#5a5a5a', lab='#E85D24', logo='logo.svg', qrb='#f1f1f1'),
+      'ciemny': dict(bg='#0b0b0b', fg='#ffffff', mut='#bdbdbd', lab='#E85D24', logo='logo-white.svg', qrb='#ffffff'),
+      'pomarancz': dict(bg='#E85D24', fg='#ffffff', mut='#ffe3d6', lab='#ffffff', logo='logo-white.svg', qrb='#ffffff')}[MOTYW]
 
 def zone(im, bg, cfg):
     # kadr na produkt: produkt ma zajmować ~fill wysokości strefy zdjęcia (auto bbox względem koloru tła)
@@ -34,8 +38,8 @@ def zone(im, bg, cfg):
     bb = diff.getbbox() or (0, 0, w, h)
     if cfg.get('bbox'): bb = cfg['bbox']
     bw, bh = bb[2]-bb[0], bb[3]-bb[1]
-    fill = cfg.get('fill', 0.72)
-    k = min(ZH*fill/bh, ZW*0.86/bw, cfg.get('maxk', 4.0))
+    fill = cfg.get('fill', 0.86)
+    k = min(ZH*fill/bh, ZW*0.92/bw, cfg.get('maxk', 4.0))
     k = max(k, min(ZW/w, ZH/h))  # nie mniej niż całe zdjęcie w strefie
     sw, sh = int(w*k), int(h*k)
     big = im.resize((sw, sh), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 60, 2))
@@ -74,28 +78,28 @@ def slide(slug, cfg):
 @font-face{{font-family:IT;font-weight:100 900;src:url(data:font/woff2;base64,{b64(FONT+'/inter-tight-latin-ext-wght-normal.woff2')}) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}}
 @font-face{{font-family:IT;font-weight:100 900;src:url(data:font/woff2;base64,{b64(FONT+'/inter-tight-latin-wght-normal.woff2')}) format('woff2')}}
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:3840px;height:2160px;overflow:hidden;font-family:IT,sans-serif;background:#0b0b0b;color:#fff;position:relative}}
-.ph{{position:absolute;left:0;top:0;width:2280px;height:2160px;background:rgb{bg};overflow:hidden}}
-.ph img{{display:block;width:2280px;height:2160px}}
-.pn{{position:absolute;left:2280px;top:0;width:1560px;height:2160px;padding:150px 140px 170px 150px;display:flex;flex-direction:column}}
+body{{width:3840px;height:2160px;overflow:hidden;font-family:IT,sans-serif;background:{TH['bg']};color:{TH['fg']};position:relative}}
+.ph{{position:absolute;left:0;top:0;width:{ZW}px;height:2160px;background:rgb{bg};overflow:hidden}}
+.ph img{{display:block;width:{ZW}px;height:2160px}}
+.pn{{position:absolute;left:{ZW}px;top:0;width:{3840-ZW}px;height:2160px;padding:140px 120px 160px 130px;background:{TH['bg']};color:{TH['fg']};display:flex;flex-direction:column}}
 .logo{{width:620px}}
-.lab{{margin-top:170px;font-size:58px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E85D24}}
-.nm{{margin-top:34px;font-size:{cfg.get('fs',150)}px;line-height:1.02;font-weight:800;letter-spacing:-.02em;text-wrap:balance}}
-.sub{{margin-top:34px;font-size:66px;line-height:1.15;color:#bdbdbd;font-weight:500;text-wrap:balance}}
-.pr{{margin-top:auto;display:flex;align-items:baseline;gap:30px;color:#fff}}
-.pr .od{{font-size:96px;font-weight:600;color:#bdbdbd}}
+.lab{{margin-top:170px;font-size:58px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:{TH['lab']}}}
+.nm{{margin-top:34px;font-size:{cfg.get('fs',140)}px;line-height:1.02;font-weight:800;letter-spacing:-.02em;text-wrap:balance}}
+.sub{{margin-top:34px;font-size:66px;line-height:1.15;color:{TH['mut']};font-weight:500;text-wrap:balance}}
+.pr{{margin-top:auto;display:flex;align-items:baseline;gap:30px}}
+.pr .od{{font-size:96px;font-weight:600;color:{TH['mut']}}}
 .pr .v{{font-size:290px;font-weight:900;letter-spacing:-.04em;line-height:.9}}
 .pr .zl{{font-size:150px;font-weight:800}}
 .qrrow{{margin-top:110px;display:flex;align-items:center;gap:60px}}
-.qr{{width:440px;height:440px;background:#fff;padding:34px;border-radius:24px;flex:none}}
+.qr{{width:440px;height:440px;background:#fff;border:6px solid {TH['qrb']};padding:34px;border-radius:24px;flex:none}}
 .qt b{{display:block;font-size:84px;font-weight:800;line-height:1.05}}
-.qt span{{display:block;margin-top:22px;font-size:60px;color:#bdbdbd;font-weight:500}}
+.qt span{{display:block;margin-top:22px;font-size:60px;color:{TH['mut']};font-weight:500}}
 .cmy{{position:absolute;left:0;right:0;bottom:0;height:34px;display:flex}}
 .cmy i{{flex:1}}
 </style></head><body>
 <div class="ph"><img src="data:image/jpeg;base64,{zimg}"></div>
 <div class="pn">
- <img class="logo" src="data:image/svg+xml;base64,{b64(os.path.join(ROOT,'public/img/logo-white.svg'))}">
+ <img class="logo" src="data:image/svg+xml;base64,{b64(os.path.join(ROOT,'public/img/'+TH['logo']))}">
  <div class="lab">{html.escape(label)}</div>
  <div class="nm">{html.escape(name)}</div>
  {f'<div class="sub">{html.escape(sub)}</div>' if sub else ''}
