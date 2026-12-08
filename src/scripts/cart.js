@@ -117,6 +117,14 @@ export function initCart(opts) {
   lenis = opts.lenis; toastFn = opts.toast;
   $('cartBtn').onclick = () => $('drawer').classList.contains('on') ? closeCart() : openCart(); addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCart(); }); $('close').onclick = closeCart; $('scrim').onclick = closeCart;
   $('toCo').onclick = () => { if (S.items.length) { closeCart(); openCo(); } };
+  // wyszukiwarka paczkomatów (api/paczkomaty.php → InPost ShipX); kod zawsze można wpisać ręcznie
+  const lkFind = async (qs) => { const R = $('lkR'); R.innerHTML = '<p class="text-[12.5px] text-[#697386]">Szukam…</p>';
+    try { const r = await fetch('api/paczkomaty.php?' + qs, { cache: 'no-store' }); const j = await r.json(); if (!r.ok) throw new Error(j.error || '');
+      R.innerHTML = j.items.length ? j.items.map((x) => `<button type="button" data-lk="${x.name}" class="text-left rounded-lg border border-[#d5dbe1] bg-white px-3 py-2 text-[13px] hover:border-[#635bff]"><b>${x.name}</b>${x.km != null ? ` · ${String(x.km).replace('.', ',')} km` : ''}<span class="block text-[12px] text-[#697386]">${x.addr}${x.desc ? ' – ' + x.desc : ''}</span></button>`).join('') : '<p class="text-[12.5px] text-[#697386]">Nic nie znalazłem – spróbuj innego kodu pocztowego.</p>';
+      R.querySelectorAll('[data-lk]').forEach((b) => b.onclick = () => { $('lk').value = b.dataset.lk; R.innerHTML = `<p class="text-[12.5px] text-emerald-700">✓ Wybrany paczkomat: <b>${b.dataset.lk}</b></p>`; });
+    } catch (e) { R.innerHTML = `<p class="text-[12.5px] text-[#df1b41]">${(e && e.message) || 'Wyszukiwarka nie odpowiada'} – wpisz kod ręcznie.</p>`; } };
+  if ($('lkS')) { $('lkS').onclick = () => { const q = $('lkQ').value.trim(); if (q) lkFind('q=' + encodeURIComponent(q)); }; $('lkQ').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('lkS').click(); } });
+    $('lkG').onclick = () => { if (!navigator.geolocation) return; $('lkR').innerHTML = '<p class="text-[12.5px] text-[#697386]">Sprawdzam położenie…</p>'; navigator.geolocation.getCurrentPosition((p) => lkFind('ll=' + p.coords.latitude.toFixed(5) + ',' + p.coords.longitude.toFixed(5)), () => { $('lkR').innerHTML = '<p class="text-[12.5px] text-[#697386]">Brak dostępu do położenia – wpisz kod pocztowy.</p>'; }, { timeout: 8000 }); }; }
   $('coBack').onclick = closeCo; $('again').onclick = closeCo;
   $$('[name=d]').forEach((r) => r.onchange = () => renderCo());
   let pm = 'blik';

@@ -142,7 +142,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
     <nav class="text-[13px] text-mute" aria-label="Okruszki">{crumbs.map(([n, u], i) => <>{i > 0 && <span class="mx-2">/</span>}<a href={u} class="hover:text-ink">{n}</a></>)}</nav>
     <div class="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-10 lg:gap-16 mt-6">
       <!-- galeria -->
-      <Gallery p={p} pv={pv} />
+      <Gallery p={p} pv={pv} vid={!pv && PRODUCT_VIDEO[p.slug] && !PRODUCT_VIDEO[p.slug].ai ? PRODUCT_VIDEO[p.slug] : null} />
 
       <!-- konfigurator -->
       <div>
@@ -209,7 +209,15 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
               <div><label for="txt" class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Tekst do personalizacji</label>
                 <input id="txt" maxlength={pv ? 28 : 60} data-req={(p.kind === 'gift' && !pv?.photo) ? '1' : ''} placeholder={pv?.text ? 'np. ' + pv.text.ph : /numer|lokal/.test(p.slug) ? 'np. 12A' : /firm|logo|szyld/.test(p.slug) ? 'Nazwa firmy lub hasło' : 'np. Zosia 2026'} class="inp mt-3 w-full text-[17px]" />
                 <p class="text-[12.5px] text-mute mt-1.5">Sprawdź pisownię – grawer robimy dokładnie według tego tekstu.</p></div>)}
-            {p.fields.includes('note') && (
+            {p.kind === 'ready' && (
+              <details class="rounded-2xl border border-line bg-white/60 px-4 py-3">
+                <summary class="cursor-pointer text-[14px] font-medium">+ Dodaj dopisek albo uwagę <span class="text-mute font-normal">(opcjonalnie, np. kolor)</span></summary>
+                <div class="grid gap-5 mt-4">
+                  {p.fields.includes('note') && <div><label for="txt" class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Dopisek</label><input id="txt" maxlength="60" placeholder="np. numer, imię albo zostaw puste" class="inp mt-3 w-full text-[17px]" /><p class="text-[12.5px] text-mute mt-1.5">Bez dopisku to gotowy produkt – możesz go zwrócić w 14 dni.</p></div>}
+                  <div><label for="notes" class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Uwagi</label><textarea id="notes" rows="2" placeholder="np. kolor, prośba do pracowni" class="inp mt-3 w-full"></textarea></div>
+                </div>
+              </details>)}
+            {p.fields.includes('note') && p.kind !== 'ready' && (
               <div><label for="txt" class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Dopisek <span class="normal-case tracking-normal font-normal">(opcjonalnie)</span></label>
                 <input id="txt" maxlength="60" placeholder="np. numer, imię albo zostaw puste" class="inp mt-3 w-full text-[17px]" />
                 <p class="text-[12.5px] text-mute mt-1.5">Bez dopisku to gotowy produkt – możesz go zwrócić w 14 dni.</p></div>)}
@@ -226,7 +234,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
                 <label class="mt-3 flex items-center gap-4 rounded-2xl border-2 border-dashed border-line bg-white px-5 py-4 cursor-pointer hover:border-ink transition"><input id="logo" type="file" accept=".svg,.pdf,.ai,.eps,.png,image/*" class="hidden" /><span class="w-12 h-12 rounded-full bg-paper grid place-items-center text-[20px]">◆</span><span><b class="block text-[15px] font-medium" id="logoName">Dodaj logo</b><span class="text-[12.5px] text-mute">Najlepiej SVG, PDF lub AI. Jeśli nie masz wektora – przerysujemy.</span></span></label></div>)}
             {p.fields.includes('list') && (
               <div><label for="list" class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Lista (lokale, nazwiska, goście)</label><textarea id="list" rows="3" placeholder="Każda pozycja w nowej linii albo dołącz plik w uwagach" class="inp mt-3 w-full"></textarea></div>)}
-            <div><label for="notes" class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Uwagi do projektu <span class="normal-case tracking-normal font-normal">(opcjonalnie)</span></label><textarea id="notes" rows="2" placeholder="np. czcionka pisana, motyw świąteczny, data na odwrocie" class="inp mt-3 w-full"></textarea></div>
+            {p.kind !== 'ready' && <div><label for="notes" class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Uwagi do projektu <span class="normal-case tracking-normal font-normal">(opcjonalnie)</span></label><textarea id="notes" rows="2" placeholder="np. czcionka pisana, motyw świąteczny, data na odwrocie" class="inp mt-3 w-full"></textarea></div>}
 
             {kind === 'prod' && isM2(p) && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Wymiary</b>
@@ -248,7 +256,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
           </div>
         )}
 
-        {PRODUCT_VIDEO[p.slug] && (
+        {PRODUCT_VIDEO[p.slug] && (pv || PRODUCT_VIDEO[p.slug].ai) && (
           <div class={`mt-10 grid gap-6 items-center ${PRODUCT_VIDEO[p.slug].ai ? 'max-w-[560px]' : 'sm:grid-cols-[minmax(200px,300px)_1fr]'}`}>
             <figure class={`relative rounded-[24px] overflow-hidden bg-ink w-full mx-auto ${PRODUCT_VIDEO[p.slug].ai ? 'aspect-[4/3]' : 'aspect-[9/16] max-w-[300px]'}`}>
               <video id="pVid" class="absolute inset-0 w-full h-full object-cover" muted loop playsinline preload="none" poster={PRODUCT_VIDEO[p.slug].poster} aria-label={`Film: ${p.name}`}><source src={PRODUCT_VIDEO[p.slug].src} type="video/mp4" /></video>
@@ -278,7 +286,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
 
   {!(p.quote || !p.price) && (
   <div id="sticky" style="transform:translateY(110%)" class="fixed bottom-0 left-0 right-0 z-30 glass border-t border-white/70 transition-transform duration-500">
-    <div class="max-w-[1320px] mx-auto px-6 py-3 flex items-center gap-4"><img src={d.img} alt="" aria-hidden="true" class="w-12 h-12 rounded-xl object-cover" /><b class="flex-1 text-[15px] font-medium line-clamp-1">{p.name}</b><button onclick="document.getElementById('add').scrollIntoView({behavior:'smooth',block:'center'})" class="h-11 px-6 rounded-full bg-ink text-white font-semibold text-[14px]">Personalizuj</button></div>
+    <div class="max-w-[1320px] mx-auto px-6 py-3 flex items-center gap-4"><img src={d.img} alt="" aria-hidden="true" class="w-12 h-12 rounded-xl object-cover" /><b class="flex-1 text-[15px] font-medium line-clamp-1">{p.name}</b>{p.kind === 'ready' ? <button onclick="document.getElementById('add').click()" class="h-11 px-6 rounded-full bg-ink text-white font-semibold text-[14px]">Do koszyka</button> : <button onclick="document.getElementById('add').scrollIntoView({behavior:'smooth',block:'center'})" class="h-11 px-6 rounded-full bg-ink text-white font-semibold text-[14px]">Personalizuj</button>}</div>
   </div>)}
   <script>
     import { addItem, zl } from '../scripts/cart.js';
@@ -416,6 +424,6 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
     if (!slow) new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { pv.preload = 'auto'; pv.play().catch(() => {}); } else pv.pause(); }), { threshold: 0.35 }).observe(pv);
     const sb = document.getElementById('pVidS');
     if (sb) sb.addEventListener('click', () => { pv.muted = !pv.muted; if (!pv.muted) { pv.currentTime = 0; pv.play().catch(() => {}); } sb.textContent = pv.muted ? '🔇 Dźwięk' : '🔊 Wycisz'; });
-    document.getElementById('pVidBuy').addEventListener('click', () => { const a = document.getElementById('add'); if (a) a.click(); });
+    document.getElementById('pVidBuy')?.addEventListener('click', () => { const a = document.getElementById('add'); if (a) a.click(); });
   }
 </script>
