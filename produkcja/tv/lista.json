@@ -1,0 +1,25 @@
+{
+ "krysztal-zdjecie": {
+  "img": "img/hf/krysztal-wz-led.jpg",
+  "name": "Kryształ 3D ze zdjęciem",
+  "sub": "Wasze zdjęcie wygrawerowane laserem w szkle K9",
+  "bbox": [
+   340,
+   80,
+   870,
+   860
+  ],
+  "fill": 0.8
+ },
+ "kubek-termiczny-grawer": {
+  "img": "img/hf/kubek-termiczny-grawer-f1.jpg",
+  "name": "Kubek termiczny z grawerem",
+  "sub": "Imię i wzór – grawer laserowy"
+ },
+ "moneta-pamiatkowa": {
+  "img": "img/hf/moneta-pamiatkowa-f1.jpg",
+  "name": "Moneta pamiątkowa",
+  "sub": "Na ślub, rocznicę, chrzest – w etui",
+  "fill": 0.64
+ }
+}
