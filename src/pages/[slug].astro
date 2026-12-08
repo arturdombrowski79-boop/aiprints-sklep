@@ -292,6 +292,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
     import { addItem, zl } from '../scripts/cart.js';
     import { toast, priceAnim } from '../scripts/common.js';
     import { bindQuote } from '../scripts/contact.js';
+    import { termin, dzis } from '../scripts/terminy.js';
     const $ = (i) => document.getElementById(i);
     const q = $('quote');
     if (q) bindQuote(q, $('qok'), q.dataset.about);
@@ -333,10 +334,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
       $('qty').oninput = upd;
       const ph = $('photo'); if (ph) ph.onchange = () => { const f = ph.files[0]; if (!f) return; $('photoName').textContent = f.name; const r = new FileReader(); r.onload = () => { photoUrl = r.result; if ($('pvPh')) { $('pvImg').src = photoUrl; $('pvPh').classList.remove('hidden'); window.galleryFirst && window.galleryFirst(); if (cfg.querySelector('.sty')) { styFx(); toGal(); } } else { const pv = $('photoPrev'); pv.querySelector('img').src = photoUrl; pv.classList.remove('hidden'); } }; r.readAsDataURL(f); };
       const txs = [...document.querySelectorAll('.pvTx')]; if (txs.length && $('txt')) $('txt').addEventListener('input', (e) => { txs.forEach((tx) => tx.textContent = e.target.value.trim() || tx.dataset.ph); window.galleryFirst && window.galleryFirst(); });
-      const eta = $('eta'); if (eta) { const bf = eta.dataset.bfrom, bt = eta.dataset.bto; const iso = (d) => d.toISOString().slice(0, 10);
-        const add = (d, n) => { d = new Date(d); while (n > 0) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w && w < 6 && !(iso(d) >= bf && iso(d) <= bt)) n--; } return d; };
-        const f = (d) => d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' }); const now = new Date();
-        const ek = eta.dataset.kind; eta.innerHTML = ek === 'ready' ? `Zamówisz dziś → wysyłka ok. <b>${f(add(now, 1))}–${f(add(now, 3))}</b>` + (iso(now) <= eta.dataset.xto ? `<span class="block font-semibold text-acc mt-0.5">Zamów do ${eta.dataset.xl} – wyślemy przed świętami</span>` : '') : ek === 'files' ? `Zamówisz dziś i wyślesz pliki → wysyłka ok. <b>${f(add(now, 2))}–${f(add(now, 7))}</b>` : `Zamówisz dziś → podgląd do <b>${f(add(now, 2))}</b>, wysyłka ok. <b>${f(add(now, 7))}–${f(add(now, 12))}</b>`; }
+      const eta = $('eta'); if (eta) { const e = eta.dataset; eta.innerHTML = termin(e.kind, dzis(), { from: e.bfrom, to: e.bto }, { to: e.xto, label: e.xl }).html; }
       const KIND = cfg.dataset.kind; const fi = $('files'); let fl = [];
       const mb = (n) => (n / 1048576).toFixed(n < 1048576 * 10 ? 1 : 0).replace('.', ',') + ' MB';
       if (fi) fi.onchange = () => { fl = [...fi.files]; const tot = fl.reduce((a, f) => a + f.size, 0); if (fl.length && cfg.dataset.unit && /odbit|polaroid/.test(cfg.dataset.slug)) { $('qty').value = fl.length; upd(); } $('filesName').textContent = fl.length ? `Wybrano ${fl.length} ${fl.length === 1 ? 'plik' : fl.length < 5 ? 'pliki' : 'plików'} · ${mb(tot)}` : 'Wybierz pliki'; };
