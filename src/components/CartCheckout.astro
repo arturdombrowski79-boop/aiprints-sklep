@@ -12,7 +12,7 @@
       <div id="rDisc" class="hidden flex justify-between text-[14px] text-emerald-700 mt-1"><span id="rDiscL">Rabat</span><span id="sDisc"></span></div>
       <div class="flex justify-between text-[19px] font-semibold mt-3 mb-4"><span>Razem</span><span id="sTot">0 zł</span></div>
       <button id="toCo" class="w-full h-14 rounded-full bg-ink text-white font-semibold text-[15.5px] hover:scale-[1.01] transition">Przejdź do kasy →</button>
-      <p class="text-[11.5px] text-mute text-center mt-2.5">Dostawę i płatność wybierzesz w następnym kroku</p>
+      <p id="toCoN" class="text-[11.5px] text-mute text-center mt-2.5">Dostawę i płatność wybierzesz w następnym kroku</p>
     </div>
   </aside>
 
@@ -31,9 +31,9 @@
         <input id="em" type="email" autocomplete="email" aria-label="E-mail" placeholder="E-mail – potwierdzenie i podgląd projektu" class="w-full rounded-lg border border-[#d5dbe1] bg-white px-3.5 py-3 text-[15px] outline-none focus:border-[#635bff] focus:ring-4 focus:ring-[#635bff]/15" />
         <p id="emErr" class="hidden text-[#df1b41] text-[12.5px] mt-1.5">Podaj poprawny e-mail.</p>
         <div class="grid grid-cols-2 gap-2.5 mt-2.5"><input id="cName" autocomplete="name" aria-label="Imię i nazwisko" placeholder="Imię i nazwisko" class="rounded-lg border border-[#d5dbe1] bg-white px-3.5 py-3 text-[15px] outline-none focus:border-[#635bff]" /><input id="cTel" type="tel" autocomplete="tel" aria-label="Telefon" placeholder="Telefon" class="rounded-lg border border-[#d5dbe1] bg-white px-3.5 py-3 text-[15px] outline-none focus:border-[#635bff]" /></div>
-        <h2 class="font-semibold text-[16px] mt-8 mb-3">Dostawa</h2>
+        <h2 id="dlH" class="font-semibold text-[16px] mt-8 mb-3">Dostawa</h2>
         <div class="grid gap-2.5" id="dl">
-          {[['5', 'InPost Paczkomat 24/7', 'Kod paczkomatu wpiszesz poniżej', '5 zł'], ['19.99', 'Kurier DPD', 'Doręczenie 1–2 dni robocze, adres podasz przy płatności', '19,99 zł'], ['0', 'Odbiór w pracowni', 'Chorzów, ul. Okrężna 98B', '0 zł'], ['0.00', 'Plik do pobrania', 'Gotowy film dostaniesz linkiem w mailu – nic nie wysyłamy', '0 zł']].map(([v, t, d, p], i) => (
+          {[['5', 'InPost Paczkomat 24/7', 'Kod paczkomatu wpiszesz poniżej', '5 zł'], ['19.99', 'Kurier DPD', 'Doręczenie 1–2 dni robocze, adres podasz przy płatności', '19,99 zł'], ['0', 'Odbiór w pracowni', 'Chorzów, ul. Okrężna 98B', '0 zł'], ['0.00', 'Plik do pobrania', 'Usługa elektroniczna – gotowy film dostaniesz linkiem w mailu', '0 zł']].map(([v, t, d, p], i) => (
             <label data-dig={v === '0.00' ? '1' : undefined} class={`dopt ${v === '0.00' ? 'hidden ' : ''}flex items-center gap-3 rounded-lg border border-[#d5dbe1] bg-white px-4 py-3.5 cursor-pointer`}><input type="radio" name="d" value={v} checked={i === 0} class="accent-[#635bff]" /><span class="flex-1"><b class="text-[14px] font-semibold block">{t}</b><span data-ds class="text-[12.5px] text-[#697386]">{d}</span></span><b data-pr class="text-[14px] whitespace-nowrap">{p}</b></label>))}
         </div>
         <p id="bigNote" class="hidden mt-2.5 text-[12.5px] text-[#697386]">W koszyku są duże wydruki (np. fototapeta, baner, płyta powyżej 60 cm) – wysyłamy je kurierem w tubie lub kartonie albo możesz odebrać je w pracowni.</p>
@@ -66,7 +66,7 @@
         <b class="text-[15px]">Twoje zamówienie</b><div id="coItems" class="mt-3"></div>
         <div class="flex justify-between text-[14px] text-[#697386] mt-4"><span>Produkty</span><span id="cSub"></span></div>
         <div id="cDiscR" class="hidden flex justify-between text-[14px] text-emerald-700 mt-1"><span id="cDiscL">Rabat</span><span id="cDisc"></span></div>
-        <div class="flex justify-between text-[14px] text-[#697386] mt-1"><span>Dostawa</span><span id="cShip"></span></div>
+        <div id="cShipR" class="flex justify-between text-[14px] text-[#697386] mt-1"><span>Dostawa</span><span id="cShip"></span></div>
         <div class="flex justify-between text-[18px] font-semibold mt-3 pt-3 border-t border-[#e3e8ee]"><span>Do zapłaty</span><span id="cTot"></span></div>
         <p class="text-[12px] text-[#8792a2] mt-1">Cena zawiera VAT 23%.</p>
       </div></div>

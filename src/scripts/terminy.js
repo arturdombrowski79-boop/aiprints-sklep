@@ -14,9 +14,9 @@ export function termin(kind, today, B, X) {
   const [a, b] = DNI[kind] || DNI.gift; let od = dodajRobocze(today, a, B), doo = dodajRobocze(today, b, B);
   // gotowe prezenty zamówione do X.to wysyłamy przed przerwą (obietnica „przed świętami”)
   if (kind === 'ready' && X && today <= X.to && B && B.from && doo >= B.from) { let d = D(B.from); do d.setUTCDate(d.getUTCDate() - 1); while (!d.getUTCDay() || d.getUTCDay() === 6); doo = I(d); if (od > doo) od = doo; }
-  // personalizowane zamówione do X.pers – wysyłka najpóźniej w ostatni dzień roboczy przed przerwą
+  // personalizowane zamówione do X.pers – wysyłka najpóźniej w ostatni dzień roboczy przed przerwą (nie dotyczy usług elektronicznych – video)
   let przed = false;
-  if (kind !== 'ready' && X && X.pers && today <= X.pers && B && B.from && doo >= B.from) { let d = D(B.from); do d.setUTCDate(d.getUTCDate() - 1); while (!d.getUTCDay() || d.getUTCDay() === 6); doo = I(d); if (od > doo) od = doo; przed = true; }
+  if (kind !== 'ready' && kind !== 'video' && X && X.pers && today <= X.pers && B && B.from && doo >= B.from) { let d = D(B.from); do d.setUTCDate(d.getUTCDate() - 1); while (!d.getUTCDay() || d.getUTCDay() === 6); doo = I(d); if (od > doo) od = doo; przed = true; }
   const r = { od, do: doo, podglad: kind in DNI && kind !== 'gift' ? null : dodajRobocze(today, 2, B), xmas: kind === 'ready' && X && today <= X.to, przerwa: !!(B && B.from && today <= B.to && doo >= B.from) };
   const zakres = przed ? `do <b>${fmt(doo)}</b>` : od === doo ? `<b>${fmt(od)}</b>` : `<b>${fmt(od)}–${fmt(doo)}</b>`;
   const ok = przed ? '' : 'ok. ';

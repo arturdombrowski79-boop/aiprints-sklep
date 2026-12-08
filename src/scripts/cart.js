@@ -35,6 +35,7 @@ export function renderCart() {
       `<label class="flex items-center gap-3 rounded-2xl border ${S.add[k] ? 'border-ink bg-white' : 'border-line bg-white/60'} px-4 py-3 mb-2 cursor-pointer text-[14px] transition"><input type="checkbox" data-ad="${k}" ${S.add[k] ? 'checked' : ''} class="w-[18px] h-[18px] accent-[#141210]"><span class="flex-1"><b class="font-medium">${t}</b><span class="block text-[12px] text-mute">${d}</span></span><b class="whitespace-nowrap">${p}</b></label>`).join('') +
     `<div class="flex gap-2 mt-3"><input id="code" placeholder="Kod rabatowy" value="${S.disc ? S.disc.c : ''}" class="flex-1 rounded-full border border-line bg-white px-4 py-2.5 text-[14px] outline-none focus:border-ink"><button id="codeB" class="rounded-full border border-ink px-4 text-[14px] font-medium">Użyj</button></div>`;
   const t = totals(); $('sSub').textContent = zl(t.sub); $('rDisc').classList.toggle('hidden', !S.disc); $('rDiscL').textContent = S.disc ? 'Rabat ' + S.disc.c : ''; $('sDisc').textContent = '−' + zl(t.d); $('sTot').textContent = zl(t.after);
+  $('fs').classList.toggle('hidden', allDig()); if ($('toCoN')) $('toCoN').textContent = allDig() ? 'Płatność wybierzesz w następnym kroku' : 'Dostawę i płatność wybierzesz w następnym kroku'; // usługa cyfrowa – bez paska darmowej dostawy
   const left = Math.max(0, FREE_FROM - t.after), pct = Math.min(100, t.after / FREE_FROM * 100);
   $('fs').innerHTML = `${left > 0 ? `Brakuje <b>${zl(left)}</b> do darmowej dostawy` : '🎉 Masz <b>darmową dostawę</b>'}<div class="h-1.5 rounded-full bg-paper2 mt-2 overflow-hidden"><div id="fsBar" class="h-full rounded-full bg-gradient-to-r from-gold to-gold2 transition-all duration-700" style="width:0"></div></div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => { const b = $('fsBar'); if (b) b.style.width = pct + '%'; }));
@@ -71,6 +72,8 @@ export async function addItem(item, fromEl, then) {
   gsap.to(f, { left: c.left + c.width / 2 - 12, top: c.top + c.height / 2 - 12, width: 24, height: 24, borderRadius: 12, opacity: .4, duration: .85, ease: 'power3.inOut', onComplete: () => { f.remove(); renderCart(); gsap.fromTo('#cartBtn', { scale: 1.12 }, { scale: 1, duration: .5, ease: 'elastic.out(1,.4)' }); then ? then() : openCart(); } });
 }
 
+// koszyk z samymi usługami cyfrowymi (montaż filmu) – bez wysyłki
+const allDig = () => S.items.length > 0 && S.items.every((i) => DIGITAL.includes(i.slug));
 const shipVal = () => { const v = +document.querySelector('[name=d]:checked').value; return totals().after >= FREE_FROM && v > 0 ? 0 : v; };
 // dostawa: cena przy każdej metodzie (z darmową dostawą), paczkomat wyłączony dla dużych wydruków
 function syncShip() {
@@ -82,7 +85,10 @@ function syncShip() {
     const ds = lab.querySelector('[data-ds]'); if (isL && ds) ds.textContent = big ? 'Niedostępny – duże wydruki nie zmieszczą się w paczkomacie' : 'Kod paczkomatu wpiszesz poniżej';
   });
   // usługi cyfrowe (montaż filmu): sam koszyk cyfrowy → „Plik do pobrania” zaznaczony; inaczej ta opcja ukryta
-  const dig = S.items.length > 0 && S.items.every((i) => DIGITAL.includes(i.slug)), dl = document.querySelector('[data-dig]');
+  const dig = allDig(), dl = document.querySelector('[data-dig]');
+  document.querySelectorAll('#dl > label').forEach((l) => { if (!l.dataset.dig) l.classList.toggle('hidden', dig); });
+  if ($('dlH')) $('dlH').textContent = dig ? 'Odbiór filmu' : 'Dostawa';
+  if ($('cShipR')) $('cShipR').classList.toggle('hidden', dig);
   if (dl) { const r = dl.querySelector('input'); dl.classList.toggle('hidden', !dig); r.disabled = !dig; if (dig && !dl.dataset.auto) { r.checked = true; dl.dataset.auto = '1'; } if (!dig) { delete dl.dataset.auto; if (r.checked) document.querySelector('[name=d]').checked = true; } }
   const cur = document.querySelector('[name=d]:checked');
   if (cur.disabled) { const k = $$('[name=d]').find((r) => !r.disabled && /Kurier/.test(r.closest('label').textContent)); if (k) k.checked = true; }

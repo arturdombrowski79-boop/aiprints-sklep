@@ -8,6 +8,7 @@ export const machineText = (m) => {
   if (/Bambu/.test(m)) t.push(['Druk 3D', 'Drukujemy na drukarkach Bambu Lab, także w kilku kolorach naraz. Każdy wydruk sprawdzamy i wykańczamy ręcznie.']);
   if (/Epson|P9500|D1000|F500/.test(m)) t.push(['Druk fotograficzny Epson', 'Profesjonalne drukarki fotograficzne i monitor Eizo z kalibracją – kolor na wydruku zgadza się z tym, co widzisz w projekcie.']);
   if (/Xerox/.test(m)) t.push(['Druk cyfrowy Xerox', 'Druk na papierach do 350 g z wykończeniem: bigowanie, zszywanie, broszurowanie.']);
+  if (/Mac Studio|farma AI/.test(m)) t.push(['Montaż na Macu Studio', 'Wybieramy najlepsze ujęcia, wyrównujemy kolory i jasność, dodajemy muzykę, napisy i mapę trasy z GPS. Lektor to sztuczny głos (AI) czytający przygotowany przez nas tekst.'], ['Gotowy film linkiem', 'Nic nie wysyłamy pocztą – film w MP4 (do 4K) dostajesz linkiem do pobrania w mailu. Poprawki po obejrzeniu są w cenie.']);
   if (!t.length) t.push(['Pracownia AiPrints.pl', 'Projekt, produkcja i pakowanie w naszej pracowni w Chorzowie.']);
   return t;
 };

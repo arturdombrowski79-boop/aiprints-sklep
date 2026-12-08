@@ -33,6 +33,10 @@ $wd = function (int $n) { $t = time(); while ($n > 0) { $t += 86400; if ((int)da
 $vars = ['no' => $no, 'orderUrl' => order_url($o), 'first' => explode(' ', trim($o['name'] ?: 'Kliencie'))[0], 'date' => date('d.m.Y', strtotime($o['created'])), 'pay' => 'online',
   'delivery' => $d['shipName'] . ($d['locker'] ? ' ' . $d['locker'] : ''), 'ship' => zl($d['ship']), 'disc' => zl($d['disc']), 'total' => zl($d['total']), 'address' => $d['address'] ?? ($d['locker'] ? 'Paczkomat ' . $d['locker'] : 'Chorzów, ul. Okrężna 98B'),
   'proofBy' => $wd(2), 'lead' => '5–10 dni roboczych', 'breakNote' => cfg('break_note', ''), 'items' => $items, 'show_disc' => $d['disc'] > 0, 'show_ret' => $anyRet, 'show_brk' => (bool)cfg('break_note', ''), 'show_prs' => $anyPers, 'show_fil' => $anyFiles && !$anyPers, 'show_gen' => !$anyPers && !$anyFiles, 'show_upl' => $anyFiles, 'upload' => rtrim((string)cfg('base_url', 'https://aiprints.pl/'), '/') . '/pliki?no=' . rawurlencode($no) . '&t=' . $o['token']];
+// usługa elektroniczna (montaż filmu): bez wysyłki – zamiast adresu i „wysyłki” informacja o linku do pobrania
+if (!empty($d['digital']) || str_starts_with((string)($d['shipName'] ?? ''), 'Plik do pobrania')) {
+  $vars = array_merge($vars, ['delivery' => 'bez wysyłki – link do pobrania', 'address' => 'nie dotyczy – gotowy film wyślemy linkiem na ten e-mail', 'show_dig' => true, 'show_prs' => false, 'show_fil' => false, 'show_gen' => false, 'show_upl' => true]);
+}
 $files = ['Regulamin-AiPrints.pdf' => API . '/../docs/regulamin-aiprints.pdf'];
 if ($anyRet) $files['Formularz-odstapienia.pdf'] = API . '/../docs/formularz-odstapienia.pdf';
 send_mail($o['email'], "Zamówienie $no przyjęte – potwierdzenie", tpl('potwierdzenie', $vars), $files, cfg('mail_archive') ?: null);
