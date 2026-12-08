@@ -40,4 +40,5 @@ export const PRODUCT_VIDEO = {
   'medale-grawer': { src: 'video/produkty/medale-grawer.mp4', poster: 'img/hf/medale-grawer-f1.jpg', ai: true },
   'zawieszka-krysztal-choinka': { src: 'video/produkty/zawieszka-krysztal-choinka.mp4', poster: 'img/hf/zawieszka-krysztal-choinka-f1.jpg', ai: true },
   'kalendarz-adwentowy-mikolaj': { src: 'pliki/rolki/kalendarz-adwentowy.mp4', poster: 'img/hf/kalendarz-adwentowy-mikolaj-film.jpg' },
+  'montaz-filmu': { src: 'pliki/rolki/montaz-filmu.mp4', poster: 'img/hf/montaz-filmu-film.jpg' },
 };
