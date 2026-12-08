@@ -8515,27 +8515,59 @@
 "sub": "Pamiątki ze zdjęciem",
 "variants": "",
 "priceText": "od 79 zł",
-"price": 79.0,
+"price": 79,
 "tiers": [
 {
-"k": "15×20 cm",
-"p": 79.0
+"k": "15×20 cm · bez podstawki",
+"p": 79
 },
 {
-"k": "20×30 cm",
-"p": 99.0
+"k": "15×20 cm · podstawka LED RGB – buk 15 cm, USB",
+"p": 103
 },
 {
-"k": "15×20 cm + podstawka LED",
-"p": 103.0
+"k": "15×20 cm · podstawka LED ciepła biel – buk 15 cm, USB",
+"p": 99
 },
 {
-"k": "20×30 cm na dębowej podstawce 30 cm",
-"p": 113.0
+"k": "15×20 cm · dąb 15×5 cm",
+"p": 88
 },
 {
-"k": "20×30 cm + podstawka LED",
-"p": 123.0
+"k": "15×20 cm · buk 15×4 cm",
+"p": 90
+},
+{
+"k": "15×20 cm · dąb 21×6 cm",
+"p": 92
+},
+{
+"k": "15×20 cm · czarny dąb 21×6 cm",
+"p": 96
+},
+{
+"k": "20×30 cm · bez podstawki",
+"p": 99
+},
+{
+"k": "20×30 cm · podstawka LED RGB – buk 15 cm, USB",
+"p": 123
+},
+{
+"k": "20×30 cm · podstawka LED ciepła biel – buk 15 cm, USB",
+"p": 119
+},
+{
+"k": "20×30 cm · dąb 21×6 cm",
+"p": 112
+},
+{
+"k": "20×30 cm · czarny dąb 21×6 cm",
+"p": 116
+},
+{
+"k": "20×30 cm · dąb 30×6 cm – tabliczka poziomo",
+"p": 113
 }
 ],
 "machine": "GoArt UV A3 + xTool X1 (CO₂)",
@@ -8550,14 +8582,109 @@
 "unit": false,
 "gallery": [
 "img/hf/akryl-plakat-filmowy-2.jpg",
+"img/hf/akryl-plakat-filmowy-4.jpg",
 "img/hf/akryl-plakat-filmowy-1.jpg",
+"img/hf/akryl-plakat-filmowy-5.jpg",
+"img/hf/akryl-plakat-filmowy-6.jpg",
+"img/hf/akryl-plakat-filmowy-7.jpg",
+"img/hf/akryl-plakat-filmowy-8.jpg",
 "img/hf/akryl-plakat-filmowy-3.jpg"
 ],
 "caps": {
-"img/hf/akryl-plakat-filmowy-2.jpg": "Na zdjęciu z opcją: podstawka LED RGB 15 cm",
-"img/hf/akryl-plakat-filmowy-3.jpg": "Na zdjęciu z opcją: dębowa podstawka 30 cm (do 20×30)"
+"img/hf/akryl-plakat-filmowy-2.jpg": "Na zdjęciu z opcją: podstawka LED RGB – buk 15 cm, USB",
+"img/hf/akryl-plakat-filmowy-4.jpg": "Na zdjęciu z opcją: podstawka LED ciepła biel – buk 15 cm, USB",
+"img/hf/akryl-plakat-filmowy-5.jpg": "Na zdjęciu z opcją: podstawka dąb 15×5 cm",
+"img/hf/akryl-plakat-filmowy-6.jpg": "Na zdjęciu z opcją: podstawka buk 15×4 cm",
+"img/hf/akryl-plakat-filmowy-7.jpg": "Na zdjęciu z opcją: podstawka dąb 21×6 cm (tabliczka 20×30 pionowo)",
+"img/hf/akryl-plakat-filmowy-8.jpg": "Na zdjęciu z opcją: podstawka czarny dąb 21×6 cm (tabliczka 20×30 pionowo)",
+"img/hf/akryl-plakat-filmowy-3.jpg": "Na zdjęciu z opcją: podstawka dąb 30×6 cm (tabliczka 20×30 poziomo)"
 },
 "also": [],
+"mont": {
+"dims": [
+{
+"id": "s",
+"label": "Rozmiar",
+"opts": [
+[
+"15",
+"15×20 cm",
+"79 zł"
+],
+[
+"20",
+"20×30 cm",
+"99 zł"
+]
+]
+},
+{
+"id": "p",
+"label": "Podstawka",
+"opts": [
+[
+"0",
+"bez podstawki",
+""
+],
+[
+"rgb",
+"podstawka LED RGB – buk 15 cm, USB",
+"+24 zł"
+],
+[
+"ww",
+"podstawka LED ciepła biel – buk 15 cm, USB",
+"+20 zł"
+],
+[
+"d15",
+"dąb 15×5 cm",
+"+9 zł"
+],
+[
+"b15",
+"buk 15×4 cm",
+"+11 zł"
+],
+[
+"d21",
+"dąb 21×6 cm",
+"+13 zł"
+],
+[
+"c21",
+"czarny dąb 21×6 cm",
+"+17 zł"
+],
+[
+"d30",
+"dąb 30×6 cm – tabliczka poziomo",
+"+14 zł"
+]
+]
+}
+],
+"default": {
+"s": "15",
+"p": "rgb"
+},
+"keys": {
+"15|0": "15×20 cm · bez podstawki",
+"15|rgb": "15×20 cm · podstawka LED RGB – buk 15 cm, USB",
+"15|ww": "15×20 cm · podstawka LED ciepła biel – buk 15 cm, USB",
+"15|d15": "15×20 cm · dąb 15×5 cm",
+"15|b15": "15×20 cm · buk 15×4 cm",
+"15|d21": "15×20 cm · dąb 21×6 cm",
+"15|c21": "15×20 cm · czarny dąb 21×6 cm",
+"20|0": "20×30 cm · bez podstawki",
+"20|rgb": "20×30 cm · podstawka LED RGB – buk 15 cm, USB",
+"20|ww": "20×30 cm · podstawka LED ciepła biel – buk 15 cm, USB",
+"20|d21": "20×30 cm · dąb 21×6 cm",
+"20|c21": "20×30 cm · czarny dąb 21×6 cm",
+"20|d30": "20×30 cm · dąb 30×6 cm – tabliczka poziomo"
+}
+},
 "kind": "gift",
 "tags": {
 "okazja": [

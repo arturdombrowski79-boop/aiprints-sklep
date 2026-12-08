@@ -62,10 +62,21 @@
   "_on": "arabskie"
  },
  "akryl-plakat-filmowy": {
-  "15×20 cm": "img/hf/akryl-plakat-filmowy-1.jpg",
-  "20×30 cm": "img/hf/akryl-plakat-filmowy-1.jpg",
-  "15×20 cm + podstawka LED": "img/hf/akryl-plakat-filmowy-2.jpg",
-  "20×30 cm + podstawka LED": "img/hf/akryl-plakat-filmowy-2.jpg",
-  "20×30 cm na dębowej podstawce 30 cm": "img/hf/akryl-plakat-filmowy-3.jpg"
+  "15×20 cm · bez podstawki": "img/hf/akryl-plakat-filmowy-1.jpg",
+  "15×20 cm · podstawka LED RGB – buk 15 cm, USB": "img/hf/akryl-plakat-filmowy-2.jpg",
+  "15×20 cm · podstawka LED ciepła biel – buk 15 cm, USB": "img/hf/akryl-plakat-filmowy-4.jpg",
+  "15×20 cm · dąb 15×5 cm": "img/hf/akryl-plakat-filmowy-5.jpg",
+  "15×20 cm · buk 15×4 cm": "img/hf/akryl-plakat-filmowy-6.jpg",
+  "15×20 cm · dąb 21×6 cm": "img/hf/akryl-plakat-filmowy-7.jpg",
+  "15×20 cm · czarny dąb 21×6 cm": "img/hf/akryl-plakat-filmowy-8.jpg",
+  "15×20 cm · dąb 30×6 cm – tabliczka poziomo": "img/hf/akryl-plakat-filmowy-3.jpg",
+  "20×30 cm · bez podstawki": "img/hf/akryl-plakat-filmowy-1.jpg",
+  "20×30 cm · podstawka LED RGB – buk 15 cm, USB": "img/hf/akryl-plakat-filmowy-2.jpg",
+  "20×30 cm · podstawka LED ciepła biel – buk 15 cm, USB": "img/hf/akryl-plakat-filmowy-4.jpg",
+  "20×30 cm · dąb 15×5 cm": "img/hf/akryl-plakat-filmowy-5.jpg",
+  "20×30 cm · buk 15×4 cm": "img/hf/akryl-plakat-filmowy-6.jpg",
+  "20×30 cm · dąb 21×6 cm": "img/hf/akryl-plakat-filmowy-7.jpg",
+  "20×30 cm · czarny dąb 21×6 cm": "img/hf/akryl-plakat-filmowy-8.jpg",
+  "20×30 cm · dąb 30×6 cm – tabliczka poziomo": "img/hf/akryl-plakat-filmowy-3.jpg"
  }
 }
