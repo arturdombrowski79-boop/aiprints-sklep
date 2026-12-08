@@ -17,12 +17,15 @@ const today = dzis();
 // 1) sitemap → kody odpowiedzi
 const sm = await (await fetch(BASE + '/sitemap.xml', { headers: { 'user-agent': UA } })).text();
 const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace('https://aiprints.pl', BASE));
-let i = 0; const codes = {};
-await Promise.all(Array.from({ length: 6 }, async () => { while (i < urls.length) { const u = urls[i++]; try { const r = await fetch(u, { headers: { 'user-agent': UA }, redirect: 'manual' }); codes[u] = r.status; if (r.status !== 200) bad.push(`Strona ${u} → kod ${r.status}`); } catch (e) { bad.push(`Strona ${u} → błąd ${e.message}`); } } }));
+// serwer LH.pl ogranicza liczbę zapytań (429) – idziemy po kolei, z przerwą i ponowieniem
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function get(u, opt = {}) { for (let t = 0; t < 5; t++) { const r = await fetch(u, { headers: { 'user-agent': UA }, ...opt }); if (r.status !== 429 && r.status !== 503) return r; await sleep((+r.headers.get('retry-after') || 5 * (t + 1)) * 1000); } return fetch(u, { headers: { 'user-agent': UA }, ...opt }); }
+const codes = {};
+for (const u of urls) { try { const r = await get(u, { redirect: 'manual' }); codes[u] = r.status; if (r.status !== 200) bad.push(`Strona ${u} → kod ${r.status}`); } catch (e) { bad.push(`Strona ${u} → błąd ${e.message}`); } await sleep(350); }
 info.push(`Sitemap: ${urls.length} adresów sprawdzonych`);
 
 // 2) API
-const j = async (p) => { const r = await fetch(BASE + p, { headers: { 'user-agent': UA } }); return [r.status, await r.json().catch(() => null)]; };
+const j = async (p) => { const r = await get(BASE + p); return [r.status, await r.json().catch(() => null)]; };
 { const [s, d] = await j('/api/ping.php'); if (s !== 200 || !d?.ok) bad.push(`/api/ping.php: ${s} ${JSON.stringify(d)}`); else if (!d.stripe) bad.push('Płatności Stripe wyłączone (ping: stripe=false)'); else if (d.test) bad.push('Stripe w trybie TESTOWYM na żywej stronie'); else info.push('Płatności Stripe: włączone (tryb live)'); }
 { const [s, d] = await j('/api/paczkomaty.php?q=41-500'); if (s !== 200 || !d?.items?.length) warn.push(`Wyszukiwarka paczkomatów nie zwraca wyników (${s}) – klienci muszą wpisywać kod ręcznie`); else info.push(`Paczkomaty: ${d.items.length} wyników dla 41-500`); }
 
@@ -39,7 +42,8 @@ pg.on('pageerror', (e) => errs.push(e.message));
 for (const p of prods) {
   errs = [];
   try {
-    const r = await pg.goto(`${BASE}/${p.slug}`, { waitUntil: 'domcontentloaded', timeout: 30000 }); await pg.waitForTimeout(700);
+    let r; for (let t = 0; t < 4; t++) { r = await pg.goto(`${BASE}/${p.slug}`, { waitUntil: 'domcontentloaded', timeout: 30000 }); if (r && r.status() !== 429) break; await sleep(8000 * (t + 1)); errs = []; }
+    await pg.waitForTimeout(1200);
     if (!r || r.status() !== 200) { bad.push(`${p.slug}: kod ${r && r.status()}`); continue; }
     const d = await pg.evaluate(() => ({ sw: document.documentElement.scrollWidth, w: innerWidth, eta: document.getElementById('eta')?.textContent.trim() || null, price: document.getElementById('price')?.textContent.trim() || null, add: !!document.getElementById('add') }));
     if (d.sw > d.w + 2) bad.push(`${p.slug}: strona szersza niż ekran telefonu (${d.sw} > ${d.w} px)`);
