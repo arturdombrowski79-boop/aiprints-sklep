@@ -19,6 +19,7 @@ import { SCENES } from '../data/przymierz.js';
 const PZ = new Set(SCENES.map((s) => s.slug));
 import { SEASON, LEAD, PREVIEW, BREAK, PROMO, GOOGLE_RATING, XMAS, PRODUCT_VIDEO } from '../data/config.js';
 import { PREVIEW as PV, RECIPIENTS } from '../data/preview.js';
+import { variantImgs } from '../data/warianty.js';
 import { seoTitle, seoDesc, recTitle, CAT_SEO } from '../data/seo.js';
 export function getStaticPaths() {
   return [
@@ -153,7 +154,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
     <nav class="text-[13px] text-mute" aria-label="Okruszki">{crumbs.map(([n, u], i) => <>{i > 0 && <span class="mx-2">/</span>}<a href={u} class="hover:text-ink">{n}</a></>)}</nav>
     <div class="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-10 lg:gap-16 mt-6">
       <!-- galeria -->
-      <Gallery p={p} pv={pv} vid={!pv && PRODUCT_VIDEO[p.slug] && !PRODUCT_VIDEO[p.slug].ai ? PRODUCT_VIDEO[p.slug] : null} />
+      <Gallery p={p} pv={pv} vimg={d.opts && !pv?.vars ? variantImgs(p.slug, d.opts.opts.map((o) => o.k)) : null} vid={!pv && PRODUCT_VIDEO[p.slug] && !PRODUCT_VIDEO[p.slug].ai ? PRODUCT_VIDEO[p.slug] : null} />
 
       <!-- konfigurator -->
       <div>

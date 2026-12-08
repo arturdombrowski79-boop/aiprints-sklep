@@ -1,0 +1,71 @@
+{
+ "_opis": "Ręczne przypisanie istniejących zdjęć do wariantów. _on = wariant, który widać na zdjęciach domyślnych. Nowe zdjęcia wariantów zapisywać jako img/hf/<slug>-v-<wariant>.jpg (wykrywane same). Lista braków: node tools/warianty-braki.mjs",
+ "naszyjnik-grawer": {
+  "_on": "Krążek",
+  "Krążek": "img/hf/naszyjnik-grawer-2.jpg"
+ },
+ "moneta-pamiatkowa": {
+  "_on": "Mosiężna",
+  "Mosiężna": "img/hf/moneta-pamiatkowa-f1.jpg",
+  "Cynkowa": "img/hf/moneta-pamiatkowa-f3.jpg"
+ },
+ "lampka-led-grawer": {
+  "_on": "Prostokątna 14×19 cm, na baterie",
+  "Prostokątna 14×19 cm, na baterie": "img/hf/lampka-led-grawer-1.jpg",
+  "Owalna z akumulatorem USB i włącznikiem dotykowym": "img/hf/lampka-led-grawer-3.jpg"
+ },
+ "niesmiertelnik": {
+  "_on": "Srebrny z łańcuszkiem",
+  "Srebrny z łańcuszkiem": "img/hf/niesmiertelnik-2.jpg",
+  "Czarny z łańcuszkiem": "img/hf/niesmiertelnik-4.jpg"
+ },
+ "bombka-dwuwarstwowa-pierwsze-swieta": {
+  "_on": "Nasze pierwsze Święta"
+ },
+ "stojak-na-wino-swiateczny": {
+  "_on": "Tabliczka z nazwiskiem"
+ },
+ "tablica-warstwowa-okolicznosciowa": {
+  "_on": "Babcia (serce)"
+ },
+ "dekoracja-warstwowa-kwiat": {
+  "_on": "Kwiat"
+ },
+ "jelen-sklejka": {
+  "_on": "sklejka"
+ },
+ "numery-stol-podstawka": {
+  "_on": "dąb"
+ },
+ "zegar-z-logo": {
+  "_on": "dąb"
+ },
+ "tablica-suchoscieralna-nadruk": {
+  "_on": "Planer tygodniowy z logo"
+ },
+ "sylwetka-psa": {
+  "_on": "Czarny akryl"
+ },
+ "medalik-ihs": {
+  "_on": "srebrne lustro"
+ },
+ "napis-scienny": {
+  "_on": "złote"
+ },
+ "dekoracje-lustrzane": {
+  "_on": "złote"
+ },
+ "zegar-diy-komplet": {
+  "_on": "arabskie lub indeksy"
+ },
+ "cyfry-zegar": {
+  "_on": "arabskie"
+ },
+ "akryl-plakat-filmowy": {
+  "15×20 cm": "img/hf/akryl-plakat-filmowy-1.jpg",
+  "20×30 cm": "img/hf/akryl-plakat-filmowy-1.jpg",
+  "15×20 cm + podstawka LED": "img/hf/akryl-plakat-filmowy-2.jpg",
+  "20×30 cm + podstawka LED": "img/hf/akryl-plakat-filmowy-2.jpg",
+  "20×30 cm na dębowej podstawce 30 cm": "img/hf/akryl-plakat-filmowy-3.jpg"
+ }
+}

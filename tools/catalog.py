@@ -153,9 +153,9 @@ for p in prods:
 for p in prods:
     g=GAL.get(p['slug'])
     if g: p['img']=g['card']; p['gallery']=g['gallery']; p['score']+=1000
-    if g and g.get('caps'): p['caps']=g['caps']  # podpis na zdjęciu, np. „Na zdjęciu z opcją: …” (dodatek płatny)
     elif p['img'] and '/f/' in p['img']: p['gallery']=[p['img'].replace('-sq','')]; p['score']+=900
     else: p['gallery']=[p['img']] if p['img'] else []
+    if g and g.get('caps'): p['caps']=g['caps']  # podpis na zdjęciu, np. „Na zdjęciu z opcją: …” (dodatek płatny); osobny if – wcześniej psuł łańcuch if/elif i galerie zmieniały się w jedno zdjęcie -sq
 # prawdziwe zdjęcia realizacji (src/data/real-photos.json) – jako pierwsze w galerii i na karcie produktu
 REAL=json.load(open(B+'/src/data/real-photos.json'))
 for p in prods:
