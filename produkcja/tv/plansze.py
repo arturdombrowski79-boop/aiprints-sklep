@@ -38,7 +38,7 @@ def zone(im, bg, cfg):
     bb = diff.getbbox() or (0, 0, w, h)
     if cfg.get('bbox'): bb = cfg['bbox']
     bw, bh = bb[2]-bb[0], bb[3]-bb[1]
-    fill = cfg.get('fill', 0.94)
+    fill = cfg.get('fill', 0.94) * float(os.environ.get('FILLK', 1))
     k = min(ZH*fill/bh, ZW*0.96/bw, cfg.get('maxk', 5.0))
     k = max(k, min(ZW/w, ZH/h))  # nie mniej niż całe zdjęcie w strefie
     sw, sh = int(w*k), int(h*k)
