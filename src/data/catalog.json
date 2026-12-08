@@ -24,7 +24,7 @@
 "Ozdoby świąteczne",
 "Z drewna i lustra (laser)"
 ],
-"count": 20
+"count": 19
 },
 {
 "slug": "prezenty-ze-zdjeciem",
@@ -85,7 +85,7 @@
 "Zegary ścienne",
 "Zwierzaki"
 ],
-"count": 53
+"count": 52
 },
 {
 "slug": "slub-i-okazje",
@@ -5343,62 +5343,6 @@
 "mat": [
 "akryl"
 ]
-}
-},
-{
-"slug": "wianek-na-drzwi-wesolych-swiat",
-"name": "Wianek na drzwi z napisem „Wesołych Świąt” – 30 cm",
-"cat": "prezenty-z-grawerem",
-"sub": "Dom i dekoracje",
-"variants": "sklejka 3 mm, ażurowy wieniec z liśćmi i napisem; także „Rodzinne Święta”, „Szczęśliwego Nowego Roku”, „Witamy”",
-"priceText": "od 79 zł",
-"price": 79.0,
-"tiers": [
-{
-"k": "Wesołych Świąt",
-"p": 79.0
-},
-{
-"k": "Rodzinne Święta",
-"p": 79.0
-},
-{
-"k": "Szczęśliwego Nowego Roku",
-"p": 79.0
-},
-{
-"k": "Witamy",
-"p": 79.0
-}
-],
-"machine": "xTool X1 (CO₂)",
-"score": 1150.0,
-"xmas": false,
-"img": "img/hf/wianek-na-drzwi-wesolych-swiat-sq.jpg",
-"fields": [
-"note"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/wianek-na-drzwi-wesolych-swiat-1.jpg",
-"img/hf/wianek-na-drzwi-wesolych-swiat-2.jpg",
-"img/hf/wianek-na-drzwi-wesolych-swiat-f1.jpg",
-"img/hf/wianek-na-drzwi-wesolych-swiat-f2.jpg",
-"img/hf/wianek-na-drzwi-wesolych-swiat-f3.jpg"
-],
-"alsoSub": {
-"gotowe-prezenty": "Z drewna i lustra (laser)"
-},
-"also": [
-"gotowe-prezenty"
-],
-"kind": "ready",
-"tags": {
-"okazja": [],
-"dla": [],
-"pers": [],
-"mat": []
 }
 },
 {
