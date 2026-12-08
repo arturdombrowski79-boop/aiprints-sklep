@@ -7,6 +7,9 @@ Wyjście:
   naklejki-arkusz-30x40-druk.pdf         – sama grafika (bez linii cięcia)
   naklejki-arkusz-30x40-ciecie.pdf/.svg  – same linie cięcia (ploter / inny program)
   naklejki-podglad.png                   – podgląd z liniami cięcia
+Wersja do lasera xTool (druk UV, potem kiss-cut laserem):  python3 naklejki.py <katalog> --laser
+  naklejki-laser-30x40-DRUK-UV.pdf       – grafika + 4 krzyżyki wyrównania w narożnikach
+  naklejki-laser-30x40-CIECIE-xtool.svg  – czerwone = cięcie, niebieskie krzyżyki = tylko do wyrównania (nie ciąć)
 Wersja z OPOS (druk UV, potem cięcie 1:1 na Summa S3 bez Caldery):  python3 naklejki.py <katalog> --opos
   naklejki-opos-30x40-DRUK-UV.pdf        – grafika + znaczniki OPOS (bez linii cięcia)
   naklejki-opos-30x40-CIECIE-summa.pdf/.svg – linie CutContour + te same znaczniki w tym samym miejscu
@@ -24,6 +27,7 @@ from reportlab.lib.colors import CMYKColorSep
 
 R = pathlib.Path(__file__).resolve().parents[2]
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+LASER = '--laser' in sys.argv  # wersja do cięcia laserem xTool (kiss-cut) – krzyżyki do wyrównania zamiast OPOS
 OPOS = '--opos' in sys.argv    # wersja do cięcia 1:1 na Summa S3 z czytaniem znaczników OPOS (bez Caldery)
 OUT = pathlib.Path(ARGS[0] if ARGS else '.')
 OUT.mkdir(parents=True, exist_ok=True)
@@ -342,6 +346,14 @@ def draw_opos(c):
     c.setFillColorCMYK(0, 0, 0, 1)   # czysta czerń K100 – czujnik OPOS
     for x, y in opos_marks(): c.rect(x*mm, y*mm, OPOS_SIZE*mm, OPOS_SIZE*mm, fill=1, stroke=0)
 
+CROSS = 8.0   # krzyżyk wyrównania: ramię 8 mm, środek 5 mm od krawędzi arkusza
+def crosses():
+    return [(5.0, 5.0), (W - 5.0, 5.0), (5.0, H - 5.0), (W - 5.0, H - 5.0)]
+def draw_crosses(c):
+    c.setStrokeColorCMYK(0, 0, 0, 1); c.setLineWidth(0.25 * mm)
+    for x, y in crosses():
+        c.line((x - CROSS/2)*mm, y*mm, (x + CROSS/2)*mm, y*mm); c.line(x*mm, (y - CROSS/2)*mm, x*mm, (y + CROSS/2)*mm)
+
 def build(path, art=True, cut=True, marks=False):
     c = canvas.Canvas(str(path), pagesize=(W*mm, H*mm))
     c.setTitle('AiPrints.pl – naklejki na paczki 30×40 cm'); c.setAuthor('AiPrints.pl')
@@ -354,7 +366,7 @@ def build(path, art=True, cut=True, marks=False):
                   else ('rr', x, y, it[1], {'adres': 45, 'opinia': it[1], 'reklama': 40, 'plomba': 22, 'ostroznie': 34}[it[0]],
                         {'plomba': 2.5, 'opinia': 4}.get(it[0], 3)))
         shapes.append(st)
-    if marks: draw_opos(c)
+    if marks: draw_opos(c) if OPOS else draw_crosses(c)
     if cut:
         for st in shapes: draw_cut(c, st)
     c.showPage(); c.save()
@@ -363,6 +375,10 @@ def build(path, art=True, cut=True, marks=False):
 def svg_cut(shapes, path):
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">',
            '<g fill="none" stroke="#ff00ff" stroke-width="0.1" id="CutContour">']
+    if LASER:   # warstwa niebieska = tylko do wyrównania (w XCS: wyłączyć z obróbki), czerwona = cięcie
+        out[1] = '<g fill="none" stroke="#ff0000" stroke-width="0.1" id="CIECIE">'
+        out.insert(1, '<g fill="none" stroke="#0000ff" stroke-width="0.25" id="WYROWNANIE-nie-ciac">' + ''.join(
+            f'<path d="M{x - CROSS/2:.2f} {H - y:.2f}H{x + CROSS/2:.2f}M{x:.2f} {H - y - CROSS/2:.2f}V{H - y + CROSS/2:.2f}"/>' for x, y in crosses()) + '</g>')
     if OPOS:
         out.insert(1, '<g fill="#000" id="OPOS">' + ''.join(f'<rect x="{x:.3f}" y="{H - y - OPOS_SIZE:.3f}" width="{OPOS_SIZE}" height="{OPOS_SIZE}"/>' for x, y in opos_marks()) + '</g>')
     for st in shapes:
@@ -376,6 +392,14 @@ def svg_cut(shapes, path):
     pathlib.Path(path).write_text('\n'.join(out))
 
 if __name__ == '__main__':
+    if LASER:
+        b = 'naklejki-laser-30x40'
+        shapes = build(OUT / f'{b}-DRUK-UV.pdf', cut=False, marks=True)
+        svg_cut(shapes, OUT / f'{b}-CIECIE-xtool.svg')
+        build(OUT / f'{b}-podglad.pdf', marks=True)
+        subprocess.run(['pdftoppm', '-png', '-r', '120', '-singlefile', str(OUT / f'{b}-podglad.pdf'), str(OUT / f'{b}-podglad')], check=True)
+        (OUT / f'{b}-podglad.pdf').unlink()
+        print('ok laser', OUT); sys.exit()
     if OPOS:
         b = 'naklejki-opos-30x40'
         shapes = build(OUT / f'{b}-DRUK-UV.pdf', cut=False, marks=True)          # do drukarki UV
