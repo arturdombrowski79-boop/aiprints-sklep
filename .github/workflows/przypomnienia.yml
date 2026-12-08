@@ -1,0 +1,12 @@
+# Co godzinę: przypomnienia o nieopłaconych zamówieniach (api/remind.php – jeden mail na zamówienie, tylko 8:00–21:00).
+# Adres jest publiczny i bezpieczny: niczego nie zwraca poza liczbą wysłanych, a każde zamówienie dostaje najwyżej jedno przypomnienie.
+name: Przypomnienia o płatności
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 60 "${{ vars.SITE_URL || 'https://aiprints.pl' }}/api/remind.php" || echo "::warning::remind.php nie odpowiedział"

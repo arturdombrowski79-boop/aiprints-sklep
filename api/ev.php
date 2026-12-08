@@ -15,3 +15,6 @@ $p = strtolower(substr(preg_replace('#[^A-Za-z0-9/._-]#', '', (string)($in['p'] 
 if (str_ends_with($p, '.html')) $p = substr($p, 0, -5);
 ev_bump($e, $p === '' ? '/' : $p, $s);
 http_response_code(204);
+// przy okazji ruchu na stronie: przypomnienia o nieopłaconych zamówieniach (najwyżej raz na 10 min, po wysłaniu odpowiedzi)
+if (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
+remind_tick();

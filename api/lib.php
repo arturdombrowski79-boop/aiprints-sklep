@@ -67,7 +67,7 @@ function order_no(): string { return 'AP-' . date('ymd') . '-' . strtoupper(subs
 
 // ——— Stripe (REST, bez biblioteki) ———
 function stripe(string $method, string $path, array $params = [], ?string $idem = null): array {
-  $ch = curl_init('https://api.stripe.com/v1/' . $path);
+  $ch = curl_init((string)cfg('stripe_api', 'https://api.stripe.com/v1/') . $path); // stripe_api – tylko do testów lokalnych
   curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_USERPWD => cfg('stripe_secret') . ':', CURLOPT_CUSTOMREQUEST => $method, CURLOPT_TIMEOUT => 30,
     CURLOPT_HTTPHEADER => array_filter(['Stripe-Version: 2026-10-28.endive', $idem ? 'Idempotency-Key: ' . $idem : null]), CURLOPT_POSTFIELDS => $method === 'GET' ? null : http_build_query($params)]);
   $res = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); $err = curl_error($ch); curl_close($ch);
@@ -208,4 +208,66 @@ function nl_subscribe(string $email, string $src): string {
   if (!send_mail($email, 'Potwierdź zapis do newslettera AiPrints.pl', $html)) return 'mailfail';
   ev_bump('nl', $src);
   return 'sent';
+}
+
+// ——— przypomnienie o nieopłaconym zamówieniu: JEDEN mail na zamówienie (zgoda kancelarii 12.2026) ———
+// Wyzwalacz: api/remind.php (co godzinę z GitHub Actions) i ev.php (ruch na stronie), najwyżej raz na 10 min.
+// Warunki: status pending/expired, 3–48 h od przejścia do płatności, 8:00–21:00, to najnowsze zamówienie z tego e-maila,
+// ten e-mail nie dostał przypomnienia w ciągu 7 dni i nie wyłączył przypomnień (remind_off). Wyłączenie wszystkiego: 'remind' => false w config.php.
+function remind_off_key(string $email): string {
+  $sec = (string)(cfg('panel_secret') ?: cfg('stripe_webhook') ?: cfg('stripe_secret') ?: 'x');
+  return substr(hash_hmac('sha256', 'remind-off|' . mb_strtolower($email), $sec), 0, 24);
+}
+function remind_candidates(): array {
+  $db = db(); $db->exec('CREATE TABLE IF NOT EXISTS remind_off (email TEXT PRIMARY KEY, at TEXT)');
+  $after = (float)cfg('remind_after_h', 3); $now = time();
+  $st = $db->prepare("SELECT * FROM orders WHERE status IN ('pending','expired') AND created <= ? AND created >= ? ORDER BY created");
+  $st->execute([date('c', (int)($now - $after * 3600)), date('c', $now - 48 * 3600)]);
+  $out = [];
+  foreach ($st->fetchAll() as $o) {
+    $d = json_decode((string)$o['data'], true) ?: []; $e = mb_strtolower(trim((string)$o['email']));
+    if (!empty($d['remind']) || !filter_var($e, FILTER_VALIDATE_EMAIL) || (float)$o['total'] <= 0) continue;
+    $q = $db->prepare('SELECT 1 FROM remind_off WHERE email=?'); $q->execute([$e]); if ($q->fetch()) continue;
+    // nowsze zamówienie z tego adresu (opłacone albo kolejna próba) – to stare pomijamy
+    $q = $db->prepare('SELECT 1 FROM orders WHERE lower(email)=? AND created > ? AND no <> ?'); $q->execute([$e, $o['created'], $o['no']]); if ($q->fetch()) continue;
+    // najwyżej jedno przypomnienie na adres w ciągu 7 dni
+    $q = $db->prepare("SELECT data FROM orders WHERE lower(email)=? AND created >= ? AND no <> ?"); $q->execute([$e, date('c', $now - 7 * 86400), $o['no']]);
+    foreach ($q->fetchAll() as $r) if (!empty((json_decode((string)$r['data'], true) ?: [])['remind'])) continue 2;
+    $out[] = $o;
+  }
+  return $out;
+}
+function remind_mail(array $o): array {
+  $d = json_decode((string)$o['data'], true) ?: []; $base = rtrim((string)cfg('base_url', 'https://aiprints.pl/'), '/');
+  $items = [];
+  foreach ((array)($d['items'] ?? []) as $it) $items[] = ['{{item.title}}' => htmlspecialchars((string)$it['title']), '{{item.lines}}' => !empty($it['lines']) ? htmlspecialchars(implode(' · ', array_map('strval', (array)$it['lines']))) . ' · ' : '', '{{item.qty}}' => (string)$it['qty'], '{{item.price}}' => zl((float)$it['price']), '{{item.sum}}' => zl((float)$it['price'] * (int)$it['qty']),
+    '{{item.pers}}' => !empty($it['pers']) ? '<span style="font-size:12.5px;color:#7a5600">✎ Wykonany na Twoje zamówienie (personalizacja, Twoje pliki lub wymiary)</span>' : ''];
+  $first = trim(explode(' ', trim((string)$o['name']))[0] ?? '');
+  $vars = ['no' => $o['no'], 'hello' => $first !== '' ? "Cześć $first!" : 'Dzień dobry!', 'items' => $items, 'delivery' => (string)($d['shipName'] ?? '') . (!empty($d['locker']) ? ' ' . $d['locker'] : ''),
+    'ship' => zl((float)($d['ship'] ?? 0)), 'disc' => zl((float)($d['disc'] ?? 0)), 'total' => zl((float)$o['total']), 'show_disc' => (float)($d['disc'] ?? 0) > 0,
+    'resumeUrl' => $base . '/api/resume.php?no=' . rawurlencode($o['no']) . '&t=' . $o['token'],
+    'offUrl' => $base . '/api/remind.php?a=off&e=' . rawurlencode(mb_strtolower((string)$o['email'])) . '&k=' . remind_off_key((string)$o['email'])];
+  return ['to' => (string)$o['email'], 'subject' => 'Twoje zamówienie ' . $o['no'] . ' czeka na płatność', 'html' => tpl('przypomnienie', $vars)];
+}
+function remind_run(): array {
+  if (!cfg('remind', true)) return ['off' => true];
+  [$h0, $h1] = (array)cfg('remind_hours', [8, 21]); $h = (int)date('G'); if ($h < $h0 || $h >= $h1) return ['night' => true]; // nie budzimy klientów
+  $sent = 0;
+  foreach (array_slice(remind_candidates(), 0, 20) as $o) {
+    $m = remind_mail($o); $ok = send_mail($m['to'], $m['subject'], $m['html'], [], cfg('mail_archive') ?: null);
+    $d = json_decode((string)$o['data'], true) ?: [];
+    $d['remind'] = ['at' => date('c'), 'ok' => $ok]; // zapis także przy błędzie – drugiej próby nie ma
+    $d['log'][] = ['at' => date('c'), 'm' => $ok ? 'Wysłano przypomnienie o nieopłaconym zamówieniu (jedyne)' : 'Nie udało się wysłać przypomnienia o płatności'];
+    db()->prepare('UPDATE orders SET data=? WHERE no=?')->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $o['no']]);
+    if ($ok) { $sent++; ev_bump('remind'); }
+  }
+  return ['sent' => $sent];
+}
+// uruchamiane „przy okazji” (ev.php, remind.php) – najwyżej raz na 10 minut
+function remind_tick(): ?array {
+  $lock = API . '/data/remind-run.txt';
+  if (is_file($lock) && time() - filemtime($lock) < 600) return null;
+  if (!is_dir(API . '/data')) @mkdir(API . '/data', 0750, true);
+  @touch($lock);
+  try { return remind_run(); } catch (Throwable $e) { error_log('remind: ' . $e->getMessage()); return ['error' => true]; }
 }
