@@ -5,5 +5,5 @@ header('Cache-Control: no-store');
 rate_limit('code', 30);
 usleep(300000); // spowalnia zgadywanie kodów
 $c = strtoupper(trim((string)($_GET['c'] ?? '')));
-$pct = ($c !== '' && strlen($c) <= 40) ? (float)(cfg('codes', [])[$c] ?? 0) : 0;
+$pct = ($c !== '' && strlen($c) <= 40) ? (float)(codes()[$c] ?? 0) : 0;
 out(['pct' => $pct > 0 && $pct < 100 ? $pct : 0]);

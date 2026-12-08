@@ -9,6 +9,17 @@ function cfg(string $k, $def = null) {
   if ($c === null) $c = is_file(API . '/config.php') ? require API . '/config.php' : [];
   return $c[$k] ?? $def;
 }
+// Kody rabatowe: 'codes' z config.php + api/data/codes.json (zmieniane z panelu albo workflow „Kody rabatowe”). Klucze WIELKIMI literami.
+const CODES_FILE = API . '/data/codes.json';
+function codes(): array {
+  $c = [];
+  foreach ([(array)cfg('codes', []), is_file(CODES_FILE) ? (array)json_decode((string)file_get_contents(CODES_FILE), true) : []] as $src)
+    foreach ($src as $k => $v) { $k = strtoupper(trim((string)$k)); $v = (float)$v; if ($k !== '') $c[$k] = $v; }
+  return array_filter($c, fn($v) => $v > 0 && $v < 100);
+}
+function codes_save(array $file): bool {
+  ksort($file); return file_put_contents(CODES_FILE, json_encode($file, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX) !== false;
+}
 function out($data, int $code = 200): never {
   http_response_code($code); header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store');
   echo json_encode($data, JSON_UNESCAPED_UNICODE); exit;
@@ -204,7 +215,7 @@ function nl_subscribe(string $email, string $src): string {
   $consent = 'Chcę otrzymywać newsletter AiPrints.pl (nowości, pomysły na prezenty, rabaty) na podany adres e-mail. Zgodę mogę wycofać w każdej chwili.';
   $db->prepare('INSERT OR REPLACE INTO subscribers (email, status, token, src, consent, created, iph) VALUES (?,?,?,?,?,?,?)')->execute([$email, 'pending', $tok, $src, $consent, date('c'), $iph]);
   $base = rtrim((string)cfg('base_url', 'https://aiprints.pl/'), '/'); $code = (string)cfg('nl_code', 'WITAMY10');
-  $html = tpl('newsletter', ['confirmUrl' => $base . '/api/newsletter.php?a=ok&t=' . $tok, 'welcome' => $code, 'welcomePct' => (string)(int)(cfg('codes', [])[$code] ?? 10)]);
+  $html = tpl('newsletter', ['confirmUrl' => $base . '/api/newsletter.php?a=ok&t=' . $tok, 'welcome' => $code, 'welcomePct' => (string)(int)(codes()[$code] ?? 10)]);
   if (!send_mail($email, 'Potwierdź zapis do newslettera AiPrints.pl', $html)) return 'mailfail';
   ev_bump('nl', $src);
   return 'sent';
