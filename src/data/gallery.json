@@ -80,7 +80,10 @@
    "img/hf/sylwetka-psa-2.jpg",
    "img/hf/sylwetka-psa-f2.jpg"
   ],
-  "card": "img/hf/sylwetka-psa-sq.jpg"
+  "card": "img/hf/sylwetka-psa-sq.jpg",
+  "caps": {
+   "img/hf/sylwetka-psa-1.jpg": "Na zdjęciu z opcją: drewniany stojak"
+  }
  },
  "adresowka-psa": {
   "gallery": [
@@ -213,12 +216,12 @@
  },
  "portret-pupila-plakat": {
   "gallery": [
-   "img/hf/portret-pupila-plakat-1.jpg",
-   "img/hf/portret-pupila-plakat-f1.jpg",
-   "img/hf/portret-pupila-plakat-f2.jpg",
-   "img/hf/portret-pupila-plakat-f3.jpg"
+   "img/hf/portret-pupila-plakat-1.jpg"
   ],
-  "card": "img/hf/portret-pupila-plakat-1.jpg"
+  "card": "img/hf/portret-pupila-plakat-1.jpg",
+  "caps": {
+   "img/hf/portret-pupila-plakat-1.jpg": "Na zdjęciu z opcją: drewniana rama"
+  }
  },
  "statuetka-krysztal": {
   "gallery": [
@@ -227,7 +230,13 @@
    "img/hf/statuetka-krysztal-f2.jpg",
    "img/hf/statuetka-krysztal-f3.jpg"
   ],
-  "card": "img/hf/statuetka-krysztal-1.jpg"
+  "card": "img/hf/statuetka-krysztal-1.jpg",
+  "caps": {
+   "img/hf/statuetka-krysztal-1.jpg": "Na zdjęciu z opcją: drewniana podstawa",
+   "img/hf/statuetka-krysztal-f1.jpg": "Na zdjęciu z opcją: drewniana podstawa",
+   "img/hf/statuetka-krysztal-f2.jpg": "Na zdjęciu z opcją: drewniana podstawa",
+   "img/hf/statuetka-krysztal-f3.jpg": "Na zdjęciu z opcją: drewniana podstawa"
+  }
  },
  "fototapeta": {
   "gallery": [
@@ -397,7 +406,6 @@
  "inicjal-dziecko": {
   "gallery": [
    "img/hf/inicjal-dziecko-1.jpg",
-   "img/hf/inicjal-dziecko-f1.jpg",
    "img/hf/inicjal-dziecko-f2.jpg"
   ],
   "card": "img/hf/inicjal-dziecko-1.jpg"
@@ -489,12 +497,12 @@
  },
  "smok-flexi": {
   "gallery": [
-   "img/hf/smok-flexi-1.jpg",
-   "img/hf/smok-flexi-f1.jpg",
-   "img/hf/smok-flexi-f2.jpg",
-   "img/hf/smok-flexi-f3.jpg"
+   "img/hf/smok-flexi-1.jpg"
   ],
-  "card": "img/hf/smok-flexi-1.jpg"
+  "card": "img/hf/smok-flexi-1.jpg",
+  "caps": {
+   "img/hf/smok-flexi-1.jpg": "Na zdjęciu z opcją: plaster drewna z imieniem"
+  }
  },
  "figurka-swieta": {
   "gallery": [
@@ -544,7 +552,12 @@
    "img/hf/tablica-rejestracyjna-f1.jpg",
    "img/hf/tablica-rejestracyjna-f2.jpg"
   ],
-  "card": "img/hf/tablica-rejestracyjna-1.jpg"
+  "card": "img/hf/tablica-rejestracyjna-1.jpg",
+  "caps": {
+   "img/hf/tablica-rejestracyjna-1.jpg": "Na zdjęciu z opcją: łańcuszek",
+   "img/hf/tablica-rejestracyjna-f1.jpg": "Na zdjęciu z opcją: łańcuszek",
+   "img/hf/tablica-rejestracyjna-f2.jpg": "Na zdjęciu z opcją: łańcuszek"
+  }
  },
  "tumbler-uv-kolor": {
   "gallery": [
@@ -601,9 +614,15 @@
  },
  "akryl-plakat-filmowy": {
   "gallery": [
-   "img/hf/akryl-plakat-filmowy-1.jpg"
+   "img/hf/akryl-plakat-filmowy-2.jpg",
+   "img/hf/akryl-plakat-filmowy-1.jpg",
+   "img/hf/akryl-plakat-filmowy-3.jpg"
   ],
-  "card": "img/hf/akryl-plakat-filmowy-1.jpg"
+  "card": "img/hf/akryl-plakat-filmowy-2.jpg",
+  "caps": {
+   "img/hf/akryl-plakat-filmowy-2.jpg": "Na zdjęciu z opcją: podstawka LED RGB 15 cm",
+   "img/hf/akryl-plakat-filmowy-3.jpg": "Na zdjęciu z opcją: dębowa podstawka 30 cm (do 20×30)"
+  }
  },
  "rollup-salon": {
   "gallery": [
@@ -730,9 +749,7 @@
  },
  "medalik-ihs": {
   "gallery": [
-   "img/hf/medalik-ihs-1.jpg",
-   "img/hf/medalik-ihs-f1.jpg",
-   "img/hf/medalik-ihs-f3.jpg"
+   "img/hf/medalik-ihs-1.jpg"
   ],
   "card": "img/hf/medalik-ihs-1.jpg"
  },
@@ -1142,9 +1159,7 @@
  },
  "indeksy-wskazowki": {
   "gallery": [
-   "img/hf/indeksy-wskazowki-1.jpg",
-   "img/hf/indeksy-wskazowki-f1.jpg",
-   "img/hf/indeksy-wskazowki-f2.jpg"
+   "img/hf/indeksy-wskazowki-1.jpg"
   ],
   "card": "img/hf/indeksy-wskazowki-1.jpg"
  },
@@ -1206,8 +1221,7 @@
  },
  "cyfry-zegar": {
   "gallery": [
-   "img/hf/cyfry-zegar-1.jpg",
-   "img/hf/cyfry-zegar-f1.jpg"
+   "img/hf/cyfry-zegar-1.jpg"
   ],
   "card": "img/hf/cyfry-zegar-1.jpg"
  },
@@ -1639,7 +1653,6 @@
  "mechanizm-cichy": {
   "gallery": [
    "img/hf/mechanizm-cichy-1.jpg",
-   "img/hf/mechanizm-cichy-f1.jpg",
    "img/hf/mechanizm-cichy-f2.jpg"
   ],
   "card": "img/hf/mechanizm-cichy-1.jpg"
@@ -1745,7 +1758,12 @@
    "img/hf/moneta-pamiatkowa-f2.jpg",
    "img/hf/moneta-pamiatkowa-f3.jpg"
   ],
-  "card": "img/hf/moneta-pamiatkowa-1.jpg"
+  "card": "img/hf/moneta-pamiatkowa-1.jpg",
+  "caps": {
+   "img/hf/moneta-pamiatkowa-1.jpg": "Na zdjęciu z opcją: stojak",
+   "img/hf/moneta-pamiatkowa-f1.jpg": "Na zdjęciu z opcją: stojak",
+   "img/hf/moneta-pamiatkowa-f2.jpg": "Na zdjęciu z opcją: stojak"
+  }
  },
  "otwieracz-karta": {
   "gallery": [

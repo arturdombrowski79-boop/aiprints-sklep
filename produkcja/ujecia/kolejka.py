@@ -39,7 +39,7 @@ CTX = {
  'foto': ("on a photographer's light wooden desk next to a camera, soft window light", 'held in hands at a low angle'),
  'mem': ('on a stone surface with a white candle and a few white flowers, soft overcast light, calm and respectful', 'held gently in hands, soft light')}
 KEEP = 'Use the exact product from the reference image: same shape, proportions, colours, text, photo and engraving - do not redraw or change them. '
-NT = ' Do not add any text, letters, labels or logos that are not already on the product.'
+NT = ' Do not add any text, letters, labels or logos that are not already on the product. Show only the product as it is sold: do not add stands, bases, plinths, frames, chains, ribbons, bows, greenery, capsules, clock faces, clock hands or any other accessory that could look like part of the product.'
 
 
 def prompts(kind):
