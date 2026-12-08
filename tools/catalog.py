@@ -74,7 +74,7 @@ def fields(r):
     if re.search(r'lista|komplet|skrzyn|lokal|winiet',s): f.append('list')
     return f
 # produkty ukryte w sklepie (zostają w CSV i historii cen); 25.11.2026 – właściciel nie wykonuje szarf ani sztalug
-HIDDEN={'bluza-z-nadrukiem','koc-ze-zdjeciem','recznik-ze-zdjeciem','fartuch-z-nadrukiem','koszulka-sportowa-sublimacja','szarfa-na-wieniec','portret-na-pogrzeb','flaga-szal-kibica','szklo-ramka-zdjecie'}  # 28.11: flaga i szklana ramka – Artur ich nie robi
+HIDDEN={'bluza-z-nadrukiem','koc-ze-zdjeciem','recznik-ze-zdjeciem','fartuch-z-nadrukiem','koszulka-sportowa-sublimacja','szarfa-na-wieniec','portret-na-pogrzeb','flaga-szal-kibica','szklo-ramka-zdjecie','wianek-na-drzwi-wesolych-swiat'}  # 8.12: wianek – Artur nie ma kokardy/gałązek ze zdjęć, usunięty  # 28.11: flaga i szklana ramka – Artur ich nie robi
 seen=set(HIDDEN); prods=[]
 order={r['slug']:i for i,r in enumerate(rows)}
 KEEP_ORDER={'ulotki-reklamowe','wizytowki-firmowe'}  # warianty w kolejności z CSV (format → nakład), pierwszy = najtańszy
@@ -153,6 +153,7 @@ for p in prods:
 for p in prods:
     g=GAL.get(p['slug'])
     if g: p['img']=g['card']; p['gallery']=g['gallery']; p['score']+=1000
+    if g and g.get('caps'): p['caps']=g['caps']  # podpis na zdjęciu, np. „Na zdjęciu z opcją: …” (dodatek płatny)
     elif p['img'] and '/f/' in p['img']: p['gallery']=[p['img'].replace('-sq','')]; p['score']+=900
     else: p['gallery']=[p['img']] if p['img'] else []
 # prawdziwe zdjęcia realizacji (src/data/real-photos.json) – jako pierwsze w galerii i na karcie produktu

@@ -52,7 +52,8 @@ const vdata = vmap && (Object.keys(vmap).length || vimg.on) ? JSON.stringify({ m
         </div>) : null}
       {gal.map((g, i) => (
         <div class="zoom relative shrink-0 w-full snap-center overflow-hidden" style={`aspect-ratio:${ratio}`} id={!pv && i === 0 ? 'gal' : undefined}>
-          <img src={g} alt={`${p.name} – zdjęcie ${i + 1}`} loading={i ? 'lazy' : 'eager'} class="absolute inset-0 w-full h-full object-cover transition-transform duration-300" style={!pv && i === 0 ? vt : ''} />
+          <img src={g} alt={`${p.name} – zdjęcie ${i + 1}${p.caps?.[g] ? ' (' + p.caps[g].toLowerCase() + ')' : ''}`} loading={i ? 'lazy' : 'eager'} class="absolute inset-0 w-full h-full object-cover transition-transform duration-300" style={!pv && i === 0 ? vt : ''} />
+          {p.caps?.[g] && <span class="absolute left-3 top-3 rounded-full bg-white/90 text-ink text-[12.5px] font-medium px-3 py-1.5 shadow-sm pointer-events-none">{p.caps[g]}</span>}
         </div>))}
       {!pv && !gal.length && <div class="relative shrink-0 w-full aspect-square" id="gal"><Ph p={p} size="lg" /></div>}
     </div>
