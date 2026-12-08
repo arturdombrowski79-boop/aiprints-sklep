@@ -39,7 +39,6 @@ const ADDON = {
   'moneta-pamiatkowa': { suf: ' + stojak', t: 'Stojak na monetę', s: 'przezroczysty stojak do postawienia monety w kapsule na półce – kapsuła jest zawsze w cenie' },
   'sylwetka-psa': { suf: ' + drewniany stojak', t: 'Drewniany stojak', s: 'podstawka z drewna wycięta laserem, w której sylwetka stoi pewnie' },
   'smok-flexi': { suf: ' + plaster drewna z imieniem', t: 'Plaster drewna z imieniem', s: 'naturalny plaster drewna z wygrawerowanym imieniem – imię wpisz w polu „Dopisek”; bez tej opcji sam smok' },
-  'akryl-plakat-filmowy': { suf: ' + podstawka LED', t: 'Podstawka LED z drewna bukowego', s: 'podstawka 15 cm podświetla pleksi od spodu · podświetlenie RGB (zmienne kolory) · zasilanie USB · pasuje do 15×20 i 20×30 · bez podstawki tabliczkę opierasz o ścianę albo wybierasz dębową podstawkę 30 cm (20×30)' },
   'portret-pupila-plakat': { suf: ' + drewniana rama', t: 'Drewniana rama', s: 'rama z szybką, gotowa do powieszenia – w cenie podstawowej sam wydruk' },
 };
 const AD = (kind === 'prod' && ADDON[p.slug]) || { suf: ' + podstawka LED', t: 'Podstawka LED z drewna', s: 'ciepłe światło od spodu podświetla grawer · zasilanie USB · do prostokąta 5×5×8 cm' };
@@ -194,9 +193,11 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
               <div id="mont" class="grid gap-5" data-keys={JSON.stringify(p.mont.keys)} data-def={JSON.stringify(p.mont.default)}>
                 {p.mont.dims.map((dm) => (
                   <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">{dm.label}</b>
-                    <div class="flex flex-wrap gap-2 mt-3">{dm.opts.map(([v, l]) => <button type="button" class="seg mbtn min-h-12 px-4 py-2.5 rounded-2xl border border-line bg-white text-[14px] font-medium text-left leading-snug" data-d={dm.id} data-v={v} aria-pressed={p.mont.default[dm.id] === v ? 'true' : 'false'}>{l}</button>)}</div>
+                    <div class="flex flex-wrap gap-2 mt-3">{dm.opts.map(([v, l, s]) => <button type="button" class="seg mbtn min-h-12 px-4 py-2.5 rounded-2xl border border-line bg-white text-[14px] font-medium text-left leading-snug disabled:opacity-35 disabled:cursor-not-allowed" data-d={dm.id} data-v={v} aria-pressed={p.mont.default[dm.id] === v ? 'true' : 'false'}>{l}{s && <span class="sub text-mute font-normal ml-1.5">{s}</span>}</button>)}</div>
                   </div>))}
                 {d.opts.opts.map((o) => <button class="opt hidden" aria-hidden="true" tabindex="-1" data-k={o.k} data-p={o.p ?? ''} aria-pressed={o.k === p.mont.keys[p.mont.dims.map((dm) => p.mont.default[dm.id]).join('|')] ? 'true' : 'false'}></button>)}
+                {p.slug === 'akryl-plakat-filmowy' && <p class="text-[12.5px] text-mute -mt-2">Podstawki z litego drewna ze szczeliną na pleksi 3 mm. LED zasilane z USB (kabel w zestawie). 15×20 na podstawce 15 cm stoi pionowo, na 21 cm – poziomo; 20×30 na 21 cm stoi pionowo, na 30 cm – poziomo. Bez podstawki tabliczkę opierasz o ścianę lub półkę.</p>}
+                {p.slug === 'montaz-filmu' && <>
                 <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Zobacz nasze filmy z wyjazdów</b>
                   <div class="grid grid-cols-2 gap-2.5 mt-3">{MONTAZ_FILMY.map((f) => (
                     <a href={`https://youtu.be/${f.id}`} target="_blank" rel="noopener" class="group rounded-2xl border border-line bg-white p-1.5 text-[13px] font-medium leading-tight hover:border-ink transition">
@@ -205,7 +206,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
                       {f.l !== null && <span class={`inline-block mx-1 mt-1 mb-0.5 rounded-full px-2 py-0.5 text-[11.5px] font-semibold ${f.l ? 'bg-[#E85D24]/12 text-[#b8441a]' : 'bg-paper text-mute'}`}>{f.l ? '🎙 z lektorem' : '♪ bez lektora'}</span>}
                     </a>))}</div>
                   <p class="text-[12px] text-mute mt-2">Filmy otwierają się na YouTube.</p></div>
-                <p class="text-[12.5px] text-mute -mt-2">Bez lektora: muzyka, napisy z miejscami i datami. Z lektorem: Twój film opowiada głos – opis tego, co widać, i ciekawostki o miejscach. Mapa trasy powstaje z lokalizacji GPS zapisanej w zdjęciach z telefonu.</p>
+                <p class="text-[12.5px] text-mute -mt-2">Bez lektora: muzyka, napisy z miejscami i datami. Z lektorem: Twój film opowiada głos – opis tego, co widać, i ciekawostki o miejscach. Mapa trasy powstaje z lokalizacji GPS zapisanej w zdjęciach z telefonu.</p></>}
               </div>)}
             {d.opts && !p.calc && !p.mont && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">{d.opts.label}</b>
@@ -384,10 +385,15 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
       };
       // ——— montaż filmu: długość × lektor × zdjęcia → ukryty przycisk wariantu (.opt) z ceną ———
       const MO = $('mont');
-      if (MO) { const keys = JSON.parse(MO.dataset.keys), ms = JSON.parse(MO.dataset.def);
+      if (MO) { const keys = JSON.parse(MO.dataset.keys), ms = JSON.parse(MO.dataset.def), DI = [...new Set([...MO.querySelectorAll('.mbtn')].map((b) => b.dataset.d))];
+        // połączenia, których nie ma (np. podstawka 30 cm do 15×20) – przycisk w dalszych wymiarach wyszarzony (pierwszy, np. rozmiar, zawsze klikalny); przy zmianie wymiaru niepasujący wybór przechodzi na pierwszy pasujący
+        const ok = (d, v) => keys[DI.map((i) => i === d ? v : ms[i]).join('|')] != null;
+        const dis = () => MO.querySelectorAll('.mbtn').forEach((x) => { x.disabled = x.dataset.d !== DI[0] && !ok(x.dataset.d, x.dataset.v); });
         MO.querySelectorAll('.mbtn').forEach((b) => b.onclick = () => { ms[b.dataset.d] = b.dataset.v;
+          if (keys[DI.map((i) => ms[i]).join('|')] == null) for (const d of DI) { if (d === b.dataset.d) continue; const f = [...MO.querySelectorAll(`.mbtn[data-d="${d}"]`)].find((x) => keys[DI.map((i) => i === d ? x.dataset.v : ms[i]).join('|')] != null); if (f) { ms[d] = f.dataset.v; MO.querySelectorAll(`.mbtn[data-d="${d}"]`).forEach((x) => x.setAttribute('aria-pressed', String(x === f))); } }
           MO.querySelectorAll(`.mbtn[data-d="${b.dataset.d}"]`).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-          const k = keys[['l', 'v', 'z'].map((i) => ms[i]).join('|')]; opt = MO.querySelector(`.opt[data-k="${CSS.escape(k)}"]`); upd(); priceAnim('price'); }); }
+          const k = keys[DI.map((i) => ms[i]).join('|')]; opt = MO.querySelector(`.opt[data-k="${CSS.escape(k)}"]`); MO.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', String(x === opt))); dis(); upd(); priceAnim('price'); });
+        dis(); }
       // ——— kalkulator druku (DrukCalc.astro): wybór opcji → wariant + cena, tabela nakładów, sprawdzanie plików ———
       const CE = $('calc');
       if (CE) {

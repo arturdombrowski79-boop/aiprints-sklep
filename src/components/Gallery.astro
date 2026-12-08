@@ -103,7 +103,7 @@ const vdata = vmap && (Object.keys(vmap).length || vimg.on) ? JSON.stringify({ m
       // klucz wybranego wariantu: przycisk wariantu, a gdy zaznaczona dodatkowa opcja (np. podstawka LED) – wariant „… + opcja”
       const vkey = () => { const b = document.querySelector('#cfg .opt:not([data-combo])[aria-pressed=true]'); if (!b) return null; const l = document.getElementById('led'), box = document.getElementById('ledBox'); return l && l.checked && b.dataset.led && !(box && box.classList.contains('hidden')) ? b.dataset.led : b.dataset.k; };
       const upd2 = () => setTimeout(() => show(vkey()), 0);
-      document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.opt:not([data-combo])')) upd2(); });
+      document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.opt:not([data-combo]), .mbtn')) upd2(); });
       document.getElementById('led')?.addEventListener('change', upd2);
       // na starcie: zdjęcie domyślnie zaznaczonego wariantu (bez przewijania strony), albo podpis
       const k0 = vkey();
