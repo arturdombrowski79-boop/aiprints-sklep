@@ -4,6 +4,7 @@ const P = (process.env.REPO || '/home/claude/aiprints-sklep') + '/public/';
 const logo = fs.readFileSync(P+'img/logo-white.svg','utf8');
 const img = f => 'data:image/jpeg;base64,' + fs.readFileSync(P+f).toString('base64');
 const T = [
+ {id:'Mvc1ugj657A', imgs:['img/hf/montaz-filmu-1.jpg','img/hf/montaz-filmu-2.jpg'], tag:'MONTAŻ', h:'FILMU Z WAKACJI', sub:'mapa trasy · lektor · nawet na drugi dzień', badge:'od<br>99 zł'},
  {id:'2ONaMZRLNCM', imgs:['img/hf/ulotki-reklamowe-1.jpg','img/hf/wizytowki-firmowe-1.jpg','img/hf/teczki-firmowe-a4-1.jpg','img/hf/wizytowki-lakier-3d-1.jpg'], tag:'KALKULATOR', h:'DRUKU ONLINE', sub:'1000 ulotek A5 · 182 zł z VAT', badge:''},
  {id:'MV7XDGjTkA4', imgs:['img/hf/kalendarz-adwentowy-mikolaj-2.jpg','img/hf/kalendarz-adwentowy-mikolaj-4.jpg'], tag:'ADWENT', h:'MIKOŁAJ SCHODZI KOMINEM', sub:'kalendarz z druku 3D · 24 prezenty', badge:'149 zł'},
  {id:'k0s2p02-4nU', imgs:['img/hf/kapibary-mikolaj-zawieszki-sq.jpg','img/hf/doniczka-zaba-3d-sq.jpg','img/hf/piernikowy-domek-zawieszka-sq.jpg','img/hf/wazek-gietki-3d-sq.jpg'], tag:'GOTOWE', h:'PREZENTY 3D', sub:'wysyłka 1–3 dni · Paczkomat 5 zł', badge:'od<br>12 zł'},

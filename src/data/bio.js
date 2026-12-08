@@ -2,6 +2,7 @@
 // Po każdej nowej rolce dopisz NA GÓRZE listy temat z produktami z filmu (slugi z catalog.json).
 // link: strona usługi z opisem; slugs: produkty do kupienia od razu.
 export const BIO = [
+  { t: 'Montaż filmu z wakacji', sub: 'przyślij nagrania – film z muzyką, mapą trasy i lektorem; rolka 60 s od 99 zł, film 10 min od 499 zł', date: '8.12', link: 'montaz-filmu', slugs: ['montaz-filmu'] },
   { t: 'Kalkulator druku online', sub: 'ulotki od 55 zł, wizytówki od 25 zł, teczki A4 – cena od razu', date: '7.12', link: 'dla-firm',
     slugs: ['ulotki-reklamowe', 'wizytowki-firmowe', 'teczki-firmowe-a4'] },
   { t: 'Zdjęcia, rolki i druk dla lokali', sub: 'restauracje, kawiarnie, salony – próbka 89 zł netto, odliczamy od sesji', date: '7.12', link: 'zdjecia-i-rolki-dla-lokali', slugs: [] },
