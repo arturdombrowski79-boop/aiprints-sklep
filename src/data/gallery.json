@@ -213,10 +213,7 @@
  },
  "portret-pupila-plakat": {
   "gallery": [
-   "img/hf/portret-pupila-plakat-1.jpg",
-   "img/hf/portret-pupila-plakat-f1.jpg",
-   "img/hf/portret-pupila-plakat-f2.jpg",
-   "img/hf/portret-pupila-plakat-f3.jpg"
+   "img/hf/portret-pupila-plakat-1.jpg"
   ],
   "card": "img/hf/portret-pupila-plakat-1.jpg"
  },
@@ -397,7 +394,6 @@
  "inicjal-dziecko": {
   "gallery": [
    "img/hf/inicjal-dziecko-1.jpg",
-   "img/hf/inicjal-dziecko-f1.jpg",
    "img/hf/inicjal-dziecko-f2.jpg"
   ],
   "card": "img/hf/inicjal-dziecko-1.jpg"
@@ -489,10 +485,7 @@
  },
  "smok-flexi": {
   "gallery": [
-   "img/hf/smok-flexi-1.jpg",
-   "img/hf/smok-flexi-f1.jpg",
-   "img/hf/smok-flexi-f2.jpg",
-   "img/hf/smok-flexi-f3.jpg"
+   "img/hf/smok-flexi-1.jpg"
   ],
   "card": "img/hf/smok-flexi-1.jpg"
  },
@@ -730,9 +723,7 @@
  },
  "medalik-ihs": {
   "gallery": [
-   "img/hf/medalik-ihs-1.jpg",
-   "img/hf/medalik-ihs-f1.jpg",
-   "img/hf/medalik-ihs-f3.jpg"
+   "img/hf/medalik-ihs-1.jpg"
   ],
   "card": "img/hf/medalik-ihs-1.jpg"
  },
@@ -1142,9 +1133,7 @@
  },
  "indeksy-wskazowki": {
   "gallery": [
-   "img/hf/indeksy-wskazowki-1.jpg",
-   "img/hf/indeksy-wskazowki-f1.jpg",
-   "img/hf/indeksy-wskazowki-f2.jpg"
+   "img/hf/indeksy-wskazowki-1.jpg"
   ],
   "card": "img/hf/indeksy-wskazowki-1.jpg"
  },
@@ -1206,8 +1195,7 @@
  },
  "cyfry-zegar": {
   "gallery": [
-   "img/hf/cyfry-zegar-1.jpg",
-   "img/hf/cyfry-zegar-f1.jpg"
+   "img/hf/cyfry-zegar-1.jpg"
   ],
   "card": "img/hf/cyfry-zegar-1.jpg"
  },
@@ -1639,7 +1627,6 @@
  "mechanizm-cichy": {
   "gallery": [
    "img/hf/mechanizm-cichy-1.jpg",
-   "img/hf/mechanizm-cichy-f1.jpg",
    "img/hf/mechanizm-cichy-f2.jpg"
   ],
   "card": "img/hf/mechanizm-cichy-1.jpg"
