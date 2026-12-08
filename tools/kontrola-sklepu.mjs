@@ -50,7 +50,7 @@ for (const p of prods) {
     if (errs.length) bad.push(`${p.slug}: błąd JS – ${errs[0].slice(0, 120)}`);
     if (p.price && d.add && !d.price) warn.push(`${p.slug}: brak ceny na karcie`);
     if (d.eta) {
-      const exp = termin(p.kind, today, BREAK, XMAS).html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      const exp = termin(p.digital ? 'video' : p.kind, today, BREAK, XMAS).html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
       if (d.eta.replace(/\s+/g, ' ') !== exp) bad.push(`${p.slug}: termin na stronie „${d.eta}” ≠ oczekiwany „${exp}” (stara wersja strony?)`);
       if (/NaN|undefined|Invalid/.test(d.eta)) bad.push(`${p.slug}: zepsuty termin „${d.eta}”`);
     }
