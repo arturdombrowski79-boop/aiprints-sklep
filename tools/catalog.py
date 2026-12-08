@@ -7,7 +7,7 @@ CATS=[
  ('prezenty-ze-zdjeciem','Prezenty ze zdjęciem','Wasze zdjęcie w szkle, na akrylu, płótnie i drewnie. Przed produkcją wysyłamy podgląd do akceptacji.','#2f4a6b'),
  ('odbitki-zdjec','Odbitki i wydruki zdjęć','Zdjęcia z telefonu i aparatu od 10×15 do 70×100 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,80 zł, gotowe zwykle w 24 h.','#5a4636'),
  ('dla-fotografow','Fine art i Digigraphie®','Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i Canson – Epson P9500, 12 tuszów, soft proof na EIZO, edycje certyfikowane Digigraphie®.','#3b3a36'),
- ('sesje-i-zdjecia','Fotografia i sesje','Zdjęcia do dokumentów, sesje portretowe, rodzinne i plenerowe, fotografia produktowa, architektury i z drona. Termin i zakres ustalamy indywidualnie.','#4a4038'),
+ ('sesje-i-zdjecia','Fotografia, sesje i filmy','Zdjęcia do dokumentów, sesje portretowe, rodzinne i plenerowe, fotografia produktowa, architektury i z drona, a także montaż filmów z Waszych nagrań z wakacji i imprez. Termin i zakres ustalamy indywidualnie.','#4a4038'),
  ('prezenty-z-grawerem','Prezenty z grawerem','Imię, data albo dedykacja wypalona laserem w drewnie, szkle i stali. Na lata, nie do szuflady.','#6b4a2a'),
  ('slub-i-okazje','Ślub i okazje','Tablice powitalne, plany stołów, winietki, pamiątki komunijne i podziękowania dla rodziców.','#8a6a5a'),
  ('koszulki-kubki-gadzety','Koszulki, kubki i gadżety z nadrukiem','Koszulki i bluzy z logo lub imieniem, kubki, poduszki, torby i gadżety ze zdjęciem. Zaprojektuj sam w kreatorze albo przyślij zdjęcie lub logo – przygotujemy projekt do akceptacji.','#3d3a55'),
@@ -33,7 +33,7 @@ def nsub(sl):
     if re.search('kubek|kubk|tumbler',sl): return 'Kubki'
     if re.search('koc-|recznik|poduszk|torba|skarpet|mis-|worek',sl): return 'Tekstylia do domu'
     return 'Gadżety'
-SUB2CAT={'Gotowe prezenty':'gotowe-prezenty','Na święta':'na-swieta','Pamiątki ze zdjęciem':'prezenty-ze-zdjeciem','Dla fotografów':'dla-fotografow',
+SUB2CAT={'Gotowe prezenty':'gotowe-prezenty','Montaż filmów':'sesje-i-zdjecia','Na święta':'na-swieta','Pamiątki ze zdjęciem':'prezenty-ze-zdjeciem','Dla fotografów':'dla-fotografow',
  'Zwierzaki':'prezenty-z-grawerem','Dla dzieci':'prezenty-z-grawerem','Dom i dekoracje':'prezenty-z-grawerem','Zegary ścienne':'prezenty-z-grawerem',
  'Ślub i wesele':'slub-i-okazje','Komunia i chrzest':'slub-i-okazje','Pamięć':'cmentarz-i-pogrzeb',
  'Witryny i folie':'druk-wielkoformatowy','Oznakowanie pomieszczeń':'dla-firm','QR, opinie i social media':'dla-firm','Projekty i grafika':'dla-firm','Wspólnoty, szkoły, sport':'dla-firm',
@@ -199,6 +199,23 @@ for p in prods:
     p['tiers']=tiers; p['price']=tiers[0]['p']; p['priceText']='od %d zł'%tiers[0]['p']; p['variants']=cfg['variants']; p['name']=cfg.get('name',p['name'])
     p['calc']=dict(dims=[dict(id=d['id'],label=d['label'],opts=[[o,o+' szt.'] for o in d['opts']] if d['id']=='n' else d['opts'],hint=d.get('hint',{}),same=d.get('same',False)) for d in cfg['dims']],
                    prices=pmap,default=cfg['def'],tpl=cfg.get('tpl'),spad=cfg.get('spad'),pages=cfg.get('strony'))
+# ——— montaż filmu (8.12.2026): długość × lektor × zdjęcia → warianty (klucz = etykiety złączone „ · ”), cenę liczy serwer po kluczu ———
+# ceny brutto – propozycja do akceptacji Artura; rolka 60 s gratis przy filmach 10 i 20 min
+MONTAZ={'montaz-filmu':dict(dims=[
+  dict(id='l',label='Długość filmu',opts=[['r','Rolka 60 s (pion 9:16) – do 30 min nagrań'],['5','Film do 5 min – do 30 min nagrań'],['10','Film do 10 min – do 1 h nagrań + rolka 60 s gratis'],['20','Film do 20 min – do 3 h nagrań + rolka 60 s gratis']]),
+  dict(id='v',label='Lektor',opts=[['0','bez lektora (muzyka i napisy)'],['1','z lektorem – opowiada, co widać']]),
+  dict(id='z',label='Zdjęcia',opts=[['0','tylko nagrania'],['1','ze zdjęciami i mapą trasy z GPS']])],
+  base={'r':99,'5':199,'10':299,'20':499}, lektor={'r':30,'5':60,'10':80,'20':100}, zdj={'r':20,'5':40,'10':50,'20':70}, default={'l':'10','v':'0','z':'1'})}
+for p in prods:
+    m=MONTAZ.get(p['slug'])
+    if not m: continue
+    L=dict(m['dims'][0]['opts']); V=dict(m['dims'][1]['opts']); Z=dict(m['dims'][2]['opts']); tiers=[]
+    for l in L:
+        for v in V:
+            for z in Z: tiers.append({'k':' · '.join([L[l],V[v],Z[z]]),'p':m['base'][l]+(m['lektor'][l] if v=='1' else 0)+(m['zdj'][l] if z=='1' else 0),'c':[l,v,z]})
+    tiers.sort(key=lambda t:t['p'])
+    p['tiers']=[{'k':t['k'],'p':t['p']} for t in tiers]; p['price']=tiers[0]['p']; p['priceText']='od %d zł'%tiers[0]['p']
+    p['mont']=dict(dims=m['dims'],default=m['default'],keys={'|'.join(t['c']):t['k'] for t in tiers})
 # ——— rodzaj produktu: decyduje o polach, dodatkach prezentowych, zwrotach i tekstach „co dalej” ———
 # gift  – prezent personalizowany (tekst/zdjęcie), podgląd do akceptacji, pudełko i kartka
 # files – usługa z plików klienta (odbitki, druk fine art, banery, folie z gotowej grafiki), wiele i duże pliki
@@ -212,12 +229,14 @@ KIND_FILES={'ulotki-reklamowe','wizytowki-firmowe','teczki-firmowe-a4','odbitki-
   'wydruk-backlit','folia-samoprzylepna-druk','folia-owv-witryna','tablica-pcv-dibond','naklejki-po-obrysie','fototapeta','tapeta-samoprzylepna-pasy','fotoksiazka-a5',
   'kalendarz-scienny-zdjecia','kalendarz-2027-a3','kalendarz-biurkowy','odbitki-polaroid','magnesy-zdjecia','koc-ze-zdjeciem','portfolio-box',
   'obraz-plotno','fotopanel-aluminium','folia-mrozona-nadruk','potykacz-a1','obrazki-pamiatkowe-pogrzeb','naklejki-promocyjne',
-  'druk-cyfrowy-arkusz','druk-uv-na-plycie','naklejki-uv-dtf','plakat-w-ramie-owz'}
+  'druk-cyfrowy-arkusz','druk-uv-na-plycie','naklejki-uv-dtf','plakat-w-ramie-owz','montaz-filmu'}
+# usługi cyfrowe (8.12.2026): gotowy plik linkiem – dostawa „Plik do pobrania” 0 zł (api/checkout.php sprawdza, że cały koszyk jest cyfrowy)
+DIGITAL={'montaz-filmu'}
 KIND_B2B_CATS={'dla-firm','salony-beauty','druk-wielkoformatowy','wspolnoty-i-spoldzielnie','szkoly-i-przedszkola'}
 # ile zdjęć zwykle potrzeba (opis przy polu plików)
 MANY={'fotoksiazka-a5':'24–48 zdjęć','kalendarz-scienny-zdjecia':'13 zdjęć (12 miesięcy + okładka)','kalendarz-2027-a3':'13 zdjęć','kalendarz-biurkowy':'13 zdjęć',
   'magnesy-zdjecia':'9 zdjęć','odbitki-polaroid':'tyle zdjęć, ile odbitek','koc-ze-zdjeciem':'do 12 zdjęć do kolażu','portfolio-box':'20 zdjęć',
-  'odbitki-drylab':'tyle zdjęć, ile odbitek (możesz wysłać nawet kilkaset)','obrazki-pamiatkowe-pogrzeb':'1 zdjęcie + treść'}
+  'odbitki-drylab':'tyle zdjęć, ile odbitek (możesz wysłać nawet kilkaset)','montaz-filmu':'nagrania i zdjęcia z wyjazdu','obrazki-pamiatkowe-pogrzeb':'1 zdjęcie + treść'}
 for p in prods:
     s_=p['slug']
     if p.get('kind')=='service': continue
@@ -228,6 +247,7 @@ for p in prods:
     elif p['cat'] in KIND_B2B_CATS: p['kind']='b2b'
     else: p['kind']='gift'
     if s_ in MANY: p['many']=MANY[s_]
+    if s_ in DIGITAL: p['digital']=True
 for p in prods:
     p['tags']=tag(p)
     if p.get('kind')=='ready': p['tags']['pers']=[]  # gotowe – bez personalizacji

@@ -62,15 +62,16 @@
 },
 {
 "slug": "sesje-i-zdjecia",
-"name": "Fotografia i sesje",
-"lead": "Zdjęcia do dokumentów, sesje portretowe, rodzinne i plenerowe, fotografia produktowa, architektury i z drona. Termin i zakres ustalamy indywidualnie.",
+"name": "Fotografia, sesje i filmy",
+"lead": "Zdjęcia do dokumentów, sesje portretowe, rodzinne i plenerowe, fotografia produktowa, architektury i z drona, a także montaż filmów z Waszych nagrań z wakacji i imprez. Termin i zakres ustalamy indywidualnie.",
 "color": "#4a4038",
 "subs": [
 "Dla firm",
+"Montaż filmów",
 "Sesje",
 "Zdjęcia"
 ],
-"count": 7
+"count": 8
 },
 {
 "slug": "prezenty-z-grawerem",
@@ -5620,6 +5621,183 @@
 "mat": [
 "drewno"
 ]
+}
+},
+{
+"slug": "montaz-filmu",
+"name": "Montaż filmu z wakacji, wycieczki lub imprezy",
+"cat": "sesje-i-zdjecia",
+"sub": "Montaż filmów",
+"variants": "przysyłasz nagrania z telefonu, aparatu, kamery sportowej albo drona (także sprzed lat) i zdjęcia; montujemy w pracowni na naszej farmie AI: wybór najlepszych ujęć, wyrównanie kolorów i jasności, muzyka, napisy z miejscami i datami, mapa trasy z lokalizacji GPS zdjęć, zdjęcia jako ramki i kolaże; gotowy film w 4K (HDR, jeśli nagranie jest w HDR) dostajesz linkiem do pobrania",
+"priceText": "od 99 zł",
+"price": 99,
+"tiers": [
+{
+"k": "Rolka 60 s (pion 9:16) – do 30 min nagrań · bez lektora (muzyka i napisy) · tylko nagrania",
+"p": 99
+},
+{
+"k": "Rolka 60 s (pion 9:16) – do 30 min nagrań · bez lektora (muzyka i napisy) · ze zdjęciami i mapą trasy z GPS",
+"p": 119
+},
+{
+"k": "Rolka 60 s (pion 9:16) – do 30 min nagrań · z lektorem – opowiada, co widać · tylko nagrania",
+"p": 129
+},
+{
+"k": "Rolka 60 s (pion 9:16) – do 30 min nagrań · z lektorem – opowiada, co widać · ze zdjęciami i mapą trasy z GPS",
+"p": 149
+},
+{
+"k": "Film do 5 min – do 30 min nagrań · bez lektora (muzyka i napisy) · tylko nagrania",
+"p": 199
+},
+{
+"k": "Film do 5 min – do 30 min nagrań · bez lektora (muzyka i napisy) · ze zdjęciami i mapą trasy z GPS",
+"p": 239
+},
+{
+"k": "Film do 5 min – do 30 min nagrań · z lektorem – opowiada, co widać · tylko nagrania",
+"p": 259
+},
+{
+"k": "Film do 5 min – do 30 min nagrań · z lektorem – opowiada, co widać · ze zdjęciami i mapą trasy z GPS",
+"p": 299
+},
+{
+"k": "Film do 10 min – do 1 h nagrań + rolka 60 s gratis · bez lektora (muzyka i napisy) · tylko nagrania",
+"p": 299
+},
+{
+"k": "Film do 10 min – do 1 h nagrań + rolka 60 s gratis · bez lektora (muzyka i napisy) · ze zdjęciami i mapą trasy z GPS",
+"p": 349
+},
+{
+"k": "Film do 10 min – do 1 h nagrań + rolka 60 s gratis · z lektorem – opowiada, co widać · tylko nagrania",
+"p": 379
+},
+{
+"k": "Film do 10 min – do 1 h nagrań + rolka 60 s gratis · z lektorem – opowiada, co widać · ze zdjęciami i mapą trasy z GPS",
+"p": 429
+},
+{
+"k": "Film do 20 min – do 3 h nagrań + rolka 60 s gratis · bez lektora (muzyka i napisy) · tylko nagrania",
+"p": 499
+},
+{
+"k": "Film do 20 min – do 3 h nagrań + rolka 60 s gratis · bez lektora (muzyka i napisy) · ze zdjęciami i mapą trasy z GPS",
+"p": 569
+},
+{
+"k": "Film do 20 min – do 3 h nagrań + rolka 60 s gratis · z lektorem – opowiada, co widać · tylko nagrania",
+"p": 599
+},
+{
+"k": "Film do 20 min – do 3 h nagrań + rolka 60 s gratis · z lektorem – opowiada, co widać · ze zdjęciami i mapą trasy z GPS",
+"p": 669
+}
+],
+"machine": "Mac Studio M5 Ultra + farma AI (koparka RTX 3090)",
+"score": 1150.0,
+"xmas": false,
+"img": "img/hf/montaz-filmu-sq.jpg",
+"fields": [
+"files"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/montaz-filmu-1.jpg",
+"img/hf/montaz-filmu-2.jpg"
+],
+"also": [],
+"mont": {
+"dims": [
+{
+"id": "l",
+"label": "Długość filmu",
+"opts": [
+[
+"r",
+"Rolka 60 s (pion 9:16) – do 30 min nagrań"
+],
+[
+"5",
+"Film do 5 min – do 30 min nagrań"
+],
+[
+"10",
+"Film do 10 min – do 1 h nagrań + rolka 60 s gratis"
+],
+[
+"20",
+"Film do 20 min – do 3 h nagrań + rolka 60 s gratis"
+]
+]
+},
+{
+"id": "v",
+"label": "Lektor",
+"opts": [
+[
+"0",
+"bez lektora (muzyka i napisy)"
+],
+[
+"1",
+"z lektorem – opowiada, co widać"
+]
+]
+},
+{
+"id": "z",
+"label": "Zdjęcia",
+"opts": [
+[
+"0",
+"tylko nagrania"
+],
+[
+"1",
+"ze zdjęciami i mapą trasy z GPS"
+]
+]
+}
+],
+"default": {
+"l": "10",
+"v": "0",
+"z": "1"
+},
+"keys": {
+"r|0|0": "Rolka 60 s (pion 9:16) – do 30 min nagrań · bez lektora (muzyka i napisy) · tylko nagrania",
+"r|0|1": "Rolka 60 s (pion 9:16) – do 30 min nagrań · bez lektora (muzyka i napisy) · ze zdjęciami i mapą trasy z GPS",
+"r|1|0": "Rolka 60 s (pion 9:16) – do 30 min nagrań · z lektorem – opowiada, co widać · tylko nagrania",
+"r|1|1": "Rolka 60 s (pion 9:16) – do 30 min nagrań · z lektorem – opowiada, co widać · ze zdjęciami i mapą trasy z GPS",
+"5|0|0": "Film do 5 min – do 30 min nagrań · bez lektora (muzyka i napisy) · tylko nagrania",
+"5|0|1": "Film do 5 min – do 30 min nagrań · bez lektora (muzyka i napisy) · ze zdjęciami i mapą trasy z GPS",
+"5|1|0": "Film do 5 min – do 30 min nagrań · z lektorem – opowiada, co widać · tylko nagrania",
+"5|1|1": "Film do 5 min – do 30 min nagrań · z lektorem – opowiada, co widać · ze zdjęciami i mapą trasy z GPS",
+"10|0|0": "Film do 10 min – do 1 h nagrań + rolka 60 s gratis · bez lektora (muzyka i napisy) · tylko nagrania",
+"10|0|1": "Film do 10 min – do 1 h nagrań + rolka 60 s gratis · bez lektora (muzyka i napisy) · ze zdjęciami i mapą trasy z GPS",
+"10|1|0": "Film do 10 min – do 1 h nagrań + rolka 60 s gratis · z lektorem – opowiada, co widać · tylko nagrania",
+"10|1|1": "Film do 10 min – do 1 h nagrań + rolka 60 s gratis · z lektorem – opowiada, co widać · ze zdjęciami i mapą trasy z GPS",
+"20|0|0": "Film do 20 min – do 3 h nagrań + rolka 60 s gratis · bez lektora (muzyka i napisy) · tylko nagrania",
+"20|0|1": "Film do 20 min – do 3 h nagrań + rolka 60 s gratis · bez lektora (muzyka i napisy) · ze zdjęciami i mapą trasy z GPS",
+"20|1|0": "Film do 20 min – do 3 h nagrań + rolka 60 s gratis · z lektorem – opowiada, co widać · tylko nagrania",
+"20|1|1": "Film do 20 min – do 3 h nagrań + rolka 60 s gratis · z lektorem – opowiada, co widać · ze zdjęciami i mapą trasy z GPS"
+}
+},
+"kind": "files",
+"many": "nagrania i zdjęcia z wyjazdu",
+"digital": true,
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [
+"imie"
+],
+"mat": []
 }
 },
 {

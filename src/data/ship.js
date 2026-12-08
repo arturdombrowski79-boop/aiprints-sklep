@@ -16,3 +16,5 @@ export function tooBig(i) {
   const d = dimsOf(i); if (!d) return false;
   return RIGID.includes(i.slug) ? Math.max(...d) > LOCKER_MAX : Math.min(...d) > LOCKER_MAX;
 }
+// usługi cyfrowe – gotowy plik linkiem, bez wysyłki (ta sama lista co DIGITAL w tools/catalog.py)
+export const DIGITAL = ['montaz-filmu'];

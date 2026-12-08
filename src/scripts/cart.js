@@ -1,5 +1,5 @@
 import gsap from 'gsap';
-import { tooBig } from '../data/ship.js';
+import { tooBig, DIGITAL } from '../data/ship.js';
 import { dzis, wPrzerwie } from './terminy.js';
 const FREE_FROM = 149; // darmowa dostawa od (zł) – musi się zgadzać z free w tools/api_catalog.mjs
 const $ = (id) => document.getElementById(id);
@@ -81,6 +81,9 @@ function syncShip() {
     r.disabled = isL && big; lab.classList.toggle('opacity-50', r.disabled); lab.classList.toggle('cursor-not-allowed', r.disabled);
     const ds = lab.querySelector('[data-ds]'); if (isL && ds) ds.textContent = big ? 'Niedostępny – duże wydruki nie zmieszczą się w paczkomacie' : 'Kod paczkomatu wpiszesz poniżej';
   });
+  // usługi cyfrowe (montaż filmu): sam koszyk cyfrowy → „Plik do pobrania” zaznaczony; inaczej ta opcja ukryta
+  const dig = S.items.length > 0 && S.items.every((i) => DIGITAL.includes(i.slug)), dl = document.querySelector('[data-dig]');
+  if (dl) { const r = dl.querySelector('input'); dl.classList.toggle('hidden', !dig); r.disabled = !dig; if (dig && !dl.dataset.auto) { r.checked = true; dl.dataset.auto = '1'; } if (!dig) { delete dl.dataset.auto; if (r.checked) document.querySelector('[name=d]').checked = true; } }
   const cur = document.querySelector('[name=d]:checked');
   if (cur.disabled) { const k = $$('[name=d]').find((r) => !r.disabled && /Kurier/.test(r.closest('label').textContent)); if (k) k.checked = true; }
   $('lkBox').classList.toggle('hidden', !/Paczkomat/.test(document.querySelector('[name=d]:checked').closest('label').textContent));

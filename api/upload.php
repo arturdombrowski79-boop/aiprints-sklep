@@ -5,7 +5,7 @@
 // POST ?no&t&done=1     → powiadomienie pracowni, że klient skończył wysyłać
 require __DIR__ . '/lib.php';
 const MAX_FILE = 2147483648, MAX_ORDER = 5368709120, MAX_COUNT = 1000, KEEP_DAYS = 90;
-const EXT = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'pdf', 'psd', 'ai', 'eps', 'svg', 'heic', 'heif', 'webp', 'zip', 'cdr', 'dng', 'raw', 'cr2', 'cr3', 'nef', 'arw'];
+const EXT = ['jpg', 'jpeg', 'png', 'tif', 'tiff', 'pdf', 'psd', 'ai', 'eps', 'svg', 'heic', 'heif', 'webp', 'zip', 'cdr', 'dng', 'raw', 'cr2', 'cr3', 'nef', 'arw', 'mp4', 'mov', 'm4v'];
 
 $st = db()->prepare('SELECT no, status, created, email, name, token FROM orders WHERE no=?'); $st->execute([(string)($_GET['no'] ?? '')]); $o = $st->fetch();
 if (!$o || !hash_equals($o['token'], (string)($_GET['t'] ?? ''))) fail('Nie znaleziono zamówienia', 404);
@@ -52,7 +52,7 @@ $h = (string)file_get_contents($part, false, null, 0, 16);
 $ok = match ($ext) {
   'jpg', 'jpeg' => str_starts_with($h, "\xFF\xD8"), 'png' => str_starts_with($h, "\x89PNG"), 'pdf', 'ai' => str_contains($h, '%PDF') || str_starts_with($h, '%!PS'),
   'tif', 'tiff', 'dng', 'cr2', 'nef', 'arw' => str_starts_with($h, "II*\0") || str_starts_with($h, "MM\0*"), 'zip' => str_starts_with($h, "PK"), 'psd' => str_starts_with($h, '8BPS'),
-  'webp' => str_starts_with($h, 'RIFF'), 'heic', 'heif', 'cr3' => substr($h, 4, 4) === 'ftyp', 'eps' => str_starts_with($h, '%!PS') || str_starts_with($h, "\xC5\xD0\xD3\xC6"),
+  'webp' => str_starts_with($h, 'RIFF'), 'heic', 'heif', 'cr3', 'mp4', 'mov', 'm4v' => in_array(substr($h, 4, 4), ['ftyp', 'wide', 'mdat', 'moov', 'free', 'skip'], true), 'eps' => str_starts_with($h, '%!PS') || str_starts_with($h, "\xC5\xD0\xD3\xC6"),
   'svg' => (bool)preg_match('/^\s*(<\?xml|<svg|<!--)/', $h), default => true,
 };
 if (!$ok) { @unlink($part); fail("Plik $orig nie wygląda na prawidłowy plik .$ext"); }
