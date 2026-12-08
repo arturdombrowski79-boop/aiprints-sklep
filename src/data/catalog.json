@@ -8391,6 +8391,10 @@
 "p": 103.0
 },
 {
+"k": "20×30 cm na dębowej podstawce 30 cm",
+"p": 113.0
+},
+{
 "k": "20×30 cm + podstawka LED",
 "p": 123.0
 }
@@ -8398,7 +8402,7 @@
 "machine": "GoArt UV A3 + xTool X1 (CO₂)",
 "score": 1101.0,
 "xmas": true,
-"img": "img/hf/akryl-plakat-filmowy-1.jpg",
+"img": "img/hf/akryl-plakat-filmowy-2.jpg",
 "fields": [
 "photo",
 "text"
@@ -8406,8 +8410,14 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/akryl-plakat-filmowy-1.jpg"
+"img/hf/akryl-plakat-filmowy-2.jpg",
+"img/hf/akryl-plakat-filmowy-1.jpg",
+"img/hf/akryl-plakat-filmowy-3.jpg"
 ],
+"caps": {
+"img/hf/akryl-plakat-filmowy-2.jpg": "Na zdjęciu z opcją: podstawka LED RGB 15 cm",
+"img/hf/akryl-plakat-filmowy-3.jpg": "Na zdjęciu z opcją: dębowa podstawka 30 cm (do 20×30)"
+},
 "also": [],
 "kind": "gift",
 "tags": {
