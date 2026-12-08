@@ -12,7 +12,7 @@ def F(w, s):
     if k not in _fc: _fc[k] = ImageFont.truetype(SER if w == 'ser' else FD + w + '.otf', s)
     return _fc[k]
 INK = (20, 18, 16); ACC = (232, 93, 36); PAPER = (247, 243, 236); C = (0, 174, 239); M = (236, 0, 140); Y = (255, 221, 0)
-PRICE = os.environ.get('CENA', '299 zł')  # cena „od” – zmienić po decyzji Artura
+PRICE = os.environ.get('CENA', '499 zł')  # cena „od” (film 10 min, decyzja Artura 8.12)
 def ease(x): x = max(0., min(1., x)); return x * x * (3 - 2 * x)
 def eo(x): x = max(0., min(1., x)); return 1 - (1 - x) ** 3
 def back(x):

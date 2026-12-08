@@ -5650,51 +5650,51 @@
 },
 {
 "k": "Film do 5 min – do 30 min nagrań · bez lektora (muzyka i napisy) · tylko nagrania",
-"p": 199
+"p": 299
 },
 {
 "k": "Film do 5 min – do 30 min nagrań · bez lektora (muzyka i napisy) · ze zdjęciami i mapą trasy z GPS",
-"p": 239
+"p": 339
 },
 {
 "k": "Film do 5 min – do 30 min nagrań · z lektorem – opowiada, co widać · tylko nagrania",
-"p": 259
+"p": 359
 },
 {
 "k": "Film do 5 min – do 30 min nagrań · z lektorem – opowiada, co widać · ze zdjęciami i mapą trasy z GPS",
-"p": 299
+"p": 399
 },
 {
 "k": "Film do 10 min – do 1 h nagrań + rolka 60 s gratis · bez lektora (muzyka i napisy) · tylko nagrania",
-"p": 299
-},
-{
-"k": "Film do 10 min – do 1 h nagrań + rolka 60 s gratis · bez lektora (muzyka i napisy) · ze zdjęciami i mapą trasy z GPS",
-"p": 349
-},
-{
-"k": "Film do 10 min – do 1 h nagrań + rolka 60 s gratis · z lektorem – opowiada, co widać · tylko nagrania",
-"p": 379
-},
-{
-"k": "Film do 10 min – do 1 h nagrań + rolka 60 s gratis · z lektorem – opowiada, co widać · ze zdjęciami i mapą trasy z GPS",
-"p": 429
-},
-{
-"k": "Film do 20 min – do 3 h nagrań + rolka 60 s gratis · bez lektora (muzyka i napisy) · tylko nagrania",
 "p": 499
 },
 {
+"k": "Film do 10 min – do 1 h nagrań + rolka 60 s gratis · bez lektora (muzyka i napisy) · ze zdjęciami i mapą trasy z GPS",
+"p": 549
+},
+{
+"k": "Film do 10 min – do 1 h nagrań + rolka 60 s gratis · z lektorem – opowiada, co widać · tylko nagrania",
+"p": 579
+},
+{
+"k": "Film do 10 min – do 1 h nagrań + rolka 60 s gratis · z lektorem – opowiada, co widać · ze zdjęciami i mapą trasy z GPS",
+"p": 629
+},
+{
+"k": "Film do 20 min – do 3 h nagrań + rolka 60 s gratis · bez lektora (muzyka i napisy) · tylko nagrania",
+"p": 799
+},
+{
 "k": "Film do 20 min – do 3 h nagrań + rolka 60 s gratis · bez lektora (muzyka i napisy) · ze zdjęciami i mapą trasy z GPS",
-"p": 569
+"p": 869
 },
 {
 "k": "Film do 20 min – do 3 h nagrań + rolka 60 s gratis · z lektorem – opowiada, co widać · tylko nagrania",
-"p": 599
+"p": 899
 },
 {
 "k": "Film do 20 min – do 3 h nagrań + rolka 60 s gratis · z lektorem – opowiada, co widać · ze zdjęciami i mapą trasy z GPS",
-"p": 669
+"p": 969
 }
 ],
 "machine": "Mac Studio M5 Ultra + farma AI (koparka RTX 3090)",

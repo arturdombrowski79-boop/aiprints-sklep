@@ -205,7 +205,7 @@ MONTAZ={'montaz-filmu':dict(dims=[
   dict(id='l',label='Długość filmu',opts=[['r','Rolka 60 s (pion 9:16) – do 30 min nagrań'],['5','Film do 5 min – do 30 min nagrań'],['10','Film do 10 min – do 1 h nagrań + rolka 60 s gratis'],['20','Film do 20 min – do 3 h nagrań + rolka 60 s gratis']]),
   dict(id='v',label='Lektor',opts=[['0','bez lektora (muzyka i napisy)'],['1','z lektorem – opowiada, co widać']]),
   dict(id='z',label='Zdjęcia',opts=[['0','tylko nagrania'],['1','ze zdjęciami i mapą trasy z GPS']])],
-  base={'r':99,'5':199,'10':299,'20':499}, lektor={'r':30,'5':60,'10':80,'20':100}, zdj={'r':20,'5':40,'10':50,'20':70}, default={'l':'10','v':'0','z':'1'})}
+  base={'r':99,'5':299,'10':499,'20':799}, lektor={'r':30,'5':60,'10':80,'20':100}, zdj={'r':20,'5':40,'10':50,'20':70}, default={'l':'10','v':'0','z':'1'})}
 for p in prods:
     m=MONTAZ.get(p['slug'])
     if not m: continue
