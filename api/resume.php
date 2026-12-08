@@ -12,13 +12,18 @@ if (!in_array($o['status'], ['pending', 'expired', 'failed'], true)) $go(order_u
 if (strtotime((string)$o['created']) < time() - 14 * 86400 || !cfg('stripe_secret')) $go($base . '/sklep?platnosc=wygasla');
 rate_limit('resume', 20);
 $thanks = $base . "/dziekujemy?no=$no&t=" . $o['token'];
+$d = json_decode((string)$o['data'], true) ?: [];
+// dostawa gratis z przypomnienia (48 h): stara sesja ma w sobie dostawę, więc zawsze nowa sesja bez niej, a starą zamykamy
+$free = !empty($d['remind']['free']) && time() <= strtotime((string)$d['remind']['free']) && (float)($d['ship'] ?? 0) > 0;
 try {
-  if ($o['session']) { // stara sesja jeszcze działa → tam
+  if ($o['session'] && $free) { try { stripe('POST', 'checkout/sessions/' . rawurlencode($o['session']) . '/expire'); } catch (Throwable $e) { } }
+  elseif ($o['session']) { // stara sesja jeszcze działa → tam
     $s = stripe('GET', 'checkout/sessions/' . rawurlencode($o['session']));
     if (($s['status'] ?? '') === 'open' && !empty($s['url'])) $go($s['url']);
     if (($s['status'] ?? '') === 'complete') $go($thanks);
   }
-  $d = json_decode((string)$o['data'], true) ?: []; $C = catalog(); $li = []; $boxable = 0;
+  $C = catalog(); $li = []; $boxable = 0;
+  if ($free) { $d['shipWas'] = (float)$d['ship']; $d['ship'] = 0.0; $d['total'] = r2((float)$d['total'] - $d['shipWas']); $d['log'][] = ['at' => date('c'), 'm' => 'Dostawa gratis z przypomnienia (−' . zl($d['shipWas']) . ')']; }
   foreach ((array)($d['items'] ?? []) as $r) {
     $desc = mb_substr(implode(' · ', array_map('strval', (array)($r['lines'] ?? []))), 0, 300);
     $li[] = ['quantity' => (int)$r['qty'], 'price_data' => ['currency' => 'pln', 'unit_amount' => (int)round((float)$r['price'] * 100), 'product_data' => array_filter(['name' => (string)$r['title'], 'description' => $desc ?: null])]];
@@ -36,7 +41,7 @@ try {
   if (str_contains($sn, 'Kurier')) { $q['shipping_address_collection'] = ['allowed_countries' => ['PL']]; $q['phone_number_collection'] = ['enabled' => 'true']; }
   $s = stripe('POST', 'checkout/sessions', $q, "resume-$no-$n"); if (empty($s['url'])) throw new Exception('brak adresu sesji');
   $d['log'][] = ['at' => date('c'), 'm' => 'Klient wrócił do płatności z przypomnienia (nowa sesja płatności)'];
-  db()->prepare("UPDATE orders SET session=?, status='pending', data=? WHERE no=?")->execute([$s['id'], json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
+  db()->prepare("UPDATE orders SET session=?, status='pending', total=?, data=? WHERE no=?")->execute([$s['id'], (float)$d['total'], json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
   ev_bump('resume');
   $go($s['url']);
 } catch (Throwable $e) { error_log('resume: ' . $e->getMessage()); $go($base . '/kontakt?temat=' . rawurlencode("Płatność za zamówienie $no")); }

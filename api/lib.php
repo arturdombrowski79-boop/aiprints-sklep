@@ -92,7 +92,7 @@ function tpl(string $name, array $vars): string {
     $rows = ''; foreach ($vars['items'] ?? [] as $it) $rows .= strtr($m[1], $it);
     $h = str_replace($m[0], $rows, $h);
   }
-  foreach (['DISC', 'RET', 'BRK', 'PRS', 'GEN', 'FIL', 'UPL'] as $blk) if (empty($vars['show_' . strtolower($blk)])) $h = preg_replace('/<!--' . $blk . '-->.*?<!--\/' . $blk . '-->/s', '', $h);
+  foreach (['DISC', 'RET', 'BRK', 'PRS', 'GEN', 'FIL', 'UPL', 'FRE'] as $blk) if (empty($vars['show_' . strtolower($blk)])) $h = preg_replace('/<!--' . $blk . '-->.*?<!--\/' . $blk . '-->/s', '', $h);
   $rep = []; foreach ($vars as $k => $v) if (is_scalar($v)) $rep['{{' . $k . '}}'] = htmlspecialchars((string)$v, ENT_QUOTES);
   return strtr($h, $rep);
 }
@@ -243,11 +243,15 @@ function remind_mail(array $o): array {
   foreach ((array)($d['items'] ?? []) as $it) $items[] = ['{{item.title}}' => htmlspecialchars((string)$it['title']), '{{item.lines}}' => !empty($it['lines']) ? htmlspecialchars(implode(' · ', array_map('strval', (array)$it['lines']))) . ' · ' : '', '{{item.qty}}' => (string)$it['qty'], '{{item.price}}' => zl((float)$it['price']), '{{item.sum}}' => zl((float)$it['price'] * (int)$it['qty']),
     '{{item.pers}}' => !empty($it['pers']) ? '<span style="font-size:12.5px;color:#7a5600">✎ Wykonany na Twoje zamówienie (personalizacja, Twoje pliki lub wymiary)</span>' : ''];
   $first = trim(explode(' ', trim((string)$o['name']))[0] ?? '');
+  // zachęta (decyzja Artura 8.12): dostawa gratis przez 48 h od przypomnienia – resume.php odejmuje ją w płatności
+  $ship = (float)($d['ship'] ?? 0); $free = $ship > 0 && cfg('remind_free_ship', true);
+  $till = time() + 48 * 3600; $dni = ['niedzieli', 'poniedziałku', 'wtorku', 'środy', 'czwartku', 'piątku', 'soboty'];
   $vars = ['no' => $o['no'], 'hello' => $first !== '' ? "Cześć $first!" : 'Dzień dobry!', 'items' => $items, 'delivery' => (string)($d['shipName'] ?? '') . (!empty($d['locker']) ? ' ' . $d['locker'] : ''),
-    'ship' => zl((float)($d['ship'] ?? 0)), 'disc' => zl((float)($d['disc'] ?? 0)), 'total' => zl((float)$o['total']), 'show_disc' => (float)($d['disc'] ?? 0) > 0,
+    'ship' => zl($free ? 0 : $ship), 'disc' => zl((float)($d['disc'] ?? 0)), 'total' => zl((float)$o['total'] - ($free ? $ship : 0)), 'show_disc' => (float)($d['disc'] ?? 0) > 0,
+    'show_fre' => $free, 'shipWas' => zl($ship), 'freeTill' => $dni[(int)date('w', $till)] . ' ' . date('j.m', $till) . ', godz. ' . date('G:i', $till),
     'resumeUrl' => $base . '/api/resume.php?no=' . rawurlencode($o['no']) . '&t=' . $o['token'],
     'offUrl' => $base . '/api/remind.php?a=off&e=' . rawurlencode(mb_strtolower((string)$o['email'])) . '&k=' . remind_off_key((string)$o['email'])];
-  return ['to' => (string)$o['email'], 'subject' => 'Twoje zamówienie ' . $o['no'] . ' czeka na płatność', 'html' => tpl('przypomnienie', $vars)];
+  return ['to' => (string)$o['email'], 'subject' => 'Twoje zamówienie ' . $o['no'] . ' czeka na płatność' . ($free ? ' – dostawa gratis przez 48 h' : ''), 'html' => tpl('przypomnienie', $vars), 'free' => $free];
 }
 function remind_run(): array {
   if (!cfg('remind', true)) return ['off' => true];
@@ -256,7 +260,7 @@ function remind_run(): array {
   foreach (array_slice(remind_candidates(), 0, 20) as $o) {
     $m = remind_mail($o); $ok = send_mail($m['to'], $m['subject'], $m['html'], [], cfg('mail_archive') ?: null);
     $d = json_decode((string)$o['data'], true) ?: [];
-    $d['remind'] = ['at' => date('c'), 'ok' => $ok]; // zapis także przy błędzie – drugiej próby nie ma
+    $d['remind'] = ['at' => date('c'), 'ok' => $ok, 'free' => $ok && $m['free'] ? date('c', time() + 48 * 3600) : null]; // zapis także przy błędzie – drugiej próby nie ma
     $d['log'][] = ['at' => date('c'), 'm' => $ok ? 'Wysłano przypomnienie o nieopłaconym zamówieniu (jedyne)' : 'Nie udało się wysłać przypomnienia o płatności'];
     db()->prepare('UPDATE orders SET data=? WHERE no=?')->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $o['no']]);
     if ($ok) { $sent++; ev_bump('remind'); }
