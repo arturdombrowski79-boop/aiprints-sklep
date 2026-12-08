@@ -15,6 +15,12 @@ CATS = {c['slug']: c['name'] for c in cat['cats']} if isinstance(cat['cats'], li
 LISTA = json.load(open(os.path.join(HERE, 'lista.json')))
 FONT = os.path.join(ROOT, 'node_modules/@fontsource-variable/inter-tight/files')
 
+TVIMG = os.environ.get('TVIMG', '')  # katalog z packshotami z koparki (<slug>.png), mają pierwszeństwo
+
+def tvimg(slug):
+    f = os.path.join(TVIMG, slug + '.png') if TVIMG else ''
+    return os.path.relpath(f, os.path.join(ROOT, 'public')) if f and os.path.exists(f) else None
+
 def b64(path):
     return base64.b64encode(open(path, 'rb').read()).decode()
 
@@ -61,7 +67,8 @@ def fmt_price(v):
 
 def slide(slug, cfg):
     p = P[slug]
-    img = os.path.join(ROOT, 'public', cfg.get('img') or p['img'])
+    best = next((x for x in (p.get('gallery') or []) if x.endswith('-f1.jpg')), None)
+    img = os.path.join(ROOT, 'public', cfg.get('img') or tvimg(slug) or best or p['img'])
     im = Image.open(img).convert('RGB')
     bg = edge_color(im)
     dark = sum(bg) / 3 < 110
@@ -83,7 +90,7 @@ body{{width:3840px;height:2160px;overflow:hidden;font-family:IT,sans-serif;backg
 .ph img{{display:block;width:{ZW}px;height:2160px}}
 .pn{{position:absolute;left:{ZW}px;top:0;width:{3840-ZW}px;height:2160px;padding:140px 120px 160px 130px;background:{TH['bg']};color:{TH['fg']};display:flex;flex-direction:column}}
 .logo{{width:620px}}
-.lab{{margin-top:170px;font-size:58px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:{TH['lab']}}}
+.lab{{margin-top:170px;font-size:58px;white-space:nowrap;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:{TH['lab']}}}
 .nm{{margin-top:34px;font-size:{cfg.get('fs',128)}px;line-height:1.02;font-weight:800;letter-spacing:-.02em;text-wrap:balance}}
 .sub{{margin-top:34px;font-size:66px;line-height:1.15;color:{TH['mut']};font-weight:500;text-wrap:balance}}
 .pr{{margin-top:auto;display:flex;align-items:baseline;gap:30px}}
@@ -106,12 +113,23 @@ body{{width:3840px;height:2160px;overflow:hidden;font-family:IT,sans-serif;backg
  <div class="pr">{f'<span class="od">{od.strip()}</span>' if od else ''}<span class="v">{price}</span><span class="zl">zł</span></div>
  <div class="qrrow"><div class="qr">{qr}</div><div class="qt"><b>Zeskanuj<br>i zamów</b><span>aiprints.pl</span></div></div>
 </div>
+<script>
+// dopasowanie: kategoria w 1 linii, nazwa maleje, aż cały panel (z QR) się mieści
+(async()=>{{await document.fonts.ready;const pn=document.querySelector('.pn'),lb=document.querySelector('.lab'),nm=document.querySelector('.nm'),sb=document.querySelector('.sub');
+let f=58;while(lb.scrollWidth>lb.clientWidth&&f>36){{f-=2;lb.style.fontSize=f+'px'}}
+let n=parseFloat(getComputedStyle(nm).fontSize);const over=()=>pn.scrollHeight>pn.clientHeight+1;
+while(over()&&n>72){{n-=4;nm.style.fontSize=n+'px'}}
+if(over()&&sb)sb.remove();
+document.body.dataset.ok=over()?'0':'1'}})();
+</script>
 <div class="cmy"><i style="background:#00AEEF"></i><i style="background:#EC008C"></i><i style="background:#FFF200"></i><i style="background:#E85D24"></i></div>
 </body></html>"""
 
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
-    slugs = sys.argv[2:] or list(LISTA)
+    # bez slugów: lista.json + wszystkie produkty, które mają packshot z koparki (-f1 albo TVIMG)
+    slugs = sys.argv[2:] or list(dict.fromkeys(list(LISTA) + [s for s, p in P.items() if not p.get('hidden') and (
+        tvimg(s) or any(x.endswith('-f1.jpg') for x in (p.get('gallery') or [])))]))
     htmls = []
     for i, s in enumerate(slugs, 1):
         f = os.path.join(out, f"{i:03d}-{s}.html")

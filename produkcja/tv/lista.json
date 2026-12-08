@@ -21,5 +21,62 @@
   "name": "Moneta pamiątkowa",
   "sub": "Na ślub, rocznicę, chrzest – w etui",
   "fill": 0.78
+ },
+ "bombka-nasze-pierwsze-swieta": {
+  "name": "Bombka „Nasze pierwsze Święta”"
+ },
+ "bombka-dwuwarstwowa-pierwsze-swieta": {
+  "name": "Bombka dwuwarstwowa „Pierwsze Święta”"
+ },
+ "zawieszki-na-prezent-12": {
+  "name": "Zawieszki na prezent, 12 szt."
+ },
+ "tabliczka-listy-do-mikolaja": {
+  "name": "Tabliczka „Listy do Mikołaja”"
+ },
+ "tablica-warstwowa-pierwsze-swieta": {
+  "name": "Tablica „Nasze pierwsze Święta”"
+ },
+ "tablica-warstwowa-wesolych-swiat": {
+  "name": "Tablica „Wesołych Świąt” z nazwiskiem"
+ },
+ "napis-scienny": {
+  "name": "Napis na ścianę z drewna"
+ },
+ "kieliszki-para": {
+  "name": "Kieliszki z grawerem, para"
+ },
+ "figurka-swieta": {
+  "name": "Figurki świąteczne 3D"
+ },
+ "ruchomy-szkielet": {
+  "name": "Ruchome szkielety 3D"
+ },
+ "medalik-ihs": {
+  "name": "Zawieszki IHS na pamiątkę"
+ },
+ "diorama-3d": {
+  "name": "Mini dioramy 3D"
+ },
+ "zegar-z-logo": {
+  "name": "Zegar ścienny z logo lub imieniem"
+ },
+ "dekoracje-lustrzane": {
+  "name": "Lustrzane serca, gwiazdki, nutki"
+ },
+ "plakat-w-ramie-owz": {
+  "name": "Plakat w antyramie"
+ },
+ "szklanki-whisky": {
+  "name": "Szklanki do whisky z grawerem"
+ },
+ "zegar-diy-komplet": {
+  "name": "Zegar ścienny DIY"
+ },
+ "winietki": {
+  "img": "img/hf/winietki-1.jpg"
+ },
+ "pieczatki-firmowe": {
+  "img": "img/hf/pieczatki-firmowe-1.jpg"
  }
 }

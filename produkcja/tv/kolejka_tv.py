@@ -6,7 +6,7 @@
   COMFY=... python3 kolejka_tv.py --pobierz ~/Downloads/Claude_Projekty/tv        # ściąga gotowe (output/tv)
 - referencja = najlepsze zdjęcie ze sklepu (-f1 packshot, gdy jest, inaczej -1) z aiprints.pl,
 - 1 ujęcie na produkt, 1536×1152 (1,8 MP), produkt duży (~85% kadru), jasnoszare tło, bez dopisanych napisów,
-- pomija produkty, które już są w output/tv (po nazwie pliku) i w katalogu --done.
+- pomija produkty z gotowym packshotem -f1 w sklepie (chyba że --wszystkie) i te, które już są w output/tv (po nazwie pliku) i w katalogu --done.
 """
 import json, os, sys, uuid, urllib.request, urllib.parse, urllib.error
 
@@ -52,8 +52,9 @@ def products():
     for p in cat['products']:
         if p.get('hidden') or not p.get('price'): continue
         g = p.get('gallery') or [p['img']]
-        ref = next((x for x in g if x.endswith('-f1.jpg')), None) or p['img']
-        out.append((p['slug'], ref))
+        f1 = next((x for x in g if x.endswith('-f1.jpg')), None)
+        if f1 and '--wszystkie' not in sys.argv: continue  # ma już packshot z koparki (8.12) – plansza z niego
+        out.append((p['slug'], f1 or p['img']))
     return out
 
 
