@@ -38,6 +38,9 @@ try {
   $big = false; foreach ($items as $it) if (too_big($it)) $big = true;
   if ($big && str_contains($C['ship'][$sk], 'Paczkomat')) fail('Duże wydruki nie zmieszczą się w paczkomacie – wybierz kuriera DPD albo odbiór w pracowni.');
   if (str_contains($C['ship'][$sk], 'Paczkomat') && !$locker) fail('Podaj kod paczkomatu');
+  // 8.12: „Plik do pobrania” tylko dla koszyka z samymi usługami cyfrowymi (montaż filmu)
+  $allDig = true; foreach ($items as $it) if (empty($C['products'][$it['slug']]['dig'])) $allDig = false;
+  if ($sk === '0.00' && !$allDig) fail('W koszyku są rzeczy do wysyłki – wybierz paczkomat, kuriera albo odbiór w pracowni.');
 
   $no = order_no(); $token = bin2hex(random_bytes(16));
   // pliki klienta (projekty z kreatora, zdjęcia, logo) – do produkcji

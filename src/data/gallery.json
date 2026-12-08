@@ -2081,5 +2081,12 @@
    "img/hf/koperta-drewniana-f3.jpg"
   ],
   "card": "img/f/koperta-drewniana-sq.jpg"
+ },
+ "montaz-filmu": {
+  "gallery": [
+   "img/hf/montaz-filmu-1.jpg",
+   "img/hf/montaz-filmu-2.jpg"
+  ],
+  "card": "img/hf/montaz-filmu-sq.jpg"
  }
 }
