@@ -29,7 +29,7 @@ try {
   }
   if (!empty($in['add']['box']) && $boxable) { $lines[] = ['name' => 'Pudełko premium z wkładką', 'desc' => '', 'amount' => $C['add']['box'] * 100, 'qty' => $boxable]; $sub += $C['add']['box'] * $boxable; }
   if (!empty($in['add']['card']) && $boxable) { $lines[] = ['name' => 'Kartka z życzeniami', 'desc' => '', 'amount' => $C['add']['card'] * 100, 'qty' => 1]; $sub += $C['add']['card']; }
-  $code = strtoupper(trim((string)($in['code'] ?? ''))); $pct = (float)(cfg('codes', [])[$code] ?? 0);
+  $code = strtoupper(trim((string)($in['code'] ?? ''))); $pct = (float)(codes()[$code] ?? 0);
   $disc = r2($sub * $pct / 100); $after = r2($sub - $disc);
   // 29.11: Paczkomat 5 zł dla wszystkich (resztę dopłaca pracownia – abonament InPost), darmowa dostawa od 149 zł
   $sk = (string)($in['delivery'] ?? '5'); if (in_array($sk, ['9.99', '15.99'], true)) $sk = '5'; if (!isset($C['ship'][$sk])) $sk = '5';
