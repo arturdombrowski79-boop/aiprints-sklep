@@ -4,6 +4,8 @@
 import { BREAK, XMAS } from '../src/data/config.js';
 import { termin, wPrzerwie, dodajRobocze, dzis } from '../src/scripts/terminy.js';
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { DNI } from '../src/scripts/terminy.js';
 const bad = []; const err = (m) => bad.push(m);
 const y = +BREAK.from.slice(0, 4), start = new Date(Date.UTC(y, 10, 1)), stop = new Date(Date.UTC(y + 1, 0, 31));
 if (!(BREAK.show <= BREAK.from && BREAK.from <= BREAK.to)) err(`BREAK: zła kolejność dat ${JSON.stringify(BREAK)}`);
@@ -37,6 +39,19 @@ for (let d = new Date(start); d <= stop; d.setUTCDate(d.getUTCDate() + 1)) {
   // komunikat w kasie „zaczniemy realizować od …” tylko w czasie przerwy
   if (wPrzerwie(t, BREAK) !== (t >= BREAK.from && t <= BREAK.to)) err(`${t}: komunikat w kasie w złym dniu`);
 }
+// mail z potwierdzeniem (serwer PHP, api/terminy.php) musi podać ten sam termin co karta produktu
+{
+  const cases = [];
+  for (let d = new Date(start); d <= stop; d.setUTCDate(d.getUTCDate() + 1)) for (const k of Object.keys(DNI)) cases.push([k, d.toISOString().slice(0, 10)]);
+  let srv = null;
+  try { srv = JSON.parse(execFileSync('php', [new URL('test-terminy.php', import.meta.url).pathname], { input: JSON.stringify({ T: { break: BREAK, xmas: XMAS, dni: DNI }, cases }) }).toString()); }
+  catch (e) { err('nie udało się uruchomić PHP (tools/test-terminy.php): ' + e.message.split('\n')[0]); }
+  if (srv) cases.forEach(([k, t], i) => {
+    const r = termin(k, t, BREAK, XMAS), s = srv[i], karta = r.html.replace(/<span.*$/, '').replace(/<[^>]+>/g, '');
+    if (s.od !== r.od || s.do !== r.do || (s.podglad ?? null) !== (r.podglad ?? null)) err(`${t} ${k}: mail ${s.od}–${s.do} (podgląd ${s.podglad}), karta ${r.od}–${r.do} (podgląd ${r.podglad})`);
+    else if (!karta.includes(s.tekst)) err(`${t} ${k}: tekst w mailu „${s.tekst}” nie zgadza się z kartą „${karta}”`);
+  });
+}
 // czas polski, nie UTC: 8.12 00:30 w Polsce = 7.12 23:30 UTC
 if (dzis(new Date('2026-12-07T23:30:00Z')) !== '2026-12-08') err('dzis() nie liczy czasu polskiego');
 // zbudowana strona
@@ -52,6 +67,12 @@ if (dir) {
     const e = h.match(/<span id="eta"[^>]*>/); if (e && !/data-bfrom="\d{4}-\d\d-\d\d"[^>]*data-bto="\d{4}-\d\d-\d\d"/.test(e[0])) err(`${f}: termin bez dat przerwy`);
   }
   if (!checked) err('w zbudowanej stronie nie ma kasy (coBrk)');
+  // szablon maila z potwierdzeniem: termin tylko z serwera ({{shipWhen}}), bez sztywnego „5–10 dni roboczych” jako terminu wysyłki
+  const mp = `${dir}/api/emails/potwierdzenie.html`;
+  if (!fs.existsSync(mp)) err('brak szablonu maila api/emails/potwierdzenie.html');
+  else { const m = fs.readFileSync(mp, 'utf8'); if ((m.match(/\{\{shipWhen\}\}/g) || []).length < 3) err('mail z potwierdzeniem: brak {{shipWhen}} w blokach PRS/FIL/GEN'); if (/\{\{lead\}\}|Realizacja zwykle|zwykle w \d/.test(m)) err('mail z potwierdzeniem: sztywny termin zamiast {{shipWhen}}'); }
+  const wh = fs.readFileSync(new URL('../api/webhook.php', import.meta.url), 'utf8');
+  if (!/'shipWhen' => \$tz\['tekst'\]/.test(wh)) err('api/webhook.php nie podaje shipWhen z t_zamowienie()');
   console.log(`HTML: ${pages.length} stron, kasa na ${checked}`);
 }
 if (bad.length) { console.error(`BŁĘDY TERMINÓW (${bad.length}):\n` + bad.slice(0, 40).join('\n')); process.exit(1); }

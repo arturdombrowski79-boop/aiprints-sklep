@@ -107,7 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
   } elseif (($_POST['a'] ?? '') === 'stage' && in_array($_POST['s'] ?? '', ['design', 'production'], true)) {
     $sg = $_POST['s']; $d['stage'] = $sg; $d['log'][] = ['at' => date('c'), 'm' => $sg === 'design' ? 'Pracownia przygotowuje projekt' : 'Zamówienie w produkcji'];
-    if ($sg === 'production') $d['shipBy'] = $d['shipBy'] ?? ship_by();
+    if ($sg === 'production') $d['shipBy'] = $d['shipBy'] ?? ship_by((string)$o['created']);
     db()->prepare('UPDATE orders SET data=? WHERE no=?')->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
     $ok = true; if ($sg === 'production' && !empty($_POST['mail'])) $ok = send_mail($o['email'], "Zaczynamy produkcję – zamówienie $no", tpl('produkcja', ['no' => $no, 'first' => $first, 'shipBy' => $d['shipBy'], 'orderUrl' => order_url($o)]), [], cfg('mail_archive') ?: null);
     $msg = ($sg === 'design' ? 'Krok: przygotowujemy projekt (klient widzi to w koncie).' : 'Krok: w produkcji.') . ($sg === 'production' && !empty($_POST['mail']) ? ($ok ? ' Wysłano mail do klienta.' : ' Mail się nie wysłał.') : '');
