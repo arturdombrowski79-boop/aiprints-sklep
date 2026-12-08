@@ -7,6 +7,50 @@ header('X-Robots-Tag: noindex, nofollow');
 
 $no = (string)($_REQUEST['no'] ?? '');
 if (!preg_match('/^AP-\d{6}-[A-Z0-9]{4}$/', $no) || !hash_equals(panel_key($no), (string)($_REQUEST['k'] ?? ''))) { http_response_code(403); exit('Brak dostępu – użyj linku z maila o zamówieniu.'); }
+// ——— drugi krok: kod na skrzynkę pracowni, przeglądarka zapamiętana na 30 dni (ciasteczko ap_p) ———
+panel_gate($no);
+function panel_gate(string $no): void {
+  $db = db();
+  $db->exec('CREATE TABLE IF NOT EXISTS panel_sessions (h TEXT PRIMARY KEY, exp INTEGER)');
+  $db->exec('CREATE TABLE IF NOT EXISTS panel_codes (id TEXT PRIMARY KEY, h TEXT, exp INTEGER, tries INTEGER)');
+  $c = (string)($_COOKIE['ap_p'] ?? '');
+  if (strlen($c) === 64) {
+    $st = $db->prepare('SELECT exp FROM panel_sessions WHERE h=?'); $st->execute([hash('sha256', $c)]);
+    if ((int)$st->fetchColumn() > time()) return;
+  }
+  $self = 'panel.php?no=' . rawurlencode($no) . '&k=' . panel_key($no);
+  $msg = ''; $sent = false; $now = time();
+  $act = (string)($_POST['pg'] ?? '');
+  if ($act === 'send') {
+    rate_limit('panel-code', 5);
+    $code = (string)random_int(100000, 999999);
+    $db->prepare('INSERT OR REPLACE INTO panel_codes VALUES (?,?,?,0)')->execute(['panel', hash('sha256', $code . stats_key()), $now + 600]);
+    $to = (string)cfg('mail_shop', 'kontakt@aiprints.pl');
+    send_mail($to, "Kod do panelu zamówień: $code",
+      '<p style="font-family:Arial,sans-serif;font-size:15px">Kod do panelu zamówień AiPrints.pl:</p><p style="font-family:Arial,sans-serif;font-size:32px;font-weight:bold;letter-spacing:6px">' . $code . '</p><p style="font-family:Arial,sans-serif;font-size:13px;color:#5c6064">Ważny 10 minut. Jeśli to nie Ty otwierałeś panel (zamówienie ' . htmlspecialchars($no) . '), zignoruj tę wiadomość – bez kodu nikt nie wejdzie.</p>');
+    $sent = true; $msg = 'Wysłaliśmy kod na ' . htmlspecialchars($to) . '.';
+  } elseif ($act === 'verify') {
+    rate_limit('panel-verify', 20);
+    $st = $db->prepare('SELECT * FROM panel_codes WHERE id=?'); $st->execute(['panel']); $r = $st->fetch();
+    $in = preg_replace('/\D/', '', (string)($_POST['code'] ?? ''));
+    if (!$r || $r['exp'] < $now || $r['tries'] >= 5) { $msg = 'Kod wygasł – wyślij nowy.'; }
+    elseif (!hash_equals($r['h'], hash('sha256', $in . stats_key()))) { $db->prepare('UPDATE panel_codes SET tries=tries+1 WHERE id=?')->execute(['panel']); $msg = 'Nieprawidłowy kod.'; $sent = true; }
+    else {
+      $db->prepare('DELETE FROM panel_codes WHERE id=?')->execute(['panel']);
+      $db->prepare('DELETE FROM panel_sessions WHERE exp < ?')->execute([$now]);
+      $t = bin2hex(random_bytes(32)); $exp = $now + 30 * 86400;
+      $db->prepare('INSERT INTO panel_sessions VALUES (?,?)')->execute([hash('sha256', $t), $exp]);
+      setcookie('ap_p', $t, ['expires' => $exp, 'path' => '/api/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
+      header('Location: ' . $self, true, 303); exit;
+    }
+  }
+  http_response_code(401); header('Cache-Control: no-store');
+  $form = $sent
+    ? '<form method="post"><input type="hidden" name="pg" value="verify"><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 cyfr" autofocus style="font-size:28px;letter-spacing:6px;width:9em;padding:10px;border:1px solid #ccc;border-radius:10px"> <button style="font-size:17px;padding:12px 20px;border:0;border-radius:10px;background:#111;color:#fff">Wejdź</button></form><form method="post" style="margin-top:14px"><input type="hidden" name="pg" value="send"><button style="background:none;border:0;color:#E85D24;text-decoration:underline;font-size:14px">Wyślij nowy kod</button></form>'
+    : '<form method="post"><input type="hidden" name="pg" value="send"><button style="font-size:17px;padding:12px 20px;border:0;border-radius:10px;background:#111;color:#fff">Wyślij kod na skrzynkę pracowni</button></form>';
+  echo '<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Panel – potwierdź</title></head><body style="font-family:Arial,sans-serif;max-width:460px;margin:60px auto;padding:0 20px;color:#111"><h1 style="font-size:22px">Panel zamówienia ' . htmlspecialchars($no) . '</h1><p style="color:#5c6064">Dla bezpieczeństwa potwierdź, że to Ty. Kod przyjdzie na skrzynkę pracowni; ta przeglądarka zostanie zapamiętana na 30 dni.</p>' . ($msg ? '<p style="font-weight:bold">' . $msg . '</p>' : '') . $form . '</body></html>';
+  exit;
+}
 $st = db()->prepare('SELECT * FROM orders WHERE no=?'); $st->execute([$no]); $o = $st->fetch();
 if (!$o) { http_response_code(404); exit('Nie znaleziono zamówienia.'); }
 $d = json_decode($o['data'], true) ?: [];
