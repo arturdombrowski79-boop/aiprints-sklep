@@ -1,0 +1,47 @@
+# Kody rabatowe bez SSH: Actions → „Kody rabatowe” → Run workflow (kod + procent; procent 0 = usuń kod).
+# Zapis do api/data/codes.json na serwerze (sklep czyta go razem z 'codes' z config.php). Repo jest publiczne –
+# nazwa kodu jest maskowana w logach i nie trafia do repozytorium. To samo można zrobić w panelu zamówienia („Kody rabatowe”).
+name: Kody rabatowe
+on:
+  workflow_dispatch:
+    inputs:
+      kod:
+        description: 'Kod (wielkość liter bez znaczenia)'
+        required: true
+      procent:
+        description: 'Rabat w % (1–99); 0 = usuń kod'
+        required: true
+        default: '10'
+concurrency: kody
+jobs:
+  kod:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Zapisz kod na serwerze
+        env:
+          KOD: ${{ inputs.kod }}
+          PROC: ${{ inputs.procent }}
+          LH_HOST: ${{ secrets.LH_HOST }}
+          LH_USER: ${{ secrets.LH_USER }}
+          LH_PATH: ${{ secrets.LH_PATH }}
+          LH_SSH_KEY: ${{ secrets.LH_SSH_KEY }}
+          LH_PORT: ${{ secrets.LH_PORT || '22' }}
+        run: |
+          KOD=$(printf '%s' "$KOD" | tr -cd 'A-Za-z0-9_-' | tr 'a-z' 'A-Z'); echo "::add-mask::$KOD"
+          [ -n "$KOD" ] || { echo "::error::Pusty kod"; exit 1; }
+          mkdir -p ~/.ssh && echo "$LH_SSH_KEY" > ~/.ssh/id_lh && chmod 600 ~/.ssh/id_lh
+          ssh-keyscan -p "$LH_PORT" -H "$LH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          S="ssh -p $LH_PORT -i ~/.ssh/id_lh $LH_USER@$LH_HOST"
+          F="$LH_PATH/api/data/codes.json"
+          $S "cat '$F' 2>/dev/null || echo '{}'" > codes.json
+          KOD="$KOD" PROC="$PROC" python3 - <<'EOF'
+          import json, os
+          d = json.load(open('codes.json')) or {}
+          k, p = os.environ['KOD'], float(os.environ['PROC'].replace(',', '.'))
+          if p <= 0: d.pop(k, None); print('Usunięto kod (%d kodów w pliku)' % len(d))
+          elif p < 100: d[k] = p; print('Zapisano kod: %g%% (%d kodów w pliku)' % (p, len(d)))
+          else: raise SystemExit('Rabat musi być od 1 do 99')
+          json.dump(dict(sorted(d.items())), open('codes.json', 'w'), indent=2)
+          EOF
+          $S "cat > '$F.tmp' && mv '$F.tmp' '$F'" < codes.json
+          rm -f codes.json ~/.ssh/id_lh

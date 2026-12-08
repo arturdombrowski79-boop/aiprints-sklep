@@ -50,7 +50,7 @@ if ($a === 'ok' || $a === 'off') {
     if (nl_sync($s['email'], (string)$s['src'])) db()->prepare('UPDATE subscribers SET synced=? WHERE token=?')->execute([date('c'), $t]);
     ev_bump('nl', 'ok');
   }
-  $code = (string)cfg('nl_code', 'WITAMY10'); $pct = (float)(cfg('codes', [])[$code] ?? 0);
+  $code = (string)cfg('nl_code', 'WITAMY10'); $pct = (float)(codes()[$code] ?? 0);
   nl_page('Dziękujemy – zapis potwierdzony', '<p>Adres <b>' . htmlspecialchars($s['email']) . '</b> jest na liście. Będziemy pisać rzadko i konkretnie.</p>'
     . ($pct > 0 ? '<p style="background:#f2f3f3;border-radius:18px;padding:18px 20px">Twój kod na pierwsze zamówienie: <b style="font-size:22px;letter-spacing:.04em">' . htmlspecialchars($code) . '</b> – ' . rtrim(rtrim(number_format($pct, 1, ',', ''), '0'), ',') . '% rabatu. Wpisz go w kasie.</p>' : '')
     . '<p style="color:#5c6064;font-size:14px">Wypisać się możesz w każdej chwili – link jest w stopce każdego newslettera.</p>');

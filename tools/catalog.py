@@ -74,7 +74,7 @@ def fields(r):
     if re.search(r'lista|komplet|skrzyn|lokal|winiet',s): f.append('list')
     return f
 # produkty ukryte w sklepie (zostają w CSV i historii cen); 25.11.2026 – właściciel nie wykonuje szarf ani sztalug
-HIDDEN={'bluza-z-nadrukiem','koc-ze-zdjeciem','recznik-ze-zdjeciem','fartuch-z-nadrukiem','koszulka-sportowa-sublimacja','szarfa-na-wieniec','portret-na-pogrzeb','flaga-szal-kibica','szklo-ramka-zdjecie','wianek-na-drzwi-wesolych-swiat'}  # 8.12: wianek – Artur nie ma kokardy/gałązek ze zdjęć, usunięty  # 28.11: flaga i szklana ramka – Artur ich nie robi
+HIDDEN={'bluza-z-nadrukiem','koc-ze-zdjeciem','recznik-ze-zdjeciem','fartuch-z-nadrukiem','koszulka-sportowa-sublimacja','szarfa-na-wieniec','portret-na-pogrzeb','flaga-szal-kibica','szklo-ramka-zdjecie','wianek-na-drzwi-wesolych-swiat','akryl-polaroid'}  # 8.12: wianek – Artur nie ma kokardy/gałązek ze zdjęć, usunięty  # 28.11: flaga i szklana ramka – Artur ich nie robi  # 8.12: akryl-polaroid dublował akryl-plakat-filmowy (Artur)
 seen=set(HIDDEN); prods=[]
 order={r['slug']:i for i,r in enumerate(rows)}
 KEEP_ORDER={'ulotki-reklamowe','wizytowki-firmowe'}  # warianty w kolejności z CSV (format → nakład), pierwszy = najtańszy
@@ -217,6 +217,30 @@ for p in prods:
     tiers.sort(key=lambda t:t['p'])
     p['tiers']=[{'k':t['k'],'p':t['p']} for t in tiers]; p['price']=tiers[0]['p']; p['priceText']='od %d zł'%tiers[0]['p']
     p['mont']=dict(dims=m['dims'],default=m['default'],keys={'|'.join(t['c']):t['k'] for t in tiers})
+# ——— podstawki do tabliczki akrylowej (8.12.2026, decyzja Artura): rozmiar × podstawka z drewnianepodstawki.pl (cena dostawcy brutto +10%, zaokrąglona do zł);
+# tylko szczelina ~3,2 mm (akryl 3 mm); niepasujące połączenia (np. 15×20 na dębie 30 cm) nie powstają – przycisk jest wtedy wyszarzony
+STANDS={'akryl-plakat-filmowy':dict(label=['Rozmiar','Podstawka'],
+  sizes=[['15','15×20 cm',79],['20','20×30 cm',99]],
+  stands=[['0','bez podstawki',0,'15 20'],
+          ['rgb','podstawka LED RGB – buk 15 cm, USB',24,'15 20'],   # p140 22,00
+          ['ww','podstawka LED ciepła biel – buk 15 cm, USB',20,'15 20'],  # p139 18,10
+          ['d15','dąb 15×5 cm',9,'15'],          # p178 8,40
+          ['b15','buk 15×4 cm',11,'15'],         # p196 9,70
+          ['d21','dąb 21×6 cm',13,'15 20'],      # p181 11,60
+          ['c21','czarny dąb 21×6 cm',17,'15 20'],  # p179 15,50
+          ['d30','dąb 30×6 cm – tabliczka poziomo',14,'20']],  # p177 12,90
+  default={'s':'15','p':'rgb'})}
+for p in prods:
+    m=STANDS.get(p['slug'])
+    if not m: continue
+    tiers=[]
+    for sv,sl,sp in m['sizes']:
+        for pv,pl,pp,ok in m['stands']:
+            if sv in ok.split(): tiers.append({'k':sl+' · '+pl,'p':sp+pp,'c':[sv,pv]})
+    p['tiers']=[{'k':t['k'],'p':t['p']} for t in tiers]; p['price']=min(t['p'] for t in tiers); p['priceText']='od %d zł'%p['price']
+    dims=[dict(id='s',label=m['label'][0],opts=[[v,l,'%d zł'%pr] for v,l,pr in m['sizes']]),
+          dict(id='p',label=m['label'][1],opts=[[v,l,('+%d zł'%pr) if pr else ''] for v,l,pr,ok in m['stands']])]
+    p['mont']=dict(dims=dims,default=m['default'],keys={'|'.join(t['c']):t['k'] for t in tiers})
 # ——— rodzaj produktu: decyduje o polach, dodatkach prezentowych, zwrotach i tekstach „co dalej” ———
 # gift  – prezent personalizowany (tekst/zdjęcie), podgląd do akceptacji, pudełko i kartka
 # files – usługa z plików klienta (odbitki, druk fine art, banery, folie z gotowej grafiki), wiele i duże pliki
