@@ -7,6 +7,9 @@ Wyjście:
   naklejki-arkusz-30x40-druk.pdf         – sama grafika (bez linii cięcia)
   naklejki-arkusz-30x40-ciecie.pdf/.svg  – same linie cięcia (ploter / inny program)
   naklejki-podglad.png                   – podgląd z liniami cięcia
+Wersja z OPOS (druk UV, potem cięcie 1:1 na Summa S3 bez Caldery):  python3 naklejki.py <katalog> --opos
+  naklejki-opos-30x40-DRUK-UV.pdf        – grafika + znaczniki OPOS (bez linii cięcia)
+  naklejki-opos-30x40-CIECIE-summa.pdf/.svg – linie CutContour + te same znaczniki w tym samym miejscu
 Cały tekst jest zamieniony na krzywe (kształty liter z fontów, uharfbuzz + fontTools), spad 2 mm.
 Fonty: Inter Tight (wagi 400/600/800 z fontu zmiennego) i Instrument Serif Italic z google/fonts –
 pobierane do $FONTS (domyślnie /tmp/nkl/fonts), jeśli ich nie ma.
@@ -20,11 +23,17 @@ from reportlab.lib.units import mm
 from reportlab.lib.colors import CMYKColorSep
 
 R = pathlib.Path(__file__).resolve().parents[2]
-OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+OPOS = '--opos' in sys.argv    # wersja do cięcia 1:1 na Summa S3 z czytaniem znaczników OPOS (bez Caldery)
+OUT = pathlib.Path(ARGS[0] if ARGS else '.')
 OUT.mkdir(parents=True, exist_ok=True)
 
 W, H = 300.0, 400.0     # arkusz
-MARGIN = 10.0           # wolny margines arkusza (chwytaki / znaczniki plotera)
+MARGIN = 10.0           # od krawędzi arkusza do linii cięcia (w wersji OPOS większy – patrz niżej)
+# Summa OPOS: kwadrat 3 mm (= „mark size” w ploterze), 5 mm od grafiki, ≥10 mm od krawędzi materiału
+# (tu 12 mm – miejsce na rolki dociskowe), rzędy znaczników co ≤300 mm wzdłuż dłuższego boku.
+OPOS_SIZE, OPOS_GAP, OPOS_EDGE, OPOS_STEP = 3.0, 5.0, 12.0, 300.0
+if OPOS: MARGIN = OPOS_EDGE + OPOS_SIZE + OPOS_GAP + 2.0   # 22 mm do linii cięcia (spad 2 mm mieści się przed odstępem 5 mm)
 BLEED = 2.0             # spad poza linię cięcia
 GAP = 5.0               # odstęp między liniami cięcia sąsiednich naklejek
 
@@ -286,6 +295,16 @@ ROWS = [
     (34, [('ostroznie', 88), ('ostroznie', 88), ('ostroznie', 88)]),
     (30, [('mala', 30, C) for C in CYC * 2]),
 ]
+if OPOS:   # pole naklejek 256×356 mm
+    ROWS = [
+        (45, [('adres', 95), ('adres', 95), ('mala', 30, M_)]),
+        (60, [('opinia', 60), ('dziekujemy', 60), ('opinia', 60), ('dziekujemy', 60)]),
+        (40, [('reklama', 125), ('reklama', 125)]),
+        (22, [('plomba', 125), ('plomba', 125)]),
+        (45, [('adres', 95), ('adres', 95), ('mala', 30, C_)]),
+        (60, [('dziekujemy', 60), ('opinia', 60), ('dziekujemy', 60), ('opinia', 60)]),
+        (34, [('ostroznie', 82), ('ostroznie', 82), ('ostroznie', 82)]),
+    ]
 FN = {'adres': adres, 'opinia': opinia, 'dziekujemy': dziekujemy, 'reklama': reklama, 'plomba': plomba,
       'mala': mala, 'ostroznie': ostroznie}
 
@@ -312,7 +331,18 @@ def draw_cut(c, shape):
     else:
         _, cx, cy, r = shape; c.circle(cx*mm, cy*mm, r*mm, fill=0, stroke=1)
 
-def build(path, art=True, cut=True):
+def opos_marks():
+    """Znaczniki OPOS: lewy dolny róg każdego kwadratu (mm). Narożniki + rzędy pośrednie wzdłuż dłuższego boku."""
+    import math
+    e = OPOS_EDGE; x0, x1 = e, W - e - OPOS_SIZE; y0, y1 = e, H - e - OPOS_SIZE
+    n = max(1, math.ceil((y1 - y0) / OPOS_STEP))
+    return [(x, y0 + (y1 - y0) * i / n) for i in range(n + 1) for x in (x0, x1)]
+
+def draw_opos(c):
+    c.setFillColorCMYK(0, 0, 0, 1)   # czysta czerń K100 – czujnik OPOS
+    for x, y in opos_marks(): c.rect(x*mm, y*mm, OPOS_SIZE*mm, OPOS_SIZE*mm, fill=1, stroke=0)
+
+def build(path, art=True, cut=True, marks=False):
     c = canvas.Canvas(str(path), pagesize=(W*mm, H*mm))
     c.setTitle('AiPrints.pl – naklejki na paczki 30×40 cm'); c.setAuthor('AiPrints.pl')
     shapes = []
@@ -321,9 +351,10 @@ def build(path, art=True, cut=True):
             st = FN[it[0]](c, x, y, it[1], *it[2:]) if it[0] != 'mala' else mala(c, x, y, it[1], it[2])
         else:
             st = (('circle', x + it[1]/2, y + it[1]/2, it[1]/2) if it[0] in ('mala', 'dziekujemy')
-                  else ('rr', x, y, it[1], {'adres': 45, 'opinia': 62, 'reklama': 40, 'plomba': 22, 'ostroznie': 34}[it[0]],
+                  else ('rr', x, y, it[1], {'adres': 45, 'opinia': it[1], 'reklama': 40, 'plomba': 22, 'ostroznie': 34}[it[0]],
                         {'plomba': 2.5, 'opinia': 4}.get(it[0], 3)))
         shapes.append(st)
+    if marks: draw_opos(c)
     if cut:
         for st in shapes: draw_cut(c, st)
     c.showPage(); c.save()
@@ -332,6 +363,8 @@ def build(path, art=True, cut=True):
 def svg_cut(shapes, path):
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">',
            '<g fill="none" stroke="#ff00ff" stroke-width="0.1" id="CutContour">']
+    if OPOS:
+        out.insert(1, '<g fill="#000" id="OPOS">' + ''.join(f'<rect x="{x:.3f}" y="{H - y - OPOS_SIZE:.3f}" width="{OPOS_SIZE}" height="{OPOS_SIZE}"/>' for x, y in opos_marks()) + '</g>')
     for st in shapes:
         if st[0] == 'rr':
             _, x, y, w, h, r = st
@@ -343,6 +376,15 @@ def svg_cut(shapes, path):
     pathlib.Path(path).write_text('\n'.join(out))
 
 if __name__ == '__main__':
+    if OPOS:
+        b = 'naklejki-opos-30x40'
+        shapes = build(OUT / f'{b}-DRUK-UV.pdf', cut=False, marks=True)          # do drukarki UV
+        build(OUT / f'{b}-CIECIE-summa.pdf', art=False, marks=True)               # do GoSign / Cutter Control
+        build(OUT / f'{b}-podglad.pdf', marks=True)
+        svg_cut(shapes, OUT / f'{b}-CIECIE-summa.svg')
+        subprocess.run(['pdftoppm', '-png', '-r', '120', '-singlefile', str(OUT / f'{b}-podglad.pdf'), str(OUT / f'{b}-podglad')], check=True)
+        (OUT / f'{b}-podglad.pdf').unlink()
+        print('ok opos', OUT, opos_marks()); sys.exit()
     b = 'naklejki-arkusz-30x40'
     shapes = build(OUT / f'{b}-druk+ciecie.pdf')
     build(OUT / f'{b}-druk.pdf', cut=False)
