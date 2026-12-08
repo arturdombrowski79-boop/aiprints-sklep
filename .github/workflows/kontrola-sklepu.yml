@@ -1,0 +1,28 @@
+name: Kontrola sklepu (co tydzień)
+# Co poniedziałek ok. 6:00 (czas polski) sprawdza żywą stronę aiprints.pl: wszystkie adresy, karty produktów na telefonie,
+# terminy realizacji i komunikaty o przerwie, koszyk, kasę, płatności i paczkomaty. Błąd = czerwony przebieg + mail z GitHuba.
+# Wynik: zakładka Actions → ten przebieg → Summary.
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/kontrola-sklepu.mjs', '.github/workflows/kontrola-sklepu.yml']
+jobs:
+  kontrola:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Test terminów (ustawienia dat w config.js)
+        run: node tools/test-terminy.mjs
+      - name: Playwright
+        run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Kontrola żywej strony
+        run: node tools/kontrola-sklepu.mjs https://aiprints.pl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: kontrola-sklepu, path: kontrola-sklepu.md, retention-days: 30 }
