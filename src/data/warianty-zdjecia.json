@@ -25,9 +25,6 @@
  "stojak-na-wino-swiateczny": {
   "_on": "Tabliczka z nazwiskiem"
  },
- "wianek-na-drzwi-wesolych-swiat": {
-  "_on": "Wesołych Świąt"
- },
  "tablica-warstwowa-okolicznosciowa": {
   "_on": "Babcia (serce)"
  },
@@ -47,7 +44,7 @@
   "_on": "Planer tygodniowy z logo"
  },
  "sylwetka-psa": {
-  "_on": "czarny akryl"
+  "_on": "Czarny akryl"
  },
  "medalik-ihs": {
   "_on": "srebrne lustro"
@@ -63,5 +60,12 @@
  },
  "cyfry-zegar": {
   "_on": "arabskie"
+ },
+ "akryl-plakat-filmowy": {
+  "15×20 cm": "img/hf/akryl-plakat-filmowy-1.jpg",
+  "20×30 cm": "img/hf/akryl-plakat-filmowy-1.jpg",
+  "15×20 cm + podstawka LED": "img/hf/akryl-plakat-filmowy-2.jpg",
+  "20×30 cm + podstawka LED": "img/hf/akryl-plakat-filmowy-2.jpg",
+  "20×30 cm na dębowej podstawce 30 cm": "img/hf/akryl-plakat-filmowy-3.jpg"
  }
 }

@@ -98,11 +98,17 @@ const vdata = vmap && (Object.keys(vmap).length || vimg.on) ? JSON.stringify({ m
         if (!k) return;
         const i = vd.m[k];
         if (i != null) { go(i); if (note) note.hidden = true; return; }
-        if (note) { note.hidden = !vd.on || vd.on === k; note.textContent = `Na zdjęciach wariant „${vd.on}”. Wybrany „${k}” będzie wyglądał inaczej – zdjęcie tego wariantu wkrótce, a projekt pokażemy przed wykonaniem.`; }
+        if (note) { note.hidden = !vd.on || vd.on === k || k.startsWith(vd.on + ' + '); note.textContent = `Na zdjęciach wariant „${vd.on}”. Wybrany „${k}” będzie wyglądał inaczej – zdjęcie tego wariantu wkrótce, a projekt pokażemy przed wykonaniem.`; }
       };
-      document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.opt:not([data-combo])'); if (b) setTimeout(() => show(b.dataset.k), 0); });
-      const first = document.querySelector('#cfg .opt[aria-pressed=true]');
-      if (first && vd.on && first.dataset.k !== vd.on && vd.m[first.dataset.k] == null) show(first.dataset.k);
+      // klucz wybranego wariantu: przycisk wariantu, a gdy zaznaczona dodatkowa opcja (np. podstawka LED) – wariant „… + opcja”
+      const vkey = () => { const b = document.querySelector('#cfg .opt:not([data-combo])[aria-pressed=true]'); if (!b) return null; const l = document.getElementById('led'), box = document.getElementById('ledBox'); return l && l.checked && b.dataset.led && !(box && box.classList.contains('hidden')) ? b.dataset.led : b.dataset.k; };
+      const upd2 = () => setTimeout(() => show(vkey()), 0);
+      document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.opt:not([data-combo])')) upd2(); });
+      document.getElementById('led')?.addEventListener('change', upd2);
+      // na starcie: zdjęcie domyślnie zaznaczonego wariantu (bez przewijania strony), albo podpis
+      const k0 = vkey();
+      if (k0 && vd.m[k0] != null && vd.m[k0] !== 0) { requestAnimationFrame(() => { tr.scrollLeft = vd.m[k0] * tr.clientWidth; }); }
+      else if (k0 && vd.m[k0] == null) show(k0);
     }
   }
 </script>
