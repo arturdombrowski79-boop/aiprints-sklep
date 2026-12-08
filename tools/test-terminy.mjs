@@ -10,6 +10,7 @@ if (!(BREAK.show <= BREAK.from && BREAK.from <= BREAK.to)) err(`BREAK: zła kole
 const resumeIso = dodajRobocze(BREAK.to, 1, BREAK);
 const resumeTxt = new Date(resumeIso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 if (BREAK.resume !== resumeTxt) err(`BREAK.resume = „${BREAK.resume}”, a pierwszy dzień pracy po przerwie to ${resumeTxt}`);
+if (!(XMAS.pers <= XMAS.to)) err(`XMAS.pers (${XMAS.pers}) musi być najpóźniej XMAS.to`);
 if (XMAS.to >= BREAK.from) err(`XMAS.to (${XMAS.to}) musi być przed przerwą (${BREAK.from})`);
 for (let d = new Date(start); d <= stop; d.setUTCDate(d.getUTCDate() + 1)) {
   const t = d.toISOString().slice(0, 10);
@@ -25,6 +26,9 @@ for (let d = new Date(start); d <= stop; d.setUTCDate(d.getUTCDate() + 1)) {
     if (r.od < BREAK.from && r.do > BREAK.to && !r.przerwa) err(`${tag} zakres przez przerwę bez wyjaśnienia`);
     if (r.przerwa && !/przerwę/.test(r.html)) err(`${tag} brak tekstu o przerwie`);
     if (!r.przerwa && /przerw/.test(r.html)) err(`${tag} tekst o przerwie bez powodu`);
+    // personalizowane do XMAS.pers – wysyłka przed przerwą
+    if (k !== 'ready' && t <= XMAS.pers && r.do >= BREAK.from) err(`${tag} zamówienie do ${XMAS.pers}, a wysyłka ${r.do} po początku przerwy`);
+    if (/zamówień złożonych do/.test(r.html) !== (k !== 'ready' && t <= XMAS.pers && r.do < BREAK.from && dodajRobocze(t, 12, BREAK) >= BREAK.from && r.do !== dodajRobocze(t, k === 'files' ? 7 : 12, BREAK))) err(`${tag} zły dopisek o terminie do ${XMAS.pers}`);
     // „wyślemy przed świętami” tylko dla gotowych prezentów do XMAS.to
     if (/przed świętami/.test(r.html) !== (k === 'ready' && t <= XMAS.to)) err(`${tag} zły komunikat „przed świętami”`);
     if (/przed świętami/.test(r.html) && r.do >= BREAK.from) err(`${tag} obiecuje święta, a wysyłka ${r.do} po początku przerwy`);

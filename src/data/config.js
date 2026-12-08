@@ -5,7 +5,8 @@ export const PREVIEW = '2 dni robocze';     // do kiedy wysyłamy podgląd proje
 // Przerwa w pracy pracowni: komunikat pokazuje się automatycznie od `show` do `to`.
 export const BREAK = { show: '2026-12-01', from: '2026-12-21', to: '2027-01-07', resume: '8 stycznia' };
 // Gotowe prezenty (kind=ready) przed świętami: do `to` włącznie pokazujemy „zamów do … – wyślemy przed świętami” (decyzja Artura 2.12.2026). Po tej dacie komunikat znika sam.
-export const XMAS = { to: '2026-12-17', label: '17 grudnia' };
+// pers = ostatni dzień zamówień personalizowanych z wysyłką przed przerwą (decyzja Artura 8.12)
+export const XMAS = { to: '2026-12-17', label: '17 grudnia', pers: '2026-12-11' };
 // rabat za zapis do newslettera (kod nl_code w api/config.php – ustawia Artur; tu tylko tekst na stronie)
 export const NL_PCT = 7;
 // Statystyki i reklamy – wpisz identyfikatory, gdy założysz konta. Puste = nic się nie ładuje.
