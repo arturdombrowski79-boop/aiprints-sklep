@@ -14,10 +14,14 @@ export function termin(kind, today, B, X) {
   const [a, b] = DNI[kind] || DNI.gift; let od = dodajRobocze(today, a, B), doo = dodajRobocze(today, b, B);
   // gotowe prezenty zamówione do X.to wysyłamy przed przerwą (obietnica „przed świętami”)
   if (kind === 'ready' && X && today <= X.to && B && B.from && doo >= B.from) { let d = D(B.from); do d.setUTCDate(d.getUTCDate() - 1); while (!d.getUTCDay() || d.getUTCDay() === 6); doo = I(d); if (od > doo) od = doo; }
+  // personalizowane zamówione do X.pers – wysyłka najpóźniej w ostatni dzień roboczy przed przerwą
+  let przed = false;
+  if (kind !== 'ready' && X && X.pers && today <= X.pers && B && B.from && doo >= B.from) { let d = D(B.from); do d.setUTCDate(d.getUTCDate() - 1); while (!d.getUTCDay() || d.getUTCDay() === 6); doo = I(d); if (od > doo) od = doo; przed = true; }
   const r = { od, do: doo, podglad: kind in DNI && kind !== 'gift' ? null : dodajRobocze(today, 2, B), xmas: kind === 'ready' && X && today <= X.to, przerwa: !!(B && B.from && today <= B.to && doo >= B.from) };
-  const zakres = od === doo ? `<b>${fmt(od)}</b>` : `<b>${fmt(od)}–${fmt(doo)}</b>`;
-  let h = kind === 'ready' ? `Zamówisz dziś → wysyłka ok. ${zakres}` : kind === 'files' ? `Zamówisz dziś i wyślesz pliki → wysyłka ok. ${zakres}` : `Zamówisz dziś → podgląd do <b>${fmt(r.podglad)}</b>, wysyłka ok. ${zakres}`;
+  const zakres = przed ? `do <b>${fmt(doo)}</b>` : od === doo ? `<b>${fmt(od)}</b>` : `<b>${fmt(od)}–${fmt(doo)}</b>`;
+  let h = kind === 'ready' ? `Zamówisz dziś → wysyłka ${przed ? '' : 'ok. '}${zakres}` : kind === 'files' ? `Zamówisz dziś i wyślesz pliki → wysyłka ${przed ? '' : 'ok. '}${zakres}` : `Zamówisz dziś → podgląd do <b>${fmt(r.podglad)}</b>, wysyłka ${przed ? '' : 'ok. '}${zakres}`;
   if (r.xmas) h += `<span class="block font-semibold text-acc mt-0.5">Zamów do ${X.label} – wyślemy przed świętami</span>`;
+  if (przed) h += `<span class="block text-[12.5px] text-mute mt-0.5">Ten termin dotyczy zamówień złożonych do ${fmt(X.pers)}.</span>`;
   if (r.przerwa) h += `<span class="block text-[12.5px] text-mute mt-0.5">Termin uwzględnia przerwę w pracowni ${krotko(B.from)}–${krotko(B.to)}.</span>`;
   r.html = h; return r;
 }
