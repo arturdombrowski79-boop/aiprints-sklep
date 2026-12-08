@@ -70,10 +70,16 @@ if (dir) {
   // szablon maila z potwierdzeniem: termin tylko z serwera ({{shipWhen}}), bez sztywnego „5–10 dni roboczych” jako terminu wysyłki
   const mp = `${dir}/api/emails/potwierdzenie.html`;
   if (!fs.existsSync(mp)) err('brak szablonu maila api/emails/potwierdzenie.html');
-  else { const m = fs.readFileSync(mp, 'utf8'); if ((m.match(/\{\{shipWhen\}\}/g) || []).length < 3) err('mail z potwierdzeniem: brak {{shipWhen}} w blokach PRS/FIL/GEN'); if (/\{\{lead\}\}|Realizacja zwykle|zwykle w \d/.test(m)) err('mail z potwierdzeniem: sztywny termin zamiast {{shipWhen}}'); }
+  else { const m = fs.readFileSync(mp, 'utf8'); if ((m.match(/\{\{shipWhen\}\}/g) || []).length < 3) err('mail z potwierdzeniem: brak {{shipWhen}} w blokach PRS/FIL/GEN'); if (!/<!--DIG-->[\s\S]*\{\{shipWhen\}\}[\s\S]*nic nie wysyłamy[\s\S]*<!--\/DIG-->/.test(m)) err('mail z potwierdzeniem: brak bloku DIG (montaż filmu – link, bez wysyłki)'); if (/\{\{lead\}\}|Realizacja zwykle|zwykle w \d/.test(m)) err('mail z potwierdzeniem: sztywny termin zamiast {{shipWhen}}'); }
   const wh = fs.readFileSync(new URL('../api/webhook.php', import.meta.url), 'utf8');
+  if (!/'show_dig' => \$allDig/.test(wh) || !/'show_gen' => [^,]*!\$allDig/.test(wh)) err('api/webhook.php: zamówienie z samym montażem filmu musi dostać blok DIG zamiast wysyłki');
   if (!/'shipWhen' => \$tz\['tekst'\]/.test(wh)) err('api/webhook.php nie podaje shipWhen z t_zamowienie()');
-  console.log(`HTML: ${pages.length} stron, kasa na ${checked}`);
+  // montaż filmu w katalogu serwera = usługa cyfrowa (t_kind → video, kasa: plik do pobrania)
+  const cat = JSON.parse(fs.readFileSync(`${dir}/api/catalog.json`, 'utf8'));
+  const digi = Object.entries(cat.products).filter(([, p]) => p.dig).map(([s]) => s);
+  if (cat.products['montaz-filmu'] && !cat.products['montaz-filmu'].dig) err('api/catalog.json: montaz-filmu bez dig – mail i kasa potraktują go jak paczkę');
+  if (!cat.terminy?.dni?.video) err('api/catalog.json: brak terminy.dni.video');
+  console.log(`HTML: ${pages.length} stron, kasa na ${checked}, usługi cyfrowe: ${digi.join(', ') || 'brak'}`);
 }
 if (bad.length) { console.error(`BŁĘDY TERMINÓW (${bad.length}):\n` + bad.slice(0, 40).join('\n')); process.exit(1); }
 console.log('Terminy OK');
