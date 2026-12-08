@@ -499,7 +499,10 @@
   "gallery": [
    "img/hf/smok-flexi-1.jpg"
   ],
-  "card": "img/hf/smok-flexi-1.jpg"
+  "card": "img/hf/smok-flexi-1.jpg",
+  "caps": {
+   "img/hf/smok-flexi-1.jpg": "Na zdjęciu z opcją: plaster drewna z imieniem"
+  }
  },
  "figurka-swieta": {
   "gallery": [
