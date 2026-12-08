@@ -37,7 +37,7 @@
 "Pamiątki ze zdjęciem",
 "Prezenty ze zdjęciem"
 ],
-"count": 40
+"count": 39
 },
 {
 "slug": "odbitki-zdjec",
@@ -657,59 +657,6 @@
 "name": "Na koniec roku −5%",
 "low30": 59.0,
 "regular": 59.0
-}
-},
-{
-"slug": "akryl-polaroid",
-"name": "Akrylowy „polaroid” ze zdjęciem i podpisem",
-"cat": "prezenty-ze-zdjeciem",
-"sub": "Pamiątki ze zdjęciem",
-"variants": "10×12 / 15×18, podstawka",
-"priceText": "69 zł",
-"price": 69.0,
-"tiers": null,
-"machine": "GoArt UV A3 + xTool X1 (CO₂)",
-"score": 2715.0,
-"xmas": true,
-"img": "img/hf/akryl-polaroid-1.jpg",
-"fields": [
-"photo"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/akryl-polaroid-1.jpg"
-],
-"also": [],
-"kind": "gift",
-"tags": {
-"okazja": [
-"urodziny",
-"rocznica",
-"walentynki"
-],
-"dla": [
-"dla-niej",
-"przyjaciel"
-],
-"pers": [
-"zdjecie",
-"imie"
-],
-"mat": [
-"akryl"
-],
-"promo": [
-"5"
-]
-},
-"promo": {
-"pct": 5,
-"k": 0.95,
-"until": "2026-12-31",
-"name": "Na koniec roku −5%",
-"low30": 69.0,
-"regular": 69.0
 }
 },
 {
