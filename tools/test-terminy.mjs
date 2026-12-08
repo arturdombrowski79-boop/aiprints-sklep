@@ -1,0 +1,54 @@
+// Test terminów i komunikatów o przerwie (uruchamiany przed każdym wdrożeniem w deploy.yml).
+// Sprawdza każdy dzień od 1 listopada do 31 stycznia dla każdego rodzaju produktu, z ustawieniami z src/data/config.js.
+// Po buildzie (node tools/test-terminy.mjs prod) sprawdza też zbudowany HTML.
+import { BREAK, XMAS } from '../src/data/config.js';
+import { termin, wPrzerwie, dodajRobocze, dzis } from '../src/scripts/terminy.js';
+import fs from 'node:fs';
+const bad = []; const err = (m) => bad.push(m);
+const y = +BREAK.from.slice(0, 4), start = new Date(Date.UTC(y, 10, 1)), stop = new Date(Date.UTC(y + 1, 0, 31));
+if (!(BREAK.show <= BREAK.from && BREAK.from <= BREAK.to)) err(`BREAK: zła kolejność dat ${JSON.stringify(BREAK)}`);
+const resumeIso = dodajRobocze(BREAK.to, 1, BREAK);
+const resumeTxt = new Date(resumeIso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+if (BREAK.resume !== resumeTxt) err(`BREAK.resume = „${BREAK.resume}”, a pierwszy dzień pracy po przerwie to ${resumeTxt}`);
+if (XMAS.to >= BREAK.from) err(`XMAS.to (${XMAS.to}) musi być przed przerwą (${BREAK.from})`);
+for (let d = new Date(start); d <= stop; d.setUTCDate(d.getUTCDate() + 1)) {
+  const t = d.toISOString().slice(0, 10);
+  for (const k of ['ready', 'files', 'gift']) {
+    const r = termin(k, t, BREAK, XMAS), tag = `${t} ${k}:`;
+    for (const x of [r.od, r.do, r.podglad].filter(Boolean)) {
+      if (wPrzerwie(x, BREAK)) err(`${tag} data ${x} wypada w przerwie`);
+      if (x <= t) err(`${tag} data ${x} nie jest po dniu zamówienia`);
+      const w = new Date(x + 'T12:00:00Z').getUTCDay(); if (!w || w === 6) err(`${tag} data ${x} to weekend`);
+    }
+    if (r.od > r.do) err(`${tag} odwrócony zakres ${r.od}–${r.do}`);
+    // zakres przechodzący przez przerwę musi mieć wyjaśnienie
+    if (r.od < BREAK.from && r.do > BREAK.to && !r.przerwa) err(`${tag} zakres przez przerwę bez wyjaśnienia`);
+    if (r.przerwa && !/przerwę/.test(r.html)) err(`${tag} brak tekstu o przerwie`);
+    if (!r.przerwa && /przerw/.test(r.html)) err(`${tag} tekst o przerwie bez powodu`);
+    // „wyślemy przed świętami” tylko dla gotowych prezentów do XMAS.to
+    if (/przed świętami/.test(r.html) !== (k === 'ready' && t <= XMAS.to)) err(`${tag} zły komunikat „przed świętami”`);
+    if (/przed świętami/.test(r.html) && r.do >= BREAK.from) err(`${tag} obiecuje święta, a wysyłka ${r.do} po początku przerwy`);
+    if (/NaN|undefined|Invalid/.test(r.html)) err(`${tag} błędny tekst: ${r.html}`);
+  }
+  // komunikat w kasie „zaczniemy realizować od …” tylko w czasie przerwy
+  if (wPrzerwie(t, BREAK) !== (t >= BREAK.from && t <= BREAK.to)) err(`${t}: komunikat w kasie w złym dniu`);
+}
+// czas polski, nie UTC: 8.12 00:30 w Polsce = 7.12 23:30 UTC
+if (dzis(new Date('2026-12-07T23:30:00Z')) !== '2026-12-08') err('dzis() nie liczy czasu polskiego');
+// zbudowana strona
+const dir = process.argv[2];
+if (dir) {
+  const pages = fs.readdirSync(dir).filter((f) => f.endsWith('.html'));
+  let checked = 0;
+  for (const f of pages) {
+    const h = fs.readFileSync(`${dir}/${f}`, 'utf8');
+    const co = h.match(/<div id="coBrk"[^>]*>/);
+    if (co) { checked++; if (!/class="[^"]*\bhidden\b/.test(co[0])) err(`${f}: komunikat o przerwie w kasie widoczny domyślnie`); }
+    const b = h.match(/<div id="brk"[^>]*>/); if (b && !/\shidden[\s>]/.test(b[0])) err(`${f}: pasek przerwy widoczny domyślnie`);
+    const e = h.match(/<span id="eta"[^>]*>/); if (e && !/data-bfrom="\d{4}-\d\d-\d\d"[^>]*data-bto="\d{4}-\d\d-\d\d"/.test(e[0])) err(`${f}: termin bez dat przerwy`);
+  }
+  if (!checked) err('w zbudowanej stronie nie ma kasy (coBrk)');
+  console.log(`HTML: ${pages.length} stron, kasa na ${checked}`);
+}
+if (bad.length) { console.error(`BŁĘDY TERMINÓW (${bad.length}):\n` + bad.slice(0, 40).join('\n')); process.exit(1); }
+console.log('Terminy OK');

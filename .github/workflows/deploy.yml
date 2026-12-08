@@ -22,9 +22,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: npm ci
+      - name: Test terminów i komunikatów o przerwie
+        run: node tools/test-terminy.mjs
       - run: bash tools/build.sh
         env:
           BASE: ${{ vars.LH_BASE || '/' }}   # dla wdrożenia testowego ustaw zmienną LH_BASE = /test/
+      - name: Test terminów w zbudowanej stronie
+        run: node tools/test-terminy.mjs prod
       - uses: actions/upload-artifact@v4
         with: { name: strona, path: prod, retention-days: 7 }
       - name: Wyślij na LH.pl (SSH/rsync)
