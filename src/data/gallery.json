@@ -615,13 +615,23 @@
  "akryl-plakat-filmowy": {
   "gallery": [
    "img/hf/akryl-plakat-filmowy-2.jpg",
+   "img/hf/akryl-plakat-filmowy-4.jpg",
    "img/hf/akryl-plakat-filmowy-1.jpg",
+   "img/hf/akryl-plakat-filmowy-5.jpg",
+   "img/hf/akryl-plakat-filmowy-6.jpg",
+   "img/hf/akryl-plakat-filmowy-7.jpg",
+   "img/hf/akryl-plakat-filmowy-8.jpg",
    "img/hf/akryl-plakat-filmowy-3.jpg"
   ],
   "card": "img/hf/akryl-plakat-filmowy-2.jpg",
   "caps": {
-   "img/hf/akryl-plakat-filmowy-2.jpg": "Na zdjęciu z opcją: podstawka LED RGB 15 cm",
-   "img/hf/akryl-plakat-filmowy-3.jpg": "Na zdjęciu z opcją: dębowa podstawka 30 cm (do 20×30)"
+   "img/hf/akryl-plakat-filmowy-2.jpg": "Na zdjęciu z opcją: podstawka LED RGB – buk 15 cm, USB",
+   "img/hf/akryl-plakat-filmowy-4.jpg": "Na zdjęciu z opcją: podstawka LED ciepła biel – buk 15 cm, USB",
+   "img/hf/akryl-plakat-filmowy-5.jpg": "Na zdjęciu z opcją: podstawka dąb 15×5 cm",
+   "img/hf/akryl-plakat-filmowy-6.jpg": "Na zdjęciu z opcją: podstawka buk 15×4 cm",
+   "img/hf/akryl-plakat-filmowy-7.jpg": "Na zdjęciu z opcją: podstawka dąb 21×6 cm (tabliczka 20×30 pionowo)",
+   "img/hf/akryl-plakat-filmowy-8.jpg": "Na zdjęciu z opcją: podstawka czarny dąb 21×6 cm (tabliczka 20×30 pionowo)",
+   "img/hf/akryl-plakat-filmowy-3.jpg": "Na zdjęciu z opcją: podstawka dąb 30×6 cm (tabliczka 20×30 poziomo)"
   }
  },
  "rollup-salon": {
