@@ -1338,7 +1338,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/tablica-nauka-imienia-1.jpg"
+"img/hf/tablica-nauka-imienia-1.jpg",
+"img/hf/tablica-nauka-imienia-f1.jpg",
+"img/hf/tablica-nauka-imienia-f2.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -1437,7 +1439,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/logo-lustro-1.jpg"
+"img/hf/logo-lustro-1.jpg",
+"img/hf/logo-lustro-f1.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -1485,7 +1488,10 @@
 "unit": false,
 "gallery": [
 "img/hf/deska-do-krojenia-1.jpg",
-"img/hf/deska-do-krojenia-2.jpg"
+"img/hf/deska-do-krojenia-2.jpg",
+"img/hf/deska-do-krojenia-f1.jpg",
+"img/hf/deska-do-krojenia-f2.jpg",
+"img/hf/deska-do-krojenia-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -1856,7 +1862,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/jelen-sklejka-1.jpg"
+"img/hf/jelen-sklejka-1.jpg",
+"img/hf/jelen-sklejka-f1.jpg",
+"img/hf/jelen-sklejka-f2.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -1973,7 +1981,9 @@
 "quote": false,
 "unit": true,
 "gallery": [
-"img/hf/numery-stol-podstawka-1.jpg"
+"img/hf/numery-stol-podstawka-1.jpg",
+"img/hf/numery-stol-podstawka-f1.jpg",
+"img/hf/numery-stol-podstawka-f2.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -2020,7 +2030,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/tablica-rejestracyjna-1.jpg"
+"img/hf/tablica-rejestracyjna-1.jpg",
+"img/hf/tablica-rejestracyjna-f1.jpg",
+"img/hf/tablica-rejestracyjna-f2.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -2071,7 +2083,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/podziekowania-rodzice-1.jpg"
+"img/hf/podziekowania-rodzice-1.jpg",
+"img/hf/podziekowania-rodzice-f1.jpg",
+"img/hf/podziekowania-rodzice-f2.jpg",
+"img/hf/podziekowania-rodzice-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -3580,7 +3595,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/portret-pupila-plakat-1.jpg"
+"img/hf/portret-pupila-plakat-1.jpg",
+"img/hf/portret-pupila-plakat-f1.jpg",
+"img/hf/portret-pupila-plakat-f2.jpg",
+"img/hf/portret-pupila-plakat-f3.jpg"
 ],
 "also": [
 "dla-fotografow"
@@ -4096,7 +4114,10 @@
 "gallery": [
 "img/hf/szklanki-whisky-1.jpg",
 "img/hf/szklanki-whisky-2.jpg",
-"img/hf/szklanki-whisky-3.jpg"
+"img/hf/szklanki-whisky-3.jpg",
+"img/hf/szklanki-whisky-f1.jpg",
+"img/hf/szklanki-whisky-f2.jpg",
+"img/hf/szklanki-whisky-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -4459,7 +4480,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/bidon-dziecko-uv-1.jpg"
+"img/hf/bidon-dziecko-uv-1.jpg",
+"img/hf/bidon-dziecko-uv-f1.jpg",
+"img/hf/bidon-dziecko-uv-f2.jpg",
+"img/hf/bidon-dziecko-uv-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -4498,7 +4522,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/kufel-grawer-1.jpg"
+"img/hf/kufel-grawer-1.jpg",
+"img/hf/kufel-grawer-f1.jpg",
+"img/hf/kufel-grawer-f2.jpg",
+"img/hf/kufel-grawer-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -5070,7 +5097,10 @@
 "unit": false,
 "gallery": [
 "img/hf/ozdoba-choinkowa-imie-ksztalty-1.jpg",
-"img/hf/ozdoba-choinkowa-imie-ksztalty-2.jpg"
+"img/hf/ozdoba-choinkowa-imie-ksztalty-2.jpg",
+"img/hf/ozdoba-choinkowa-imie-ksztalty-f1.jpg",
+"img/hf/ozdoba-choinkowa-imie-ksztalty-f2.jpg",
+"img/hf/ozdoba-choinkowa-imie-ksztalty-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -5103,7 +5133,10 @@
 "unit": false,
 "gallery": [
 "img/hf/bombka-nasze-pierwsze-swieta-1.jpg",
-"img/hf/bombka-nasze-pierwsze-swieta-2.jpg"
+"img/hf/bombka-nasze-pierwsze-swieta-2.jpg",
+"img/hf/bombka-nasze-pierwsze-swieta-f1.jpg",
+"img/hf/bombka-nasze-pierwsze-swieta-f2.jpg",
+"img/hf/bombka-nasze-pierwsze-swieta-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -5145,7 +5178,10 @@
 "unit": false,
 "gallery": [
 "img/hf/bombka-dwuwarstwowa-pierwsze-swieta-1.jpg",
-"img/hf/bombka-dwuwarstwowa-pierwsze-swieta-2.jpg"
+"img/hf/bombka-dwuwarstwowa-pierwsze-swieta-2.jpg",
+"img/hf/bombka-dwuwarstwowa-pierwsze-swieta-f1.jpg",
+"img/hf/bombka-dwuwarstwowa-pierwsze-swieta-f2.jpg",
+"img/hf/bombka-dwuwarstwowa-pierwsze-swieta-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -5203,7 +5239,10 @@
 "unit": false,
 "gallery": [
 "img/hf/stojak-na-wino-swiateczny-1.jpg",
-"img/hf/stojak-na-wino-swiateczny-2.jpg"
+"img/hf/stojak-na-wino-swiateczny-2.jpg",
+"img/hf/stojak-na-wino-swiateczny-f1.jpg",
+"img/hf/stojak-na-wino-swiateczny-f2.jpg",
+"img/hf/stojak-na-wino-swiateczny-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -5248,7 +5287,10 @@
 "unit": false,
 "gallery": [
 "img/hf/zawieszki-na-prezent-12-1.jpg",
-"img/hf/zawieszki-na-prezent-12-2.jpg"
+"img/hf/zawieszki-na-prezent-12-2.jpg",
+"img/hf/zawieszki-na-prezent-12-f1.jpg",
+"img/hf/zawieszki-na-prezent-12-f2.jpg",
+"img/hf/zawieszki-na-prezent-12-f3.jpg"
 ],
 "alsoSub": {
 "gotowe-prezenty": "Z drewna i lustra (laser)"
@@ -5284,7 +5326,10 @@
 "unit": false,
 "gallery": [
 "img/hf/tabliczka-listy-do-mikolaja-1.jpg",
-"img/hf/tabliczka-listy-do-mikolaja-2.jpg"
+"img/hf/tabliczka-listy-do-mikolaja-2.jpg",
+"img/hf/tabliczka-listy-do-mikolaja-f1.jpg",
+"img/hf/tabliczka-listy-do-mikolaja-f2.jpg",
+"img/hf/tabliczka-listy-do-mikolaja-f3.jpg"
 ],
 "alsoSub": {
 "gotowe-prezenty": "Z drewna i lustra (laser)"
@@ -5339,7 +5384,10 @@
 "unit": false,
 "gallery": [
 "img/hf/wianek-na-drzwi-wesolych-swiat-1.jpg",
-"img/hf/wianek-na-drzwi-wesolych-swiat-2.jpg"
+"img/hf/wianek-na-drzwi-wesolych-swiat-2.jpg",
+"img/hf/wianek-na-drzwi-wesolych-swiat-f1.jpg",
+"img/hf/wianek-na-drzwi-wesolych-swiat-f2.jpg",
+"img/hf/wianek-na-drzwi-wesolych-swiat-f3.jpg"
 ],
 "alsoSub": {
 "gotowe-prezenty": "Z drewna i lustra (laser)"
@@ -5375,7 +5423,9 @@
 "unit": false,
 "gallery": [
 "img/hf/tablica-warstwowa-pierwsze-swieta-1.jpg",
-"img/hf/tablica-warstwowa-pierwsze-swieta-2.jpg"
+"img/hf/tablica-warstwowa-pierwsze-swieta-2.jpg",
+"img/hf/tablica-warstwowa-pierwsze-swieta-f1.jpg",
+"img/hf/tablica-warstwowa-pierwsze-swieta-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -5410,7 +5460,9 @@
 "unit": false,
 "gallery": [
 "img/hf/tablica-warstwowa-wesolych-swiat-1.jpg",
-"img/hf/tablica-warstwowa-wesolych-swiat-2.jpg"
+"img/hf/tablica-warstwowa-wesolych-swiat-2.jpg",
+"img/hf/tablica-warstwowa-wesolych-swiat-f1.jpg",
+"img/hf/tablica-warstwowa-wesolych-swiat-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -5498,7 +5550,10 @@
 "unit": false,
 "gallery": [
 "img/hf/tablica-warstwowa-okolicznosciowa-1.jpg",
-"img/hf/tablica-warstwowa-okolicznosciowa-2.jpg"
+"img/hf/tablica-warstwowa-okolicznosciowa-2.jpg",
+"img/hf/tablica-warstwowa-okolicznosciowa-f1.jpg",
+"img/hf/tablica-warstwowa-okolicznosciowa-f2.jpg",
+"img/hf/tablica-warstwowa-okolicznosciowa-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -5547,7 +5602,9 @@
 "gallery": [
 "img/hf/dekoracja-warstwowa-kwiat-1.jpg",
 "img/hf/dekoracja-warstwowa-kwiat-2.jpg",
-"img/hf/dekoracja-warstwowa-kwiat-3.jpg"
+"img/hf/dekoracja-warstwowa-kwiat-3.jpg",
+"img/hf/dekoracja-warstwowa-kwiat-f1.jpg",
+"img/hf/dekoracja-warstwowa-kwiat-f2.jpg"
 ],
 "alsoSub": {
 "gotowe-prezenty": "Z drewna i lustra (laser)"
@@ -5767,7 +5824,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/inicjal-dziecko-1.jpg"
+"img/hf/inicjal-dziecko-1.jpg",
+"img/hf/inicjal-dziecko-f1.jpg",
+"img/hf/inicjal-dziecko-f2.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -6357,7 +6416,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/pieczatki-firmowe-1.jpg"
+"img/hf/pieczatki-firmowe-1.jpg",
+"img/hf/pieczatki-firmowe-f1.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -6927,7 +6987,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/etui-grawer-1.jpg"
+"img/hf/etui-grawer-1.jpg",
+"img/hf/etui-grawer-f1.jpg",
+"img/hf/etui-grawer-f2.jpg",
+"img/hf/etui-grawer-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -7011,7 +7074,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/napis-scienny-1.jpg"
+"img/hf/napis-scienny-1.jpg",
+"img/hf/napis-scienny-f1.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -7047,7 +7111,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/kieliszki-para-1.jpg"
+"img/hf/kieliszki-para-1.jpg",
+"img/hf/kieliszki-para-f1.jpg",
+"img/hf/kieliszki-para-f2.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -7130,7 +7196,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/zegar-diy-komplet-1.jpg"
+"img/hf/zegar-diy-komplet-1.jpg",
+"img/hf/zegar-diy-komplet-f1.jpg"
 ],
 "also": [],
 "kind": "ready",
@@ -7202,7 +7269,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/smok-flexi-1.jpg"
+"img/hf/smok-flexi-1.jpg",
+"img/hf/smok-flexi-f1.jpg",
+"img/hf/smok-flexi-f2.jpg",
+"img/hf/smok-flexi-f3.jpg"
 ],
 "also": [
 "wydruki-3d"
@@ -7241,7 +7311,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/figurka-swieta-1.jpg"
+"img/hf/figurka-swieta-1.jpg",
+"img/hf/figurka-swieta-f1.jpg",
+"img/hf/figurka-swieta-f2.jpg"
 ],
 "also": [
 "wydruki-3d"
@@ -7676,7 +7748,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/kliker-3d-1.jpg"
+"img/hf/kliker-3d-1.jpg",
+"img/hf/kliker-3d-f1.jpg",
+"img/hf/kliker-3d-f2.jpg"
 ],
 "also": [
 "wydruki-3d"
@@ -7956,7 +8030,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/ruchomy-szkielet-1.jpg"
+"img/hf/ruchomy-szkielet-1.jpg",
+"img/hf/ruchomy-szkielet-f1.jpg",
+"img/hf/ruchomy-szkielet-f2.jpg"
 ],
 "also": [
 "wydruki-3d"
@@ -7973,6 +8049,44 @@
 "pers": [],
 "mat": [
 "3d"
+]
+}
+},
+{
+"slug": "koperta-drewniana",
+"name": "Koperta na pieniądze z grawerem",
+"cat": "prezenty-z-grawerem",
+"sub": "Grawer",
+"variants": "sklejka brzozowa",
+"priceText": "35 zł",
+"price": 35.0,
+"tiers": null,
+"machine": "xTool X1 (CO₂)",
+"score": 1107.0,
+"xmas": true,
+"img": "img/f/koperta-drewniana-sq.jpg",
+"fields": [
+"text"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/f/koperta-drewniana.jpg",
+"img/hf/koperta-drewniana-f1.jpg",
+"img/hf/koperta-drewniana-f2.jpg",
+"img/hf/koperta-drewniana-f3.jpg"
+],
+"also": [],
+"kind": "gift",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [
+"grawer",
+"imie"
+],
+"mat": [
+"drewno"
 ]
 }
 },
@@ -8717,7 +8831,10 @@
 "quote": false,
 "unit": true,
 "gallery": [
-"img/hf/winietki-1.jpg"
+"img/hf/winietki-1.jpg",
+"img/hf/winietki-f1.jpg",
+"img/hf/winietki-f2.jpg",
+"img/hf/winietki-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -9241,7 +9358,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/puzzle-imie-1.jpg"
+"img/hf/puzzle-imie-1.jpg",
+"img/hf/puzzle-imie-f1.jpg",
+"img/hf/puzzle-imie-f2.jpg",
+"img/hf/puzzle-imie-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -9365,7 +9485,9 @@
 "quote": false,
 "unit": true,
 "gallery": [
-"img/hf/medalik-ihs-1.jpg"
+"img/hf/medalik-ihs-1.jpg",
+"img/hf/medalik-ihs-f1.jpg",
+"img/hf/medalik-ihs-f3.jpg"
 ],
 "also": [],
 "kind": "ready",
@@ -9447,7 +9569,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/mapa-poznalismy-1.jpg"
+"img/hf/mapa-poznalismy-1.jpg",
+"img/hf/mapa-poznalismy-f1.jpg",
+"img/hf/mapa-poznalismy-f2.jpg",
+"img/hf/mapa-poznalismy-f3.jpg"
 ],
 "also": [
 "wydruki-3d"
@@ -9602,7 +9727,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/litofania-lampka-1.jpg"
+"img/hf/litofania-lampka-1.jpg",
+"img/hf/litofania-lampka-f1.jpg"
 ],
 "also": [
 "wydruki-3d"
@@ -9794,7 +9920,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/brelok-3d-imie-1.jpg"
+"img/hf/brelok-3d-imie-1.jpg",
+"img/hf/brelok-3d-imie-f1.jpg",
+"img/hf/brelok-3d-imie-f2.jpg",
+"img/hf/brelok-3d-imie-f3.jpg"
 ],
 "also": [
 "wydruki-3d"
@@ -10093,7 +10222,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/diorama-3d-1.jpg"
+"img/hf/diorama-3d-1.jpg",
+"img/hf/diorama-3d-f1.jpg",
+"img/hf/diorama-3d-f2.jpg"
 ],
 "also": [
 "wydruki-3d"
@@ -10177,7 +10308,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/brelok-drewno-skora-1.jpg"
+"img/hf/brelok-drewno-skora-1.jpg",
+"img/hf/brelok-drewno-skora-f1.jpg",
+"img/hf/brelok-drewno-skora-f2.jpg",
+"img/hf/brelok-drewno-skora-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -10341,7 +10475,8 @@
 "unit": false,
 "gallery": [
 "img/hf/sylwetka-psa-1.jpg",
-"img/hf/sylwetka-psa-2.jpg"
+"img/hf/sylwetka-psa-2.jpg",
+"img/hf/sylwetka-psa-f2.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -10750,7 +10885,10 @@
 "gallery": [
 "img/hf/adresowka-psa-1.jpg",
 "img/hf/adresowka-psa-2.jpg",
-"img/hf/adresowka-psa-3.jpg"
+"img/hf/adresowka-psa-3.jpg",
+"img/hf/adresowka-psa-f1.jpg",
+"img/hf/adresowka-psa-f2.jpg",
+"img/hf/adresowka-psa-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -11859,7 +11997,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/zegar-z-logo-1.jpg"
+"img/hf/zegar-z-logo-1.jpg",
+"img/hf/zegar-z-logo-f1.jpg",
+"img/hf/zegar-z-logo-f2.jpg",
+"img/hf/zegar-z-logo-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -11937,7 +12078,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/cyfry-zegar-1.jpg"
+"img/hf/cyfry-zegar-1.jpg",
+"img/hf/cyfry-zegar-f1.jpg"
 ],
 "also": [],
 "kind": "ready",
@@ -12412,7 +12554,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/kalendarz-adwentowy-3d-1.jpg"
+"img/hf/kalendarz-adwentowy-3d-1.jpg",
+"img/hf/kalendarz-adwentowy-3d-f1.jpg",
+"img/hf/kalendarz-adwentowy-3d-f2.jpg",
+"img/hf/kalendarz-adwentowy-3d-f3.jpg"
 ],
 "also": [
 "wydruki-3d"
@@ -12455,7 +12600,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/lamibook-imie-1.jpg"
+"img/hf/lamibook-imie-1.jpg",
+"img/hf/lamibook-imie-f1.jpg",
+"img/hf/lamibook-imie-f2.jpg",
+"img/hf/lamibook-imie-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -12530,7 +12678,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/dekoracje-lustrzane-1.jpg"
+"img/hf/dekoracje-lustrzane-1.jpg",
+"img/hf/dekoracje-lustrzane-f1.jpg"
 ],
 "alsoSub": {
 "gotowe-prezenty": "Z drewna i lustra (laser)"
@@ -12650,7 +12799,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/indeksy-wskazowki-1.jpg"
+"img/hf/indeksy-wskazowki-1.jpg",
+"img/hf/indeksy-wskazowki-f1.jpg",
+"img/hf/indeksy-wskazowki-f2.jpg"
 ],
 "also": [],
 "kind": "ready",
@@ -12789,7 +12940,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/mechanizm-cichy-1.jpg"
+"img/hf/mechanizm-cichy-1.jpg",
+"img/hf/mechanizm-cichy-f1.jpg",
+"img/hf/mechanizm-cichy-f2.jpg"
 ],
 "also": [],
 "kind": "ready",
@@ -12798,41 +12951,6 @@
 "dla": [],
 "pers": [],
 "mat": []
-}
-},
-{
-"slug": "koperta-drewniana",
-"name": "Koperta na pieniądze z grawerem",
-"cat": "prezenty-z-grawerem",
-"sub": "Grawer",
-"variants": "sklejka brzozowa",
-"priceText": "35 zł",
-"price": 35.0,
-"tiers": null,
-"machine": "xTool X1 (CO₂)",
-"score": 1007.0,
-"xmas": true,
-"img": "img/f/koperta-drewniana-sq.jpg",
-"fields": [
-"text"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/f/koperta-drewniana.jpg"
-],
-"also": [],
-"kind": "gift",
-"tags": {
-"okazja": [],
-"dla": [],
-"pers": [
-"grawer",
-"imie"
-],
-"mat": [
-"drewno"
-]
 }
 },
 {
@@ -12962,7 +13080,9 @@
 "unit": false,
 "gallery": [
 "img/hf/tablica-suchoscieralna-nadruk-1.jpg",
-"img/hf/tablica-suchoscieralna-nadruk-2.jpg"
+"img/hf/tablica-suchoscieralna-nadruk-2.jpg",
+"img/hf/tablica-suchoscieralna-nadruk-f1.jpg",
+"img/hf/tablica-suchoscieralna-nadruk-f2.jpg"
 ],
 "also": [
 "druk-wielkoformatowy"
@@ -13015,7 +13135,9 @@
 "unit": false,
 "gallery": [
 "img/hf/plakat-w-ramie-owz-1.jpg",
-"img/hf/plakat-w-ramie-owz-2.jpg"
+"img/hf/plakat-w-ramie-owz-2.jpg",
+"img/hf/plakat-w-ramie-owz-f1.jpg",
+"img/hf/plakat-w-ramie-owz-f2.jpg"
 ],
 "also": [],
 "kind": "files",

@@ -2,7 +2,10 @@
  "deska-do-krojenia": {
   "gallery": [
    "img/hf/deska-do-krojenia-1.jpg",
-   "img/hf/deska-do-krojenia-2.jpg"
+   "img/hf/deska-do-krojenia-2.jpg",
+   "img/hf/deska-do-krojenia-f1.jpg",
+   "img/hf/deska-do-krojenia-f2.jpg",
+   "img/hf/deska-do-krojenia-f3.jpg"
   ],
   "card": "img/hf/deska-do-krojenia-sq.jpg"
  },
@@ -48,7 +51,10 @@
   "gallery": [
    "img/hf/szklanki-whisky-1.jpg",
    "img/hf/szklanki-whisky-2.jpg",
-   "img/hf/szklanki-whisky-3.jpg"
+   "img/hf/szklanki-whisky-3.jpg",
+   "img/hf/szklanki-whisky-f1.jpg",
+   "img/hf/szklanki-whisky-f2.jpg",
+   "img/hf/szklanki-whisky-f3.jpg"
   ],
   "card": "img/hf/szklanki-whisky-sq.jpg"
  },
@@ -71,7 +77,8 @@
  "sylwetka-psa": {
   "gallery": [
    "img/hf/sylwetka-psa-1.jpg",
-   "img/hf/sylwetka-psa-2.jpg"
+   "img/hf/sylwetka-psa-2.jpg",
+   "img/hf/sylwetka-psa-f2.jpg"
   ],
   "card": "img/hf/sylwetka-psa-sq.jpg"
  },
@@ -79,7 +86,10 @@
   "gallery": [
    "img/hf/adresowka-psa-1.jpg",
    "img/hf/adresowka-psa-2.jpg",
-   "img/hf/adresowka-psa-3.jpg"
+   "img/hf/adresowka-psa-3.jpg",
+   "img/hf/adresowka-psa-f1.jpg",
+   "img/hf/adresowka-psa-f2.jpg",
+   "img/hf/adresowka-psa-f3.jpg"
   ],
   "card": "img/hf/adresowka-psa-sq.jpg"
  },
@@ -203,7 +213,10 @@
  },
  "portret-pupila-plakat": {
   "gallery": [
-   "img/hf/portret-pupila-plakat-1.jpg"
+   "img/hf/portret-pupila-plakat-1.jpg",
+   "img/hf/portret-pupila-plakat-f1.jpg",
+   "img/hf/portret-pupila-plakat-f2.jpg",
+   "img/hf/portret-pupila-plakat-f3.jpg"
   ],
   "card": "img/hf/portret-pupila-plakat-1.jpg"
  },
@@ -266,7 +279,9 @@
  },
  "tablica-nauka-imienia": {
   "gallery": [
-   "img/hf/tablica-nauka-imienia-1.jpg"
+   "img/hf/tablica-nauka-imienia-1.jpg",
+   "img/hf/tablica-nauka-imienia-f1.jpg",
+   "img/hf/tablica-nauka-imienia-f2.jpg"
   ],
   "card": "img/hf/tablica-nauka-imienia-1.jpg"
  },
@@ -284,13 +299,19 @@
  },
  "bidon-dziecko-uv": {
   "gallery": [
-   "img/hf/bidon-dziecko-uv-1.jpg"
+   "img/hf/bidon-dziecko-uv-1.jpg",
+   "img/hf/bidon-dziecko-uv-f1.jpg",
+   "img/hf/bidon-dziecko-uv-f2.jpg",
+   "img/hf/bidon-dziecko-uv-f3.jpg"
   ],
   "card": "img/hf/bidon-dziecko-uv-1.jpg"
  },
  "kufel-grawer": {
   "gallery": [
-   "img/hf/kufel-grawer-1.jpg"
+   "img/hf/kufel-grawer-1.jpg",
+   "img/hf/kufel-grawer-f1.jpg",
+   "img/hf/kufel-grawer-f2.jpg",
+   "img/hf/kufel-grawer-f3.jpg"
   ],
   "card": "img/hf/kufel-grawer-1.jpg"
  },
@@ -302,7 +323,8 @@
  },
  "logo-lustro": {
   "gallery": [
-   "img/hf/logo-lustro-1.jpg"
+   "img/hf/logo-lustro-1.jpg",
+   "img/hf/logo-lustro-f1.jpg"
   ],
   "card": "img/hf/logo-lustro-1.jpg"
  },
@@ -374,7 +396,9 @@
  },
  "inicjal-dziecko": {
   "gallery": [
-   "img/hf/inicjal-dziecko-1.jpg"
+   "img/hf/inicjal-dziecko-1.jpg",
+   "img/hf/inicjal-dziecko-f1.jpg",
+   "img/hf/inicjal-dziecko-f2.jpg"
   ],
   "card": "img/hf/inicjal-dziecko-1.jpg"
  },
@@ -434,37 +458,49 @@
  },
  "etui-grawer": {
   "gallery": [
-   "img/hf/etui-grawer-1.jpg"
+   "img/hf/etui-grawer-1.jpg",
+   "img/hf/etui-grawer-f1.jpg",
+   "img/hf/etui-grawer-f2.jpg",
+   "img/hf/etui-grawer-f3.jpg"
   ],
   "card": "img/hf/etui-grawer-1.jpg"
  },
  "napis-scienny": {
   "gallery": [
-   "img/hf/napis-scienny-1.jpg"
+   "img/hf/napis-scienny-1.jpg",
+   "img/hf/napis-scienny-f1.jpg"
   ],
   "card": "img/hf/napis-scienny-1.jpg"
  },
  "kieliszki-para": {
   "gallery": [
-   "img/hf/kieliszki-para-1.jpg"
+   "img/hf/kieliszki-para-1.jpg",
+   "img/hf/kieliszki-para-f1.jpg",
+   "img/hf/kieliszki-para-f2.jpg"
   ],
   "card": "img/hf/kieliszki-para-1.jpg"
  },
  "zegar-diy-komplet": {
   "gallery": [
-   "img/hf/zegar-diy-komplet-1.jpg"
+   "img/hf/zegar-diy-komplet-1.jpg",
+   "img/hf/zegar-diy-komplet-f1.jpg"
   ],
   "card": "img/hf/zegar-diy-komplet-1.jpg"
  },
  "smok-flexi": {
   "gallery": [
-   "img/hf/smok-flexi-1.jpg"
+   "img/hf/smok-flexi-1.jpg",
+   "img/hf/smok-flexi-f1.jpg",
+   "img/hf/smok-flexi-f2.jpg",
+   "img/hf/smok-flexi-f3.jpg"
   ],
   "card": "img/hf/smok-flexi-1.jpg"
  },
  "figurka-swieta": {
   "gallery": [
-   "img/hf/figurka-swieta-1.jpg"
+   "img/hf/figurka-swieta-1.jpg",
+   "img/hf/figurka-swieta-f1.jpg",
+   "img/hf/figurka-swieta-f2.jpg"
   ],
   "card": "img/hf/figurka-swieta-1.jpg"
  },
@@ -476,7 +512,9 @@
  },
  "numery-stol-podstawka": {
   "gallery": [
-   "img/hf/numery-stol-podstawka-1.jpg"
+   "img/hf/numery-stol-podstawka-1.jpg",
+   "img/hf/numery-stol-podstawka-f1.jpg",
+   "img/hf/numery-stol-podstawka-f2.jpg"
   ],
   "card": "img/hf/numery-stol-podstawka-1.jpg"
  },
@@ -494,13 +532,17 @@
  },
  "kliker-3d": {
   "gallery": [
-   "img/hf/kliker-3d-1.jpg"
+   "img/hf/kliker-3d-1.jpg",
+   "img/hf/kliker-3d-f1.jpg",
+   "img/hf/kliker-3d-f2.jpg"
   ],
   "card": "img/hf/kliker-3d-1.jpg"
  },
  "tablica-rejestracyjna": {
   "gallery": [
-   "img/hf/tablica-rejestracyjna-1.jpg"
+   "img/hf/tablica-rejestracyjna-1.jpg",
+   "img/hf/tablica-rejestracyjna-f1.jpg",
+   "img/hf/tablica-rejestracyjna-f2.jpg"
   ],
   "card": "img/hf/tablica-rejestracyjna-1.jpg"
  },
@@ -512,7 +554,10 @@
  },
  "podziekowania-rodzice": {
   "gallery": [
-   "img/hf/podziekowania-rodzice-1.jpg"
+   "img/hf/podziekowania-rodzice-1.jpg",
+   "img/hf/podziekowania-rodzice-f1.jpg",
+   "img/hf/podziekowania-rodzice-f2.jpg",
+   "img/hf/podziekowania-rodzice-f3.jpg"
   ],
   "card": "img/hf/podziekowania-rodzice-1.jpg"
  },
@@ -524,7 +569,9 @@
  },
  "ruchomy-szkielet": {
   "gallery": [
-   "img/hf/ruchomy-szkielet-1.jpg"
+   "img/hf/ruchomy-szkielet-1.jpg",
+   "img/hf/ruchomy-szkielet-f1.jpg",
+   "img/hf/ruchomy-szkielet-f2.jpg"
   ],
   "card": "img/hf/ruchomy-szkielet-1.jpg"
  },
@@ -602,7 +649,10 @@
  },
  "winietki": {
   "gallery": [
-   "img/hf/winietki-1.jpg"
+   "img/hf/winietki-1.jpg",
+   "img/hf/winietki-f1.jpg",
+   "img/hf/winietki-f2.jpg",
+   "img/hf/winietki-f3.jpg"
   ],
   "card": "img/hf/winietki-1.jpg"
  },
@@ -656,7 +706,10 @@
  },
  "puzzle-imie": {
   "gallery": [
-   "img/hf/puzzle-imie-1.jpg"
+   "img/hf/puzzle-imie-1.jpg",
+   "img/hf/puzzle-imie-f1.jpg",
+   "img/hf/puzzle-imie-f2.jpg",
+   "img/hf/puzzle-imie-f3.jpg"
   ],
   "card": "img/hf/puzzle-imie-1.jpg"
  },
@@ -677,13 +730,18 @@
  },
  "medalik-ihs": {
   "gallery": [
-   "img/hf/medalik-ihs-1.jpg"
+   "img/hf/medalik-ihs-1.jpg",
+   "img/hf/medalik-ihs-f1.jpg",
+   "img/hf/medalik-ihs-f3.jpg"
   ],
   "card": "img/hf/medalik-ihs-1.jpg"
  },
  "mapa-poznalismy": {
   "gallery": [
-   "img/hf/mapa-poznalismy-1.jpg"
+   "img/hf/mapa-poznalismy-1.jpg",
+   "img/hf/mapa-poznalismy-f1.jpg",
+   "img/hf/mapa-poznalismy-f2.jpg",
+   "img/hf/mapa-poznalismy-f3.jpg"
   ],
   "card": "img/hf/mapa-poznalismy-1.jpg"
  },
@@ -695,7 +753,8 @@
  },
  "litofania-lampka": {
   "gallery": [
-   "img/hf/litofania-lampka-1.jpg"
+   "img/hf/litofania-lampka-1.jpg",
+   "img/hf/litofania-lampka-f1.jpg"
   ],
   "card": "img/hf/litofania-lampka-1.jpg"
  },
@@ -725,7 +784,10 @@
  },
  "brelok-3d-imie": {
   "gallery": [
-   "img/hf/brelok-3d-imie-1.jpg"
+   "img/hf/brelok-3d-imie-1.jpg",
+   "img/hf/brelok-3d-imie-f1.jpg",
+   "img/hf/brelok-3d-imie-f2.jpg",
+   "img/hf/brelok-3d-imie-f3.jpg"
   ],
   "card": "img/hf/brelok-3d-imie-1.jpg"
  },
@@ -761,13 +823,18 @@
  },
  "diorama-3d": {
   "gallery": [
-   "img/hf/diorama-3d-1.jpg"
+   "img/hf/diorama-3d-1.jpg",
+   "img/hf/diorama-3d-f1.jpg",
+   "img/hf/diorama-3d-f2.jpg"
   ],
   "card": "img/hf/diorama-3d-1.jpg"
  },
  "brelok-drewno-skora": {
   "gallery": [
-   "img/hf/brelok-drewno-skora-1.jpg"
+   "img/hf/brelok-drewno-skora-1.jpg",
+   "img/hf/brelok-drewno-skora-f1.jpg",
+   "img/hf/brelok-drewno-skora-f2.jpg",
+   "img/hf/brelok-drewno-skora-f3.jpg"
   ],
   "card": "img/hf/brelok-drewno-skora-1.jpg"
  },
@@ -963,7 +1030,10 @@
  },
  "zegar-z-logo": {
   "gallery": [
-   "img/hf/zegar-z-logo-1.jpg"
+   "img/hf/zegar-z-logo-1.jpg",
+   "img/hf/zegar-z-logo-f1.jpg",
+   "img/hf/zegar-z-logo-f2.jpg",
+   "img/hf/zegar-z-logo-f3.jpg"
   ],
   "card": "img/hf/zegar-z-logo-1.jpg"
  },
@@ -1035,19 +1105,26 @@
  },
  "kalendarz-adwentowy-3d": {
   "gallery": [
-   "img/hf/kalendarz-adwentowy-3d-1.jpg"
+   "img/hf/kalendarz-adwentowy-3d-1.jpg",
+   "img/hf/kalendarz-adwentowy-3d-f1.jpg",
+   "img/hf/kalendarz-adwentowy-3d-f2.jpg",
+   "img/hf/kalendarz-adwentowy-3d-f3.jpg"
   ],
   "card": "img/hf/kalendarz-adwentowy-3d-1.jpg"
  },
  "lamibook-imie": {
   "gallery": [
-   "img/hf/lamibook-imie-1.jpg"
+   "img/hf/lamibook-imie-1.jpg",
+   "img/hf/lamibook-imie-f1.jpg",
+   "img/hf/lamibook-imie-f2.jpg",
+   "img/hf/lamibook-imie-f3.jpg"
   ],
   "card": "img/hf/lamibook-imie-1.jpg"
  },
  "dekoracje-lustrzane": {
   "gallery": [
-   "img/hf/dekoracje-lustrzane-1.jpg"
+   "img/hf/dekoracje-lustrzane-1.jpg",
+   "img/hf/dekoracje-lustrzane-f1.jpg"
   ],
   "card": "img/hf/dekoracje-lustrzane-1.jpg"
  },
@@ -1065,7 +1142,9 @@
  },
  "indeksy-wskazowki": {
   "gallery": [
-   "img/hf/indeksy-wskazowki-1.jpg"
+   "img/hf/indeksy-wskazowki-1.jpg",
+   "img/hf/indeksy-wskazowki-f1.jpg",
+   "img/hf/indeksy-wskazowki-f2.jpg"
   ],
   "card": "img/hf/indeksy-wskazowki-1.jpg"
  },
@@ -1101,7 +1180,9 @@
  },
  "jelen-sklejka": {
   "gallery": [
-   "img/hf/jelen-sklejka-1.jpg"
+   "img/hf/jelen-sklejka-1.jpg",
+   "img/hf/jelen-sklejka-f1.jpg",
+   "img/hf/jelen-sklejka-f2.jpg"
   ],
   "card": "img/hf/jelen-sklejka-1.jpg"
  },
@@ -1125,7 +1206,8 @@
  },
  "cyfry-zegar": {
   "gallery": [
-   "img/hf/cyfry-zegar-1.jpg"
+   "img/hf/cyfry-zegar-1.jpg",
+   "img/hf/cyfry-zegar-f1.jpg"
   ],
   "card": "img/hf/cyfry-zegar-1.jpg"
  },
@@ -1556,7 +1638,9 @@
  },
  "mechanizm-cichy": {
   "gallery": [
-   "img/hf/mechanizm-cichy-1.jpg"
+   "img/hf/mechanizm-cichy-1.jpg",
+   "img/hf/mechanizm-cichy-f1.jpg",
+   "img/hf/mechanizm-cichy-f2.jpg"
   ],
   "card": "img/hf/mechanizm-cichy-1.jpg"
  },
@@ -1628,7 +1712,8 @@
  },
  "pieczatki-firmowe": {
   "gallery": [
-   "img/hf/pieczatki-firmowe-1.jpg"
+   "img/hf/pieczatki-firmowe-1.jpg",
+   "img/hf/pieczatki-firmowe-f1.jpg"
   ],
   "card": "img/hf/pieczatki-firmowe-1.jpg"
  },
@@ -1692,70 +1777,98 @@
  "ozdoba-choinkowa-imie-ksztalty": {
   "gallery": [
    "img/hf/ozdoba-choinkowa-imie-ksztalty-1.jpg",
-   "img/hf/ozdoba-choinkowa-imie-ksztalty-2.jpg"
+   "img/hf/ozdoba-choinkowa-imie-ksztalty-2.jpg",
+   "img/hf/ozdoba-choinkowa-imie-ksztalty-f1.jpg",
+   "img/hf/ozdoba-choinkowa-imie-ksztalty-f2.jpg",
+   "img/hf/ozdoba-choinkowa-imie-ksztalty-f3.jpg"
   ],
   "card": "img/hf/ozdoba-choinkowa-imie-ksztalty-sq.jpg"
  },
  "bombka-nasze-pierwsze-swieta": {
   "gallery": [
    "img/hf/bombka-nasze-pierwsze-swieta-1.jpg",
-   "img/hf/bombka-nasze-pierwsze-swieta-2.jpg"
+   "img/hf/bombka-nasze-pierwsze-swieta-2.jpg",
+   "img/hf/bombka-nasze-pierwsze-swieta-f1.jpg",
+   "img/hf/bombka-nasze-pierwsze-swieta-f2.jpg",
+   "img/hf/bombka-nasze-pierwsze-swieta-f3.jpg"
   ],
   "card": "img/hf/bombka-nasze-pierwsze-swieta-sq.jpg"
  },
  "bombka-dwuwarstwowa-pierwsze-swieta": {
   "gallery": [
    "img/hf/bombka-dwuwarstwowa-pierwsze-swieta-1.jpg",
-   "img/hf/bombka-dwuwarstwowa-pierwsze-swieta-2.jpg"
+   "img/hf/bombka-dwuwarstwowa-pierwsze-swieta-2.jpg",
+   "img/hf/bombka-dwuwarstwowa-pierwsze-swieta-f1.jpg",
+   "img/hf/bombka-dwuwarstwowa-pierwsze-swieta-f2.jpg",
+   "img/hf/bombka-dwuwarstwowa-pierwsze-swieta-f3.jpg"
   ],
   "card": "img/hf/bombka-dwuwarstwowa-pierwsze-swieta-sq.jpg"
  },
  "stojak-na-wino-swiateczny": {
   "gallery": [
    "img/hf/stojak-na-wino-swiateczny-1.jpg",
-   "img/hf/stojak-na-wino-swiateczny-2.jpg"
+   "img/hf/stojak-na-wino-swiateczny-2.jpg",
+   "img/hf/stojak-na-wino-swiateczny-f1.jpg",
+   "img/hf/stojak-na-wino-swiateczny-f2.jpg",
+   "img/hf/stojak-na-wino-swiateczny-f3.jpg"
   ],
   "card": "img/hf/stojak-na-wino-swiateczny-sq.jpg"
  },
  "zawieszki-na-prezent-12": {
   "gallery": [
    "img/hf/zawieszki-na-prezent-12-1.jpg",
-   "img/hf/zawieszki-na-prezent-12-2.jpg"
+   "img/hf/zawieszki-na-prezent-12-2.jpg",
+   "img/hf/zawieszki-na-prezent-12-f1.jpg",
+   "img/hf/zawieszki-na-prezent-12-f2.jpg",
+   "img/hf/zawieszki-na-prezent-12-f3.jpg"
   ],
   "card": "img/hf/zawieszki-na-prezent-12-sq.jpg"
  },
  "tabliczka-listy-do-mikolaja": {
   "gallery": [
    "img/hf/tabliczka-listy-do-mikolaja-1.jpg",
-   "img/hf/tabliczka-listy-do-mikolaja-2.jpg"
+   "img/hf/tabliczka-listy-do-mikolaja-2.jpg",
+   "img/hf/tabliczka-listy-do-mikolaja-f1.jpg",
+   "img/hf/tabliczka-listy-do-mikolaja-f2.jpg",
+   "img/hf/tabliczka-listy-do-mikolaja-f3.jpg"
   ],
   "card": "img/hf/tabliczka-listy-do-mikolaja-sq.jpg"
  },
  "wianek-na-drzwi-wesolych-swiat": {
   "gallery": [
    "img/hf/wianek-na-drzwi-wesolych-swiat-1.jpg",
-   "img/hf/wianek-na-drzwi-wesolych-swiat-2.jpg"
+   "img/hf/wianek-na-drzwi-wesolych-swiat-2.jpg",
+   "img/hf/wianek-na-drzwi-wesolych-swiat-f1.jpg",
+   "img/hf/wianek-na-drzwi-wesolych-swiat-f2.jpg",
+   "img/hf/wianek-na-drzwi-wesolych-swiat-f3.jpg"
   ],
   "card": "img/hf/wianek-na-drzwi-wesolych-swiat-sq.jpg"
  },
  "tablica-warstwowa-pierwsze-swieta": {
   "gallery": [
    "img/hf/tablica-warstwowa-pierwsze-swieta-1.jpg",
-   "img/hf/tablica-warstwowa-pierwsze-swieta-2.jpg"
+   "img/hf/tablica-warstwowa-pierwsze-swieta-2.jpg",
+   "img/hf/tablica-warstwowa-pierwsze-swieta-f1.jpg",
+   "img/hf/tablica-warstwowa-pierwsze-swieta-f3.jpg"
   ],
   "card": "img/hf/tablica-warstwowa-pierwsze-swieta-sq.jpg"
  },
  "tablica-warstwowa-wesolych-swiat": {
   "gallery": [
    "img/hf/tablica-warstwowa-wesolych-swiat-1.jpg",
-   "img/hf/tablica-warstwowa-wesolych-swiat-2.jpg"
+   "img/hf/tablica-warstwowa-wesolych-swiat-2.jpg",
+   "img/hf/tablica-warstwowa-wesolych-swiat-f1.jpg",
+   "img/hf/tablica-warstwowa-wesolych-swiat-f3.jpg"
   ],
   "card": "img/hf/tablica-warstwowa-wesolych-swiat-sq.jpg"
  },
  "tablica-warstwowa-okolicznosciowa": {
   "gallery": [
    "img/hf/tablica-warstwowa-okolicznosciowa-1.jpg",
-   "img/hf/tablica-warstwowa-okolicznosciowa-2.jpg"
+   "img/hf/tablica-warstwowa-okolicznosciowa-2.jpg",
+   "img/hf/tablica-warstwowa-okolicznosciowa-f1.jpg",
+   "img/hf/tablica-warstwowa-okolicznosciowa-f2.jpg",
+   "img/hf/tablica-warstwowa-okolicznosciowa-f3.jpg"
   ],
   "card": "img/hf/tablica-warstwowa-okolicznosciowa-sq.jpg"
  },
@@ -1763,7 +1876,9 @@
   "gallery": [
    "img/hf/dekoracja-warstwowa-kwiat-1.jpg",
    "img/hf/dekoracja-warstwowa-kwiat-2.jpg",
-   "img/hf/dekoracja-warstwowa-kwiat-3.jpg"
+   "img/hf/dekoracja-warstwowa-kwiat-3.jpg",
+   "img/hf/dekoracja-warstwowa-kwiat-f1.jpg",
+   "img/hf/dekoracja-warstwowa-kwiat-f2.jpg"
   ],
   "card": "img/hf/dekoracja-warstwowa-kwiat-sq.jpg"
  },
@@ -1930,14 +2045,18 @@
  "tablica-suchoscieralna-nadruk": {
   "gallery": [
    "img/hf/tablica-suchoscieralna-nadruk-1.jpg",
-   "img/hf/tablica-suchoscieralna-nadruk-2.jpg"
+   "img/hf/tablica-suchoscieralna-nadruk-2.jpg",
+   "img/hf/tablica-suchoscieralna-nadruk-f1.jpg",
+   "img/hf/tablica-suchoscieralna-nadruk-f2.jpg"
   ],
   "card": "img/hf/tablica-suchoscieralna-nadruk-1.jpg"
  },
  "plakat-w-ramie-owz": {
   "gallery": [
    "img/hf/plakat-w-ramie-owz-1.jpg",
-   "img/hf/plakat-w-ramie-owz-2.jpg"
+   "img/hf/plakat-w-ramie-owz-2.jpg",
+   "img/hf/plakat-w-ramie-owz-f1.jpg",
+   "img/hf/plakat-w-ramie-owz-f2.jpg"
   ],
   "card": "img/hf/plakat-w-ramie-owz-1.jpg"
  },
@@ -1953,5 +2072,14 @@
    "img/hf/zdjecie-jako-obraz-2.jpg"
   ],
   "card": "img/hf/zdjecie-jako-obraz-sq.jpg"
+ },
+ "koperta-drewniana": {
+  "gallery": [
+   "img/f/koperta-drewniana.jpg",
+   "img/hf/koperta-drewniana-f1.jpg",
+   "img/hf/koperta-drewniana-f2.jpg",
+   "img/hf/koperta-drewniana-f3.jpg"
+  ],
+  "card": "img/f/koperta-drewniana-sq.jpg"
  }
 }
