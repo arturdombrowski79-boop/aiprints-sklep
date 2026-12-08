@@ -27,6 +27,8 @@ jobs:
       - run: bash tools/build.sh
         env:
           BASE: ${{ vars.LH_BASE || '/' }}   # dla wdrożenia testowego ustaw zmienną LH_BASE = /test/
+      - name: Zdjęcia wariantów – kontrola przypisań (src/data/warianty-zdjecia.json)
+        run: node tools/warianty-braki.mjs
       - name: Test terminów w zbudowanej stronie
         run: node tools/test-terminy.mjs prod
       - uses: actions/upload-artifact@v4

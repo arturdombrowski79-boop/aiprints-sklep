@@ -1,8 +1,10 @@
 ---
 import Ph from './Ph.astro';
-const { p, pv, vid } = Astro.props; // vid: prawdziwy film produktu jako pierwszy slajd (bez podglądu na żywo)
+const { p, pv, vid, vimg = null } = Astro.props; // vid: prawdziwy film produktu jako pierwszy slajd (bez podglądu na żywo); vimg: { imgs: {wariant: zdjęcie}, on } (src/data/warianty.js)
 const REAL = ['sesja-portretowa', 'sesja-rodzinna', 'sesja-plenerowa'];
-const gal = (p.gallery || []).filter((g) => !pv || g !== pv.img);
+const gal0 = (p.gallery || []).filter((g) => !pv || g !== pv.img);
+const VV = !pv?.vars && vimg; // produkty z wariantami tła w podglądzie (kryształy, obraz) przełączają się same
+const gal = !VV ? gal0 : [...gal0, ...Object.values(vimg?.imgs || {}).filter((g, i, a) => !gal0.includes(g) && a.indexOf(g) === i)];
 const ratio = pv ? pv.ratio : gal.length && gal[0].includes('/hf/') ? '4/3' : '1/1';
 const pos = pv?.text ? (pv.texts || [[pv.text.x, pv.text.y]]) : [];
 const font = (t) => t.font === 'script' ? '"Great Vibes",cursive' : t.font === 'sans' ? 'var(--font-sans)' : 'var(--font-display)';
@@ -13,8 +15,12 @@ const lines = pv?.stars ? Array.from({ length: 7 }, (_, i) => stars.slice(i * 4,
 const V = !pv && vid ? 1 : 0;
 const slides = (pv ? 1 : 0) + V + (gal.length || (pv ? 0 : 1));
 const vt = `view-transition-name:vt-${p.slug}`;
+// wariant → numer slajdu (galeria przechodzi do zdjęcia wybranego wariantu)
+const P0 = (pv ? 1 : 0) + V;
+const vmap = VV ? Object.fromEntries(Object.entries(vimg.imgs).map(([k, g]) => [k, pv && g === pv.img ? 0 : gal.includes(g) ? P0 + gal.indexOf(g) : -1]).filter(([, i]) => i >= 0)) : null;
+const vdata = vmap && (Object.keys(vmap).length || vimg.on) ? JSON.stringify({ m: vmap, on: vimg.on }) : undefined;
 ---
-<div class="lg:sticky lg:top-24 self-start" id="galWrap">
+<div class="lg:sticky lg:top-24 self-start" id="galWrap" data-vimg={vdata}>
   <div class="relative rounded-[32px] overflow-hidden bg-paper2">
     <div id="track" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {pv && (
@@ -63,6 +69,7 @@ const vt = `view-transition-name:vt-${p.slug}`;
       {V ? <button class="th shrink-0 relative w-[72px] aspect-square rounded-2xl overflow-hidden ring-2 ring-ink ring-offset-2 ring-offset-paper" data-i="0" aria-label={`Film: ${p.name}`}><img src={vid.poster} alt="" aria-hidden="true" class="w-full h-full object-cover" /><span class="absolute inset-0 grid place-items-center text-white text-[20px] bg-black/25">▶</span></button> : null}
       {gal.map((g, i) => <button class={`th shrink-0 w-[72px] aspect-square rounded-2xl overflow-hidden ring-offset-2 ring-offset-paper ${!pv && !V && i === 0 ? 'ring-2 ring-ink' : 'opacity-70 hover:opacity-100'}`} data-i={(pv ? 1 : 0) + V + i} aria-label={`Pokaż zdjęcie ${i + 1}: ${p.name}`}><img src={g} alt="" aria-hidden="true" loading="lazy" class="w-full h-full object-cover" /></button>)}
     </div>)}
+  {vdata && <p id="vNote" hidden class="text-[12.5px] text-ink/80 mt-3 rounded-xl bg-paper2 px-3 py-2"></p>}
   <p class="text-[12.5px] text-mute mt-3">{p.real && !pv ? (p.real === 1 ? 'Pierwsze zdjęcie to nasza realizacja' : `Pierwsze ${p.real} zdjęcia to nasze realizacje`) + (p.gallery.length > p.real ? ', kolejne są poglądowe.' : '.') : pv ? 'Wpisz tekst' + (pv.photo ? ' albo dodaj zdjęcie' : '') + ' – podgląd zmienia się na żywo. Projekt w skali 1:1 dostaniesz do akceptacji przed produkcją.' : p.img ? (p.kind === 'service' ? (REAL.includes(p.slug) ? 'Zdjęcie z naszej sesji (Sony A7R V + G Master), publikowane za zgodą.' : 'Zdjęcie poglądowe.') : p.kind === 'ready' ? 'Zdjęcia poglądowe.' : p.kind === 'files' ? 'Zdjęcia poglądowe – wydrukujemy Twoje pliki.' : 'Zdjęcia poglądowe – Twój produkt będzie miał Twoją personalizację.') : 'Zdjęcia tego produktu dodamy wkrótce. Wizualizację z Twoim projektem dostaniesz przed produkcją.'}</p>
 </div>
 <style>
@@ -82,5 +89,19 @@ const vt = `view-transition-name:vt-${p.slug}`;
     document.getElementById('gNext')?.addEventListener('click', () => go(cur() + 1));
     tr.querySelectorAll('.zoom').forEach((z) => z.addEventListener('mousemove', (e) => { const r = z.getBoundingClientRect(); z.querySelector('img').style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`; }));
     window.galleryFirst = () => go(0);
+    // wybór wariantu → zdjęcie tego wariantu (albo podpis, który wariant widać na zdjęciach)
+    const vw = document.getElementById('galWrap'), vd = vw?.dataset.vimg ? JSON.parse(vw.dataset.vimg) : null;
+    if (vd) {
+      const note = document.getElementById('vNote');
+      const show = (k) => {
+        if (!k) return;
+        const i = vd.m[k];
+        if (i != null) { go(i); if (note) note.hidden = true; return; }
+        if (note) { note.hidden = !vd.on || vd.on === k; note.textContent = `Na zdjęciach wariant „${vd.on}”. Wybrany „${k}” będzie wyglądał inaczej – zdjęcie tego wariantu wkrótce, a projekt pokażemy przed wykonaniem.`; }
+      };
+      document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.opt:not([data-combo])'); if (b) setTimeout(() => show(b.dataset.k), 0); });
+      const first = document.querySelector('#cfg .opt[aria-pressed=true]');
+      if (first && vd.on && first.dataset.k !== vd.on && vd.m[first.dataset.k] == null) show(first.dataset.k);
+    }
   }
 </script>
