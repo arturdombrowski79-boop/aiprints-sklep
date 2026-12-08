@@ -9,7 +9,8 @@ $no = $s['client_reference_id'] ?? ($s['metadata']['no'] ?? '');
 $st = db()->prepare('SELECT * FROM orders WHERE no=?'); $st->execute([$no]); $o = $st->fetch();
 if (!$o) out(['ok' => true, 'unknown' => $no]);
 
-if ($type === 'checkout.session.expired' && $o['status'] === 'pending') { db()->prepare("UPDATE orders SET status='expired' WHERE no=?")->execute([$no]); out(['ok' => true]); }
+// wygasła sesja liczy się tylko, gdy to bieżąca sesja zamówienia (po „Dokończ płatność” z przypomnienia jest nowa)
+if ($type === 'checkout.session.expired' && $o['status'] === 'pending' && ($s['id'] ?? '') === (string)$o['session']) { db()->prepare("UPDATE orders SET status='expired' WHERE no=?")->execute([$no]); out(['ok' => true]); }
 if ($type === 'checkout.session.async_payment_failed') { db()->prepare("UPDATE orders SET status='failed' WHERE no=?")->execute([$no]); out(['ok' => true]); }
 $paid = ($type === 'checkout.session.completed' && ($s['payment_status'] ?? '') === 'paid') || $type === 'checkout.session.async_payment_succeeded';
 if (!$paid || $o['status'] === 'paid') out(['ok' => true]);
@@ -18,6 +19,7 @@ $d = json_decode($o['data'], true);
 $addr = $s['shipping_details']['address'] ?? ($s['collected_information']['shipping_details']['address'] ?? null);
 if ($addr) $d['address'] = trim(($s['shipping_details']['name'] ?? $o['name']) . ', ' . ($addr['line1'] ?? '') . ' ' . ($addr['line2'] ?? '') . ', ' . ($addr['postal_code'] ?? '') . ' ' . ($addr['city'] ?? ''));
 $d['payment'] = ['intent' => $s['payment_intent'] ?? null, 'method' => $s['payment_method_types'][0] ?? null, 'amount' => ($s['amount_total'] ?? 0) / 100];
+if (!empty($d['remind'])) { ev_bump('remind_paid'); $d['log'][] = ['at' => date('c'), 'm' => 'Opłacone po przypomnieniu']; }
 db()->prepare("UPDATE orders SET status='paid', paid=?, data=? WHERE no=?")->execute([date('c'), json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
 
 // mail do klienta: potwierdzenie zawarcia umowy na trwałym nośniku + regulamin (i formularz, gdy są produkty bez personalizacji)

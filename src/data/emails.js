@@ -104,6 +104,15 @@ ${btn(d.confirmUrl, 'Potwierdzam zapis')}
 ${box(`<b>Co dostaniesz:</b> nowości z pracowni, pomysły na prezenty przed okazjami i rabaty tylko dla subskrybentów – zwykle 1–2 maile w miesiącu.<br><br><b>Na start:</b> po potwierdzeniu dostaniesz kod <b>${esc(d.welcome)}</b> – ${esc(d.welcomePct)}% rabatu na pierwsze zamówienie.`)}
 <p style="font-size:13px;color:#5c6064">Jeśli to nie Ty – zignoruj tę wiadomość, nic nie zapiszemy na stałe. Z newslettera wypiszesz się w każdej chwili jednym kliknięciem w stopce każdego maila. Administratorem danych jest AiPrints.pl Artur Dombrowski – szczegóły w <a href="https://aiprints.pl/polityka-prywatnosci" style="color:#121110">polityce prywatności</a>.</p>`,
   },
+  przypomnienie: {
+    name: 'Przypomnienie o nieopłaconym zamówieniu', when: 'jeden raz, ok. 3 godziny po przejściu do płatności, jeśli zamówienie nie zostało opłacone (tylko 8:00–21:00; api/remind.php)',
+    foot: 'Wysyłamy tylko jedno przypomnienie do rozpoczętego zamówienia – kolejnego nie będzie.',
+    subject: (d) => `Twoje zamówienie ${d.no} czeka na płatność`,
+    body: (d) => `<h1 style="font-size:24px;margin:10px 0 8px">Zamówienie czeka na Ciebie</h1><p>${esc(d.hello)} Płatność za zamówienie <b>${d.no}</b> nie została dokończona. Wszystko zapisaliśmy – produkty, personalizację i dostawę – więc wystarczy jedno kliknięcie.</p>${d.__tpl || d.freeTill ? blk(d, 'FRE', `<div style="background:#fff4d6;border-radius:16px;padding:14px 18px;margin:16px 0;font-size:15px"><b>🎁 Dostawa gratis, jeśli dokończysz do ${esc(d.freeTill)}</b><br><span style="font-size:13.5px;color:#5c6064">Oszczędzasz ${zl(d.shipWas)} – koszt dostawy odjęliśmy już w kwocie poniżej i w płatności.</span></div>`) : ''}${items(d)}
+${btn(d.resumeUrl, 'Dokończ płatność')}
+${box('<b>Coś nie zadziałało?</b> Jeśli płatność się nie udała albo chcesz o coś zapytać (projekt, materiał, termin) – odpowiedz na tego maila albo zadzwoń: <b>609 040 274</b>. Chętnie pomożemy.')}
+<p style="font-size:13px;color:#5c6064">Jeśli zamówienie jest już nieaktualne, po prostu zignoruj tę wiadomość – nic nie zostanie pobrane. Nie chcesz takich przypomnień? <a href="${d.offUrl}" style="color:#121110">Wyłącz przypomnienia o płatności</a>.</p>`,
+  },
   reklamacja: {
     name: 'Reklamacja przyjęta', when: 'po zgłoszeniu reklamacji',
     subject: (d) => `Reklamacja ${d.rma} przyjęta – zamówienie ${d.no}`,
@@ -119,7 +128,7 @@ export const SAMPLE = {
   items: [{ title: 'Etui na telefon z Twoim zdjęciem (druk UV)', lines: ['projekt z kreatora', 'Pudrowy róż'], qty: 1, price: 59, pers: true }, { title: 'Tumbler 20 oz – Brick Red', lines: ['bez graweru'], qty: 1, price: 79, pers: false }],
   proofImg: 'https://aiprints.pl/img/hf/etui-telefon-uv-1.jpg', carrier: 'InPost', tracking: '620123456789012345678901', upload: 'https://aiprints.pl/pliki?no=AP-26042&t=abc', trackUrl: 'https://inpost.pl/sledzenie-przesylek?number=620123456789012345678901',
   orderUrl: 'https://aiprints.pl/konto?no=AP-261128-7F3K&t=abc#zamowienie/AP-261128-7F3K', code: '482915', msg: 'Papier Hahnemühle German Etching jest już zamówiony – dotrze do nas w 2–3 dni robocze.\nOd razu po dostawie drukujemy i wysyłamy.',
-  confirmUrl: 'https://aiprints.pl/api/newsletter.php?a=ok&t=abc', welcome: 'WITAMY10', welcomePct: 10,
+  confirmUrl: 'https://aiprints.pl/api/newsletter.php?a=ok&t=abc', hello: 'Cześć Anna!', freeTill: 'środy 10.12, godz. 15:00', shipWas: 5, resumeUrl: 'https://aiprints.pl/api/resume.php?no=AP-26042&t=abc', offUrl: 'https://aiprints.pl/api/remind.php?a=off&e=anna%40example.com&k=abc', welcome: 'WITAMY10', welcomePct: 10,
   invoice: 'FV 42/11/2026', ksef: '—', reviewUrl: 'https://aiprints.pl/opinia?t=…', scope: 'Tumbler 20 oz – Brick Red', rma: 'R-2611-07', answerBy: '7.12.2026',
 };
 
