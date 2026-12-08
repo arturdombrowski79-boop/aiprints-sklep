@@ -19,6 +19,7 @@ import { SCENES } from '../data/przymierz.js';
 const PZ = new Set(SCENES.map((s) => s.slug));
 import { SEASON, LEAD, PREVIEW, BREAK, PROMO, GOOGLE_RATING, XMAS, PRODUCT_VIDEO, MONTAZ_FILMY } from '../data/config.js';
 import { PREVIEW as PV, RECIPIENTS } from '../data/preview.js';
+import { variantImgs } from '../data/warianty.js';
 import { seoTitle, seoDesc, recTitle, CAT_SEO } from '../data/seo.js';
 export function getStaticPaths() {
   return [
@@ -31,7 +32,18 @@ const { kind, c, p, rec = false, re = '' } = Astro.props;
 const K = kind === 'prod' && p.promo ? p.promo.k : 1;
 const until = kind === 'prod' && p.promo ? new Date(p.promo.until).toLocaleDateString('pl-PL', { day: 'numeric', month: 'numeric' }) : '';
 const pv = kind === 'prod' ? PV[p.slug] : null;
-const LEDK = ' + podstawka LED'; // wariant „z podstawką” = osobna pozycja w cenniku (serwer liczy cenę po nazwie wariantu), na stronie jako pole wyboru
+// dodatek płatny = osobny wariant „<wariant><suf>” w cenniku (serwer liczy cenę po nazwie wariantu), na stronie jako pole wyboru
+const ADDON = {
+  'statuetka-krysztal': { suf: ' + drewniana podstawa', t: 'Drewniana podstawa', s: 'podstawa z ciemnego drewna pod statuetkę – w cenie podstawowej sama statuetka' },
+  'tablica-rejestracyjna': { suf: ' + łańcuszek', t: 'Łańcuszek do powieszenia', s: 'metalowy łańcuszek z zawieszkami – w cenie podstawowej sama tablica z otworami' },
+  'moneta-pamiatkowa': { suf: ' + stojak', t: 'Stojak na monetę', s: 'przezroczysty stojak do postawienia monety w kapsule na półce – kapsuła jest zawsze w cenie' },
+  'sylwetka-psa': { suf: ' + drewniany stojak', t: 'Drewniany stojak', s: 'podstawka z drewna wycięta laserem, w której sylwetka stoi pewnie' },
+  'smok-flexi': { suf: ' + plaster drewna z imieniem', t: 'Plaster drewna z imieniem', s: 'naturalny plaster drewna z wygrawerowanym imieniem – imię wpisz w polu „Dopisek”; bez tej opcji sam smok' },
+  'akryl-plakat-filmowy': { suf: ' + podstawka LED', t: 'Podstawka LED z drewna bukowego', s: 'podstawka 15 cm podświetla pleksi od spodu · podświetlenie RGB (zmienne kolory) · zasilanie USB · pasuje do 15×20 i 20×30 · bez podstawki tabliczkę opierasz o ścianę albo wybierasz dębową podstawkę 30 cm (20×30)' },
+  'portret-pupila-plakat': { suf: ' + drewniana rama', t: 'Drewniana rama', s: 'rama z szybką, gotowa do powieszenia – w cenie podstawowej sam wydruk' },
+};
+const AD = (kind === 'prod' && ADDON[p.slug]) || { suf: ' + podstawka LED', t: 'Podstawka LED z drewna', s: 'ciepłe światło od spodu podświetla grawer · zasilanie USB · do prostokąta 5×5×8 cm' };
+const LEDK = AD.suf;
 const cr = kind === 'prod' ? CREATOR[p.slug] : null;
 const crOnly = kind === 'prod' && !!p.creatorOnly;
 const C = Object.fromEntries(cat.cats.map((x) => [x.slug, x]));
@@ -142,7 +154,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
     <nav class="text-[13px] text-mute" aria-label="Okruszki">{crumbs.map(([n, u], i) => <>{i > 0 && <span class="mx-2">/</span>}<a href={u} class="hover:text-ink">{n}</a></>)}</nav>
     <div class="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-10 lg:gap-16 mt-6">
       <!-- galeria -->
-      <Gallery p={p} pv={pv} vid={!pv && PRODUCT_VIDEO[p.slug] && !PRODUCT_VIDEO[p.slug].ai ? PRODUCT_VIDEO[p.slug] : null} />
+      <Gallery p={p} pv={pv} vimg={d.opts && !pv?.vars ? variantImgs(p.slug, d.opts.opts.map((o) => o.k)) : null} vid={!pv && PRODUCT_VIDEO[p.slug] && !PRODUCT_VIDEO[p.slug].ai ? PRODUCT_VIDEO[p.slug] : null} />
 
       <!-- konfigurator -->
       <div>
@@ -205,13 +217,13 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
                     {o.p && <span class="sub block px-1 pb-1 pt-0.5 text-mute font-normal">{fmt(o.p * K)}</span>}
                   </button>); })}</div>
                 ) : (<>
-                <div class="flex flex-wrap gap-2 mt-3">{d.opts.opts.filter((o) => !o.k.endsWith(LEDK)).map((o, i) => { const l = d.opts.opts.find((x) => x.k === o.k + LEDK); return <button class="seg opt h-12 px-5 rounded-2xl border border-line bg-white text-[14px] font-medium" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o.k} data-p={o.p ?? ''} data-led={l ? l.k : undefined}>{o.k}{o.p && <span class="sub text-mute font-normal ml-1.5">{fmt(o.p * K)}</span>}</button>; })}
+                <div class="flex flex-wrap gap-2 mt-3">{d.opts.opts.filter((o) => !o.k.endsWith(LEDK)).map((o, i) => { const l = d.opts.opts.find((x) => x.k === o.k + LEDK); return <button class="seg opt h-12 px-5 rounded-2xl border border-line bg-white text-[14px] font-medium" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o.k} data-p={o.p ?? ''} data-led={l ? l.k : undefined} data-ld={l ? fmt((l.p - o.p) * K) : undefined}>{o.k}{o.p && <span class="sub text-mute font-normal ml-1.5">{fmt(o.p * K)}</span>}</button>; })}
                 {d.opts.opts.filter((o) => o.k.endsWith(LEDK)).map((o) => <button class="opt hidden" aria-hidden="true" tabindex="-1" data-k={o.k} data-p={o.p ?? ''} data-combo="1"></button>)}</div>
                 {d.opts.opts.some((o) => o.k.endsWith(LEDK)) && (() => { const a = d.opts.opts.find((o) => o.k.endsWith(LEDK)); const b = d.opts.opts.find((o) => o.k === a.k.slice(0, -LEDK.length)); return (
                   <label id="ledBox" class="mt-3 flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 cursor-pointer text-[14px] has-[:checked]:border-ink">
                     <input id="led" type="checkbox" class="w-[18px] h-[18px] accent-[#141210]" />
-                    <span class="flex-1"><b class="font-medium">Podstawka LED z drewna</b><span class="block text-[12.5px] text-mute">ciepłe światło od spodu podświetla grawer · zasilanie USB · do prostokąta 5×5×8 cm</span></span>
-                    <b class="whitespace-nowrap">+{fmt((a.p - b.p) * K)}</b>
+                    <span class="flex-1"><b class="font-medium">{AD.t}</b><span class="block text-[12.5px] text-mute">{AD.s}</span></span>
+                    <b id="ledP" class="whitespace-nowrap">+{fmt((a.p - b.p) * K)}</b>
                   </label>); })()}</>)}
               </div>)}
             {p.styles && (
@@ -342,7 +354,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
         const ph = $('pvPh'); if (ph) Object.assign(ph.style, { left: v.photo.l + '%', top: v.photo.t + '%', width: v.photo.w + '%', height: v.photo.h + '%' });
         const tx = v.tx || PVD.tx; if (tx) document.querySelectorAll('.pvTx').forEach((e) => { e.style.left = tx[0] + '%'; e.style.top = tx[1] + '%'; }); window.galleryFirst && window.galleryFirst(); };
       const led = $('led'); let baseBtn = opt;
-      const pick = () => { const b = baseBtn; const lk = b && b.dataset.led; if ($('ledBox')) $('ledBox').classList.toggle('hidden', !lk);
+      const pick = () => { const b = baseBtn; const lk = b && b.dataset.led; if ($('ledBox')) $('ledBox').classList.toggle('hidden', !lk); if (lk && $('ledP') && b.dataset.ld) $('ledP').textContent = '+' + b.dataset.ld; if (lk && led && led.checked && $('txt')) { const dt = $('txt').closest('details'); if (dt) dt.open = true; }
         opt = lk && led && led.checked ? cfg.querySelector(`.opt[data-k="${CSS.escape(lk)}"]`) : b; upd(); priceAnim('price'); if (opt) setPv(opt.dataset.k); };
       cfg.querySelectorAll('.opt:not([data-combo])').forEach((b) => b.onclick = () => { baseBtn = b; cfg.querySelectorAll('.opt:not([data-combo])').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); pick(); if (cfg.querySelector('.sty')) toGal(); });
       if (led) led.onchange = pick;

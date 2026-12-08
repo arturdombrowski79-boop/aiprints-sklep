@@ -1218,9 +1218,18 @@
 "cat": "dla-firm",
 "sub": "Upominki z logo",
 "variants": "",
-"priceText": "249 zł",
+"priceText": "od 249 zł",
 "price": 249.0,
-"tiers": null,
+"tiers": [
+{
+"k": "Statuetka",
+"p": 249.0
+},
+{
+"k": "Statuetka + drewniana podstawa",
+"p": 278.0
+}
+],
 "machine": "xTool X1 (UV 5 W, grawer w szkle)",
 "score": 2684.0,
 "xmas": true,
@@ -1236,6 +1245,12 @@
 "img/hf/statuetka-krysztal-f2.jpg",
 "img/hf/statuetka-krysztal-f3.jpg"
 ],
+"caps": {
+"img/hf/statuetka-krysztal-1.jpg": "Na zdjęciu z opcją: drewniana podstawa",
+"img/hf/statuetka-krysztal-f1.jpg": "Na zdjęciu z opcją: drewniana podstawa",
+"img/hf/statuetka-krysztal-f2.jpg": "Na zdjęciu z opcją: drewniana podstawa",
+"img/hf/statuetka-krysztal-f3.jpg": "Na zdjęciu z opcją: drewniana podstawa"
+},
 "also": [],
 "kind": "b2b",
 "tags": {
@@ -2017,10 +2032,35 @@
 "name": "Tablica rejestracyjna z imieniem",
 "cat": "prezenty-z-grawerem",
 "sub": "Dom i dekoracje",
-"variants": "lustro różowe/złote/srebrne",
-"priceText": "99 zł",
+"variants": "tablica z lustrzanej pleksi, otwory do powieszenia",
+"priceText": "od 99 zł",
 "price": 99.0,
-"tiers": null,
+"tiers": [
+{
+"k": "Lustro różowe",
+"p": 99.0
+},
+{
+"k": "Lustro złote",
+"p": 99.0
+},
+{
+"k": "Lustro srebrne",
+"p": 99.0
+},
+{
+"k": "Lustro różowe + łańcuszek",
+"p": 114.0
+},
+{
+"k": "Lustro złote + łańcuszek",
+"p": 114.0
+},
+{
+"k": "Lustro srebrne + łańcuszek",
+"p": 114.0
+}
+],
 "machine": "xTool X1 (CO₂)+GoArt UV A3",
 "score": 2610.0,
 "xmas": true,
@@ -2035,6 +2075,11 @@
 "img/hf/tablica-rejestracyjna-f1.jpg",
 "img/hf/tablica-rejestracyjna-f2.jpg"
 ],
+"caps": {
+"img/hf/tablica-rejestracyjna-1.jpg": "Na zdjęciu z opcją: łańcuszek",
+"img/hf/tablica-rejestracyjna-f1.jpg": "Na zdjęciu z opcją: łańcuszek",
+"img/hf/tablica-rejestracyjna-f2.jpg": "Na zdjęciu z opcją: łańcuszek"
+},
 "also": [],
 "kind": "gift",
 "tags": {
@@ -3582,10 +3627,27 @@
 "name": "Ilustrowany portret pupila",
 "cat": "prezenty-z-grawerem",
 "sub": "Zwierzaki",
-"variants": "A4 / A3, papier fine art",
-"priceText": "149 zł",
+"variants": "wydruk na papierze fine art",
+"priceText": "od 149 zł",
 "price": 149.0,
-"tiers": null,
+"tiers": [
+{
+"k": "A4",
+"p": 149.0
+},
+{
+"k": "A3",
+"p": 149.0
+},
+{
+"k": "A4 + drewniana rama",
+"p": 178.0
+},
+{
+"k": "A3 + drewniana rama",
+"p": 188.0
+}
+],
 "machine": "Epson P9500",
 "score": 1188.0,
 "xmas": true,
@@ -3598,6 +3660,9 @@
 "gallery": [
 "img/hf/portret-pupila-plakat-1.jpg"
 ],
+"caps": {
+"img/hf/portret-pupila-plakat-1.jpg": "Na zdjęciu z opcją: drewniana rama"
+},
 "also": [
 "dla-fotografow"
 ],
@@ -7370,13 +7435,22 @@
 },
 {
 "slug": "smok-flexi",
-"name": "Smok flexi 3D z imieniem na podstawce",
+"name": "Smok flexi 3D – opcjonalnie z imieniem na drewnianej podstawce",
 "cat": "prezenty-z-grawerem",
 "sub": "Dla dzieci",
 "variants": "14 / 27 cm; zimowy, piernikowy, renifer; świecący w ciemności",
 "priceText": "od 29 zł",
 "price": 29.0,
-"tiers": null,
+"tiers": [
+{
+"k": "Smok",
+"p": 29.0
+},
+{
+"k": "Smok + plaster drewna z imieniem",
+"p": 44.0
+}
+],
 "machine": "Bambu (H2C, X1C, A2L, A1 mini)",
 "score": 1120.0,
 "xmas": true,
@@ -7389,6 +7463,9 @@
 "gallery": [
 "img/hf/smok-flexi-1.jpg"
 ],
+"caps": {
+"img/hf/smok-flexi-1.jpg": "Na zdjęciu z opcją: plaster drewna z imieniem"
+},
 "also": [
 "wydruki-3d"
 ],
@@ -7403,6 +7480,7 @@
 ],
 "pers": [],
 "mat": [
+"drewno",
 "3d"
 ]
 }
@@ -8435,14 +8513,35 @@
 "name": "Tabliczka „Plakat filmowy” z Waszym zdjęciem",
 "cat": "prezenty-ze-zdjeciem",
 "sub": "Pamiątki ze zdjęciem",
-"variants": "akryl 15×20 / 20×30, podstawka lub LED; tytuł, opis, „odcinek”",
-"priceText": "79 zł",
+"variants": "",
+"priceText": "od 79 zł",
 "price": 79.0,
-"tiers": null,
+"tiers": [
+{
+"k": "15×20 cm",
+"p": 79.0
+},
+{
+"k": "20×30 cm",
+"p": 99.0
+},
+{
+"k": "15×20 cm + podstawka LED",
+"p": 103.0
+},
+{
+"k": "20×30 cm na dębowej podstawce 30 cm",
+"p": 113.0
+},
+{
+"k": "20×30 cm + podstawka LED",
+"p": 123.0
+}
+],
 "machine": "GoArt UV A3 + xTool X1 (CO₂)",
 "score": 1101.0,
 "xmas": true,
-"img": "img/hf/akryl-plakat-filmowy-1.jpg",
+"img": "img/hf/akryl-plakat-filmowy-2.jpg",
 "fields": [
 "photo",
 "text"
@@ -8450,8 +8549,14 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/akryl-plakat-filmowy-1.jpg"
+"img/hf/akryl-plakat-filmowy-2.jpg",
+"img/hf/akryl-plakat-filmowy-1.jpg",
+"img/hf/akryl-plakat-filmowy-3.jpg"
 ],
+"caps": {
+"img/hf/akryl-plakat-filmowy-2.jpg": "Na zdjęciu z opcją: podstawka LED RGB 15 cm",
+"img/hf/akryl-plakat-filmowy-3.jpg": "Na zdjęciu z opcją: dębowa podstawka 30 cm (do 20×30)"
+},
 "also": [],
 "kind": "gift",
 "tags": {
@@ -10574,9 +10679,26 @@
 "cat": "prezenty-z-grawerem",
 "sub": "Zwierzaki",
 "variants": "czarny akryl / sklejka",
-"priceText": "149 zł",
+"priceText": "od 149 zł",
 "price": 149.0,
-"tiers": null,
+"tiers": [
+{
+"k": "Czarny akryl",
+"p": 149.0
+},
+{
+"k": "Sklejka",
+"p": 149.0
+},
+{
+"k": "Czarny akryl + drewniany stojak",
+"p": 168.0
+},
+{
+"k": "Sklejka + drewniany stojak",
+"p": 168.0
+}
+],
 "machine": "xTool X1 (CO₂)",
 "score": 1071.0,
 "xmas": true,
@@ -10591,6 +10713,9 @@
 "img/hf/sylwetka-psa-2.jpg",
 "img/hf/sylwetka-psa-f2.jpg"
 ],
+"caps": {
+"img/hf/sylwetka-psa-1.jpg": "Na zdjęciu z opcją: drewniany stojak"
+},
 "also": [],
 "kind": "gift",
 "tags": {
@@ -10936,7 +11061,7 @@
 "name": "Moneta pamiątkowa z grawerem",
 "cat": "prezenty-z-grawerem",
 "sub": "Grawer",
-"variants": "Ø ok. 40 mm, grawer z dwóch stron: imiona, data, logo; na ślub, chrzest, jubileusz firmy, dla klubu. Dla firm od 20 szt. – 19 zł/szt. (cynk), zapytaj o wycenę",
+"variants": "Ø ok. 40 mm, w przezroczystej kapsule, grawer z dwóch stron: imiona, data, logo; na ślub, chrzest, jubileusz firmy, dla klubu. Dla firm od 20 szt. – 19 zł/szt. (cynk), zapytaj o wycenę",
 "priceText": "od 39 zł",
 "price": 39.0,
 "tiers": [
@@ -10945,8 +11070,16 @@
 "p": 39.0
 },
 {
+"k": "Cynkowa + stojak",
+"p": 48.0
+},
+{
 "k": "Mosiężna",
 "p": 59.0
+},
+{
+"k": "Mosiężna + stojak",
+"p": 68.0
 }
 ],
 "machine": "xTool X1 (MOPA 60 W)",
@@ -10965,6 +11098,11 @@
 "img/hf/moneta-pamiatkowa-f2.jpg",
 "img/hf/moneta-pamiatkowa-f3.jpg"
 ],
+"caps": {
+"img/hf/moneta-pamiatkowa-1.jpg": "Na zdjęciu z opcją: stojak",
+"img/hf/moneta-pamiatkowa-f1.jpg": "Na zdjęciu z opcją: stojak",
+"img/hf/moneta-pamiatkowa-f2.jpg": "Na zdjęciu z opcją: stojak"
+},
 "also": [],
 "kind": "gift",
 "tags": {
