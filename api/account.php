@@ -82,7 +82,7 @@ if ($a === 'decide') {
   $v = count($d['proofs'] ?? []);
   $d['proofs'][$v - 1]['decision'] = ['ok' => $okk, 'note' => $note, 'at' => date('c')];
   $d['stage'] = $okk ? 'production' : 'fix';
-  if ($okk) $d['shipBy'] = $d['shipBy'] ?? ship_by();
+  if ($okk) $d['shipBy'] = $d['shipBy'] ?? ship_by((string)$o['created']);
   $d['log'][] = ['at' => date('c'), 'm' => $okk ? "Klient zaakceptował projekt (wersja $v)" : "Klient prosi o poprawkę (wersja $v): $note"];
   db()->prepare('UPDATE orders SET data=? WHERE no=?')->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $o['no']]);
   $first = explode(' ', trim($o['name'] ?: 'Kliencie'))[0];

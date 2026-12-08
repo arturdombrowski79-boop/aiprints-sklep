@@ -29,10 +29,14 @@ foreach ($d['items'] as $it) {
   $items[] = ['{{item.title}}' => htmlspecialchars($it['title']), '{{item.lines}}' => $it['lines'] ? htmlspecialchars(implode(' · ', $it['lines'])) . ' · ' : '', '{{item.qty}}' => (string)$it['qty'], '{{item.price}}' => zl($it['price']), '{{item.sum}}' => zl($it['price'] * $it['qty']),
     '{{item.pers}}' => $it['pers'] ? '<span style="font-size:12.5px;color:#7a5600">✎ Wykonany na Twoje zamówienie (personalizacja, Twoje pliki lub wymiary) – bez prawa odstąpienia (art. 38 ust. 1 pkt 3 u.p.k.)</span>' : '<span style="font-size:12.5px;color:#1f6b46">↺ Bez personalizacji – 14 dni na odstąpienie od umowy</span>'];
 }
-$wd = function (int $n) { $t = time(); while ($n > 0) { $t += 86400; if ((int)date('N', $t) < 6) $n--; } return date('d.m.Y', $t); };
+// termin wysyłki liczony tak samo jak na karcie produktu (api/terminy.php = src/scripts/terminy.js), od dnia płatności
+$tz = t_zamowienie($d['items']);
+$allDig = (bool)$d['items']; foreach ($d['items'] as $it) if (t_kind($it) !== 'video') $allDig = false; // sam montaż filmu – nic nie wysyłamy, gotowy film linkiem
+$d['eta'] = ['od' => $tz['od'], 'do' => $tz['do'], 'kind' => $tz['kind']];
+db()->prepare('UPDATE orders SET data=? WHERE no=?')->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
 $vars = ['no' => $no, 'orderUrl' => order_url($o), 'first' => explode(' ', trim($o['name'] ?: 'Kliencie'))[0], 'date' => date('d.m.Y', strtotime($o['created'])), 'pay' => 'online',
   'delivery' => $d['shipName'] . ($d['locker'] ? ' ' . $d['locker'] : ''), 'ship' => zl($d['ship']), 'disc' => zl($d['disc']), 'total' => zl($d['total']), 'address' => $d['address'] ?? ($d['locker'] ? 'Paczkomat ' . $d['locker'] : 'Chorzów, ul. Okrężna 98B'),
-  'proofBy' => $wd(2), 'lead' => '5–10 dni roboczych', 'breakNote' => cfg('break_note', ''), 'items' => $items, 'show_disc' => $d['disc'] > 0, 'show_ret' => $anyRet, 'show_brk' => (bool)cfg('break_note', ''), 'show_prs' => $anyPers, 'show_fil' => $anyFiles && !$anyPers, 'show_gen' => !$anyPers && !$anyFiles, 'show_upl' => $anyFiles, 'upload' => rtrim((string)cfg('base_url', 'https://aiprints.pl/'), '/') . '/pliki?no=' . rawurlencode($no) . '&t=' . $o['token']];
+  'proofBy' => t_fmt(t_robocze(t_dzis(), 2, (array)(t_cfg()['break'] ?? []))), 'shipWhen' => $tz['tekst'], 'shipNote' => $tz['uwaga'], 'breakNote' => cfg('break_note', ''), 'items' => $items, 'show_disc' => $d['disc'] > 0, 'show_ret' => $anyRet, 'show_brk' => (bool)cfg('break_note', ''), 'show_prs' => $anyPers && !$allDig, 'show_fil' => $anyFiles && !$anyPers && !$allDig, 'show_gen' => !$anyPers && !$anyFiles && !$allDig, 'show_dig' => $allDig, 'show_upl' => $anyFiles, 'upload' => rtrim((string)cfg('base_url', 'https://aiprints.pl/'), '/') . '/pliki?no=' . rawurlencode($no) . '&t=' . $o['token']];
 $files = ['Regulamin-AiPrints.pdf' => API . '/../docs/regulamin-aiprints.pdf'];
 if ($anyRet) $files['Formularz-odstapienia.pdf'] = API . '/../docs/formularz-odstapienia.pdf';
 send_mail($o['email'], "Zamówienie $no przyjęte – potwierdzenie", tpl('potwierdzenie', $vars), $files, cfg('mail_archive') ?: null);

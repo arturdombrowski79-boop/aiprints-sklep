@@ -4,6 +4,7 @@ declare(strict_types=1);
 error_reporting(E_ALL); ini_set('display_errors', '0'); date_default_timezone_set('Europe/Warsaw');
 
 const API = __DIR__;
+require_once API . '/terminy.php';
 function cfg(string $k, $def = null) {
   static $c = null;
   if ($c === null) $c = is_file(API . '/config.php') ? require API . '/config.php' : [];
@@ -103,7 +104,7 @@ function tpl(string $name, array $vars): string {
     $rows = ''; foreach ($vars['items'] ?? [] as $it) $rows .= strtr($m[1], $it);
     $h = str_replace($m[0], $rows, $h);
   }
-  foreach (['DISC', 'RET', 'BRK', 'PRS', 'GEN', 'FIL', 'UPL', 'FRE'] as $blk) if (empty($vars['show_' . strtolower($blk)])) $h = preg_replace('/<!--' . $blk . '-->.*?<!--\/' . $blk . '-->/s', '', $h);
+  foreach (['DISC', 'RET', 'BRK', 'PRS', 'GEN', 'FIL', 'DIG', 'UPL', 'FRE'] as $blk) if (empty($vars['show_' . strtolower($blk)])) $h = preg_replace('/<!--' . $blk . '-->.*?<!--\/' . $blk . '-->/s', '', $h);
   $rep = []; foreach ($vars as $k => $v) if (is_scalar($v)) $rep['{{' . $k . '}}'] = htmlspecialchars((string)$v, ENT_QUOTES);
   return strtr($h, $rep);
 }
@@ -184,10 +185,12 @@ function order_url(array $o): string {
 }
 function proof_dir(string $no): string { return API . "/data/files/$no/proof"; }
 function proof_file(string $no, int $v): ?string { $g = glob(proof_dir($no) . "/v$v.*") ?: []; return $g[0] ?? null; }
-function ship_by(): string { // planowana wysyłka: 5–10 dni roboczych od dziś
-  $d = new DateTime(); $n = 0; $out = [];
-  while (count($out) < 2) { $d->modify('+1 day'); if ((int)$d->format('N') < 6) { $n++; if ($n === 5 || $n === 10) $out[] = $d->format('j.m'); } }
-  return $out[0] . '–' . $out[1];
+function ship_by(string $created = ''): string { // planowana wysyłka po akceptacji: 5–10 dni roboczych (bez weekendów i przerwy)
+  $T = t_cfg(); $B = (array)($T['break'] ?? []); $X = (array)($T['xmas'] ?? []); $t = t_dzis();
+  $od = t_robocze($t, 5, $B); $do = t_robocze($t, 10, $B);
+  // personalizowane zamówione do XMAS.pers – obiecaliśmy wysyłkę przed przerwą
+  if ($created !== '' && !empty($X['pers']) && substr($created, 0, 10) <= $X['pers'] && !empty($B['from']) && $do >= $B['from'] && $t < $B['from']) { $do = t_przed($B); if ($od > $do) $od = $do; return 'do ' . date('j.m', strtotime($do)); }
+  return date('j.m', strtotime($od)) . '–' . date('j.m', strtotime($do));
 }
 // widok zamówienia dla klienta: kroki, projekt do akceptacji, przesyłka (bez danych wewnętrznych)
 function order_view(array $o): array {
