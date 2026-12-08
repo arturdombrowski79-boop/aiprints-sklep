@@ -96,10 +96,21 @@ def pobierz(dest):
                 if os.path.exists(f): continue
                 q = urllib.parse.urlencode({'filename': im['filename'], 'subfolder': 'ujecia', 'type': 'output'})
                 open(f, 'wb').write(urllib.request.urlopen(f'{COMFY}/view?{q}').read()); n += 1
+    # historia znika przy restarcie ComfyUI – szukamy też plików po nazwie (/view)
+    for j in json.load(open(HERE + '/manifest.json')):
+        for sh in ('packshot', 'wnetrze', 'detal'):
+            for k in range(1, 4):
+                fn = f"{j['slug']}__{sh}_{k:05d}_.png"; f = f'{dest}/{fn}'
+                if os.path.exists(f): continue
+                q = urllib.parse.urlencode({'filename': fn, 'subfolder': 'ujecia', 'type': 'output'})
+                try: data = urllib.request.urlopen(f'{COMFY}/view?{q}', timeout=30).read()
+                except Exception: break
+                open(f, 'wb').write(data); n += 1
     print('pobrano', n, 'do', dest)
 
 
 def main():
+    if '-h' in sys.argv or '--help' in sys.argv: return print(__doc__)
     if '--pobierz' in sys.argv: return pobierz(os.path.expanduser(arg('--pobierz')))
     mx = int(arg('--max', 10**9)); sk = int(arg('--skip', 0))
     done = [OUT] + [os.path.expanduser(d) for d in (arg('--done'),) if d]
