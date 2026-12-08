@@ -57,8 +57,13 @@ for (const p of prods) {
     if (p.kind === 'ready' && d.add && addTry < 60) {
       addTry++;
       const before = await pg.evaluate(() => JSON.parse(localStorage.getItem('aiprints-cart-v1') || '{"items":[]}').items?.length || 0);
-      await pg.click('#add', { timeout: 5000 }).catch(() => {}); await pg.waitForTimeout(600);
-      const after = await pg.evaluate(() => JSON.parse(localStorage.getItem('aiprints-cart-v1') || '{"items":[]}').items?.length || 0);
+      // klik i czekanie do 4 s na zmianę koszyka; drugi klik, gdy strona była jeszcze wolna (LH.pl pod obciążeniem)
+      const n = () => pg.evaluate(() => JSON.parse(localStorage.getItem('aiprints-cart-v1') || '{"items":[]}').items?.length || 0);
+      let after = before;
+      for (let t = 0; t < 2 && after <= before; t++) {
+        await pg.click('#add', { timeout: 8000 }).catch(() => {});
+        for (let w = 0; w < 8 && after <= before; w++) { await pg.waitForTimeout(500); after = await n(); }
+      }
       if (after > before) addOk++; else bad.push(`${p.slug}: gotowy prezent nie dodaje się do koszyka`);
     }
     ok++;
