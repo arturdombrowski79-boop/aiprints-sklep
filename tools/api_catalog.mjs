@@ -2,6 +2,8 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { CREATOR } from '../src/data/creator.js';
 import { qtyTiers, optionsOf, isM2 } from '../src/data/copy.js';
+import { BREAK, XMAS } from '../src/data/config.js';
+import { DNI } from '../src/scripts/terminy.js';
 const B = new URL('..', import.meta.url).pathname; const out = process.argv[2] || B + 'prod/api/catalog.json';
 const cat = JSON.parse(readFileSync(B + 'src/data/catalog.json', 'utf8'));
 const P = {};
@@ -13,5 +15,5 @@ for (const p of cat.products) {
 }
 // kalkulator druku 3D – cenę liczy api/p3d-lib.php z pliku modelu
 P['druk-3d-z-pliku'] = { n: 'Druk 3D z Twojego pliku', b: 0, o: {}, q: [], unit: true, m2: false, kind: 'service', k: 1, until: null, cr: null };
-writeFileSync(out, JSON.stringify({ built: new Date().toISOString(), add: { box: 19, card: 9 }, ship: { '5': 'InPost Paczkomat 24/7', '19.99': 'Kurier DPD', '0': 'Odbiór w pracowni', '0.00': 'Plik do pobrania (link e-mailem)' }, free: 149, products: P }));
+writeFileSync(out, JSON.stringify({ built: new Date().toISOString(), add: { box: 19, card: 9 }, ship: { '5': 'InPost Paczkomat 24/7', '19.99': 'Kurier DPD', '0': 'Odbiór w pracowni', '0.00': 'Plik do pobrania (link e-mailem)' }, free: 149, terminy: { break: BREAK, xmas: XMAS, dni: DNI }, products: P }));
 console.log('api catalog', Object.keys(P).length);

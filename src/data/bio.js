@@ -18,6 +18,6 @@ export const BIO = [
   { t: 'Pamięć i pogrzeb', sub: 'tabliczki, zdjęcia na porcelanie, klepsydry', date: '25.11', link: 'cmentarz-i-pogrzeb',
     slugs: ['tabliczka-krzyz-pleksi', 'zdjecie-nagrobne-porcelana', 'klepsydry', 'obrazki-pamiatkowe-pogrzeb'] },
   { t: 'Prezenty ze zdjęciem', sub: 'kryształ, akryl, puzzle', date: '25.11', link: 'prezenty-ze-zdjeciem',
-    slugs: ['krysztal-zdjecie', 'akryl-polaroid', 'puzzle-akryl-serce'] },
+    slugs: ['krysztal-zdjecie', 'akryl-plakat-filmowy', 'puzzle-akryl-serce'] },
   { t: 'Fototapety na wymiar', sub: 'z Twojego zdjęcia', date: '24.11', link: 'fototapeta', slugs: ['fototapeta'] },
 ];

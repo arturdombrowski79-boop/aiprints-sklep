@@ -107,7 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
   } elseif (($_POST['a'] ?? '') === 'stage' && in_array($_POST['s'] ?? '', ['design', 'production'], true)) {
     $sg = $_POST['s']; $d['stage'] = $sg; $d['log'][] = ['at' => date('c'), 'm' => $sg === 'design' ? 'Pracownia przygotowuje projekt' : 'Zamówienie w produkcji'];
-    if ($sg === 'production') $d['shipBy'] = $d['shipBy'] ?? ship_by();
+    if ($sg === 'production') $d['shipBy'] = $d['shipBy'] ?? ship_by((string)$o['created']);
     db()->prepare('UPDATE orders SET data=? WHERE no=?')->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
     $ok = true; if ($sg === 'production' && !empty($_POST['mail'])) $ok = send_mail($o['email'], "Zaczynamy produkcję – zamówienie $no", tpl('produkcja', ['no' => $no, 'first' => $first, 'shipBy' => $d['shipBy'], 'orderUrl' => order_url($o)]), [], cfg('mail_archive') ?: null);
     $msg = ($sg === 'design' ? 'Krok: przygotowujemy projekt (klient widzi to w koncie).' : 'Krok: w produkcji.') . ($sg === 'production' && !empty($_POST['mail']) ? ($ok ? ' Wysłano mail do klienta.' : ' Mail się nie wysłał.') : '');
@@ -137,6 +137,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       db()->prepare('UPDATE orders SET data=? WHERE no=?')->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
       $msg = $ok ? 'Wiadomość wysłana do klienta (temat: „Wiadomość w sprawie zamówienia ' . $no . '”) i zapisana w historii.' : 'Wiadomość zapisana w historii, ale mail się nie wysłał – sprawdź pocztę na serwerze.';
     }
+  } elseif (($_POST['a'] ?? '') === 'code') {
+    $k = strtoupper(preg_replace('/[^A-Za-z0-9_-]/', '', (string)($_POST['k'] ?? ''))); $pc = (float)str_replace(',', '.', (string)($_POST['p'] ?? '0'));
+    $file = is_file(CODES_FILE) ? (array)json_decode((string)file_get_contents(CODES_FILE), true) : [];
+    if ($k === '' || strlen($k) > 40) $msg = 'Wpisz kod (litery i cyfry).';
+    elseif (!empty($_POST['del'])) { unset($file[$k]); $msg = codes_save($file) ? (isset(cfg('codes', [])[$k]) ? "Kod $k jest też w config.php – tam usuwa się go przez SSH." : "Usunięto kod $k.") : 'Nie udało się zapisać.'; }
+    elseif ($pc <= 0 || $pc >= 100) $msg = 'Rabat od 1 do 99%.';
+    else { $file[$k] = $pc; $msg = codes_save($file) ? "Kod $k = $pc% zapisany – działa od razu." : 'Nie udało się zapisać.'; }
   } elseif (($_POST['a'] ?? '') === 'ready') {
     $d['shipping'] = ['carrier' => 'Odbiór w pracowni', 'tracking' => '', 'at' => date('c')]; $d['log'][] = ['at' => date('c'), 'm' => 'Gotowe do odbioru w pracowni'];
     db()->prepare("UPDATE orders SET status='ready', data=? WHERE no=?")->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
@@ -202,4 +209,10 @@ $pickup = (float)($d['ship'] ?? 1) == 0 && str_contains((string)($d['shipName'] 
 <?php if ($pickup): ?><form method="post" action="<?= $esc($self) ?>" style="margin-top:12px"><input type="hidden" name="a" value="ready"><button>Gotowe do odbioru – powiadom klienta</button></form><?php endif; ?>
 <p class="m">Numer przesyłki skopiuj z Apaczki (albo z InPost/DPD) po nadaniu paczki. Klient dostanie mail z linkiem do śledzenia.</p></div>
 <?php endif; ?>
+<details class="c"><summary><b>Kody rabatowe (<?= count(codes()) ?>)</b> <span class="m">– wspólne dla całego sklepu</span></summary>
+<ul><?php foreach (codes() as $ck => $cp): ?><li><b><?= $esc($ck) ?></b> – <?= $esc((string)$cp) ?>%<?= isset(cfg('codes', [])[$ck]) ? ' <span class="m">(config.php)</span>' : '' ?></li><?php endforeach; ?></ul>
+<form method="post" action="<?= $esc($self) ?>" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="hidden" name="a" value="code">
+<input name="k" placeholder="KOD" required maxlength="40" style="text-transform:uppercase;width:160px"><input name="p" placeholder="%" inputmode="decimal" style="width:70px">
+<button>Zapisz kod</button><button name="del" value="1" style="background:#a33" onclick="return confirm('Usunąć ten kod?')">Usuń</button></form>
+<p class="m">Klient może wpisać kod małymi lub wielkimi literami. Kod działa bez daty ważności i limitu użyć, dopóki go nie usuniesz.</p></details>
 </main></body></html>

@@ -4,10 +4,22 @@ declare(strict_types=1);
 error_reporting(E_ALL); ini_set('display_errors', '0'); date_default_timezone_set('Europe/Warsaw');
 
 const API = __DIR__;
+require_once API . '/terminy.php';
 function cfg(string $k, $def = null) {
   static $c = null;
   if ($c === null) $c = is_file(API . '/config.php') ? require API . '/config.php' : [];
   return $c[$k] ?? $def;
+}
+// Kody rabatowe: 'codes' z config.php + api/data/codes.json (zmieniane z panelu albo workflow „Kody rabatowe”). Klucze WIELKIMI literami.
+const CODES_FILE = API . '/data/codes.json';
+function codes(): array {
+  $c = [];
+  foreach ([(array)cfg('codes', []), is_file(CODES_FILE) ? (array)json_decode((string)file_get_contents(CODES_FILE), true) : []] as $src)
+    foreach ($src as $k => $v) { $k = strtoupper(trim((string)$k)); $v = (float)$v; if ($k !== '') $c[$k] = $v; }
+  return array_filter($c, fn($v) => $v > 0 && $v < 100);
+}
+function codes_save(array $file): bool {
+  ksort($file); return file_put_contents(CODES_FILE, json_encode($file, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX) !== false;
 }
 function out($data, int $code = 200): never {
   http_response_code($code); header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store');
@@ -92,7 +104,7 @@ function tpl(string $name, array $vars): string {
     $rows = ''; foreach ($vars['items'] ?? [] as $it) $rows .= strtr($m[1], $it);
     $h = str_replace($m[0], $rows, $h);
   }
-  foreach (['DISC', 'RET', 'BRK', 'PRS', 'GEN', 'FIL', 'UPL', 'FRE', 'DIG'] as $blk) if (empty($vars['show_' . strtolower($blk)])) $h = preg_replace('/<!--' . $blk . '-->.*?<!--\/' . $blk . '-->/s', '', $h);
+  foreach (['DISC', 'RET', 'BRK', 'PRS', 'GEN', 'FIL', 'DIG', 'UPL', 'FRE'] as $blk) if (empty($vars['show_' . strtolower($blk)])) $h = preg_replace('/<!--' . $blk . '-->.*?<!--\/' . $blk . '-->/s', '', $h);
   $rep = []; foreach ($vars as $k => $v) if (is_scalar($v)) $rep['{{' . $k . '}}'] = htmlspecialchars((string)$v, ENT_QUOTES);
   return strtr($h, $rep);
 }
@@ -173,10 +185,12 @@ function order_url(array $o): string {
 }
 function proof_dir(string $no): string { return API . "/data/files/$no/proof"; }
 function proof_file(string $no, int $v): ?string { $g = glob(proof_dir($no) . "/v$v.*") ?: []; return $g[0] ?? null; }
-function ship_by(): string { // planowana wysyłka: 5–10 dni roboczych od dziś
-  $d = new DateTime(); $n = 0; $out = [];
-  while (count($out) < 2) { $d->modify('+1 day'); if ((int)$d->format('N') < 6) { $n++; if ($n === 5 || $n === 10) $out[] = $d->format('j.m'); } }
-  return $out[0] . '–' . $out[1];
+function ship_by(string $created = ''): string { // planowana wysyłka po akceptacji: 5–10 dni roboczych (bez weekendów i przerwy)
+  $T = t_cfg(); $B = (array)($T['break'] ?? []); $X = (array)($T['xmas'] ?? []); $t = t_dzis();
+  $od = t_robocze($t, 5, $B); $do = t_robocze($t, 10, $B);
+  // personalizowane zamówione do XMAS.pers – obiecaliśmy wysyłkę przed przerwą
+  if ($created !== '' && !empty($X['pers']) && substr($created, 0, 10) <= $X['pers'] && !empty($B['from']) && $do >= $B['from'] && $t < $B['from']) { $do = t_przed($B); if ($od > $do) $od = $do; return 'do ' . date('j.m', strtotime($do)); }
+  return date('j.m', strtotime($od)) . '–' . date('j.m', strtotime($do));
 }
 // widok zamówienia dla klienta: kroki, projekt do akceptacji, przesyłka (bez danych wewnętrznych)
 function order_view(array $o): array {
@@ -204,7 +218,7 @@ function nl_subscribe(string $email, string $src): string {
   $consent = 'Chcę otrzymywać newsletter AiPrints.pl (nowości, pomysły na prezenty, rabaty) na podany adres e-mail. Zgodę mogę wycofać w każdej chwili.';
   $db->prepare('INSERT OR REPLACE INTO subscribers (email, status, token, src, consent, created, iph) VALUES (?,?,?,?,?,?,?)')->execute([$email, 'pending', $tok, $src, $consent, date('c'), $iph]);
   $base = rtrim((string)cfg('base_url', 'https://aiprints.pl/'), '/'); $code = (string)cfg('nl_code', 'WITAMY10');
-  $html = tpl('newsletter', ['confirmUrl' => $base . '/api/newsletter.php?a=ok&t=' . $tok, 'welcome' => $code, 'welcomePct' => (string)(int)(cfg('codes', [])[$code] ?? 10)]);
+  $html = tpl('newsletter', ['confirmUrl' => $base . '/api/newsletter.php?a=ok&t=' . $tok, 'welcome' => $code, 'welcomePct' => (string)(int)(codes()[$code] ?? 10)]);
   if (!send_mail($email, 'Potwierdź zapis do newslettera AiPrints.pl', $html)) return 'mailfail';
   ev_bump('nl', $src);
   return 'sent';
