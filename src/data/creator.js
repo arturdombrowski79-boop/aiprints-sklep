@@ -6,6 +6,9 @@ const GARMENT = [
   ['Butelkowa zieleń', '#1f4d3a'], ['Pudrowy róż', '#e8b4b8'], ['Błękitny', '#8ec5e8'], ['Żółty', '#f6c945'],
 ];
 const TUMBLER = [['Biały', '#ffffff'], ['Czarny', '#232325'], ['Granatowy', '#24324f'], ['Miętowy', '#a8dcc8'], ['Różowy', '#f2b8c6'], ['Grafitowy', '#55585c']];
+// 9.12: grawer laserowy na kubkach – tylko kolory, które mamy albo kupujemy w xTool (tumbler 20 oz). Różowego/miętowego/białego nie ma skąd wziąć.
+const TUMBLER_LASER = [['Ceglasty', '#9a4b3d'], ['Czarny', '#232325'], ['Granatowy', '#24324f']];
+const TUMBLER_NOTE = 'Ceglasty mamy od ręki. Czarny i granatowy zamawiamy w xTool – mieszczą się w terminie realizacji.';
 const PLATE = [['Biały akryl', '#ffffff'], ['Czarny akryl', '#151515'], ['Złote lustro', '#d4ab45'], ['Srebrne lustro', '#c3c7cc'], ['Grafit', '#4a4d52']];
 const CASE = [['Biały', '#ffffff'], ['Czarny', '#1d1d1f'], ['Pudrowy róż', '#e8b4b8'], ['Miętowy', '#a8dcc8'], ['Lawendowy', '#c9b8e6'], ['Granatowy', '#24324f']];
 const MUG = [['Biały', '#ffffff'], ['Czarny', '#232325'], ['Różowy', '#f2b8c6'], ['Błękitny', '#9fd0ee'], ['Miętowy', '#a8dcc8']];
@@ -16,7 +19,7 @@ const tee = { mock: true, colors: GARMENT, sizes: ['S', 'M', 'L', 'XL', 'XXL', '
 const hoodie = { mock: true, colors: GARMENT, sizes: ['S', 'M', 'L', 'XL', 'XXL', '3XL'], mode: 'print',
   sides: [{ id: 'front', name: 'Przód', img: 'img/mk/bluza-przod.webp', area: [35, 29, 30, 25], mm: [250, 210] },
           { id: 'back', name: 'Tył', img: 'img/mk/bluza-tyl.webp', area: [32, 30, 36, 42], mm: [300, 350], extra: 25 }] };
-const tumbler = (mode) => ({ mock: true, colors: TUMBLER, mode, ink: mode === 'laser' ? '#cfd3d7' : null,
+const tumbler = (mode) => ({ mock: true, colors: mode === 'laser' ? TUMBLER_LASER : TUMBLER, colorNote: mode === 'laser' ? TUMBLER_NOTE : null, mode, ink: mode === 'laser' ? '#cfd3d7' : null,
   sides: [{ id: 'front', name: 'Przód', img: 'img/mk/tumbler.webp', area: [35, 24, 30, 54], mm: [70, 130] }] });
 const plate = { mock: true, colors: PLATE, mode: 'print', bg: 'linear-gradient(180deg,#e9eaeb,#d9dadc)',
   sides: [{ id: 'front', name: 'Tabliczka', img: 'img/mk/tabliczka.webp', area: [12, 24, 76, 52], mm: [300, 200] }] };
@@ -34,7 +37,9 @@ export const CREATOR = {
   'koszulka-firmowa-flex': tee, 'koszulka-logo-imie-flex': tee, 'bluza-firmowa-flex': hoodie, 'koszulka-sportowa-sublimacja': tee,
   'kubek-z-nadrukiem': { mock: true, colors: MUG, mode: 'print', sides: [{ id: 'front', name: 'Przód', img: 'img/mk/kubek.webp', area: [13, 28, 46, 42], mm: [90, 80] }] },
   'tumbler-uv-kolor': tumbler('print'),
-  'termos-logo': tumbler('laser'),
+  // 9.12: termos = butelka 500 ml (jak na zdjęciach), nie tumbler; matowe butelki bez nadruku kupujemy na Allegro w wybranym kolorze
+  'termos-logo': one('bidon', [37, 32, 25.6, 52], [70, 142], { mock: true, colors: TUMBLER, mode: 'laser', ink: '#cfd3d7', name: 'Termos',
+    colorNote: 'Matową butelkę w wybranym kolorze kupujemy pod Twoje zamówienie – mieści się w terminie realizacji.' }),
   'kubek-termiczny-grawer': tumbler('laser'),
   'tabliczka-drzwi': plate, 'tabliczka-logo-salon': plate, 'tabliczka-adres-dystanse': plate, 'tabliczka-scienna-qr': plate, 'tabliczki-pomieszczenia': plate,
   'szyld-okragly-logo': round, 'szyld-okragly-led': round,
