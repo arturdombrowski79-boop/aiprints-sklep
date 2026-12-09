@@ -140,7 +140,9 @@
  },
  "breloki-klub": {
   "gallery": [
-   "img/hf/breloki-klub-1.jpg"
+   "img/hf/breloki-klub-1.jpg",
+   "img/hf/breloki-klub-f1.jpg",
+   "img/hf/breloki-klub-f3.jpg"
   ],
   "card": "img/hf/breloki-klub-1.jpg"
  },
@@ -178,7 +180,10 @@
  },
  "swieca-szklo-imie": {
   "gallery": [
-   "img/hf/swieca-szklo-imie-1.jpg"
+   "img/hf/swieca-szklo-imie-1.jpg",
+   "img/hf/swieca-szklo-imie-f1.jpg",
+   "img/hf/swieca-szklo-imie-f2.jpg",
+   "img/hf/swieca-szklo-imie-f3.jpg"
   ],
   "card": "img/hf/swieca-szklo-imie-1.jpg"
  },
@@ -190,7 +195,10 @@
  },
  "akryl-nasza-data": {
   "gallery": [
-   "img/hf/akryl-nasza-data-1.jpg"
+   "img/hf/akryl-nasza-data-1.jpg",
+   "img/hf/akryl-nasza-data-f1.jpg",
+   "img/hf/akryl-nasza-data-f2.jpg",
+   "img/hf/akryl-nasza-data-f3.jpg"
   ],
   "card": "img/hf/akryl-nasza-data-1.jpg"
  },
@@ -276,7 +284,10 @@
  },
  "choinka-3d": {
   "gallery": [
-   "img/hf/choinka-3d-1.jpg"
+   "img/hf/choinka-3d-1.jpg",
+   "img/hf/choinka-3d-f1.jpg",
+   "img/hf/choinka-3d-f2.jpg",
+   "img/hf/choinka-3d-f3.jpg"
   ],
   "card": "img/hf/choinka-3d-1.jpg"
  },
@@ -296,13 +307,16 @@
  },
  "tabliczki-pomieszczenia": {
   "gallery": [
-   "img/hf/tabliczki-pomieszczenia-1.jpg"
+   "img/hf/tabliczki-pomieszczenia-1.jpg",
+   "img/hf/tabliczki-pomieszczenia-f1.jpg"
   ],
   "card": "img/hf/tabliczki-pomieszczenia-1.jpg"
  },
  "brelok-akryl-zdjecie": {
   "gallery": [
-   "img/hf/brelok-akryl-zdjecie-1.jpg"
+   "img/hf/brelok-akryl-zdjecie-1.jpg",
+   "img/hf/brelok-akryl-zdjecie-f1.jpg",
+   "img/hf/brelok-akryl-zdjecie-f2.jpg"
   ],
   "card": "img/hf/brelok-akryl-zdjecie-1.jpg"
  },
@@ -381,13 +395,16 @@
  },
  "fotopanel-aluminium": {
   "gallery": [
-   "img/hf/fotopanel-aluminium-1.jpg"
+   "img/hf/fotopanel-aluminium-1.jpg",
+   "img/hf/fotopanel-aluminium-f1.jpg"
   ],
   "card": "img/hf/fotopanel-aluminium-1.jpg"
  },
  "tabliczka-opinie-sciana": {
   "gallery": [
-   "img/hf/tabliczka-opinie-sciana-1.jpg"
+   "img/hf/tabliczka-opinie-sciana-1.jpg",
+   "img/hf/tabliczka-opinie-sciana-f1.jpg",
+   "img/hf/tabliczka-opinie-sciana-f3.jpg"
   ],
   "card": "img/hf/tabliczka-opinie-sciana-1.jpg"
  },
@@ -399,7 +416,10 @@
  },
  "lusterko-logo": {
   "gallery": [
-   "img/hf/lusterko-logo-1.jpg"
+   "img/hf/lusterko-logo-1.jpg",
+   "img/hf/lusterko-logo-f1.jpg",
+   "img/hf/lusterko-logo-f2.jpg",
+   "img/hf/lusterko-logo-f3.jpg"
   ],
   "card": "img/hf/lusterko-logo-1.jpg"
  },
@@ -418,13 +438,18 @@
  },
  "zdjecie-na-drewnie": {
   "gallery": [
-   "img/hf/zdjecie-na-drewnie-1.jpg"
+   "img/hf/zdjecie-na-drewnie-1.jpg",
+   "img/hf/zdjecie-na-drewnie-f1.jpg",
+   "img/hf/zdjecie-na-drewnie-f2.jpg"
   ],
   "card": "img/hf/zdjecie-na-drewnie-1.jpg"
  },
  "kartka-drewniana": {
   "gallery": [
-   "img/hf/kartka-drewniana-1.jpg"
+   "img/hf/kartka-drewniana-1.jpg",
+   "img/hf/kartka-drewniana-f1.jpg",
+   "img/hf/kartka-drewniana-f2.jpg",
+   "img/hf/kartka-drewniana-f3.jpg"
   ],
   "card": "img/hf/kartka-drewniana-1.jpg"
  },
@@ -448,7 +473,9 @@
  },
  "tabliczka-scienna-qr": {
   "gallery": [
-   "img/hf/tabliczka-scienna-qr-1.jpg"
+   "img/hf/tabliczka-scienna-qr-1.jpg",
+   "img/hf/tabliczka-scienna-qr-f1.jpg",
+   "img/hf/tabliczka-scienna-qr-f3.jpg"
   ],
   "card": "img/hf/tabliczka-scienna-qr-1.jpg"
  },
@@ -460,7 +487,9 @@
  },
  "akryl-obrys": {
   "gallery": [
-   "img/hf/akryl-obrys-1.jpg"
+   "img/hf/akryl-obrys-1.jpg",
+   "img/hf/akryl-obrys-f1.jpg",
+   "img/hf/akryl-obrys-f2.jpg"
   ],
   "card": "img/hf/akryl-obrys-1.jpg"
  },
@@ -608,7 +637,8 @@
  },
  "wizytowki-lakier-3d": {
   "gallery": [
-   "img/hf/wizytowki-lakier-3d-1.jpg"
+   "img/hf/wizytowki-lakier-3d-1.jpg",
+   "img/hf/wizytowki-lakier-3d-f1.jpg"
   ],
   "card": "img/hf/wizytowki-lakier-3d-1.jpg"
  },
@@ -636,7 +666,8 @@
  },
  "rollup-salon": {
   "gallery": [
-   "img/hf/rollup-salon-1.jpg"
+   "img/hf/rollup-salon-1.jpg",
+   "img/hf/rollup-salon-f1.jpg"
   ],
   "card": "img/hf/rollup-salon-1.jpg"
  },
@@ -660,7 +691,9 @@
  },
  "tabliczka-logo-salon": {
   "gallery": [
-   "img/hf/tabliczka-logo-salon-1.jpg"
+   "img/hf/tabliczka-logo-salon-1.jpg",
+   "img/hf/tabliczka-logo-salon-f1.jpg",
+   "img/hf/tabliczka-logo-salon-f3.jpg"
   ],
   "card": "img/hf/tabliczka-logo-salon-1.jpg"
  },
@@ -705,7 +738,8 @@
  },
  "logo-na-lade": {
   "gallery": [
-   "img/hf/logo-na-lade-1.jpg"
+   "img/hf/logo-na-lade-1.jpg",
+   "img/hf/logo-na-lade-f1.jpg"
   ],
   "card": "img/hf/logo-na-lade-1.jpg"
  },
@@ -729,7 +763,10 @@
  },
  "stojak-wizytowki-qr": {
   "gallery": [
-   "img/hf/stojak-wizytowki-qr-1.jpg"
+   "img/hf/stojak-wizytowki-qr-1.jpg",
+   "img/hf/stojak-wizytowki-qr-f1.jpg",
+   "img/hf/stojak-wizytowki-qr-f2.jpg",
+   "img/hf/stojak-wizytowki-qr-f3.jpg"
   ],
   "card": "img/hf/stojak-wizytowki-qr-1.jpg"
  },
@@ -820,7 +857,8 @@
  },
  "szyld-okragly-led": {
   "gallery": [
-   "img/hf/szyld-okragly-led-1.jpg"
+   "img/hf/szyld-okragly-led-1.jpg",
+   "img/hf/szyld-okragly-led-f1.jpg"
   ],
   "card": "img/hf/szyld-okragly-led-1.jpg"
  },
@@ -897,7 +935,10 @@
  },
  "stojak-wifi-qr": {
   "gallery": [
-   "img/hf/stojak-wifi-qr-1.jpg"
+   "img/hf/stojak-wifi-qr-1.jpg",
+   "img/hf/stojak-wifi-qr-f1.jpg",
+   "img/hf/stojak-wifi-qr-f2.jpg",
+   "img/hf/stojak-wifi-qr-f3.jpg"
   ],
   "card": "img/hf/stojak-wifi-qr-1.jpg"
  },
@@ -909,13 +950,19 @@
  },
  "bombka-dab": {
   "gallery": [
-   "img/hf/bombka-dab-1.jpg"
+   "img/hf/bombka-dab-1.jpg",
+   "img/hf/bombka-dab-f1.jpg",
+   "img/hf/bombka-dab-f2.jpg",
+   "img/hf/bombka-dab-f3.jpg"
   ],
   "card": "img/hf/bombka-dab-1.jpg"
  },
  "mapa-miasta": {
   "gallery": [
-   "img/hf/mapa-miasta-1.jpg"
+   "img/hf/mapa-miasta-1.jpg",
+   "img/hf/mapa-miasta-f1.jpg",
+   "img/hf/mapa-miasta-f2.jpg",
+   "img/hf/mapa-miasta-f3.jpg"
   ],
   "card": "img/hf/mapa-miasta-1.jpg"
  },
@@ -1009,7 +1056,8 @@
  },
  "piktogram-wc": {
   "gallery": [
-   "img/hf/piktogram-wc-1.jpg"
+   "img/hf/piktogram-wc-1.jpg",
+   "img/hf/piktogram-wc-f1.jpg"
   ],
   "card": "img/hf/piktogram-wc-1.jpg"
  },
@@ -1102,7 +1150,8 @@
  },
  "wizytownik-lustro": {
   "gallery": [
-   "img/hf/wizytownik-lustro-1.jpg"
+   "img/hf/wizytownik-lustro-1.jpg",
+   "img/hf/wizytownik-lustro-f1.jpg"
   ],
   "card": "img/hf/wizytownik-lustro-1.jpg"
  },
@@ -1213,7 +1262,9 @@
  },
  "tabliczki-drzwi-salon": {
   "gallery": [
-   "img/hf/tabliczki-drzwi-salon-1.jpg"
+   "img/hf/tabliczki-drzwi-salon-1.jpg",
+   "img/hf/tabliczki-drzwi-salon-f1.jpg",
+   "img/hf/tabliczki-drzwi-salon-f2.jpg"
   ],
   "card": "img/hf/tabliczki-drzwi-salon-1.jpg"
  },
@@ -1237,7 +1288,8 @@
  },
  "szyld-ramka-znaki": {
   "gallery": [
-   "img/hf/szyld-ramka-znaki-1.jpg"
+   "img/hf/szyld-ramka-znaki-1.jpg",
+   "img/hf/szyld-ramka-znaki-f1.jpg"
   ],
   "card": "img/hf/szyld-ramka-znaki-1.jpg"
  },
@@ -1440,7 +1492,9 @@
  },
  "retusz-starych-zdjec": {
   "gallery": [
-   "img/hf/retusz-starych-zdjec-1.jpg"
+   "img/hf/retusz-starych-zdjec-1.jpg",
+   "img/hf/retusz-starych-zdjec-f1.jpg",
+   "img/hf/retusz-starych-zdjec-f2.jpg"
   ],
   "card": "img/hf/retusz-starych-zdjec-1.jpg"
  },
@@ -1518,7 +1572,9 @@
  },
  "skarpetki-ze-zdjeciem": {
   "gallery": [
-   "img/hf/skarpetki-ze-zdjeciem-1.jpg"
+   "img/hf/skarpetki-ze-zdjeciem-1.jpg",
+   "img/hf/skarpetki-ze-zdjeciem-f1.jpg",
+   "img/hf/skarpetki-ze-zdjeciem-f2.jpg"
   ],
   "card": "img/hf/skarpetki-ze-zdjeciem-1.jpg"
  },
@@ -1687,7 +1743,8 @@
  },
  "kubek-szklany-nadruk": {
   "gallery": [
-   "img/hf/kubek-szklany-nadruk-1.jpg"
+   "img/hf/kubek-szklany-nadruk-1.jpg",
+   "img/hf/kubek-szklany-nadruk-f2.jpg"
   ],
   "card": "img/hf/kubek-szklany-nadruk-1.jpg"
  },
@@ -1723,7 +1780,8 @@
  },
  "oznakowanie-gabinetu": {
   "gallery": [
-   "img/hf/oznakowanie-gabinetu-1.jpg"
+   "img/hf/oznakowanie-gabinetu-1.jpg",
+   "img/hf/oznakowanie-gabinetu-f1.jpg"
   ],
   "card": "img/hf/oznakowanie-gabinetu-1.jpg"
  },
@@ -1748,7 +1806,8 @@
  },
  "fine-art-imprime": {
   "gallery": [
-   "img/hf/fine-art-imprime-1.jpg"
+   "img/hf/fine-art-imprime-1.jpg",
+   "img/hf/fine-art-imprime-f2.jpg"
   ],
   "card": "img/hf/fine-art-imprime-1.jpg"
  },
@@ -1963,19 +2022,25 @@
  },
  "podkladki-pod-kubek-zdjecie": {
   "gallery": [
-   "img/hf/podkladki-pod-kubek-zdjecie-1.jpg"
+   "img/hf/podkladki-pod-kubek-zdjecie-1.jpg",
+   "img/hf/podkladki-pod-kubek-zdjecie-f1.jpg"
   ],
   "card": "img/hf/podkladki-pod-kubek-zdjecie-1.jpg"
  },
  "worek-na-kapcie-imie": {
   "gallery": [
-   "img/hf/worek-na-kapcie-imie-1.jpg"
+   "img/hf/worek-na-kapcie-imie-1.jpg",
+   "img/hf/worek-na-kapcie-imie-f1.jpg",
+   "img/hf/worek-na-kapcie-imie-f2.jpg"
   ],
   "card": "img/hf/worek-na-kapcie-imie-1.jpg"
  },
  "kubek-dziecko-nietlukacy": {
   "gallery": [
-   "img/hf/kubek-dziecko-nietlukacy-1.jpg"
+   "img/hf/kubek-dziecko-nietlukacy-1.jpg",
+   "img/hf/kubek-dziecko-nietlukacy-f1.jpg",
+   "img/hf/kubek-dziecko-nietlukacy-f2.jpg",
+   "img/hf/kubek-dziecko-nietlukacy-f3.jpg"
   ],
   "card": "img/hf/kubek-dziecko-nietlukacy-1.jpg"
  },
@@ -1987,7 +2052,10 @@
  },
  "zawieszka-zapachowa-auto": {
   "gallery": [
-   "img/hf/zawieszka-zapachowa-auto-1.jpg"
+   "img/hf/zawieszka-zapachowa-auto-1.jpg",
+   "img/hf/zawieszka-zapachowa-auto-f1.jpg",
+   "img/hf/zawieszka-zapachowa-auto-f2.jpg",
+   "img/hf/zawieszka-zapachowa-auto-f3.jpg"
   ],
   "card": "img/hf/zawieszka-zapachowa-auto-1.jpg"
  },
@@ -2026,7 +2094,9 @@
  "doniczka-zaba-3d": {
   "gallery": [
    "img/hf/doniczka-zaba-3d-1.jpg",
-   "img/hf/doniczka-zaba-3d-2.jpg"
+   "img/hf/doniczka-zaba-3d-2.jpg",
+   "img/hf/doniczka-zaba-3d-f1.jpg",
+   "img/hf/doniczka-zaba-3d-f2.jpg"
   ],
   "card": "img/hf/doniczka-zaba-3d-sq.jpg"
  },
@@ -2047,7 +2117,9 @@
  "bombka-azurowa-3d": {
   "gallery": [
    "img/hf/bombka-azurowa-3d-1.jpg",
-   "img/hf/bombka-azurowa-3d-2.jpg"
+   "img/hf/bombka-azurowa-3d-2.jpg",
+   "img/hf/bombka-azurowa-3d-f1.jpg",
+   "img/hf/bombka-azurowa-3d-f2.jpg"
   ],
   "card": "img/hf/bombka-azurowa-3d-sq.jpg"
  },
@@ -2116,5 +2188,35 @@
    "img/hf/montaz-filmu-2.jpg"
   ],
   "card": "img/hf/montaz-filmu-sq.jpg"
+ },
+ "stojak-na-telefon-3d": {
+  "gallery": [
+   "img/hf/stojak-na-telefon-3d-1.jpg",
+   "img/hf/stojak-na-telefon-3d-f1.jpg",
+   "img/hf/stojak-na-telefon-3d-f2.jpg"
+  ],
+  "card": "img/hf/stojak-na-telefon-3d-1.jpg"
+ },
+ "taca-swiateczna-3d": {
+  "gallery": [
+   "img/hf/taca-swiateczna-3d-1.jpg",
+   "img/hf/taca-swiateczna-3d-f1.jpg"
+  ],
+  "card": "img/hf/taca-swiateczna-3d-1.jpg"
+ },
+ "fine-art-baryta-photographique": {
+  "gallery": [
+   "img/hf/fine-art-baryta-photographique-1.jpg",
+   "img/hf/fine-art-baryta-photographique-f2.jpg"
+  ],
+  "card": "img/hf/fine-art-baryta-photographique-1.jpg"
+ },
+ "fine-art-german-etching": {
+  "gallery": [
+   "img/hf/fine-art-german-etching-1.jpg",
+   "img/hf/fine-art-german-etching-f1.jpg",
+   "img/hf/fine-art-german-etching-f2.jpg"
+  ],
+  "card": "img/hf/fine-art-german-etching-1.jpg"
  }
 }
