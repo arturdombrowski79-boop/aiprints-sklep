@@ -311,6 +311,12 @@ function invoice_in(array $in): array {
   if ($f['firm'] === '' || $f['faddr']['street'] === '' || $f['faddr']['city'] === '' || !preg_match('/^\d{2}-\d{3}$/', $f['faddr']['zip'])) fail('Uzupełnij dane do faktury: nazwa firmy, ulica, kod pocztowy (00-000) i miasto');
   return $f;
 }
+// linijka „Dokument sprzedaży” w mailu do klienta
+function doc_sale(array $d): string {
+  if (empty($d['nip'])) return 'paragon';
+  $a = (array)($d['faddr'] ?? []);
+  return 'faktura VAT na firmę: ' . ($d['firm'] ?? '') . ', NIP ' . $d['nip'] . (!empty($a['street']) ? ', ' . $a['street'] . ', ' . ($a['zip'] ?? '') . ' ' . ($a['city'] ?? '') : '');
+}
 // jedna linijka do maila i panelu
 function invoice_txt(array $d): string {
   if (empty($d['nip'])) return 'Paragon';
