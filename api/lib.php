@@ -289,3 +289,31 @@ function remind_tick(): ?array {
   @touch($lock);
   try { return remind_run(); } catch (Throwable $e) { error_log('remind: ' . $e->getMessage()); return ['error' => true]; }
 }
+// NIP do faktury: 10 cyfr + suma kontrolna (wagi 6,5,7,2,3,4,5,6,7)
+function nip_ok(string $n): bool {
+  if (!preg_match('/^\d{10}$/', $n)) return false;
+  $w = [6, 5, 7, 2, 3, 4, 5, 6, 7]; $s = 0; foreach ($w as $i => $x) $s += $x * (int)$n[$i];
+  return $s % 11 === (int)$n[9];
+}
+// adres z wykazu VAT („UL. OKRĘŻNA 98B, 41-500 CHORZÓW”) → ulica / kod / miasto
+function nip_addr(string $a): array {
+  $a = trim($a);
+  if (preg_match('/^(.*),\s*(\d{2}-\d{3})\s+(.+)$/u', $a, $m)) return ['street' => trim($m[1]), 'zip' => $m[2], 'city' => trim($m[3])];
+  return ['street' => $a, 'zip' => '', 'city' => ''];
+}
+// dane do faktury z kasy → zamówienie (paragon albo faktura na firmę)
+function invoice_in(array $in): array {
+  if (($in['doc'] ?? '') !== 'faktura') return ['doc' => 'paragon', 'nip' => '', 'firm' => ''];
+  $t = fn($k, $n) => trim(mb_substr(preg_replace('/\s+/u', ' ', (string)($in['inv'][$k] ?? '')), 0, $n));
+  $nip = preg_replace('/\D/', '', (string)($in['inv']['nip'] ?? ''));
+  $f = ['doc' => 'faktura', 'nip' => $nip, 'firm' => $t('firm', 200), 'faddr' => ['street' => $t('street', 160), 'zip' => $t('zip', 10), 'city' => $t('city', 80)]];
+  if (!nip_ok($nip)) fail('Sprawdź NIP do faktury – powinien mieć 10 cyfr');
+  if ($f['firm'] === '' || $f['faddr']['street'] === '' || $f['faddr']['city'] === '' || !preg_match('/^\d{2}-\d{3}$/', $f['faddr']['zip'])) fail('Uzupełnij dane do faktury: nazwa firmy, ulica, kod pocztowy (00-000) i miasto');
+  return $f;
+}
+// jedna linijka do maila i panelu
+function invoice_txt(array $d): string {
+  if (empty($d['nip'])) return 'Paragon';
+  $a = (array)($d['faddr'] ?? []);
+  return 'FAKTURA na firmę: ' . ($d['firm'] ?? '') . ', NIP ' . $d['nip'] . (!empty($a['street']) ? ', ' . $a['street'] . ', ' . ($a['zip'] ?? '') . ' ' . ($a['city'] ?? '') : '');
+}

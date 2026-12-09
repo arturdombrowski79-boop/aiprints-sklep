@@ -172,7 +172,7 @@ $pickup = (float)($d['ship'] ?? 1) == 0 && str_contains((string)($d['shipName'] 
 <?php if ($msg): ?><div class="c ok"><?= $esc($msg) ?></div><?php endif; ?>
 <div class="c"><h2>Klient</h2><?= $esc($o['name']) ?> · <a href="mailto:<?= $esc($o['email']) ?>"><?= $esc($o['email']) ?></a> · <?= $esc($o['phone']) ?><br>
 <?= $esc(($d['shipName'] ?? '') . (!empty($d['locker']) ? ' ' . $d['locker'] : '')) ?><?= !empty($d['address']) ? ' · ' . $esc($d['address']) : '' ?><br>
-<?= !empty($d['nip']) ? 'Faktura: ' . $esc($d['firm'] ?? '') . ', NIP ' . $esc($d['nip']) . '<br>' : '' ?><span class="m">Razem <?= zl((float)$o['total']) ?> · złożone <?= $esc(date('d.m.Y H:i', strtotime($o['created']))) ?></span></div>
+<b>Dokument:</b> <?= $esc(invoice_txt($d)) ?><br><span class="m">Razem <?= zl((float)$o['total']) ?> · złożone <?= $esc(date('d.m.Y H:i', strtotime($o['created']))) ?></span></div>
 <div class="c"><h2>Pozycje i pliki do produkcji</h2><ol>
 <?php foreach ((array)($d['items'] ?? []) as $i => $it): $fs = $item_files($i); ?>
 <li style="margin-bottom:12px"><b><?= $esc($it['title']) ?></b> × <?= (int)$it['qty'] ?> – <?= zl((float)$it['price']) ?><br><span class="m"><?= $esc(implode(' · ', (array)$it['lines'])) ?></span>
