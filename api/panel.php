@@ -137,6 +137,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       db()->prepare('UPDATE orders SET data=? WHERE no=?')->execute([json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
       $msg = $ok ? 'Wiadomość wysłana do klienta (temat: „Wiadomość w sprawie zamówienia ' . $no . '”) i zapisana w historii.' : 'Wiadomość zapisana w historii, ale mail się nie wysłał – sprawdź pocztę na serwerze.';
     }
+  } elseif (($_POST['a'] ?? '') === 'email') {
+    // zmiana adresu klienta (np. stary adres nieaktywny) – kolejne maile z panelu idą już na nowy
+    $ne = mb_strtolower(trim((string)($_POST['email'] ?? '')));
+    if (!filter_var($ne, FILTER_VALIDATE_EMAIL) || mb_strlen($ne) > 160) $msg = 'Wpisz poprawny adres e-mail.';
+    elseif ($ne === mb_strtolower((string)$o['email'])) $msg = 'To ten sam adres.';
+    else {
+      $old = (string)$o['email']; $d['emails'][] = ['at' => date('c'), 'old' => $old, 'new' => $ne];
+      $d['log'][] = ['at' => date('c'), 'm' => "Zmiana e-maila klienta: $old → $ne"];
+      db()->prepare('UPDATE orders SET email=?, data=? WHERE no=?')->execute([$ne, json_encode($d, JSON_UNESCAPED_UNICODE), $no]);
+      $o['email'] = $ne; $msg = "Adres klienta zmieniony na $ne. Kolejne maile (wiadomość, projekt, wysyłka) pójdą na nowy adres; klient zaloguje się w /konto nowym adresem.";
+    }
   } elseif (($_POST['a'] ?? '') === 'code') {
     $k = strtoupper(preg_replace('/[^A-Za-z0-9_-]/', '', (string)($_POST['k'] ?? ''))); $pc = (float)str_replace(',', '.', (string)($_POST['p'] ?? '0'));
     $file = is_file(CODES_FILE) ? (array)json_decode((string)file_get_contents(CODES_FILE), true) : [];
@@ -193,6 +204,11 @@ $pickup = (float)($d['ship'] ?? 1) == 0 && str_contains((string)($d['shipName'] 
 <?php if (!empty($d['log'])): ?><details style="margin-top:12px"><summary class="m">Historia (<?= count($d['log']) ?>)</summary><ul class="m"><?php foreach (array_reverse($d['log']) as $l): ?><li><?= $esc(date('d.m H:i', strtotime($l['at'])) . ' – ' . $l['m']) ?></li><?php endforeach; ?></ul></details><?php endif; ?>
 </div>
 <?php endif; ?>
+<div class="c"><h2>Adres e-mail klienta</h2>
+<form method="post" action="<?= $esc($self) ?>" style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="a" value="email">
+<input type="email" name="email" required value="<?= $esc($o['email']) ?>" style="flex:1;min-width:220px">
+<button onclick="return confirm('Zmienić adres e-mail klienta?')">Zmień adres</button></form>
+<span class="m">Gdy klient poda nowy adres (stary nieaktywny). Zmiana trafia do historii; potem wyślij „Wiadomość do klienta” – pójdzie już na nowy adres.</span></div>
 <div class="c"><h2>Wiadomość do klienta</h2>
 <?php foreach ((array)($d['msgs'] ?? []) as $mm): ?><div style="background:#f7f7f6;border-radius:12px;padding:10px 12px;margin:0 0 8px"><span class="m"><?= $esc(date('d.m H:i', strtotime($mm['at']))) ?><?= empty($mm['sent']) ? ' · mail NIE wysłany' : ' · wysłano' ?></span><br><?= nl2br($esc($mm['text'])) ?></div><?php endforeach; ?>
 <form method="post" action="<?= $esc($self) ?>" style="display:grid;gap:8px"><input type="hidden" name="a" value="msg">
