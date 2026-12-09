@@ -7385,17 +7385,25 @@
 "name": "Smok flexi 3D – opcjonalnie z imieniem na drewnianej podstawce",
 "cat": "prezenty-z-grawerem",
 "sub": "Dla dzieci",
-"variants": "14 / 27 cm; zimowy, piernikowy, renifer; świecący w ciemności",
+"variants": "zimowy, piernikowy, renifer; świecący w ciemności",
 "priceText": "od 29 zł",
 "price": 29.0,
 "tiers": [
 {
-"k": "Smok",
+"k": "14 cm",
 "p": 29.0
 },
 {
-"k": "Smok + plaster drewna z imieniem",
+"k": "14 cm + plaster drewna z imieniem",
 "p": 44.0
+},
+{
+"k": "27 cm",
+"p": 49.0
+},
+{
+"k": "27 cm + plaster drewna z imieniem",
+"p": 64.0
 }
 ],
 "machine": "Bambu (H2C, X1C, A2L, A1 mini)",
