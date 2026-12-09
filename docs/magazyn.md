@@ -4,6 +4,15 @@ Zebrane z maili (xTool EU-69040/69916/75934, Allegro „Kupiłeś i zapłaciłe�
 
 Ilości = zakupione, nie policzone na półce – Artur koryguje po zużyciu.
 
+## Sprzęt (9.12)
+- xTool X1 (CO₂, dioda galvo, MOPA 60 W, UV 5 W) + obrotnica RA3; prasa do kubków z wkładami (stożkowe itp.); prasa płaska 60×40; GoArt UV A3 + przystawka obrotowa (nieużywana – test przed 1. zamówieniem); HP Latex 375 + Summa S3; Epson P9500, D1000, F500; Xerox C75; Bambu (H2C, X1C, A2L, A1 mini).
+- Brak: maszyna do buttonów. Podwykonawca: printnet.pl.
+
+## Kupujemy pod zamówienie (dostawa ≤48 h, sprawdzone 9.12)
+Allegro „dostawa jutro” (ceny brutto/szt.): poszewka 40×40 4,60–4,99; puzzle A4 6,95; podkładka pod mysz 3,30–9,20; płytka ceramiczna 15×20 7,99 / 20×25 10,69; panel alu do sublimacji 203×76 37,50; łupek/kamień do sublimacji 49,89–63; zegar MDF Ø30 49,99; kubek magiczny 11,99; kubek złoty 13,90; kubek szklany 8,50; kubki ECO FUNNY kolorowe 6,99; skarpetki 10,99–12,99; miś 20 cm 20,99; komin 4,10; ściereczka 2,10; filc zapachowy 3,79–4,89; koszulka bawełna 17,95–19,95; bluza 50–62; fartuch 30,80; folia flex PDMedia 35,90; etui pod model 15–33; karafka 19,99; deska bambusowa 16,99–19,99; skrzynka na wino 30,49; breloki skórzane 10 szt. 59,90; bidon 21,13; znicz 15,99; lampion 14,95; tablica korkowa 90×120 131,99; kaseta roll-up 92; folia magnetyczna 0,8 mm 32,50/mb.
+Agawa: kubek plastikowy nietłukący 330 ml ~14; odblaski; statuetki akrylowe (diament 56,40); porcelana nagrobna (koszyk).
+Szczegóły i braki: /mnt/project-files/audyt-produktow/audyt-2026-12-09.md
+
 | Grupa | Półprodukt | Ilość | Dostawca / zamówienie | Produkt w sklepie | Stan w sklepie |
 |---|---|---|---|---|---|
 | Kryształy | Kryształ K9 prostokąt 5×5×8 cm (stoi pionowo) | 10 | xTool EU-75934 (27.11) | krysztal-zdjecie, krysztal-slub, krysztal-pupil | jest – wariant „Prostokąt 5×5×8” (5.12) |
