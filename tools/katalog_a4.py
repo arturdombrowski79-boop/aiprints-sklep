@@ -90,8 +90,8 @@ page(f'''<p class="eyebrow">O pracowni</p>
 
 # 3. techniki i maszyny
 TECH = [
- dict(t='Grawer i cięcie laserowe CO₂', m='Lasery xTool · źródło CO₂ · przystawka obrotowa RA3', img='img/site/pracownia/laser.jpg',
-      how='Wiązka lasera odparowuje cienką warstwę materiału (grawer) albo przecina go na wylot (cięcie). Linie są ostre, a napis nie zetrze się z czasem, bo jest wypalony w materiale.',
+ dict(t='Grawer i cięcie laserowe', m='Laser xTool X1 · moduły CO₂ i dioda 20 W · przystawka RA3', img='img/site/pracownia/laser.jpg',
+      how='Wiązka lasera odparowuje cienką warstwę materiału (grawer) albo przecina go na wylot (cięcie). Moduł CO₂ tnie akryl i grubsze drewno, dioda 20 W szybko graweruje drewno, skórę i powłoki. Linie są ostre, a napis nie zetrze się z czasem, bo jest wypalony w materiale.',
       mat='drewno, sklejka, MDF, bambus, akryl (plexi), skóra, korek, karton, filc, szkło (matowienie), łupek',
       use=['deski do krojenia, pudełka, skrzynki na wino', 'tabliczki, szyldy, litery i logo z plexi', 'dekoracje warstwowe, ozdoby, zawieszki', 'grawer dookoła na butelkach i szklankach (RA3)', 'gumki do pieczątek'],
       plus='Trwały, czysty grawer bez farby; precyzyjne cięcie kształtów z pliku. Ze względów bezpieczeństwa nie tniemy PVC ani pianki PU.', rx=r'xTool X1 \(CO|RA3'),
@@ -100,7 +100,7 @@ TECH = [
       mat='stal nierdzewna, aluminium anodowane, mosiądz, metale powlekane, niektóre tworzywa',
       use=['nieśmiertelniki i zdjęcia na blasze', 'biżuteria: naszyjniki, bransoletki', 'termosy, długopisy, wizytówki metalowe', 'monety pamiątkowe, tabliczki znamionowe'],
       plus='Odporne na ścieranie, wodę i zmywarkę; drobne napisy i zdjęcia w wysokiej rozdzielczości.', rx=r'MOPA'),
- dict(t='Grawer 3D w krysztale i szkle', m='Laser xTool UV 5 W', img='img/f/krysztal-para-sq.jpg',
+ dict(t='Grawer 3D w krysztale i szkle', m='Laser xTool X1 · moduł UV 5 W', img='img/f/krysztal-para-sq.jpg',
       how='Laser ultrafioletowy tworzy wewnątrz kryształu K9 tysiące mikroskopijnych punktów. Ze zdjęcia powstaje przestrzenny obraz zawieszony w środku bryły – powierzchnia zostaje gładka.',
       mat='kryształ K9 (prostokąty, serce, kość), szkło, akryl, tworzywa wrażliwe na UV',
       use=['kryształy ze zdjęciem pary, rodziny, pupila', 'statuetki i medale kryształowe', 'zawieszki kryształowe na choinkę', 'precyzyjne znakowanie szkła'],
@@ -115,18 +115,18 @@ TECH = [
       mat='szkło, metal, plastik, drewno lakierowane, kask, motocykl, butelka, kubek – każda twarda, gładka powierzchnia',
       use=['logo na szkło i opakowania', 'oznaczenia na sprzęt i motocykle', 'naklejki na kubki, butelki, laptopy'],
       plus='Wygląda jak nadruk fabryczny, wytrzymuje mycie; arkusz 30×40 cm mieści wiele wzorów.', rx=r'UV DTF'),
- dict(t='Druk lateksowy wielkoformatowy', m='HP Latex 375 · szerokość do 1,6 m', img='img/site/pracownia/plotter.jpg',
-      how='Farby lateksowe na bazie wody utrwalane ciepłem: wydruk wychodzi suchy, bez zapachu, odporny na słońce i deszcz. Nadaje się do wnętrz – także sal dziecięcych.',
+ dict(t='Druk lateksowy wielkoformatowy', m='HP Latex 375 · RIP Caldera · szerokość do 1,6 m', img='img/site/pracownia/plotter.jpg',
+      how='Farby lateksowe na bazie wody utrwalane ciepłem, pliki przygotowuje RIP Caldera: wydruk wychodzi suchy, bez zapachu, odporny na słońce i deszcz. Nadaje się do wnętrz – także sal dziecięcych.',
       mat='banery, siatki mesh, folie samoprzylepne, folia OWV, fototapety (flizelina), płótno, papier plakatowy',
       use=['banery i siatki na ogrodzenie', 'fototapety i tapety na wymiar', 'oklejanie witryn i drzwi', 'plakaty A2–B0, roll-upy, potykacze'],
       plus='Duże formaty w żywych kolorach, bez rozpuszczalników; montaż oznakowania na Śląsku.', rx=r'Latex'),
- dict(t='Cięcie ploterem i naklejki po obrysie', m='Ploter tnący Summa S3', img='img/site/pracownia/naklejki.jpg',
-      how='Nóż plotera wycina folię dokładnie po linii z pliku – także po obrysie wydrukowanej grafiki, dzięki znacznikom odczytywanym przez czujnik optyczny.',
+ dict(t='Cięcie ploterem i naklejki po obrysie', m='Ploter tnący Summa S3 · OPOS', img='img/site/pracownia/naklejki.jpg',
+      how='Nóż plotera wycina folię dokładnie po linii z pliku – także po obrysie wydrukowanej grafiki, dzięki znacznikom odczytywanym przez czujnik optyczny OPOS.',
       mat='folie samoprzylepne kolorowe i wylewane, folia mrożona, flex do odzieży, wydruki z HP Latex',
       use=['litery i logo z folii na witryny i auta', 'naklejki po obrysie, etykiety', 'grafiki ścienne, szablony', 'folia flex na koszulki'],
       plus='Napisy z jednolitej folii bez tła, precyzyjne kształty, odporność na warunki zewnętrzne.', rx=r'Summa'),
- dict(t='Druk fine art (giclée) i Digigraphie®', m='Epson SureColor P9500 · 12 kolorów · do 44" · monitor EIZO ColorEdge CG319X', img='img/site/pracownia/fine-art.jpg',
-      how='Druk pigmentowy giclée na papierach muzealnych. Kolor przygotowujemy na monitorze EIZO z kalibracją sprzętową, a dla artystów wydajemy certyfikowane edycje Digigraphie® by Epson.',
+ dict(t='Druk fine art (giclée) i Digigraphie®', m='Epson SureColor P9500 · RIP Mirage · do 44" · EIZO ColorEdge CG319X', img='img/site/pracownia/fine-art.jpg',
+      how='Druk pigmentowy giclée na papierach muzealnych. Kolor przygotowujemy na monitorze EIZO z kalibracją sprzętową, a drukujemy przez RIP Mirage z profilami każdego papieru, a dla artystów wydajemy certyfikowane edycje Digigraphie® by Epson.',
       mat='papiery bawełniane i barytowe Hahnemühle i ImPrime (Photo Rag, Baryta, German Etching i in.), płótno',
       use=['wydruki fotografii na wystawy i do ramy', 'reprodukcje obrazów, limitowane edycje', 'portfolio, wydruki próbne', 'plakaty i mapy dekoracyjne'],
       plus='Trwałość pigmentów liczona w dziesięcioleciach, głęboka czerń, wierny kolor.', rx=r'P9500'),
@@ -176,11 +176,11 @@ page(f'''<p class="eyebrow">Techniki i maszyny</p>
 <p class="lead">Każdy produkt z katalogu powstaje na konkretnej maszynie w naszej pracowni. Na kolejnych stronach opisujemy techniki: jak działają, na jakich materiałach i do czego się nadają – z przykładami i cenami ze sklepu.</p>
 <table class="mt">
 <tr><th>Maszyna</th><th>Technika</th><th>Format / możliwości</th></tr>
-<tr><td>Lasery xTool: CO₂, MOPA 60 W, UV 5 W, przystawka RA3</td><td>grawer, cięcie, znakowanie metalu, grawer 3D w krysztale</td><td>płaskie elementy i przedmioty obłe</td></tr>
+<tr><td>Laser xTool X1 (CO₂, dioda 20 W, UV 5 W), laser MOPA 60 W, przystawka RA3</td><td>grawer, cięcie, znakowanie metalu, grawer 3D w krysztale</td><td>płaskie elementy i przedmioty obłe</td></tr>
 <tr><td>Drukarka UV GoArt A3</td><td>druk UV na przedmiotach, naklejki UV DTF</td><td>do A3, CMYK + biały + lakier, druk dookoła</td></tr>
-<tr><td>HP Latex 375</td><td>druk wielkoformatowy</td><td>szerokość do 1,6 m</td></tr>
-<tr><td>Ploter tnący Summa S3</td><td>cięcie folii, naklejki po obrysie, flex</td><td>rolka, cięcie po znacznikach</td></tr>
-<tr><td>Epson SureColor P9500 + EIZO CG319X</td><td>fine art, giclée, Digigraphie®</td><td>do 44", 12 kolorów pigmentowych</td></tr>
+<tr><td>HP Latex 375 + RIP Caldera</td><td>druk wielkoformatowy</td><td>szerokość do 1,6 m</td></tr>
+<tr><td>Ploter tnący Summa S3 z OPOS</td><td>cięcie folii, naklejki po obrysie, flex</td><td>rolka, cięcie po znacznikach</td></tr>
+<tr><td>Epson SureColor P9500 + RIP Mirage + EIZO CG319X</td><td>fine art, giclée, Digigraphie®</td><td>do 44", 12 kolorów pigmentowych</td></tr>
 <tr><td>Epson SureLab D1000</td><td>odbitki fotograficzne</td><td>10×15 – 20×30 cm</td></tr>
 <tr><td>Epson SureColor F500 + prasy</td><td>sublimacja</td><td>druk do 24", prasa do 60×40 cm</td></tr>
 <tr><td>Prasa termotransferowa</td><td>nadruk folią flex</td><td>koszulki, bluzy, fartuchy</td></tr>
