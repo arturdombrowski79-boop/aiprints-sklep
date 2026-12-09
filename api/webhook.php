@@ -29,6 +29,7 @@ foreach ($d['items'] as $it) {
   $items[] = ['{{item.title}}' => htmlspecialchars($it['title']), '{{item.lines}}' => $it['lines'] ? htmlspecialchars(implode(' · ', $it['lines'])) . ' · ' : '', '{{item.qty}}' => (string)$it['qty'], '{{item.price}}' => zl($it['price']), '{{item.sum}}' => zl($it['price'] * $it['qty']),
     '{{item.pers}}' => $it['pers'] ? '<span style="font-size:12.5px;color:#7a5600">✎ Wykonany na Twoje zamówienie (personalizacja, Twoje pliki lub wymiary) – bez prawa odstąpienia (art. 38 ust. 1 pkt 3 u.p.k.)</span>' : '<span style="font-size:12.5px;color:#1f6b46">↺ Bez personalizacji – 14 dni na odstąpienie od umowy</span>'];
 }
+$items = array_merge($items, addon_mail_items($d)); // pudełko / kartka – żeby suma w mailu się zgadzała
 // termin wysyłki liczony tak samo jak na karcie produktu (api/terminy.php = src/scripts/terminy.js), od dnia płatności
 $tz = t_zamowienie($d['items']);
 $allDig = (bool)$d['items']; foreach ($d['items'] as $it) if (t_kind($it) !== 'video') $allDig = false; // sam montaż filmu – nic nie wysyłamy, gotowy film linkiem
@@ -46,6 +47,7 @@ send_mail($o['email'], "Zamówienie $no przyjęte – potwierdzenie", tpl('potwi
 // powiadomienie do pracowni
 $h = "<h2>Nowe zamówienie $no – " . zl($d['total']) . "</h2><p>" . htmlspecialchars($o['name']) . " · " . htmlspecialchars($o['email']) . " · " . htmlspecialchars($o['phone']) . "<br>" . htmlspecialchars($vars['delivery']) . " · " . htmlspecialchars($vars['address']) . '<br><b>Dokument: ' . htmlspecialchars(invoice_txt($d)) . '</b>' . "</p><ol>";
 foreach ($d['items'] as $i => $it) $h .= '<li><b>' . htmlspecialchars($it['title']) . "</b> × {$it['qty']} – " . zl($it['price']) . '<br>' . htmlspecialchars(implode(' · ', $it['lines'])) . ($it['text'] ? '<br>Tekst: „' . htmlspecialchars($it['text']) . '”' : '') . ($it['notes'] ? '<br>Uwagi: ' . htmlspecialchars($it['notes']) . '' : '') . ($it['pers'] ? '' : '<br><i>bez personalizacji</i>') . "</li>";
+foreach (order_addons($d) as $a) $h .= '<li><b>' . htmlspecialchars($a['title']) . "</b> × {$a['qty']} – " . zl($a['price']) . '</li>';
 $panel = rtrim((string)cfg('base_url', 'https://aiprints.pl/'), '/') . '/api/panel.php?no=' . rawurlencode($no) . '&k=' . panel_key($no);
 $h .= '</ol><p><a href="' . htmlspecialchars($panel) . '" style="display:inline-block;background:#141210;color:#fff;padding:12px 20px;border-radius:99px;text-decoration:none;font-weight:600">Otwórz zamówienie – pliki i wysyłka</a></p><p style="font-size:12px;color:#777">Link jest tylko dla pracowni – nie przekazuj go dalej.</p>';
 send_mail((string)cfg('mail_shop', 'kontakt@aiprints.pl'), "Nowe zamówienie $no (" . zl($d['total']) . ')', $h);
