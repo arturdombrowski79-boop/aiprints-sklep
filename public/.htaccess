@@ -12,6 +12,7 @@ RewriteRule ^(sublimacja|koszulki-i-odziez)(\.html)?/?$ /koszulki-kubki-gadzety 
 RewriteRule ^podglad(\.html)?/?$ / [L,R=301]
 RewriteRule ^wianek-na-drzwi-wesolych-swiat(\.html)?/?$ /gotowe-prezenty [L,R=301]
 RewriteRule ^akryl-polaroid(\.html)?/?$ /akryl-plakat-filmowy [L,R=301]
+RewriteRule ^przypinki-buttony(\.html)?/?$ /szkoly-i-przedszkola [L,R=302]
 RewriteRule ^(bluza-z-nadrukiem|koc-ze-zdjeciem|recznik-ze-zdjeciem|fartuch-z-nadrukiem|koszulka-sportowa-sublimacja)(\.html)?/?$ /koszulki-kubki-gadzety [L,R=301]
 RewriteRule ^fototapety(-chorzow)?/?$ /fototapeta [L,R=301]
 RewriteRule ^grawer/?$ /grawer-laserowy [L,R=301]
