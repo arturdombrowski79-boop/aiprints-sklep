@@ -32,7 +32,7 @@ export const RECIPIENTS = [
 const T = (x, y, size, o = {}) => ({ x, y, size, color: '#5a3a1c', blend: 'multiply', font: 'script', ...o });
 Object.assign(PREVIEW, {
   'deska-do-krojenia': { img: 'img/hf/deska-do-krojenia-1.jpg', ratio: '4/3', text: T(50.5, 50, 3.6, { ph: 'Kuchnia Babci Basi', color: '#4a2c12' }) },
-  'numer-domu': { img: 'img/hf/numer-domu-1.jpg', ratio: '4/3', text: T(44.5, 55, 9, { ph: '24', color: '#ffffff', blend: 'normal', font: 'sans', weight: 700, shadow: 'none' }) },
+  'numer-domu': { img: 'img/hf/numer-domu-1.jpg', ratio: '4/3', text: T(44.5, 55, 9, { ph: '24', color: '#1a1a1a', blend: 'normal', font: 'sans', weight: 700, shadow: 'none' }) },
   'niesmiertelnik': { img: 'img/hf/niesmiertelnik-1.jpg', ratio: '4/3', text: T(44, 47, 2.8, { ph: 'Tata', color: '#3c3c3c', font: 'serif', rotate: 22 }) },
   'naszyjnik-grawer': { img: 'img/hf/naszyjnik-grawer-1.jpg', ratio: '4/3', text: T(46.8, 58.5, 3.2, { ph: 'Zosia', color: '#6d5210' }) },
   'karafka-grawer': { img: 'img/hf/karafka-grawer-1.jpg', ratio: '4/3', text: T(50, 60, 5, { ph: 'AK', color: 'rgba(255,255,255,.8)', blend: 'normal', font: 'serif', shadow: '0 0 .2cqw rgba(0,0,0,.35)' }) },
