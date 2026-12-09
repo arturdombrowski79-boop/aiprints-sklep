@@ -37,7 +37,7 @@
 "Pamiątki ze zdjęciem",
 "Prezenty ze zdjęciem"
 ],
-"count": 39
+"count": 37
 },
 {
 "slug": "odbitki-zdjec",
@@ -109,7 +109,7 @@
 "Tekstylia do domu",
 "Gadżety"
 ],
-"count": 33
+"count": 32
 },
 {
 "slug": "wydruki-3d",
@@ -149,7 +149,7 @@
 "Szkoły i kluby",
 "Upominki z logo"
 ],
-"count": 41
+"count": 40
 },
 {
 "slug": "salony-beauty",
@@ -804,65 +804,6 @@
 "name": "Na koniec roku −5%",
 "low30": 229.0,
 "regular": 229.0
-}
-},
-{
-"slug": "swieca-szklo-imie",
-"name": "Świeca w szkle z imieniem lub zdjęciem",
-"cat": "prezenty-ze-zdjeciem",
-"sub": "Dom i dekoracje",
-"variants": "sojowa, 3 zapachy",
-"priceText": "59 zł",
-"price": 59.0,
-"tiers": null,
-"machine": "GoArt UV A3 (obrotowa)",
-"score": 2709.0,
-"xmas": true,
-"img": "img/hf/swieca-szklo-imie-1.jpg",
-"fields": [
-"photo",
-"text"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/swieca-szklo-imie-1.jpg",
-"img/hf/swieca-szklo-imie-f1.jpg",
-"img/hf/swieca-szklo-imie-f2.jpg",
-"img/hf/swieca-szklo-imie-f3.jpg"
-],
-"also": [],
-"kind": "gift",
-"tags": {
-"okazja": [
-"urodziny",
-"rocznica",
-"walentynki",
-"dzien-mamy"
-],
-"dla": [
-"mama",
-"dla-niej",
-"przyjaciel"
-],
-"pers": [
-"grawer",
-"imie"
-],
-"mat": [
-"szklo"
-],
-"promo": [
-"5"
-]
-},
-"promo": {
-"pct": 5,
-"k": 0.95,
-"until": "2026-12-31",
-"name": "Na koniec roku −5%",
-"low30": 59.0,
-"regular": 59.0
 }
 },
 {
@@ -7356,51 +7297,6 @@
 "mat": [
 "metal"
 ]
-}
-},
-{
-"slug": "zawieszka-zapachowa-auto",
-"name": "Zawieszka zapachowa do auta ze zdjęciem lub logo",
-"cat": "koszulki-kubki-gadzety",
-"sub": "Gadżety",
-"variants": "filc zapachowy z nadrukiem dwustronnym, prostokąt, serce lub koło, kilka zapachów – na prezent i jako gadżet firmowy",
-"priceText": "19 zł (10+ 12, 50+ 8, 100+ 6)",
-"price": 19.0,
-"tiers": null,
-"machine": "Epson SureColor F500 + prasa",
-"score": 1125.0,
-"xmas": false,
-"img": "img/hf/zawieszka-zapachowa-auto-1.jpg",
-"fields": [
-"photo",
-"logo",
-"text"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/zawieszka-zapachowa-auto-1.jpg",
-"img/hf/zawieszka-zapachowa-auto-f1.jpg",
-"img/hf/zawieszka-zapachowa-auto-f2.jpg",
-"img/hf/zawieszka-zapachowa-auto-f3.jpg"
-],
-"also": [
-"prezenty-ze-zdjeciem",
-"dla-firm"
-],
-"alsoSub": {
-"prezenty-ze-zdjeciem": "Prezenty ze zdjęciem",
-"dla-firm": "Upominki z logo"
-},
-"kind": "gift",
-"tags": {
-"okazja": [],
-"dla": [],
-"pers": [
-"imie",
-"logo"
-],
-"mat": []
 }
 },
 {
