@@ -15,6 +15,13 @@ OUTD = sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/katalog'
 os.makedirs(OUTD, exist_ok=True)
 W = tempfile.mkdtemp(prefix='kat-a4-'); os.makedirs(W + '/t')
 cat = json.load(open(B + '/src/data/catalog.json'))
+DUZY = os.environ.get('WERSJA') == 'duzy'   # WERSJA=duzy TOM=1|2 → katalog rozszerzony w 2 tomach: 4 produkty na stronę, duże zdjęcia, pełne opisy techniczne
+TOM = os.environ.get('TOM', '1') if DUZY else ''
+TOMY = {'1': ('Tom 1 – prezenty, zdjęcia, fine art, grawer, druk 3D', ['gotowe-prezenty', 'prezenty-ze-zdjeciem', 'odbitki-zdjec', 'dla-fotografow', 'sesje-i-zdjecia', 'prezenty-z-grawerem', 'slub-i-okazje', 'koszulki-kubki-gadzety', 'wydruki-3d']),
+        '2': ('Tom 2 – firmy, salony, wielki format, wspólnoty, szkoły, pamięć', ['druk-wielkoformatowy', 'dla-firm', 'salony-beauty', 'wspolnoty-i-spoldzielnie', 'szkoly-i-przedszkola', 'cmentarz-i-pogrzeb'])}
+PFX = f'katalog-a4-duzy-tom{TOM}' if DUZY else 'katalog-a4'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from katalog_spec import spec
 REAL = json.load(open(B + '/src/data/realizacje.json'))
 E = lambda s: html.escape(str(s or ''))
 TODAY = datetime.date.today()
@@ -34,7 +41,8 @@ def thumb(src, w=760, ratio=None):
     return 't/' + os.path.basename(o)
 
 zl = lambda v: (('%d' % v) if v == int(v) else ('%.2f' % v).replace('.', ',')) + ' zł'
-prods = [p for p in cat['products'] if p['cat'] != 'na-swieta' and p.get('img')]
+ALL = [p for p in cat['products'] if p['cat'] != 'na-swieta' and p.get('img')]
+prods = [p for p in ALL if p['cat'] in TOMY[TOM][1]] if DUZY else ALL
 BYS = {p['slug']: p for p in cat['products']}
 
 def price_of(p):
@@ -50,7 +58,7 @@ def short(t, n=96):
     t = re.sub(r'\s+', ' ', t or '').strip()
     return t if len(t) <= n else t[:n].rsplit(' ', 1)[0].rstrip(',;:') + '…'
 def mach_prods(rx, n=5, cats=None):
-    ps = [p for p in prods if re.search(rx, p.get('machine') or '') and (not cats or p['cat'] in cats)]
+    ps = [p for p in ALL if re.search(rx, p.get('machine') or '') and (not cats or p['cat'] in cats)]
     return sorted(ps, key=lambda p: -(p.get('score') or 0))[:n]
 
 # ————————————————— strony —————————————————
@@ -67,7 +75,7 @@ page(f'''<div class="cov">
   <img src="{B}/public/img/logo-white.svg" class="cov-logo">
   <p class="eyebrow light">Katalog produktów · {TODAY.year}/{TODAY.year + 1}</p>
   <h1 class="cov-h">Twoje zdjęcie, imię, logo –<br><em>zrobione w naszej pracowni.</em></h1>
-  <p class="cov-lead">Prezenty z grawerem i zdjęciem, kryształy 3D, druk UV, odbitki i fine art, koszulki i kubki, druk wielkoformatowy, oznakowanie dla firm, szkół i wspólnot, druk 3D. W środku {len(prods)} produktów z cenami i opis wszystkich technik i maszyn.</p>
+  <p class="cov-lead">Prezenty z grawerem i zdjęciem, kryształy 3D, druk UV, odbitki i fine art, koszulki i kubki, druk wielkoformatowy, oznakowanie dla firm, szkół i wspólnot, druk 3D. W środku {len(prods)} produktów z cenami, opisem materiałów i wykonania oraz opis wszystkich technik i maszyn.</p>{f'<p class="cov-tom">{E(TOMY[TOM][0])}</p>' if DUZY else ''}
   <div class="cov-foot"><b>AiPrints.pl</b> · ul. Okrężna 98B, 41-500 Chorzów · tel. 609 040 274 · kontakt@aiprints.pl · <b>aiprints.pl</b></div>
  </div></div>''', 'dark nonum')
 
@@ -194,13 +202,43 @@ TECH_START = 3
 
 # 4. produkty – kategorie w kolejności sklepu, karty 3 × 4, kategoria może zacząć się w połowie strony
 CN = cat['cats']
-ROWH, HEADH, PAGEH = 64, 34, 268   # mm: rząd kart, nagłówek kategorii, wysokość treści strony
+ROWH, HEADH, PAGEH = 80, 27, 268   # mm: rząd kart, nagłówek kategorii, wysokość treści strony
 def card(p):
     real = '<span class="real">Zdjęcie z realizacji</span>' if p.get('real') else ''
     tr = tiers_of(p)
-    return f'''<div class="pc"><div class="pi"><img src="{thumb(p['img'], 700, 3 / 2)}">{real}</div>
-<i class="sub">{E(p.get('sub') or '')}</i><b>{E(p['name'])}</b><span class="v">{E(short(p.get('variants')))}</span>
-<span class="p">{E(price_of(p))}{f' <small>{E(tr)}</small>' if tr else ''}</span><span class="u">aiprints.pl/{E(p['slug'])}</span></div>'''
+    sp = spec(p)
+    return f'''<div class="pc"><div class="pi"><img src="{thumb(p['img'], 760, 1.2)}">{real}</div>
+<b>{E(p['name'])}</b><span class="v">{E(short(p.get('variants'), 70))}</span>
+{f'<span class="m">{E(short(sp["mat"], 120))}</span>' if sp.get('mat') else ''}<span class="p">{E(price_of(p))}{f' <small>{E(tr)}</small>' if tr else ''}</span><span class="u">aiprints.pl/{E(p['slug'])}</span></div>'''
+def card_big(p):
+    real = '<span class="real">Zdjęcie z realizacji</span>' if p.get('real') else ''
+    tl = p.get('tiers') or []
+    pl = ''
+    if tl:
+        shown = tl[:6]
+        pl = '<ul class="vl">' + ''.join(f'<li><span>{E(short(t["k"], 60))}</span><b>{E(zl(t["p"]))}</b></li>' for t in shown) + '</ul>'
+        if len(tl) > 6: pl += f'<p class="vm">i jeszcze {len(tl) - 6} wariantów – pełny cennik na stronie produktu</p>'
+    tr = tiers_of(p)
+    sp = spec(p)
+    if sp.get('tech2'): sp['tech'] += ' ' + sp['tech2']
+    # ile tekstu się zmieści (mm): nazwa, cena, warianty, cennik, potem akapity wg ważności: wykonanie > materiał > pielęgnacja
+    ln = lambda t, cpl: -(-len(t) // cpl)
+    vt = short(p.get('variants'), 260) if p.get('variants') else ''
+    used = 2.6 + ln(p['name'], 44) * 5.2 + 5.5 + ln(vt, 84) * 3.6 + (-(-min(len(tl), 6) // 2)) * 3.5 + (3 if len(tl) > 6 else 0)
+    keep = set()
+    for k in ('tech', 'mat', 'care'):
+        if sp.get(k):
+            h = ln(sp[k] + 'Trwałość i pielęgnacja. ', 88) * 3.3 + 1.3
+            if used + h <= 54: keep.add(k); used += h
+    tech = ''.join(f'<p class="tq"><b>{lab}.</b> {E(sp[k])}</p>' for k, lab in (('mat', 'Materiał'), ('tech', 'Wykonanie'), ('care', 'Trwałość i pielęgnacja')) if k in keep)
+    ex = ''
+    gal = [g for g in (p.get('gallery') or []) if g != p['img']][:2]
+    gl = ''.join(f'<img src="{thumb(g, 400, 4 / 3)}">' for g in gal)
+    return f'''<div class="bc"><div class="bci"><div class="pi"><img src="{thumb(p['img'], 1000, 4 / 3)}">{real}</div>{f'<div class="bcg">{gl}</div>' if gl else ''}</div>
+<div class="bct"><i class="sub">{E(p.get('sub') or '')}</i><h4>{E(p['name'])}</h4>
+<p class="bp">{E(price_of(p))}{f' <small>· {E(tr)}</small>' if tr else ''}<span class="u">aiprints.pl/{E(p['slug'])}</span></p>
+{f'<p class="bv">{E(short(p.get("variants"), 260))}</p>' if p.get('variants') else ''}{pl}{ex}{tech}</div></div>'''
+if DUZY: ROWH = 65
 toc = []
 cur, used = [], 0
 def flush():
@@ -216,11 +254,11 @@ for c in CN:
     toc.append((c['name'], len(pages) + 1, len(items)))
     cur.append(f'<div class="ch" style="--c:{c.get("color") or "#c8146e"}"><p class="eyebrow">Katalog · {len(items)} produktów</p><h2 class="h2c">{E(c["name"])}</h2><p class="lead sm">{E(c.get("lead"))}</p></div>')
     used += HEADH
-    rows = [items[i:i + 3] for i in range(0, len(items), 3)]
+    rows = [items[i:i + 1] for i in range(0, len(items), 1)] if DUZY else [items[i:i + 3] for i in range(0, len(items), 3)]
     for r in rows:
         if used + ROWH > PAGEH:
             flush(); cur.append(f'<p class="eyebrow cont">{E(c["name"])} (cd.)</p>'); used += 6
-        cur.append(f'<div class="pgrid">{"".join(card(p) for p in r)}</div>'); used += ROWH
+        cur.append(card_big(r[0]) if DUZY else f'<div class="pgrid">{"".join(card(p) for p in r)}</div>'); used += ROWH
 flush()
 
 # 5. realizacje – dopełnienie do wielokrotności 4 (min. 1 strona)
@@ -320,18 +358,31 @@ table.mt td{padding:2.6mm 3mm 2.6mm 0;border-bottom:.2mm solid #ddd7ce;vertical-
 .tp{font-size:8.2pt;line-height:1.45;color:#3a3732;margin-bottom:1.6mm}.tp.plus{color:#141210;font-weight:600}
 .tex{list-style:none;margin-top:2mm;border-top:.2mm solid #ddd7ce}
 .tex li{display:flex;justify-content:space-between;gap:3mm;font-size:7.6pt;padding:1.2mm 0;border-bottom:.2mm dotted #d2ccc2}.tex b{white-space:nowrap}
-.ch{border-left:1.6mm solid var(--c);padding-left:4mm;height:30mm;margin-bottom:4mm;overflow:hidden}
-.h2c{font-family:"Instrument Serif",serif;font-weight:400;font-size:28pt;line-height:1;margin:1mm 0 1.5mm}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 4.5mm;height:64mm}
-.pi{position:relative;aspect-ratio:3/2;border-radius:2.2mm;overflow:hidden;background:#e9e5de}.pi img{width:100%;height:100%;object-fit:cover;display:block}
+.ch{border-left:1.6mm solid var(--c);padding-left:4mm;height:24mm;margin-bottom:3mm;overflow:hidden}
+.h2c{font-family:"Instrument Serif",serif;font-weight:400;font-size:24pt;line-height:1;margin:.6mm 0 1mm}
+.ch .lead.sm{max-height:8mm;overflow:hidden}
+.cov-tom{display:inline-block;margin-top:5mm;padding:1.6mm 4mm;border:.3mm solid #c8146e;border-radius:5mm;color:#fff;font-size:10pt;font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 4.5mm;height:80mm}
+.pi{position:relative;aspect-ratio:1.2;border-radius:2.2mm;overflow:hidden;background:#e9e5de}.pi img{width:100%;height:100%;object-fit:cover;display:block}
 .real{position:absolute;left:1.5mm;top:1.5mm;background:#c8146e;color:#fff;font-size:5.6pt;font-weight:700;padding:.6mm 1.6mm;border-radius:5mm}
-.pc{overflow:hidden;height:61mm}
+.pc{overflow:hidden;height:77mm}
+.pc .m{display:block;font-size:6pt;line-height:1.3;color:#3a3732;margin-top:.6mm;max-height:5.5mm;overflow:hidden}
 .pc .sub{display:block;font-style:normal;font-size:5.8pt;letter-spacing:.12em;text-transform:uppercase;color:#8a857d;margin-top:1.4mm}
-.pc b{display:block;font-size:8.1pt;line-height:1.2;margin-top:.5mm;max-height:6.6mm;overflow:hidden}
-.pc .v{display:block;font-size:6.3pt;line-height:1.3;color:#6b665e;margin-top:.6mm;max-height:5.4mm;overflow:hidden}
+.pc b{display:block;font-size:8.1pt;line-height:1.2;margin-top:1.4mm;max-height:6.6mm;overflow:hidden}
+.pc .v{display:block;font-size:6.3pt;line-height:1.3;color:#6b665e;margin-top:.6mm;max-height:2.9mm;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .pc .p{display:block;font-size:8.6pt;font-weight:700;margin-top:.8mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pc .p small{font-size:5.8pt;font-weight:400;color:#6b665e}
 .pc .tr{display:block;font-size:5.8pt;color:#6b665e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc .u{display:block;font-size:5.6pt;color:#c8146e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc{display:grid;grid-template-columns:86mm 1fr;gap:6mm;height:61mm;margin-bottom:4mm;overflow:hidden}
+.bci .pi{aspect-ratio:4/3}.bcg{display:none}
+.bct{overflow:hidden;height:61mm}
+.bct h4{font-size:11.5pt;line-height:1.2;margin:.6mm 0 1mm;font-weight:700}
+.bp{font-size:10.5pt;font-weight:700;color:#c8146e}.bp small{font-size:7pt;font-weight:500;color:#6b665e}
+.bv{font-size:7.6pt;line-height:1.38;color:#4d4943;margin-top:1.2mm}
+.vl{list-style:none;margin-top:1.4mm;columns:2;column-gap:4mm}.vl li{display:flex;justify-content:space-between;gap:2mm;font-size:6.9pt;padding:.5mm 0;border-bottom:.2mm dotted #d2ccc2;break-inside:avoid}.vl b{white-space:nowrap}
+.vm{font-size:6.4pt;color:#8a857d;margin-top:.6mm}
+.tq{font-size:6.9pt;line-height:1.36;color:#55514b;margin-top:1.2mm}.tq b{color:#141210}
+.bp{display:flex;align-items:baseline;gap:2mm}.bp .u{margin-left:auto;font-size:6.6pt;font-weight:500;white-space:nowrap}
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.rgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2.5mm;display:block}
 .rgrid figcaption{font-size:6.4pt;line-height:1.35;color:#6b665e;margin-top:1mm;height:7mm;overflow:hidden}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm}.steps div{background:#fff;border:.2mm solid #e5e1da;border-radius:3mm;padding:4mm}
@@ -354,7 +405,7 @@ table.mt td{padding:2.6mm 3mm 2.6mm 0;border-bottom:.2mm solid #ddd7ce;vertical-
 out = []
 for i, (body, cls) in enumerate(pages, 1):
     side = 'r' if i % 2 else 'l'
-    foot = '' if 'nonum' in cls else f'<div class="pn"><span>AiPrints.pl · Katalog produktów {TODAY.year}/{TODAY.year + 1}</span><span>{i}</span></div>'
+    foot = '' if 'nonum' in cls else f'<div class="pn"><span>AiPrints.pl · Katalog produktów {TODAY.year}/{TODAY.year + 1}{f' · tom {TOM}' if DUZY else ''}</span><span>{i}</span></div>'
     out.append(f'<section class="sheet {side} {cls}"><div class="trim"><div class="page">{body}</div>{foot}</div></section>')
 HT = W + '/katalog.html'
 open(HT, 'w', encoding='utf-8').write(f'<!doctype html><html lang="pl"><head><meta charset="utf-8"><style>{CSS.replace('@@TR@@', str(TOCROWS))}</style></head><body>{"".join(out)}</body></html>')
@@ -366,6 +417,11 @@ const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(
 await p.goto('file://'+process.argv[2],{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
 const over=await p.evaluate(()=>[...document.querySelectorAll('.page')].map((s,i)=>{const r=s.getBoundingClientRect();return [...s.querySelectorAll('*')].some(e=>{const q=e.getBoundingClientRect();return q.height>0&&q.bottom>r.bottom-14*3.78+0.5&&!e.closest('.cov')})?i+1:0}).filter(Boolean));
 if(over.length)console.log('UWAGA – treść w dolnym marginesie / poza stroną:',over.join(', '));
+await p.evaluate(()=>{for(const e of document.querySelectorAll('.bct')){let q;
+ while(e.scrollHeight>e.clientHeight+1&&(q=[...e.querySelectorAll('.tq')].pop()))q.remove();
+ while(e.scrollHeight>e.clientHeight+1&&(q=[...e.querySelectorAll('.vl li')].pop()))q.remove();}});
+const clip=await p.evaluate(()=>[...document.querySelectorAll('.bct,.pc')].filter(e=>e.scrollHeight>e.clientHeight+1).map(e=>(e.querySelector('h4,b')||{}).textContent));
+if(clip.length)console.log('UWAGA – ucięty tekst karty:',clip.length,clip.slice(0,12).join(' | '));
 await p.pdf({path:process.argv[3],printBackground:true,preferCSSPageSize:true});await b.close();})();
 '''
 open(W + '/r.cjs', 'w').write(JS)
@@ -387,7 +443,7 @@ for i, pg in enumerate(r.pages):
 for i, pg in enumerate(PdfReader(RAW).pages):
     x, y = trim_of(i)
     w2.add_page(pg); q = w2.pages[-1]; box = RectangleObject([x, y, x + TW, y + TH]); q.mediabox = box; q.cropbox = box; q.trimbox = box
-F1 = OUTD + '/katalog-a4-strony-ze-spadem.pdf'; F2 = OUTD + '/katalog-a4-strony-bez-spadu.pdf'
+F1 = OUTD + f'/{PFX}-strony-ze-spadem.pdf'; F2 = OUTD + f'/{PFX}-strony-bez-spadu.pdf'
 for wr, f in ((w1, F1), (w2, F2)):
     wr.compress_identical_objects(remove_duplicates=True, remove_unreferenced=True); wr.write(f)
 
@@ -413,7 +469,7 @@ for L, R, s, side in sides:
         base.merge_transformed_page(r.pages[pi], Transformation().translate(x0, oy - BL))
     w3.add_page(base)
 w3.compress_identical_objects(remove_duplicates=True, remove_unreferenced=True)
-F3 = OUTD + '/katalog-a4-broszura-SRA3.pdf'; w3.write(F3)
+F3 = OUTD + f'/{PFX}-broszura-SRA3.pdf'; w3.write(F3)
 for f in (F1, F2, F3): print(f, round(os.path.getsize(f) / 1e6, 1), 'MB')
 
 # podgląd: rozkładówki stron bez spadu
@@ -428,6 +484,6 @@ with tempfile.TemporaryDirectory() as t:
         x = gap + (k % cols) * (2 * pw + gap); y = gap + (k // cols) * (ph + gap)
         for j, im in enumerate(sp):
             if im: sheet.paste(im, (x + j * pw, y))
-    sheet.save(OUTD + '/podglad-calosc.jpg', quality=85)
-    subprocess.run(['pdftoppm', '-r', '70', '-jpeg', '-f', '1', '-l', '1', F2, OUTD + '/podglad-okladka'], check=True)
-print('podgląd', OUTD + '/podglad-calosc.jpg')
+    sheet.save(OUTD + f'/podglad-{PFX}-calosc.jpg', quality=85)
+    subprocess.run(['pdftoppm', '-r', '70', '-jpeg', '-f', '1', '-l', '1', F2, OUTD + f'/podglad-{PFX}-okladka'], check=True)
+print('podgląd', OUTD + f'/podglad-{PFX}-calosc.jpg')
