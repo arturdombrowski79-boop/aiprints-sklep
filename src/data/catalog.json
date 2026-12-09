@@ -826,7 +826,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/swieca-szklo-imie-1.jpg"
+"img/hf/swieca-szklo-imie-1.jpg",
+"img/hf/swieca-szklo-imie-f1.jpg",
+"img/hf/swieca-szklo-imie-f2.jpg",
+"img/hf/swieca-szklo-imie-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -1354,7 +1357,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/tabliczki-pomieszczenia-1.jpg"
+"img/hf/tabliczki-pomieszczenia-1.jpg",
+"img/hf/tabliczki-pomieszczenia-f1.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -1562,7 +1566,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/fotopanel-aluminium-1.jpg"
+"img/hf/fotopanel-aluminium-1.jpg",
+"img/hf/fotopanel-aluminium-f1.jpg"
 ],
 "also": [
 "koszulki-kubki-gadzety"
@@ -1674,7 +1679,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/lusterko-logo-1.jpg"
+"img/hf/lusterko-logo-1.jpg",
+"img/hf/lusterko-logo-f1.jpg",
+"img/hf/lusterko-logo-f2.jpg",
+"img/hf/lusterko-logo-f3.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -2274,7 +2282,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/wizytowki-lakier-3d-1.jpg"
+"img/hf/wizytowki-lakier-3d-1.jpg",
+"img/hf/wizytowki-lakier-3d-f1.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -2645,7 +2654,45 @@
 "unit": false,
 "gallery": [
 "img/hf/bombka-azurowa-3d-1.jpg",
-"img/hf/bombka-azurowa-3d-2.jpg"
+"img/hf/bombka-azurowa-3d-2.jpg",
+"img/hf/bombka-azurowa-3d-f1.jpg",
+"img/hf/bombka-azurowa-3d-f2.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"druk",
+"3d"
+]
+}
+},
+{
+"slug": "taca-swiateczna-3d",
+"name": "Taca świąteczna na słodycze – druk 3D",
+"cat": "gotowe-prezenty",
+"sub": "Ozdoby świąteczne",
+"variants": "Ø 10 cm, z ostrokrzewem, 3 kolory · projekt: astavr (CC0, MakerWorld)",
+"priceText": "25 zł",
+"price": 25.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 1400.0,
+"xmas": true,
+"img": "img/hf/taca-swiateczna-3d-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/taca-swiateczna-3d-1.jpg",
+"img/hf/taca-swiateczna-3d-f1.jpg"
 ],
 "also": [
 "wydruki-3d"
@@ -2736,6 +2783,44 @@
 }
 },
 {
+"slug": "stojak-na-telefon-3d",
+"name": "Regulowany stojak na telefon – druk 3D",
+"cat": "gotowe-prezenty",
+"sub": "Dom i biurko",
+"variants": "składany, kilka kątów nachylenia, mieści się w kieszeni · projekt: sky rider (CC0, MakerWorld)",
+"priceText": "15 zł",
+"price": 15.0,
+"tiers": null,
+"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
+"score": 1400.0,
+"xmas": true,
+"img": "img/hf/stojak-na-telefon-3d-1.jpg",
+"fields": [
+"note"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/stojak-na-telefon-3d-1.jpg",
+"img/hf/stojak-na-telefon-3d-f1.jpg",
+"img/hf/stojak-na-telefon-3d-f2.jpg"
+],
+"also": [
+"wydruki-3d"
+],
+"kind": "ready",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [],
+"mat": [
+"akryl",
+"druk",
+"3d"
+]
+}
+},
+{
 "slug": "doniczka-zaba-3d",
 "name": "Doniczka „Żaba” – druk 3D",
 "cat": "gotowe-prezenty",
@@ -2755,7 +2840,9 @@
 "unit": false,
 "gallery": [
 "img/hf/doniczka-zaba-3d-1.jpg",
-"img/hf/doniczka-zaba-3d-2.jpg"
+"img/hf/doniczka-zaba-3d-2.jpg",
+"img/hf/doniczka-zaba-3d-f1.jpg",
+"img/hf/doniczka-zaba-3d-f2.jpg"
 ],
 "also": [
 "wydruki-3d"
@@ -3084,7 +3171,9 @@
 "quote": true,
 "unit": false,
 "gallery": [
-"img/hf/breloki-klub-1.jpg"
+"img/hf/breloki-klub-1.jpg",
+"img/hf/breloki-klub-f1.jpg",
+"img/hf/breloki-klub-f3.jpg"
 ],
 "also": [
 "wydruki-3d"
@@ -3380,7 +3469,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/akryl-nasza-data-1.jpg"
+"img/hf/akryl-nasza-data-1.jpg",
+"img/hf/akryl-nasza-data-f1.jpg",
+"img/hf/akryl-nasza-data-f2.jpg",
+"img/hf/akryl-nasza-data-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -4242,7 +4334,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/choinka-3d-1.jpg"
+"img/hf/choinka-3d-1.jpg",
+"img/hf/choinka-3d-f1.jpg",
+"img/hf/choinka-3d-f2.jpg",
+"img/hf/choinka-3d-f3.jpg"
 ],
 "also": [
 "wydruki-3d"
@@ -4448,7 +4543,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/brelok-akryl-zdjecie-1.jpg"
+"img/hf/brelok-akryl-zdjecie-1.jpg",
+"img/hf/brelok-akryl-zdjecie-f1.jpg",
+"img/hf/brelok-akryl-zdjecie-f2.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -4714,7 +4811,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/oznakowanie-gabinetu-1.jpg"
+"img/hf/oznakowanie-gabinetu-1.jpg",
+"img/hf/oznakowanie-gabinetu-f1.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -5069,7 +5167,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/fine-art-imprime-1.jpg"
+"img/hf/fine-art-imprime-1.jpg",
+"img/hf/fine-art-imprime-f2.jpg"
 ],
 "also": [],
 "kind": "files",
@@ -5810,7 +5909,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/tabliczka-opinie-sciana-1.jpg"
+"img/hf/tabliczka-opinie-sciana-1.jpg",
+"img/hf/tabliczka-opinie-sciana-f1.jpg",
+"img/hf/tabliczka-opinie-sciana-f3.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -6034,7 +6135,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/zdjecie-na-drewnie-1.jpg"
+"img/hf/zdjecie-na-drewnie-1.jpg",
+"img/hf/zdjecie-na-drewnie-f1.jpg",
+"img/hf/zdjecie-na-drewnie-f2.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -6055,6 +6158,125 @@
 ],
 "mat": [
 "drewno"
+]
+}
+},
+{
+"slug": "fine-art-german-etching",
+"name": "Wydruk fine art na Hahnemühle German Etching 310",
+"cat": "dla-fotografow",
+"sub": "Fine art",
+"variants": "alfa-celuloza, 310 g, aksamitna faktura papieru graficznego, ciepła biel · A4 i A3 od ręki w pracowni, A2–A0 na zamówienie (+2–4 dni); Digigraphie; A4–A0",
+"priceText": "od 35 zł",
+"price": 35.0,
+"tiers": [
+{
+"k": "A4",
+"p": 35.0
+},
+{
+"k": "A3",
+"p": 59.0
+},
+{
+"k": "A2",
+"p": 79.0
+},
+{
+"k": "A1",
+"p": 149.0
+},
+{
+"k": "A0",
+"p": 289.0
+}
+],
+"machine": "Epson SureColor P9500",
+"score": 1140.0,
+"xmas": false,
+"img": "img/hf/fine-art-german-etching-1.jpg",
+"fields": [
+"files"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/fine-art-german-etching-1.jpg",
+"img/hf/fine-art-german-etching-f1.jpg",
+"img/hf/fine-art-german-etching-f2.jpg"
+],
+"also": [],
+"kind": "files",
+"tags": {
+"okazja": [
+"urodziny"
+],
+"dla": [],
+"pers": [
+"zdjecie",
+"imie"
+],
+"mat": [
+"druk"
+]
+}
+},
+{
+"slug": "fine-art-baryta-photographique",
+"name": "Wydruk fine art na Canson Infinity Baryta Photographique Satin 310",
+"cat": "dla-fotografow",
+"sub": "Fine art",
+"variants": "alfa-celuloza z warstwą barytu, 310 g, satynowy połysk i głęboka czerń · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; A4–A0",
+"priceText": "od 35 zł",
+"price": 35.0,
+"tiers": [
+{
+"k": "A4",
+"p": 35.0
+},
+{
+"k": "A3",
+"p": 59.0
+},
+{
+"k": "A2",
+"p": 79.0
+},
+{
+"k": "A1",
+"p": 149.0
+},
+{
+"k": "A0",
+"p": 279.0
+}
+],
+"machine": "Epson SureColor P9500",
+"score": 1140.0,
+"xmas": false,
+"img": "img/hf/fine-art-baryta-photographique-1.jpg",
+"fields": [
+"files"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/fine-art-baryta-photographique-1.jpg",
+"img/hf/fine-art-baryta-photographique-f2.jpg"
+],
+"also": [],
+"kind": "files",
+"tags": {
+"okazja": [
+"urodziny"
+],
+"dla": [],
+"pers": [
+"zdjecie",
+"imie"
+],
+"mat": [
+"druk"
 ]
 }
 },
@@ -6224,7 +6446,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/worek-na-kapcie-imie-1.jpg"
+"img/hf/worek-na-kapcie-imie-1.jpg",
+"img/hf/worek-na-kapcie-imie-f1.jpg",
+"img/hf/worek-na-kapcie-imie-f2.jpg"
 ],
 "also": [
 "szkoly-i-przedszkola"
@@ -6261,7 +6485,10 @@
 "quote": false,
 "unit": true,
 "gallery": [
-"img/hf/kartka-drewniana-1.jpg"
+"img/hf/kartka-drewniana-1.jpg",
+"img/hf/kartka-drewniana-f1.jpg",
+"img/hf/kartka-drewniana-f2.jpg",
+"img/hf/kartka-drewniana-f3.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -6620,7 +6847,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/tabliczka-scienna-qr-1.jpg"
+"img/hf/tabliczka-scienna-qr-1.jpg",
+"img/hf/tabliczka-scienna-qr-f1.jpg",
+"img/hf/tabliczka-scienna-qr-f3.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -7080,7 +7309,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/akryl-obrys-1.jpg"
+"img/hf/akryl-obrys-1.jpg",
+"img/hf/akryl-obrys-f1.jpg",
+"img/hf/akryl-obrys-f2.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -7164,7 +7395,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/zawieszka-zapachowa-auto-1.jpg"
+"img/hf/zawieszka-zapachowa-auto-1.jpg",
+"img/hf/zawieszka-zapachowa-auto-f1.jpg",
+"img/hf/zawieszka-zapachowa-auto-f2.jpg",
+"img/hf/zawieszka-zapachowa-auto-f3.jpg"
 ],
 "also": [
 "prezenty-ze-zdjeciem",
@@ -7598,7 +7832,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/kubek-dziecko-nietlukacy-1.jpg"
+"img/hf/kubek-dziecko-nietlukacy-1.jpg",
+"img/hf/kubek-dziecko-nietlukacy-f1.jpg",
+"img/hf/kubek-dziecko-nietlukacy-f2.jpg",
+"img/hf/kubek-dziecko-nietlukacy-f3.jpg"
 ],
 "also": [
 "szkoly-i-przedszkola"
@@ -8046,7 +8283,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/podkladki-pod-kubek-zdjecie-1.jpg"
+"img/hf/podkladki-pod-kubek-zdjecie-1.jpg",
+"img/hf/podkladki-pod-kubek-zdjecie-f1.jpg"
 ],
 "also": [
 "prezenty-ze-zdjeciem"
@@ -8679,7 +8917,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/rollup-salon-1.jpg"
+"img/hf/rollup-salon-1.jpg",
+"img/hf/rollup-salon-f1.jpg"
 ],
 "also": [
 "druk-wielkoformatowy"
@@ -8942,7 +9181,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/tabliczka-logo-salon-1.jpg"
+"img/hf/tabliczka-logo-salon-1.jpg",
+"img/hf/tabliczka-logo-salon-f1.jpg",
+"img/hf/tabliczka-logo-salon-f3.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -9094,7 +9335,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/kubek-szklany-nadruk-1.jpg"
+"img/hf/kubek-szklany-nadruk-1.jpg",
+"img/hf/kubek-szklany-nadruk-f2.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -9385,7 +9627,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/logo-na-lade-1.jpg"
+"img/hf/logo-na-lade-1.jpg",
+"img/hf/logo-na-lade-f1.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -9622,7 +9865,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/stojak-wizytowki-qr-1.jpg"
+"img/hf/stojak-wizytowki-qr-1.jpg",
+"img/hf/stojak-wizytowki-qr-f1.jpg",
+"img/hf/stojak-wizytowki-qr-f2.jpg",
+"img/hf/stojak-wizytowki-qr-f3.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -10301,7 +10547,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/retusz-starych-zdjec-1.jpg"
+"img/hf/retusz-starych-zdjec-1.jpg",
+"img/hf/retusz-starych-zdjec-f1.jpg",
+"img/hf/retusz-starych-zdjec-f2.jpg"
 ],
 "also": [],
 "kind": "files",
@@ -10336,7 +10584,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/szyld-okragly-led-1.jpg"
+"img/hf/szyld-okragly-led-1.jpg",
+"img/hf/szyld-okragly-led-f1.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -10695,7 +10944,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/tabliczki-drzwi-salon-1.jpg"
+"img/hf/tabliczki-drzwi-salon-1.jpg",
+"img/hf/tabliczki-drzwi-salon-f1.jpg",
+"img/hf/tabliczki-drzwi-salon-f2.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -10939,7 +11190,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/stojak-wifi-qr-1.jpg"
+"img/hf/stojak-wifi-qr-1.jpg",
+"img/hf/stojak-wifi-qr-f1.jpg",
+"img/hf/stojak-wifi-qr-f2.jpg",
+"img/hf/stojak-wifi-qr-f3.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -11122,7 +11376,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/bombka-dab-1.jpg"
+"img/hf/bombka-dab-1.jpg",
+"img/hf/bombka-dab-f1.jpg",
+"img/hf/bombka-dab-f2.jpg",
+"img/hf/bombka-dab-f3.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -11258,7 +11515,10 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/mapa-miasta-1.jpg"
+"img/hf/mapa-miasta-1.jpg",
+"img/hf/mapa-miasta-f1.jpg",
+"img/hf/mapa-miasta-f2.jpg",
+"img/hf/mapa-miasta-f3.jpg"
 ],
 "also": [
 "wydruki-3d"
@@ -11530,7 +11790,9 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/skarpetki-ze-zdjeciem-1.jpg"
+"img/hf/skarpetki-ze-zdjeciem-1.jpg",
+"img/hf/skarpetki-ze-zdjeciem-f1.jpg",
+"img/hf/skarpetki-ze-zdjeciem-f2.jpg"
 ],
 "also": [],
 "kind": "gift",
@@ -12034,7 +12296,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/piktogram-wc-1.jpg"
+"img/hf/piktogram-wc-1.jpg",
+"img/hf/piktogram-wc-f1.jpg"
 ],
 "also": [],
 "kind": "ready",
@@ -12665,7 +12928,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/szyld-ramka-znaki-1.jpg"
+"img/hf/szyld-ramka-znaki-1.jpg",
+"img/hf/szyld-ramka-znaki-f1.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -12699,7 +12963,8 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/wizytownik-lustro-1.jpg"
+"img/hf/wizytownik-lustro-1.jpg",
+"img/hf/wizytownik-lustro-f1.jpg"
 ],
 "also": [],
 "kind": "b2b",
@@ -13590,41 +13855,6 @@
 }
 },
 {
-"slug": "taca-swiateczna-3d",
-"name": "Taca świąteczna na słodycze – druk 3D",
-"cat": "gotowe-prezenty",
-"sub": "Ozdoby świąteczne",
-"variants": "Ø 10 cm, z ostrokrzewem, 3 kolory · projekt: astavr (CC0, MakerWorld)",
-"priceText": "25 zł",
-"price": 25.0,
-"tiers": null,
-"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
-"score": 400.0,
-"xmas": true,
-"img": "img/hf/taca-swiateczna-3d-1.jpg",
-"fields": [
-"note"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/taca-swiateczna-3d-1.jpg"
-],
-"also": [
-"wydruki-3d"
-],
-"kind": "ready",
-"tags": {
-"okazja": [],
-"dla": [],
-"pers": [],
-"mat": [
-"druk",
-"3d"
-]
-}
-},
-{
 "slug": "robot-przegubowy-3d",
 "name": "Robot przegubowy – figurka (druk 3D)",
 "cat": "gotowe-prezenty",
@@ -13691,42 +13921,6 @@
 "dla": [],
 "pers": [],
 "mat": [
-"druk",
-"3d"
-]
-}
-},
-{
-"slug": "stojak-na-telefon-3d",
-"name": "Regulowany stojak na telefon – druk 3D",
-"cat": "gotowe-prezenty",
-"sub": "Dom i biurko",
-"variants": "składany, kilka kątów nachylenia, mieści się w kieszeni · projekt: sky rider (CC0, MakerWorld)",
-"priceText": "15 zł",
-"price": 15.0,
-"tiers": null,
-"machine": "Bambu (H2C, X1C, A2L, A1 mini)",
-"score": 400.0,
-"xmas": true,
-"img": "img/hf/stojak-na-telefon-3d-1.jpg",
-"fields": [
-"note"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/stojak-na-telefon-3d-1.jpg"
-],
-"also": [
-"wydruki-3d"
-],
-"kind": "ready",
-"tags": {
-"okazja": [],
-"dla": [],
-"pers": [],
-"mat": [
-"akryl",
 "druk",
 "3d"
 ]
@@ -14048,64 +14242,6 @@
 }
 },
 {
-"slug": "fine-art-german-etching",
-"name": "Wydruk fine art na Hahnemühle German Etching 310",
-"cat": "dla-fotografow",
-"sub": "Fine art",
-"variants": "alfa-celuloza, 310 g, aksamitna faktura papieru graficznego, ciepła biel · A4 i A3 od ręki w pracowni, A2–A0 na zamówienie (+2–4 dni); Digigraphie; A4–A0",
-"priceText": "od 35 zł",
-"price": 35.0,
-"tiers": [
-{
-"k": "A4",
-"p": 35.0
-},
-{
-"k": "A3",
-"p": 59.0
-},
-{
-"k": "A2",
-"p": 79.0
-},
-{
-"k": "A1",
-"p": 149.0
-},
-{
-"k": "A0",
-"p": 289.0
-}
-],
-"machine": "Epson SureColor P9500",
-"score": 140.0,
-"xmas": false,
-"img": "img/hf/fine-art-german-etching-1.jpg",
-"fields": [
-"files"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/fine-art-german-etching-1.jpg"
-],
-"also": [],
-"kind": "files",
-"tags": {
-"okazja": [
-"urodziny"
-],
-"dla": [],
-"pers": [
-"zdjecie",
-"imie"
-],
-"mat": [
-"druk"
-]
-}
-},
-{
 "slug": "fine-art-rag-photographique",
 "name": "Wydruk fine art na Canson Infinity Rag Photographique 310",
 "cat": "dla-fotografow",
@@ -14204,64 +14340,6 @@
 "unit": false,
 "gallery": [
 "img/hf/fine-art-bfk-rives-1.jpg"
-],
-"also": [],
-"kind": "files",
-"tags": {
-"okazja": [
-"urodziny"
-],
-"dla": [],
-"pers": [
-"zdjecie",
-"imie"
-],
-"mat": [
-"druk"
-]
-}
-},
-{
-"slug": "fine-art-baryta-photographique",
-"name": "Wydruk fine art na Canson Infinity Baryta Photographique Satin 310",
-"cat": "dla-fotografow",
-"sub": "Fine art",
-"variants": "alfa-celuloza z warstwą barytu, 310 g, satynowy połysk i głęboka czerń · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; A4–A0",
-"priceText": "od 35 zł",
-"price": 35.0,
-"tiers": [
-{
-"k": "A4",
-"p": 35.0
-},
-{
-"k": "A3",
-"p": 59.0
-},
-{
-"k": "A2",
-"p": 79.0
-},
-{
-"k": "A1",
-"p": 149.0
-},
-{
-"k": "A0",
-"p": 279.0
-}
-],
-"machine": "Epson SureColor P9500",
-"score": 140.0,
-"xmas": false,
-"img": "img/hf/fine-art-baryta-photographique-1.jpg",
-"fields": [
-"files"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/fine-art-baryta-photographique-1.jpg"
 ],
 "also": [],
 "kind": "files",
