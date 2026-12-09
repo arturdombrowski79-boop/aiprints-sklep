@@ -109,11 +109,17 @@ function renderCo() {
 // tryb produkcyjny: serwer PHP na LH.pl + Stripe Checkout. Bez serwera (podgląd) – symulacja płatności.
 let LIVE = null, SERVER = false, TEST = false;
 async function live() { if (LIVE !== null) return LIVE; try { const r = await fetch('api/ping.php', { cache: 'no-store' }); const j = await r.json(); SERVER = !!(j && j.ok); LIVE = !!(j && j.ok && j.stripe); TEST = !!(j && j.test); } catch (e) { /* na aiprints.pl nigdy nie pokazujemy płatności demo – przy błędzie sprawdzenia i tak idziemy do Stripe (serwer sam zgłosi błąd) */ const prod = !/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname); SERVER = prod; LIVE = prod; } return LIVE; }
+// paragon albo faktura na firmę – dane do faktury (NIP, nazwa, adres); api/nip.php pobiera je z wykazu VAT (MF)
+const isFv = () => { const r = document.querySelector('[name=doc]:checked'); return !!r && r.value === 'faktura'; };
+function nipOk(n) { if (!/^\d{10}$/.test(n)) return false; const w = [6, 5, 7, 2, 3, 4, 5, 6, 7]; return w.reduce((a, x, i) => a + x * +n[i], 0) % 11 === +n[9]; }
+const invVal = () => ({ nip: $('nip').value.replace(/\D/g, ''), firm: $('firm').value.trim(), street: $('fStreet').value.trim(), zip: $('fZip').value.trim(), city: $('fCity').value.trim() });
+function invData() { return isFv() ? { doc: 'faktura', inv: invVal() } : { doc: 'paragon' }; }
+function invCheck() { if (!isFv()) { $('invErr').classList.add('hidden'); return true; } const v = invVal(); const ok = nipOk(v.nip) && v.firm && v.street && v.city && /^\d{2}-\d{3}$/.test(v.zip); $('invErr').classList.toggle('hidden', !!ok); return !!ok; }
 async function goStripe(em) {
   window.ev && ev('pay');
   const att = {}; for (const [ix, i] of S.items.entries()) { if (i.design) att[ix] = { design: await idbGet(i.design) }; if (i.files) att[ix] = { ...(att[ix] || {}), files: await idbGet(i.files) }; }
   const d = document.querySelector('[name=d]:checked');
-  const body = { email: em, name: $('cName').value.trim(), phone: $('cTel').value.trim(), delivery: d.value, deliveryName: d.closest('label').querySelector('b').textContent, locker: ($('lk').value || '').trim().toUpperCase(), nip: ($('nip').value || '').trim(), firm: ($('firm').value || '').trim(), code: S.disc ? S.disc.c : '', add: { box: !!(S.add.box && boxable()), card: !!(S.add.card && boxable()) },
+  const body = { email: em, name: $('cName').value.trim(), phone: $('cTel').value.trim(), delivery: d.value, deliveryName: d.closest('label').querySelector('b').textContent, locker: ($('lk').value || '').trim().toUpperCase(), ...invData(), code: S.disc ? S.disc.c : '', add: { box: !!(S.add.box && boxable()), card: !!(S.add.card && boxable()) },
     items: S.items.map((i) => ({ slug: i.slug, opt: i.opt || null, sides: i.sides || null, w: i.w || null, h: i.h || null, qty: i.qty, title: i.title, lines: i.lines, text: i.text || '', notes: i.notes || '', pers: i.pers !== false, img: i.img, ...(i.p3d ? { p3d: i.p3d } : {}) })), att, consent: { tos: true, pers: $('pers').checked, news: !!($('news') && $('news').checked) } };
   const r = await fetch('api/checkout.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({})); if (!r.ok || !j.url) throw new Error(j.error || 'Nie udało się rozpocząć płatności');
@@ -135,6 +141,21 @@ export function initCart(opts) {
     } catch (e) { R.innerHTML = `<p class="text-[12.5px] text-[#df1b41]">${(e && e.message) || 'Wyszukiwarka nie odpowiada'} – wpisz kod ręcznie.</p>`; } };
   if ($('lkS')) { $('lkS').onclick = () => { const q = $('lkQ').value.trim(); if (q) lkFind('q=' + encodeURIComponent(q)); }; $('lkQ').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('lkS').click(); } });
     $('lkG').onclick = () => { if (!navigator.geolocation) return; $('lkR').innerHTML = '<p class="text-[12.5px] text-[#697386]">Sprawdzam położenie…</p>'; navigator.geolocation.getCurrentPosition((p) => lkFind('ll=' + p.coords.latitude.toFixed(5) + ',' + p.coords.longitude.toFixed(5)), () => { $('lkR').innerHTML = '<p class="text-[12.5px] text-[#697386]">Brak dostępu do położenia – wpisz kod pocztowy.</p>'; }, { timeout: 8000 }); }; }
+  // dokument zakupu: paragon / faktura (+ pobieranie danych po NIP)
+  if ($('invBox')) {
+    try { const v = JSON.parse(localStorage.getItem('aiprints-inv') || 'null'); if (v && v.nip) { $('nip').value = v.nip; $('firm').value = v.firm || ''; $('fStreet').value = v.street || ''; $('fZip').value = v.zip || ''; $('fCity').value = v.city || ''; } } catch (e) { }
+    $$('[name=doc]').forEach((r) => r.onchange = () => { $('invBox').classList.toggle('hidden', !isFv()); if (isFv() && !$('nip').value) $('nip').focus(); });
+    const msg = (t, c) => { $('nipMsg').textContent = t; $('nipMsg').className = 'text-[12.5px] mt-1.5 ' + (c || 'text-[#697386]'); };
+    $('nipGet').onclick = async () => { const n = $('nip').value.replace(/\D/g, ''); if (!nipOk(n)) { msg('Sprawdź NIP – powinien mieć 10 cyfr (np. 626-257-96-94).', 'text-[#df1b41]'); return; }
+      msg('Szukam firmy…'); $('nipGet').disabled = true;
+      try { const r = await fetch('api/nip.php?nip=' + n, { cache: 'no-store' }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Nie udało się pobrać danych');
+        $('nip').value = n; $('firm').value = j.name || ''; $('fStreet').value = j.street || ''; $('fZip').value = j.zip || ''; $('fCity').value = j.city || '';
+        msg('✓ Dane pobrane z wykazu podatników VAT' + (j.vat && j.vat !== 'Czynny' ? ' (status VAT: ' + j.vat + ')' : '') + ' – sprawdź i popraw, jeśli trzeba.', 'text-emerald-700'); invCheck();
+      } catch (e) { msg((e && e.message) || 'Rejestr nie odpowiada – wpisz dane ręcznie.', 'text-[#df1b41]'); $('firm').focus(); }
+      $('nipGet').disabled = false; };
+    $('nip').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('nipGet').click(); } });
+    $('fZip').addEventListener('input', (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 5); e.target.value = d.length > 2 ? d.slice(0, 2) + '-' + d.slice(2) : d; });
+  }
   $('coBack').onclick = closeCo; $('again').onclick = closeCo;
   $$('[name=d]').forEach((r) => r.onchange = () => renderCo());
   let pm = 'blik';
@@ -146,6 +167,8 @@ export function initCart(opts) {
     const em = $('em').value.trim(); let bad = false;
     const emOk = /^\S+@\S+\.\S+$/.test(em) || m === 'wallet'; $('emErr').classList.toggle('hidden', emOk); if (!emOk) bad = true;
     $('tosErr').classList.toggle('hidden', $('tos').checked); if (!$('tos').checked) bad = true;
+    if ($('invBox') && !invCheck()) { bad = true; $('invBox').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    if ($('invBox') && isFv() && !bad) try { localStorage.setItem('aiprints-inv', JSON.stringify(invVal())); } catch (e) { }
     const needP = !$('persBox').classList.contains('hidden'); $('persErr').classList.toggle('hidden', !needP || $('pers').checked); if (needP && !$('pers').checked) bad = true;
     if (LIVE) { if (bad) return; $('pay').disabled = true; $('spin').classList.remove('hidden'); $('payT').textContent = 'Przekierowuję do płatności…'; goStripe(em).catch((e) => { $('pay').disabled = false; $('spin').classList.add('hidden'); renderCo(); toastFn(e.message); }); return; }
     if (m === 'blik') { const ok = /^\d{6}$/.test($('blik').value); $('blErr').classList.toggle('hidden', ok); if (!ok) bad = true; }
