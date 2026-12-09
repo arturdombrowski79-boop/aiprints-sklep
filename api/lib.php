@@ -251,6 +251,20 @@ function remind_candidates(): array {
   }
   return $out;
 }
+// 9.12: pudełko premium i kartka z życzeniami jako pozycje w mailach (wcześniej były tylko w Stripe – suma w mailu się nie zgadzała)
+function order_addons(array $d): array {
+  $add = (array)($d['add'] ?? []); if (empty($add['box']) && empty($add['card'])) return [];
+  $C = catalog(); $boxable = 0;
+  foreach ((array)($d['items'] ?? []) as $r) { $p = $C['products'][$r['slug'] ?? ''] ?? null; if (!$p || empty($p['unit'])) $boxable += (int)($r['qty'] ?? 1); }
+  if (!$boxable) return [];
+  $out = [];
+  if (!empty($add['box'])) $out[] = ['title' => 'Pudełko premium z wkładką', 'qty' => $boxable, 'price' => (float)$C['add']['box']];
+  if (!empty($add['card'])) $out[] = ['title' => 'Kartka z życzeniami', 'qty' => 1, 'price' => (float)$C['add']['card']];
+  return $out;
+}
+function addon_mail_items(array $d): array {
+  return array_map(fn($a) => ['{{item.title}}' => htmlspecialchars($a['title']), '{{item.lines}}' => '', '{{item.qty}}' => (string)$a['qty'], '{{item.price}}' => zl($a['price']), '{{item.sum}}' => zl($a['price'] * $a['qty']), '{{item.pers}}' => ''], order_addons($d));
+}
 function remind_mail(array $o): array {
   $d = json_decode((string)$o['data'], true) ?: []; $base = rtrim((string)cfg('base_url', 'https://aiprints.pl/'), '/');
   $items = [];
