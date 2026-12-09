@@ -35,9 +35,18 @@ export const SOCIAL = { facebook: 'https://www.facebook.com/AIPrintsPL/', instag
 export const GOOGLE_RATING = { score: '5,0', count: 12, checked: '2026-11-27', url: 'https://www.google.com/maps/place/?q=place_id:ChIJxS3jtSfTFkcRKZ--r8yWHqA' };
 
 // Film (rolka 9:16) na karcie produktu z przyciskiem „Kup teraz” na filmie. {slug: {src, poster}}
+// Montaż filmu – przykłady: publiczne filmy Artura na YouTube (kanał „Artur Tata”, zgoda Artura 8.12). l – lektor: true / false / null (nie podajemy)
+export const MONTAZ_FILMY = [
+  { t: 'Dubaj', id: '_PsNbYxJy4s', l: true },
+  { t: 'Wenecja', id: 'D6JX5ipH5FE', l: false },
+  { t: 'Wenecja w minutę – rolka 60 s', id: 'XAJTZ9LIHcI', l: false },
+  { t: 'USA', id: 'Mfr2s9TloKQ', l: null },
+];
 export const PRODUCT_VIDEO = {
   'statuetka-krysztal': { src: 'video/produkty/statuetka-krysztal.mp4', poster: 'img/hf/statuetka-krysztal-f1.jpg', ai: true },
   'medale-grawer': { src: 'video/produkty/medale-grawer.mp4', poster: 'img/hf/medale-grawer-f1.jpg', ai: true },
   'zawieszka-krysztal-choinka': { src: 'video/produkty/zawieszka-krysztal-choinka.mp4', poster: 'img/hf/zawieszka-krysztal-choinka-f1.jpg', ai: true },
   'kalendarz-adwentowy-mikolaj': { src: 'pliki/rolki/kalendarz-adwentowy.mp4', poster: 'img/hf/kalendarz-adwentowy-mikolaj-film.jpg' },
+  // tag – napis na filmie (domyślnie „Film z pracowni”)
+  'montaz-filmu': { src: 'pliki/rolki/montaz-filmu.mp4', poster: 'img/hf/montaz-filmu-film.jpg', tag: 'Zobacz, jak to działa' },
 };

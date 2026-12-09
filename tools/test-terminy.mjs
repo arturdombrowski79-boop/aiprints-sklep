@@ -16,7 +16,7 @@ if (!(XMAS.pers <= XMAS.to)) err(`XMAS.pers (${XMAS.pers}) musi być najpóźnie
 if (XMAS.to >= BREAK.from) err(`XMAS.to (${XMAS.to}) musi być przed przerwą (${BREAK.from})`);
 for (let d = new Date(start); d <= stop; d.setUTCDate(d.getUTCDate() + 1)) {
   const t = d.toISOString().slice(0, 10);
-  for (const k of ['ready', 'files', 'gift']) {
+  for (const k of ['ready', 'files', 'gift', 'video']) { // video – montaż filmu, usługa elektroniczna (bez wysyłki)
     const r = termin(k, t, BREAK, XMAS), tag = `${t} ${k}:`;
     for (const x of [r.od, r.do, r.podglad].filter(Boolean)) {
       if (wPrzerwie(x, BREAK)) err(`${tag} data ${x} wypada w przerwie`);
@@ -28,6 +28,14 @@ for (let d = new Date(start); d <= stop; d.setUTCDate(d.getUTCDate() + 1)) {
     if (r.od < BREAK.from && r.do > BREAK.to && !r.przerwa) err(`${tag} zakres przez przerwę bez wyjaśnienia`);
     if (r.przerwa && !/przerwę/.test(r.html)) err(`${tag} brak tekstu o przerwie`);
     if (!r.przerwa && /przerw/.test(r.html)) err(`${tag} tekst o przerwie bez powodu`);
+    // usługa elektroniczna: żadnej wysyłki, tylko link do pobrania, bez obietnic świątecznych
+    if (k === 'video') {
+      if (/wysył|paczkom|kurier/i.test(r.html)) err(`${tag} tekst o wysyłce przy usłudze elektronicznej: ${r.html}`);
+      if (!/link do pobrania/.test(r.html)) err(`${tag} brak „link do pobrania”`);
+      if (/zamówień złożonych do|przed świętami/.test(r.html)) err(`${tag} świąteczny termin wysyłki przy usłudze elektronicznej`);
+      if (/NaN|undefined|Invalid/.test(r.html)) err(`${tag} błędny tekst: ${r.html}`);
+      continue;
+    }
     // personalizowane do XMAS.pers – wysyłka przed przerwą
     if (k !== 'ready' && t <= XMAS.pers && r.do >= BREAK.from) err(`${tag} zamówienie do ${XMAS.pers}, a wysyłka ${r.do} po początku przerwy`);
     if (/zamówień złożonych do/.test(r.html) !== (k !== 'ready' && t <= XMAS.pers && r.do < BREAK.from && dodajRobocze(t, 12, BREAK) >= BREAK.from && r.do !== dodajRobocze(t, k === 'files' ? 7 : 12, BREAK))) err(`${tag} zły dopisek o terminie do ${XMAS.pers}`);
@@ -64,6 +72,8 @@ if (dir) {
     const co = h.match(/<div id="coBrk"[^>]*>/);
     if (co) { checked++; if (!/class="[^"]*\bhidden\b/.test(co[0])) err(`${f}: komunikat o przerwie w kasie widoczny domyślnie`); }
     const b = h.match(/<div id="brk"[^>]*>/); if (b && !/\shidden[\s>]/.test(b[0])) err(`${f}: pasek przerwy widoczny domyślnie`);
+    // usługa elektroniczna (montaż filmu): bez wysyłki na karcie i w danych strukturalnych
+    if (/data-kind="video"/.test(h)) { const m = h.match(/<span id="eta"[^]*?<\/span><\/span>/); if (m && /Paczkomat|kurier|wysył/i.test(m[0].replace(/<[^>]+>/g, ''))) err(`${f}: wysyłka przy usłudze elektronicznej`); if (/shippingDetails/.test(h)) err(`${f}: shippingDetails przy usłudze elektronicznej`); if (/Dostawa i płatność/.test(h)) err(`${f}: sekcja „Dostawa i płatność” przy usłudze elektronicznej`); }
     const e = h.match(/<span id="eta"[^>]*>/); if (e && !/data-bfrom="\d{4}-\d\d-\d\d"[^>]*data-bto="\d{4}-\d\d-\d\d"/.test(e[0])) err(`${f}: termin bez dat przerwy`);
   }
   if (!checked) err('w zbudowanej stronie nie ma kasy (coBrk)');

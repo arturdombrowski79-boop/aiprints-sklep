@@ -47,7 +47,7 @@ try {
   $dir = API . '/data/files/' . $no; @mkdir($dir, 0750, true);
   foreach ((array)($in['att'] ?? []) as $ix => $a) file_put_contents("$dir/item-" . (int)$ix . '.json', json_encode($a));
   foreach ($rows as $ix => $r) if (!empty($r['p3d'])) p3d_attach((string)$r['p3d']['id'], "$dir/up", $ix); // pliki modeli 3D → panel zamówienia
-  $data = ['items' => $rows, 'sub' => r2($sub), 'disc' => $disc, 'code' => $pct ? $code : '', 'ship' => $ship, 'shipName' => $C['ship'][$sk], 'locker' => $locker, 'total' => $total,
+  $data = ['items' => $rows, 'sub' => r2($sub), 'disc' => $disc, 'code' => $pct ? $code : '', 'ship' => $ship, 'shipName' => $C['ship'][$sk], 'digital' => $sk === '0.00', 'locker' => $locker, 'total' => $total,
     'nip' => preg_replace('/\D/', '', (string)($in['nip'] ?? '')), 'firm' => mb_substr((string)($in['firm'] ?? ''), 0, 200), 'add' => $in['add'] ?? [], 'consent' => ['tos' => true, 'pers' => $anyPers, 'at' => date('c'), 'ip' => $_SERVER['REMOTE_ADDR'] ?? ''], 'regulamin' => 'regulamin-aiprints.pdf@' . date('Y-m-d')];
   db()->prepare('INSERT INTO orders (no, created, email, name, phone, status, total, data, token) VALUES (?,?,?,?,?,?,?,?,?)')
     ->execute([$no, date('c'), $email, mb_substr((string)($in['name'] ?? ''), 0, 120), mb_substr((string)($in['phone'] ?? ''), 0, 40), 'pending', $total, json_encode($data, JSON_UNESCAPED_UNICODE), $token]);
