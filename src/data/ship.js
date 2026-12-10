@@ -18,3 +18,5 @@ export function tooBig(i) {
 }
 // usługi cyfrowe – gotowy plik linkiem, bez wysyłki (ta sama lista co DIGITAL w tools/catalog.py)
 export const DIGITAL = ['montaz-filmu'];
+// nie mieszczą się w czarne pudełko premium (max 235×235 mm) – w koszyku bez opcji pudełka (ta sama lista co NOBOX w api/lib.php)
+export const NOBOX = ['deska-do-krojenia'];
