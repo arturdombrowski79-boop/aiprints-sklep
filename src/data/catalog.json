@@ -7602,23 +7602,10 @@
 "name": "Fotoblok ze zdjęciem na stojąco",
 "cat": "koszulki-kubki-gadzety",
 "sub": "Gadżety",
-"variants": "płyta MDF 6 mm z połyskiem, czarne krawędzie, podpórka: 13×18 / 20×25 / 30×40 cm",
-"priceText": "od 49 zł",
+"variants": "płyta MDF 6 mm z połyskiem, czarne krawędzie, podpórka: 13×18 cm",
+"priceText": "49 zł",
 "price": 49.0,
-"tiers": [
-{
-"k": "13×18",
-"p": 49.0
-},
-{
-"k": "20×25",
-"p": 69.0
-},
-{
-"k": "30×40",
-"p": 99.0
-}
-],
+"tiers": null,
 "machine": "Epson SureColor F500 + prasa",
 "score": 1120.0,
 "xmas": false,
