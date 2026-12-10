@@ -22,15 +22,15 @@ try {
     if (($s['status'] ?? '') === 'open' && !empty($s['url'])) $go($s['url']);
     if (($s['status'] ?? '') === 'complete') $go($thanks);
   }
-  $C = catalog(); $li = []; $boxable = 0;
+  $C = catalog(); $li = []; $boxable = 0; $boxN = 0;
   if ($free) { $d['shipWas'] = (float)$d['ship']; $d['ship'] = 0.0; $d['total'] = r2((float)$d['total'] - $d['shipWas']); $d['log'][] = ['at' => date('c'), 'm' => 'Dostawa gratis z przypomnienia (−' . zl($d['shipWas']) . ')']; }
   foreach ((array)($d['items'] ?? []) as $r) {
     $desc = mb_substr(implode(' · ', array_map('strval', (array)($r['lines'] ?? []))), 0, 300);
     $li[] = ['quantity' => (int)$r['qty'], 'price_data' => ['currency' => 'pln', 'unit_amount' => (int)round((float)$r['price'] * 100), 'product_data' => array_filter(['name' => (string)$r['title'], 'description' => $desc ?: null])]];
-    $p = $C['products'][$r['slug']] ?? null; if (!$p || empty($p['unit'])) $boxable += (int)$r['qty'];
+    $p = $C['products'][$r['slug']] ?? null; if (!$p || empty($p['unit'])) { $boxable += (int)$r['qty']; if (!in_array($r['slug'], NOBOX, true)) $boxN += (int)$r['qty']; }
   }
   if (!$li) $go($base . '/sklep');
-  if (!empty($d['add']['box']) && $boxable) $li[] = ['quantity' => $boxable, 'price_data' => ['currency' => 'pln', 'unit_amount' => $C['add']['box'] * 100, 'product_data' => ['name' => 'Pudełko premium z wkładką']]];
+  if (!empty($d['add']['box']) && $boxN) $li[] = ['quantity' => $boxN, 'price_data' => ['currency' => 'pln', 'unit_amount' => $C['add']['box'] * 100, 'product_data' => ['name' => 'Pudełko premium z wkładką']]];
   if (!empty($d['add']['card']) && $boxable) $li[] = ['quantity' => 1, 'price_data' => ['currency' => 'pln', 'unit_amount' => $C['add']['card'] * 100, 'product_data' => ['name' => 'Kartka z życzeniami']]];
   $ship = (float)($d['ship'] ?? 0); $sn = (string)($d['shipName'] ?? '');
   if ($ship > 0) $li[] = ['quantity' => 1, 'price_data' => ['currency' => 'pln', 'unit_amount' => (int)round($ship * 100), 'product_data' => ['name' => 'Dostawa: ' . $sn . (!empty($d['locker']) ? ' (' . $d['locker'] . ')' : '')]]];

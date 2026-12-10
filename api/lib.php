@@ -12,6 +12,8 @@ function cfg(string $k, $def = null) {
 }
 // Kody rabatowe: 'codes' z config.php + api/data/codes.json (zmieniane z panelu albo workflow „Kody rabatowe”). Klucze WIELKIMI literami.
 const CODES_FILE = API . '/data/codes.json';
+// 10.12: produkty, które nie mieszczą się w czarne pudełko premium (max 235×235) – bez dopłaty za pudełko (ta sama lista co NOBOX w src/data/ship.js)
+const NOBOX = ['deska-do-krojenia'];
 function codes(): array {
   $c = [];
   foreach ([(array)cfg('codes', []), is_file(CODES_FILE) ? (array)json_decode((string)file_get_contents(CODES_FILE), true) : []] as $src)
@@ -254,11 +256,11 @@ function remind_candidates(): array {
 // 9.12: pudełko premium i kartka z życzeniami jako pozycje w mailach (wcześniej były tylko w Stripe – suma w mailu się nie zgadzała)
 function order_addons(array $d): array {
   $add = (array)($d['add'] ?? []); if (empty($add['box']) && empty($add['card'])) return [];
-  $C = catalog(); $boxable = 0;
-  foreach ((array)($d['items'] ?? []) as $r) { $p = $C['products'][$r['slug'] ?? ''] ?? null; if (!$p || empty($p['unit'])) $boxable += (int)($r['qty'] ?? 1); }
+  $C = catalog(); $boxable = 0; $boxN = 0;
+  foreach ((array)($d['items'] ?? []) as $r) { $p = $C['products'][$r['slug'] ?? ''] ?? null; if (!$p || empty($p['unit'])) { $boxable += (int)($r['qty'] ?? 1); if (!in_array($r['slug'] ?? '', NOBOX, true)) $boxN += (int)($r['qty'] ?? 1); } }
   if (!$boxable) return [];
   $out = [];
-  if (!empty($add['box'])) $out[] = ['title' => 'Pudełko premium z wkładką', 'qty' => $boxable, 'price' => (float)$C['add']['box']];
+  if (!empty($add['box']) && $boxN) $out[] = ['title' => 'Pudełko premium z wkładką', 'qty' => $boxN, 'price' => (float)$C['add']['box']];
   if (!empty($add['card'])) $out[] = ['title' => 'Kartka z życzeniami', 'qty' => 1, 'price' => (float)$C['add']['card']];
   return $out;
 }

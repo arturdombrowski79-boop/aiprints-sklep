@@ -1381,21 +1381,32 @@
 "name": "Deska do krojenia z grawerem",
 "cat": "prezenty-z-grawerem",
 "sub": "Grawer",
-"variants": "buk/dąb, 2 rozmiary, imię + motyw",
-"priceText": "79 zł",
+"variants": "bukowa 30×20 cm (gładka, bez otworu) albo bambusowa 32,5×25 cm z metalowym uchwytem; grawer imienia, napisu albo logo do ok. 16 cm",
+"priceText": "od 79 zł",
 "price": 79.0,
-"tiers": null,
+"tiers": [
+{
+"k": "Buk 30×20 cm",
+"p": 79.0
+},
+{
+"k": "Bambus 32,5×25 cm z metalowym uchwytem",
+"p": 79.0
+}
+],
 "machine": "xTool X1 (CO₂)",
 "score": 2657.0,
 "xmas": true,
 "img": "img/hf/deska-do-krojenia-sq.jpg",
 "fields": [
+"logo",
 "text"
 ],
 "quote": false,
 "unit": false,
 "gallery": [
 "img/hf/deska-do-krojenia-1.jpg",
+"img/hf/deska-do-krojenia-3.jpg",
 "img/hf/deska-do-krojenia-2.jpg",
 "img/hf/deska-do-krojenia-f1.jpg",
 "img/hf/deska-do-krojenia-f2.jpg",
