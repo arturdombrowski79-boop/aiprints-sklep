@@ -44,6 +44,9 @@ Szczegóły i braki: /mnt/project-files/audyt-produktow/audyt-2026-12-09.md
 | Drewno | Sklejka 3 mm 40×30 | 10 ark. | Allegro sklejkowo_eu (25.11) | jw. | jest (surowiec) |
 | Drewno | Drewniana podstawka LED ze szczeliną | 4 | xTool EU-75934 | lampka-led-grawer 89–129 zł | jest |
 | Akryl | Pleksi lustrzana złota 3 mm 50×30 | 3 | Allegro plexikro (25.11) + serwisowe (28.10) | logo-lustro, topper, bombki, dekoracje-lustrzane, winietki | jest |
+| Akryl | Pleksi 3 mm czarna (mat) i przezroczysta | dużo (Artur 10.12) | Allegro (m.in. KolorPlusStudio1, cięta na wymiar) + xTool | tabliczki, litery, lampki, plakat filmowy, logo | jest (surowiec) |
+| Akryl | Pleksi 5 mm przezroczysta | dużo (Artur 10.12) | xTool EU-75934 + Allegro | statuetki, tabliczki na dystansach, lampki | jest (surowiec) |
+| Akryl | Pleksi 15–20 mm (blok) | 0 | — (Allegro, cięcie na wymiar ok. 13,60 zł, dostawa >48 h) | akryl-blok-zdjecie | BRAK – decyzja Artura 10.12 |
 | Akryl | Pleksi dymiona 3 mm 30×20 | 2 | Allegro serwisowe (28.10) | — | surowiec (np. tabliczki) |
 | Akryl | Akryl przezroczysty 5 mm + lustrzany | — | xTool EU-75934 | lampka-led, statuetki, tabliczki | jest (surowiec) |
 | Akryl | Stojaki z pleksi A4 / A5 / A6 | 2 / 4 / 1 | Allegro artcop_as (11.08) | stojak-akryl-nadruk | NOWY PRODUKT 6.12 (cena do akceptacji) |
