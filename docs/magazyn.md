@@ -53,6 +53,9 @@ Szczegóły i braki: /mnt/project-files/audyt-produktow/audyt-2026-12-09.md
 | Akryl | Cenówki z pleksi 60×40 i 40×30 | 10 + 2×10 | Allegro artcop_as (11.08) | cenowki-akryl | NOWY PRODUKT 6.12 (cena do akceptacji) |
 | Akryl | Kostki, karuzela, wizytowniki z pleksi | kilka | Allegro artcop_as (11.08) | wizytownik-lustro, stojak-wizytowki-qr | jest |
 | Akryl | Podstawki dębowe pod pleksi A4/A5 | 4 + 4 | Allegro PasjaStolarnia (11.08) | lampka-led-grawer, podziekowania-rodzice | jest |
+| Biżuteria | Łańcuszki stal (kulkowy złoty 75 cm, ogniwa 3×6 i 4×5 mm po 1 m, dystansowe 5 szt.), kółka 3/10/12 mm, blaszki złote 24×50 do grawerowania | kilka | Allegro (9.12) | naszyjnik-grawer, tablica-rejestracyjna (łańcuszek), breloki | jest |
+| Biżuteria | Nieśmiertelniki M-Tac 2 szt. + łańcuszek 60 cm | 2 | Allegro (9.12) | niesmiertelnik | jest |
+| Kubki | Butelka termiczna stalowa 500 ml różowa | 1 | Allegro (9.12) | termos-logo – zamówienie AP-261209-F77F | pod zamówienie |
 | Druk 3D | Filament PLA (CMYK do litofanii, Basic 4 szt., Galaxy, Metal) | ~11 kg | Bambu Lab EN794302281775439873 (4.11) | litofania-lampka, gotowe prezenty 3D, kalendarz | jest |
 | Druk 3D | AMS HT | 1 | Bambu Lab (4.11) | — | sprzęt |
 | Pieczątki | Guma laserowa A4 2,3 mm | 1 | Allegro diolut24 (2.12) | pieczatki-firmowe od 29 zł | jest |
