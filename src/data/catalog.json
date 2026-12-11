@@ -10021,27 +10021,57 @@
 },
 {
 "slug": "reprodukcja-obrazu",
-"name": "Reprodukcja obrazu i grafiki (giclée)",
+"name": "Reprodukcja obrazu olejnego i grafiki – fotografia i druk giclée",
 "cat": "dla-fotografow",
 "sub": "Fine art",
-"variants": "skan lub zdjęcie pracy, korekta barw, wydruk na płótnie lub papierze akwarelowym",
-"priceText": "od 149 zł",
-"price": 149.0,
-"tiers": null,
-"machine": "Epson SureColor P9500",
+"variants": "przynosisz obraz do pracowni w Chorzowie; fotografujemy go aparatem Sony a7R V (61 Mpx) w świetle spolaryzowanym, z wzornikiem kolorów, kalibrujemy barwy na monitorze EIZO; dostajesz pliki TIFF i JPG oraz – jeśli wybierzesz – wydruk pigmentowy (giclée) na papierze ImPrime lub płótnie",
+"priceText": "od 49 zł",
+"price": 49.0,
+"tiers": [
+{
+"k": "Obraz do 45 cm – fotografia i pliki cyfrowe",
+"p": 49.0
+},
+{
+"k": "Obraz do 45 cm + wydruk 30×40 na papierze ImPrime mat",
+"p": 79.0
+},
+{
+"k": "Obraz do 45 cm + wydruk 30×40 na płótnie z krosnem",
+"p": 139.0
+},
+{
+"k": "Obraz do 85 cm – fotografia i pliki cyfrowe",
+"p": 89.0
+},
+{
+"k": "Obraz do 120 cm – fotografia i pliki cyfrowe",
+"p": 139.0
+},
+{
+"k": "Kolejny obraz w tej samej wizycie (do 85 cm)",
+"p": 39.0
+}
+],
+"machine": "Sony a7R V + Epson SureColor P9500",
 "score": 1085.0,
 "xmas": false,
 "img": "img/hf/reprodukcja-obrazu-1.jpg",
-"fields": [
-"files"
-],
+"fields": [],
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/reprodukcja-obrazu-1.jpg"
+"img/hf/reprodukcja-obrazu-1.jpg",
+"img/hf/reprodukcja-obrazu-2.jpg",
+"img/hf/reprodukcja-obrazu-3.jpg"
 ],
+"caps": {
+"img/hf/reprodukcja-obrazu-1.jpg": "Wizualizacja poglądowa stanowiska reprodukcji",
+"img/hf/reprodukcja-obrazu-2.jpg": "Wizualizacja poglądowa – obraz fotografowany na stole"
+},
 "also": [],
 "kind": "files",
+"repro": true,
 "tags": {
 "okazja": [
 "urodziny",
