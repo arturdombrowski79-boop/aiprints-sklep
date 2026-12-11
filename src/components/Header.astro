@@ -1,7 +1,7 @@
 ---
 import cat from '../data/catalog.json';
 import { SEASON, BREAK, XMAS } from '../data/config.js';
-const { active = '', noShip = false } = Astro.props; // noShip – usługa elektroniczna (montaż filmu): bez paska o dostawie
+const { active = '', noShip = false, files = false } = Astro.props; // files – druk z pliku klienta: zamiast „projekt do akceptacji” – „pliki sprawdzamy przed drukiem” // noShip – usługa elektroniczna (montaż filmu): bez paska o dostawie
 const C = Object.fromEntries(cat.cats.map((c) => [c.slug, c]));
 const cats = cat.cats.filter((c) => SEASON || c.slug !== 'na-swieta');
 const thumb = (s) => (cat.products.find((p) => p.cat === s && p.img) || {}).img || `img/ph/${s}.svg`;
@@ -39,7 +39,7 @@ const MEGA = [['okazja', 'Okazje', cat.facets.okazja], ['dla', 'Dla kogo', cat.f
 ---
 <div id="brk" hidden class="bg-ye text-ink text-[13px] text-center px-4 py-2.5 font-medium" data-show={BREAK.show} data-from={BREAK.from} data-to={BREAK.to} data-xto={XMAS.to}><span id="brkX" hidden><a href="gotowe-prezenty.html" class="underline underline-offset-4 font-semibold">Gotowe prezenty: zamów do {XMAS.label} – wyślemy przed świętami</a><span class="hidden md:inline"> · przerwa w pracowni 21.12–7.01</span></span><span id="brkB">Przerwa w pracy pracowni od 21 grudnia do 7 stycznia. Zamówienia złożone w tym czasie zaczniemy realizować od {BREAK.resume}.</span></div>
 <script is:inline>(function(){var b=document.getElementById("brk"),n=new Date().toISOString().slice(0,10);if(n>=b.dataset.show&&n<=b.dataset.to)b.hidden=false;if(n<=b.dataset.xto){document.getElementById("brkX").hidden=false;document.getElementById("brkB").hidden=true;}})()</script>
-{noShip ? <div class="bg-ink text-white/90 text-[12.5px] text-center px-4 py-2.5 tracking-[.01em]">Usługa elektroniczna – <b class="text-white">gotowy film dostajesz linkiem</b>, nic nie wysyłamy</div> : <div class="bg-ink text-white/90 text-[12.5px] text-center px-4 py-2.5 tracking-[.01em]"><b class="text-white">Paczkomat 5 zł</b> · od 149 zł dostawa gratis<span class="hidden md:inline"> · projekt najpierw <b class="text-white">pokazujemy do akceptacji</b></span></div>}
+{noShip ? <div class="bg-ink text-white/90 text-[12.5px] text-center px-4 py-2.5 tracking-[.01em]">Usługa elektroniczna – <b class="text-white">gotowy film dostajesz linkiem</b>, nic nie wysyłamy</div> : <div class="bg-ink text-white/90 text-[12.5px] text-center px-4 py-2.5 tracking-[.01em]"><b class="text-white">Paczkomat 5 zł</b> · od 149 zł dostawa gratis{files ? <span class="hidden md:inline"> · każdy plik <b class="text-white">sprawdzamy przed drukiem</b></span> : <span class="hidden md:inline"> · projekt najpierw <b class="text-white">pokazujemy do akceptacji</b></span>}</div>}
 
 <header id="hdr" class="sticky top-0 z-40 transition-[background,box-shadow] duration-300">
   <div class="max-w-[1360px] mx-auto px-5 md:px-10 h-[76px] flex items-center gap-8">

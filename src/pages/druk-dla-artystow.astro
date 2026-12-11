@@ -9,7 +9,7 @@ import Card from '../components/Card.astro';
 import cat from '../data/catalog.json';
 // oficjalne logo programu – wgrać plik od Epson jako public/img/site/digigraphie.svg (albo .png); do tego czasu nazwa tekstem
 const logo = ['svg', 'png'].map((e) => `img/site/digigraphie.${e}`).find((f) => existsSync(new URL(`../../public/${f}`, import.meta.url)));
-const prods = ['digigraphie-edycja', 'fine-art-druk', 'fine-art-bawelna', 'fine-art-imprime', 'odbitki-drylab', 'powiekszenia-zdjec', 'reprodukcja-obrazu', 'wydruk-probny', 'wydruk-w-ramie', 'wydruk-wystawowy', 'portfolio-box'].map((s) => cat.products.find((p) => p.slug === s)).filter(Boolean);
+const prods = ['digigraphie-edycja', 'fine-art-bawelna', 'fine-art-imprime', 'odbitki-drylab', 'powiekszenia-zdjec', 'reprodukcja-obrazu', 'wydruk-probny', 'wydruk-w-ramie', 'wydruk-wystawowy', 'portfolio-box'].map((s) => cat.products.find((p) => p.slug === s)).filter(Boolean);
 const steps = [
   ['Konsultacja', 'Rozmawiamy o pracy, nakładzie edycji, papierze i formacie. Możesz przyjść z oryginałem albo przysłać plik.'],
   ['Plik lub reprodukcja', 'Przyjmujemy pliki w pełnej rozdzielczości (TIFF, PSD, PDF). Obrazy i grafiki możemy zreprodukować w pracowni.'],
@@ -30,7 +30,7 @@ const prints = [
   ['Kolory', 'Zwykle 3 barwniki z taśmy (żółty, purpurowy, niebieskozielony) + warstwa ochronna.', '6 tuszy Epson UltraChrome, w tym jasny cyjan i jasna magenta – gładsze przejścia na skórze, niebie i w cieniach.'],
   ['Szczegół', 'Gładki obraz, ale wyostrzenie i kolor ustawione fabrycznie, jednakowo dla każdego zdjęcia.', '1440×720 dpi i krople od 2,5 pl – ostre włosy, rzęsy i drobny tekst.'],
   ['Kontrola koloru', 'Automat drukuje to, co dostał, albo „poprawia” wszystko jednakowo.', 'Zdjęcia przegląda człowiek na skalibrowanym monitorze EIZO; na życzenie poprawiamy ekspozycję, balans bieli i kadr.'],
-  ['Papier', 'Najczęściej do wyboru połysk albo mat.', 'Papiery fotograficzne Epson: błyszczący, luster (półmat, bez odcisków palców) i matowy.'],
+  ['Papier', 'Najczęściej do wyboru połysk albo mat.', 'Błyszczący papier fotograficzny Epson albo matowy.'],
   ['Formaty', 'Kilka standardowych rozmiarów.', '10×15 do 20×30 od ręki; powiększenia do 60×90 i fine art do 112 cm szerokości na Epson P9500.'],
 ];
 const papersHere = [
@@ -43,20 +43,16 @@ const papersHere = [
 const papersOrder = [
   ['Hahnemühle Photo Rag', '308 g/m² · 100% bawełna, gładki mat – klasyk do fotografii i grafiki. Digigraphie®'],
   ['Hahnemühle William Turner', '310 g/m² · 100% bawełna, faktura papieru akwarelowego – reprodukcje malarstwa. Digigraphie®'],
-  ['Canson Infinity Rag Photographique', '310 g/m² · 100% bawełna, gładki mat. Digigraphie®'],
-  ['Canson Infinity Arches BFK Rives', '310 g/m² · 100% bawełna, papier graficzny o miękkiej fakturze. Digigraphie®'],
-  ['Epson Fine Art Cotton Textured Natural', '300 g/m² · 100% bawełna, delikatna faktura. Digigraphie®'],
-  ['mediaJET Museum Natural Silk / White Smooth', '300 g/m² · tańsza alternatywa do wystaw i portfolio (bez certyfikatu Digigraphie).'],
 ];
 const faq = [
   ['Czym Digigraphie różni się od zwykłego wydruku fine art?', 'Digigraphie® to program Epson dla limitowanych edycji: wydruk na certyfikowanej drukarce Epson, tuszami UltraChrome, na papierze z listy zatwierdzonych, numerowany i podpisany przez artystę, z tłoczoną pieczęcią i certyfikatem. Kolekcjoner dostaje potwierdzenie, że kupuje oryginalny egzemplarz z ograniczonej serii.'],
-  ['Na jakich papierach drukujecie?', 'Na miejscu mamy Hahnemühle Photo Rag Baryta 315 g, ImPrime Premium MC230, ImPrime 260 Bright White i płótno ImPrime, a do odbitek na Epson SureLab D1000L papiery Epson w rolce i Epson Archival Matte. Na zamówienie sprowadzamy papiery certyfikowane Digigraphie (Hahnemühle Photo Rag i William Turner, Canson Infinity Rag Photographique i Arches BFK Rives, Epson Fine Art Cotton) oraz tańsze papiery mediaJET – czas i cenę podamy w wycenie. Do edycji Digigraphie używamy wyłącznie papierów zatwierdzonych w programie (np. Hahnemühle Photo Rag Baryta, którą mamy na miejscu). Pomożemy dobrać papier – możesz zamówić wydruk próbny.'],
+  ['Na jakich papierach drukujecie?', 'Na miejscu mamy Hahnemühle Photo Rag Baryta 315 g, ImPrime Premium MC230, ImPrime 260 Bright White i płótno ImPrime, a do odbitek na Epson SureLab D1000L papiery Epson w rolce i Epson Archival Matte. Od ręki mamy też Hahnemühle German Etching (A4–A3). Na zamówienie sprowadzamy w 2–4 dni Hahnemühle Photo Rag i William Turner. Do edycji Digigraphie używamy wyłącznie papierów zatwierdzonych w programie (np. Hahnemühle Photo Rag Baryta, którą mamy na miejscu). Pomożemy dobrać papier – możesz zamówić wydruk próbny.'],
   ['Czy zrobicie reprodukcję mojego obrazu?', 'Tak – przynosisz obraz do pracowni, fotografujemy go aparatem Sony a7R V w świetle spolaryzowanym, ze wzornikiem kolorów, i drukujemy w wybranym formacie. Fotografia obrazu do 45 cm z plikami TIFF i JPG kosztuje od 49 zł, z wydrukiem 30×40 na papierze ImPrime 79 zł. Zamówisz ją na stronie „Reprodukcja obrazu” w sklepie albo telefonicznie.'],
   ['Ile to trwa?', 'Wydruk próbny zwykle w 2–3 dni robocze, cała edycja po akceptacji próbki – zależnie od nakładu i formatu.'],
   ['Czy wystawiacie fakturę?', 'Tak, dla artystów, galerii i fotografów wystawiamy faktury VAT.'],
 ];
 ---
-<Base title="Druk fine art dla artystów – Digigraphie®, giclée, Katowice" description="Druk pigmentowy fine art (giclée) i limitowane edycje Digigraphie® by Epson: Epson SureColor P9500, papiery bawełniane Hahnemühle i Canson, soft proof na EIZO ColorEdge CG319X, wydruk próbny, numeracja i certyfikat. Pracownia w Chorzowie." canonical="druk-dla-artystow" service="Druk fine art (giclée) i Digigraphie®" active="druk-dla-artystow">
+<Base title="Druk fine art dla artystów – Digigraphie®, giclée, Katowice" description="Druk pigmentowy fine art (giclée) i limitowane edycje Digigraphie® by Epson: Epson SureColor P9500, papiery bawełniane Hahnemühle, soft proof na EIZO ColorEdge CG319X, wydruk próbny, numeracja i certyfikat. Pracownia w Chorzowie." canonical="druk-dla-artystow" service="Druk fine art (giclée) i Digigraphie®" active="druk-dla-artystow">
   <ServiceHero eyebrow="Fine art · Digigraphie® by Epson" title={'Druk fine art <em class="text-gold">w edycji muzealnej</em>.'} lead="Drukujemy dla artystów, fotografów i galerii: reprodukcje, fine art na papierach bawełnianych i limitowane, certyfikowane edycje Digigraphie® by Epson. Kolor ustawiamy na skalibrowanym monitorze EIZO i zawsze zaczynamy od wydruku próbnego." img="img/hf/druk-dla-artystow-1.jpg" alt="Sprawdzanie wydruku fine art w pracowni" cta="Zapytaj o wydruk lub edycję" shop="dla-fotografow.html" shopLabel="Fine art w sklepie" />
   <Twin links={[['dla-fotografow.html', 'Cennik papierów i zamówienie online', '10 papierów fine art z cenami A4–A0 – wgraj plik i zamów'], ['odbitki-zdjec.html', 'Zwykłe odbitki i powiększenia', '10×15 do 70×100 na papierze Epson – bez certyfikatu, od 1,80 zł']]} />
   <Twin links={[['druk-fine-art-chorzow.html', 'Druk fine art w Chorzowie', 'Cennik giclée na papierach Hahnemühle, odbiór w pracowni']]} />

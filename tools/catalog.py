@@ -5,8 +5,8 @@ CATS=[
  ('na-swieta','Na święta','Bombki z imieniem, kryształy z zimowym motywem i kalendarze 2027. Ozdoby z imieniem i zdjęciem na kolejny sezon.','#7a2e2a'),
  ('gotowe-prezenty','Gotowe prezenty – szybka wysyłka','Bez personalizacji i bez czekania na projekt: ozdoby świąteczne, figurki i gadżety z druku 3D i z drewna. Drukujemy i wycinamy od ręki – wysyłka w 1–3 dni robocze, Paczkomat 5 zł.','#5c4a7a'),
  ('prezenty-ze-zdjeciem','Prezenty ze zdjęciem','Wasze zdjęcie w szkle, na akrylu, płótnie i drewnie. Przed produkcją wysyłamy podgląd do akceptacji.','#2f4a6b'),
- ('odbitki-zdjec','Odbitki i wydruki zdjęć','Zdjęcia z telefonu i aparatu od 10×15 do 70×100 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,80 zł, gotowe zwykle w 24 h.','#5a4636'),
- ('dla-fotografow','Fine art i Digigraphie®','Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i Canson – Epson P9500, 12 tuszy, soft proof na EIZO, edycje certyfikowane Digigraphie®.','#3b3a36'),
+ ('odbitki-zdjec','Odbitki i wydruki zdjęć','Zdjęcia z telefonu i aparatu od 10×15 do 70×100 cm – odbitki z laboratoryjnej drukarki Epson SureLab D1000 na papierze błyszczącym albo matowym, powiększenia z Epson P9500. Odbitki od 1,80 zł, gotowe zwykle w 24 h.','#5a4636'),
+ ('dla-fotografow','Fine art i Digigraphie®','Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i ImPrime – Epson P9500, 12 tuszy, soft proof na EIZO, edycje certyfikowane Digigraphie®.','#3b3a36'),
  ('sesje-i-zdjecia','Fotografia, sesje i filmy','Zdjęcia do dokumentów, sesje portretowe, rodzinne i plenerowe, fotografia produktowa, architektury i z drona, a także montaż filmów z Waszych nagrań z wakacji i imprez. Termin i zakres ustalamy indywidualnie.','#4a4038'),
  ('prezenty-z-grawerem','Prezenty z grawerem','Imię, data albo dedykacja wypalona laserem w drewnie, szkle i stali. Na lata, nie do szuflady.','#6b4a2a'),
  ('slub-i-okazje','Ślub i okazje','Tablice powitalne, plany stołów, winietki, pamiątki komunijne i podziękowania dla rodziców.','#8a6a5a'),
@@ -25,7 +25,8 @@ NADRUK='koszulki-kubki-gadzety'
 ODB={'odbitki-polaroid','magnesy-zdjecia'}
 # styl obrazu (7.12.2026) – pole „Styl” → uwagi zamówienia, cena bez zmian
 STYLES={'zdjecie-jako-obraz':['Obraz olejny','Akwarela','Szkic ołówkiem','Pop-art','Plakat retro']}
-PAPERS={'odbitki-drylab':['Błyszczący','Satynowy (luster)','Matowy'],'powiekszenia-zdjec':['Epson błyszczący','Epson satynowy','Epson matowy','ImPrime matowy']}
+PAPERS={'odbitki-drylab':['Błyszczący (Epson)','Matowy'],'powiekszenia-zdjec':['Epson błyszczący','Epson satynowy','Epson matowy','ImPrime matowy']}
+# 11.12 Artur: na DryLabie tylko błyszczący Epson i matowy (bez satynowego)
 NSUBS=['Koszulki i odzież','Kubki','Tekstylia do domu','Gadżety']
 def nsub(sl):
     if sl.startswith('mis-') or sl.startswith('podkladk'): return 'Gadżety'
@@ -74,7 +75,7 @@ def fields(r):
     if re.search(r'lista|komplet|skrzyn|lokal|winiet',s): f.append('list')
     return f
 # produkty ukryte w sklepie (zostają w CSV i historii cen); 25.11.2026 – właściciel nie wykonuje szarf ani sztalug
-HIDDEN={'bluza-z-nadrukiem','koc-ze-zdjeciem','recznik-ze-zdjeciem','fartuch-z-nadrukiem','koszulka-sportowa-sublimacja','szarfa-na-wieniec','portret-na-pogrzeb','flaga-szal-kibica','szklo-ramka-zdjecie','wianek-na-drzwi-wesolych-swiat','akryl-polaroid','przypinki-buttony','swieca-szklo-imie','zawieszka-zapachowa-auto'}  # 9.12: świeca w szkle i zawieszka zapachowa – usunięte (Artur, audyt 48 h)  # 9.12: przypinki – brak maszyny do buttonów (wraca po zakupie, 302)  # 8.12: wianek – Artur nie ma kokardy/gałązek ze zdjęć, usunięty  # 28.11: flaga i szklana ramka – Artur ich nie robi  # 8.12: akryl-polaroid dublował akryl-plakat-filmowy (Artur)
+HIDDEN={'bluza-z-nadrukiem','koc-ze-zdjeciem','recznik-ze-zdjeciem','fartuch-z-nadrukiem','koszulka-sportowa-sublimacja','szarfa-na-wieniec','portret-na-pogrzeb','flaga-szal-kibica','szklo-ramka-zdjecie','wianek-na-drzwi-wesolych-swiat','akryl-polaroid','przypinki-buttony','swieca-szklo-imie','zawieszka-zapachowa-auto','fine-art-druk','fine-art-rag-photographique','fine-art-bfk-rives','fine-art-baryta-photographique','fine-art-platine-fibre-rag','fine-art-epson-cotton'}  # 11.12: Canson/Epson Cotton – za dużo papierów (Artur), zostają na stanie + 2 Hahnemühle na zamówienie  # 11.12: fine-art-druk dublował karty papierów fine art (jedna cena 249 zł bez formatu i papieru) – Artur  # 9.12: świeca w szkle i zawieszka zapachowa – usunięte (Artur, audyt 48 h)  # 9.12: przypinki – brak maszyny do buttonów (wraca po zakupie, 302)  # 8.12: wianek – Artur nie ma kokardy/gałązek ze zdjęć, usunięty  # 28.11: flaga i szklana ramka – Artur ich nie robi  # 8.12: akryl-polaroid dublował akryl-plakat-filmowy (Artur)
 seen=set(HIDDEN); prods=[]
 order={r['slug']:i for i,r in enumerate(rows)}
 KEEP_ORDER={'ulotki-reklamowe','wizytowki-firmowe','reprodukcja-obrazu'}  # warianty w kolejności z CSV (format → nakład), pierwszy = najtańszy

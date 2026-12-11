@@ -42,7 +42,7 @@
 {
 "slug": "odbitki-zdjec",
 "name": "Odbitki i wydruki zdjęć",
-"lead": "Zdjęcia z telefonu i aparatu od 10×15 do 70×100 cm na papierze fotograficznym Epson – błyszczącym, satynowym albo matowym – lub na matowym ImPrime. Odbitki od 1,80 zł, gotowe zwykle w 24 h.",
+"lead": "Zdjęcia z telefonu i aparatu od 10×15 do 70×100 cm – odbitki z laboratoryjnej drukarki Epson SureLab D1000 na papierze błyszczącym albo matowym, powiększenia z Epson P9500. Odbitki od 1,80 zł, gotowe zwykle w 24 h.",
 "color": "#5a4636",
 "subs": [
 "Odbitki i powiększenia",
@@ -53,12 +53,12 @@
 {
 "slug": "dla-fotografow",
 "name": "Fine art i Digigraphie®",
-"lead": "Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i Canson – Epson P9500, 12 tuszy, soft proof na EIZO, edycje certyfikowane Digigraphie®.",
+"lead": "Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i ImPrime – Epson P9500, 12 tuszy, soft proof na EIZO, edycje certyfikowane Digigraphie®.",
 "color": "#3b3a36",
 "subs": [
 "Fine art"
 ],
-"count": 21
+"count": 15
 },
 {
 "slug": "sesje-i-zdjecia",
@@ -204,54 +204,6 @@
 }
 ],
 "products": [
-{
-"slug": "fine-art-druk",
-"name": "Wydruk fine art / Digigraphie",
-"cat": "dla-fotografow",
-"sub": "Fine art",
-"variants": "do 112 cm szerokości, kalibracja na Eizo",
-"priceText": "od 249 zł",
-"price": 249.0,
-"tiers": null,
-"machine": "Epson P9500 + Eizo",
-"score": 2866.0,
-"xmas": true,
-"img": "img/hf/fine-art-druk-1.jpg",
-"fields": [
-"files"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/fine-art-druk-1.jpg"
-],
-"also": [],
-"kind": "files",
-"tags": {
-"okazja": [
-"urodziny"
-],
-"dla": [],
-"pers": [
-"zdjecie",
-"imie"
-],
-"mat": [
-"druk"
-],
-"promo": [
-"5"
-]
-},
-"promo": {
-"pct": 5,
-"k": 0.95,
-"until": "2026-12-31",
-"name": "Na koniec roku −5%",
-"low30": 249.0,
-"regular": 249.0
-}
-},
 {
 "slug": "karafka-grawer",
 "name": "Karafka z grawerem + 2 szklanki",
@@ -6158,65 +6110,6 @@
 }
 },
 {
-"slug": "fine-art-baryta-photographique",
-"name": "Wydruk fine art na Canson Infinity Baryta Photographique Satin 310",
-"cat": "dla-fotografow",
-"sub": "Fine art",
-"variants": "alfa-celuloza z warstwą barytu, 310 g, satynowy połysk i głęboka czerń · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; A4–A0",
-"priceText": "od 35 zł",
-"price": 35.0,
-"tiers": [
-{
-"k": "A4",
-"p": 35.0
-},
-{
-"k": "A3",
-"p": 59.0
-},
-{
-"k": "A2",
-"p": 79.0
-},
-{
-"k": "A1",
-"p": 149.0
-},
-{
-"k": "A0",
-"p": 279.0
-}
-],
-"machine": "Epson SureColor P9500",
-"score": 1140.0,
-"xmas": false,
-"img": "img/hf/fine-art-baryta-photographique-1.jpg",
-"fields": [
-"files"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/fine-art-baryta-photographique-1.jpg",
-"img/hf/fine-art-baryta-photographique-f2.jpg"
-],
-"also": [],
-"kind": "files",
-"tags": {
-"okazja": [
-"urodziny"
-],
-"dla": [],
-"pers": [
-"zdjecie",
-"imie"
-],
-"mat": [
-"druk"
-]
-}
-},
-{
 "slug": "koszulka-firmowa-flex",
 "name": "Koszulka firmowa z logo – folia flex",
 "cat": "koszulki-kubki-gadzety",
@@ -6597,7 +6490,7 @@
 "name": "Odbitki zdjęć 10×15–20×30",
 "cat": "odbitki-zdjec",
 "sub": "Odbitki i powiększenia",
-"variants": "papier fotograficzny Epson: błyszczący, satynowy (luster) lub matowy, od 1 szt., zwykle gotowe w 24 h",
+"variants": "papier fotograficzny błyszczący Epson lub matowy, od 1 szt., zwykle gotowe w 24 h",
 "priceText": "od 1,80 zł/szt",
 "price": 1.8,
 "tiers": [
@@ -6631,8 +6524,7 @@
 "img/hf/odbitki-drylab-1.jpg"
 ],
 "papers": [
-"Błyszczący",
-"Satynowy (luster)",
+"Błyszczący (Epson)",
 "Matowy"
 ],
 "also": [],
@@ -14154,238 +14046,6 @@
 "unit": false,
 "gallery": [
 "img/hf/fine-art-william-turner-1.jpg"
-],
-"also": [],
-"kind": "files",
-"tags": {
-"okazja": [
-"urodziny"
-],
-"dla": [],
-"pers": [
-"zdjecie",
-"imie"
-],
-"mat": [
-"druk"
-]
-}
-},
-{
-"slug": "fine-art-rag-photographique",
-"name": "Wydruk fine art na Canson Infinity Rag Photographique 310",
-"cat": "dla-fotografow",
-"sub": "Fine art",
-"variants": "100% bawełna, 310 g, gładki mat, jasna biel – wierne detale · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; A4–A0",
-"priceText": "od 35 zł",
-"price": 35.0,
-"tiers": [
-{
-"k": "A4",
-"p": 35.0
-},
-{
-"k": "A3",
-"p": 59.0
-},
-{
-"k": "A2",
-"p": 79.0
-},
-{
-"k": "A1",
-"p": 149.0
-},
-{
-"k": "A0",
-"p": 289.0
-}
-],
-"machine": "Epson SureColor P9500",
-"score": 140.0,
-"xmas": false,
-"img": "img/hf/fine-art-rag-photographique-1.jpg",
-"fields": [
-"files"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/fine-art-rag-photographique-1.jpg"
-],
-"also": [],
-"kind": "files",
-"tags": {
-"okazja": [
-"urodziny"
-],
-"dla": [],
-"pers": [
-"zdjecie",
-"imie"
-],
-"mat": [
-"druk"
-]
-}
-},
-{
-"slug": "fine-art-bfk-rives",
-"name": "Wydruk fine art na Canson Infinity Arches BFK Rives 310",
-"cat": "dla-fotografow",
-"sub": "Fine art",
-"variants": "100% bawełna, 310 g, klasyczny francuski papier graficzny z delikatną fakturą · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; A4–A0",
-"priceText": "od 35 zł",
-"price": 35.0,
-"tiers": [
-{
-"k": "A4",
-"p": 35.0
-},
-{
-"k": "A3",
-"p": 59.0
-},
-{
-"k": "A2",
-"p": 89.0
-},
-{
-"k": "A1",
-"p": 169.0
-},
-{
-"k": "A0",
-"p": 319.0
-}
-],
-"machine": "Epson SureColor P9500",
-"score": 140.0,
-"xmas": false,
-"img": "img/hf/fine-art-bfk-rives-1.jpg",
-"fields": [
-"files"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/fine-art-bfk-rives-1.jpg"
-],
-"also": [],
-"kind": "files",
-"tags": {
-"okazja": [
-"urodziny"
-],
-"dla": [],
-"pers": [
-"zdjecie",
-"imie"
-],
-"mat": [
-"druk"
-]
-}
-},
-{
-"slug": "fine-art-platine-fibre-rag",
-"name": "Wydruk fine art na Canson Infinity Platine Fibre Rag 310",
-"cat": "dla-fotografow",
-"sub": "Fine art",
-"variants": "100% bawełna z barytem, 310 g, satyna o wyglądzie odbitki platynowej, bez wybielaczy · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; A4–A0",
-"priceText": "od 35 zł",
-"price": 35.0,
-"tiers": [
-{
-"k": "A4",
-"p": 35.0
-},
-{
-"k": "A3",
-"p": 59.0
-},
-{
-"k": "A2",
-"p": 79.0
-},
-{
-"k": "A1",
-"p": 149.0
-},
-{
-"k": "A0",
-"p": 289.0
-}
-],
-"machine": "Epson SureColor P9500",
-"score": 140.0,
-"xmas": false,
-"img": "img/hf/fine-art-platine-fibre-rag-1.jpg",
-"fields": [
-"files"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/fine-art-platine-fibre-rag-1.jpg"
-],
-"also": [],
-"kind": "files",
-"tags": {
-"okazja": [
-"urodziny"
-],
-"dla": [],
-"pers": [
-"zdjecie",
-"imie"
-],
-"mat": [
-"druk"
-]
-}
-},
-{
-"slug": "fine-art-epson-cotton",
-"name": "Wydruk fine art na Epson Fine Art Cotton 300",
-"cat": "dla-fotografow",
-"sub": "Fine art",
-"variants": "100% bawełna, 300 g, faktura (Textured) albo gładki (Smooth), biel naturalna lub jasna · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; A4–A0",
-"priceText": "od 35 zł",
-"price": 35.0,
-"tiers": [
-{
-"k": "A4",
-"p": 35.0
-},
-{
-"k": "A3",
-"p": 59.0
-},
-{
-"k": "A2",
-"p": 69.0
-},
-{
-"k": "A1",
-"p": 129.0
-},
-{
-"k": "A0",
-"p": 239.0
-}
-],
-"machine": "Epson SureColor P9500",
-"score": 140.0,
-"xmas": false,
-"img": "img/hf/fine-art-epson-cotton-1.jpg",
-"fields": [
-"files"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/fine-art-epson-cotton-1.jpg"
 ],
 "also": [],
 "kind": "files",

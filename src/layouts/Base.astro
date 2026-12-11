@@ -5,7 +5,7 @@ import CartCheckout from '../components/CartCheckout.astro';
 import '../styles/fonts.css';
 import '../styles/global.css';
 import { GA4_ID, ADS_ID, ADS_LEAD, ADS_BUY, META_PIXEL, PROMO } from '../data/config.js';
-const { title, description, schema = null, canonical = '', image = 'img/site/og-aiprints.jpg', active = '', noindex = false, service = '', noShip = false } = Astro.props;
+const { title, description, schema = null, canonical = '', image = 'img/site/og-aiprints.jpg', active = '', noindex = false, service = '', noShip = false, files = false } = Astro.props;
 const site = 'https://aiprints.pl/';
 // SEO: tytuł do ~62 znaków (marka tylko gdy się mieści), opis do ~158 znaków ucięty na zdaniu lub słowie
 const fitT = (t) => { if (t.length <= 66) return t; const parts = t.split(' – '); while (parts.length > 1 && parts.join(' – ').length > 62) parts.pop(); const c = parts.join(' – '); return c.length <= 62 ? c : c.slice(0, 61).replace(/\s+\S*$/, '') + '…'; };
@@ -89,7 +89,7 @@ const fitD = (d) => { d = (d || '').replace(/\s+/g, ' ').trim(); if (d.length <=
 </head>
 <body>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] bg-white px-4 py-2 rounded">Przejdź do treści</a>
-  <Header active={active} noShip={noShip} />
+  <Header active={active} noShip={noShip} files={files} />
   <main id="main"><slot /></main>
   <Footer />
   <CartCheckout />
