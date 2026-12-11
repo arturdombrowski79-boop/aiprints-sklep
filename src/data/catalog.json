@@ -2302,7 +2302,7 @@
 "name": "Obraz na płótnie ze zdjęciem",
 "cat": "prezenty-ze-zdjeciem",
 "sub": "Prezenty ze zdjęciem",
-"variants": "30×40 do 60×90, krosno",
+"variants": "30×40 do 60×90, płótno ImPrime CB390 390 g (mat), krosno",
 "priceText": "99 zł (40×60)",
 "price": 99.0,
 "tiers": null,
@@ -5024,7 +5024,7 @@
 "name": "Wydruk fine art na papierze matowym ImPrime",
 "cat": "odbitki-zdjec",
 "sub": "Fine art",
-"variants": "ImPrime Premium MC230 (mat) lub ImPrime 260 Bright White; 12 tuszy pigmentowych, A4–A0",
+"variants": "ImPrime Premium MC230 Matt Coated – mat powlekany 230 g, z roli 44\"; 12 tuszy pigmentowych, A4–A0",
 "priceText": "od 15 zł",
 "price": 15.0,
 "tiers": [
@@ -6690,7 +6690,7 @@
 "name": "Powiększenia zdjęć 30×40–70×100",
 "cat": "odbitki-zdjec",
 "sub": "Odbitki i powiększenia",
-"variants": "druk pigmentowy na matowym papierze ImPrime, przycięte do formatu",
+"variants": "druk pigmentowy z roli – ImPrime SM260 Bright White (satyna, 260 g) lub MC230 Matt Coated (mat, 230 g), przycięte do formatu",
 "priceText": "od 24 zł",
 "price": 24.0,
 "tiers": [
@@ -6742,6 +6742,10 @@
 "unit": false,
 "gallery": [
 "img/hf/powiekszenia-zdjec-1.jpg"
+],
+"papers": [
+"ImPrime SM260 satyna",
+"ImPrime MC230 mat"
 ],
 "also": [],
 "kind": "files",

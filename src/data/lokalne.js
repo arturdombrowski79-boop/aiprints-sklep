@@ -95,7 +95,7 @@ export const LOKALNE = [
       ['Jak przekazać zdjęcia?', 'Najwygodniej zamówić online i wgrać zdjęcia przy zamówieniu. Możesz też wysłać je mailem na kontakt@aiprints.pl albo przynieść do pracowni.'],
       ['Kiedy odbitki będą gotowe?', 'Zwykle w ciągu 24 h w dni robocze. Przy bardzo dużych zamówieniach podamy termin przy zamówieniu.'],
       ['Czy drukujecie zdjęcia z telefonu?', 'Tak. Zdjęcia z telefonu zwykle mają wystarczającą rozdzielczość na odbitki 10×15 do 20×30. Jeśli któreś jest za małe na wybrany format, napiszemy do Ciebie przed drukiem.'],
-      ['Na jakim sprzęcie drukujecie?', 'Odbitki do 20×30 – na minilabie Epson SureLab D1000. Powiększenia – na Epson SureColor P9500, na papierach fotograficznych Epson albo matowym ImPrime.'],
+      ['Na jakim sprzęcie drukujecie?', 'Odbitki do 20×30 – na minilabie Epson SureLab D1000. Powiększenia – na Epson SureColor P9500, z roli 44" na papierze ImPrime – satynowym SM260 albo matowym MC230.'],
     ],
   },
   {

@@ -1,0 +1,10 @@
+---
+// Pełny opis papieru wg karty Centrum Papieru (zasada Artura 11.12): opis + parametry. Dane: src/data/fineart-papers.js (PAPERS / ROLL).
+const { paper: x, open = false, dark = false } = Astro.props;
+---
+{x && <details class={`mt-4 rounded-2xl border ${dark ? 'border-white/20 bg-white/5' : 'border-line bg-paper'} p-4 group`} open={open}>
+  <summary class="cursor-pointer font-semibold text-[14px] list-none flex justify-between items-center gap-3"><span>Pełny opis i parametry: {x.name}</span><span class="text-mute group-open:rotate-45 transition text-[18px] leading-none">+</span></summary>
+  {x.roll && <p class={`text-[12.5px] mt-3 ${dark ? 'text-white/60' : 'text-mute'}`}>W pracowni: {x.roll}</p>}
+  <p class={`text-[14px] leading-relaxed mt-2 ${dark ? 'text-white/80' : 'text-mute'}`}>{x.about}</p>
+  <dl class="mt-3 grid sm:grid-cols-2 gap-x-5 gap-y-1.5 text-[13px]">{x.spec.map(([k, v]) => <div class={`flex justify-between gap-3 border-b ${dark ? 'border-white/10' : 'border-line/70'} pb-1`}><dt class={dark ? 'text-white/60' : 'text-mute'}>{k}</dt><dd class="text-right">{v}</dd></div>)}</dl>
+</details>}

@@ -6,19 +6,22 @@ import cat from '../data/catalog.json';
 import FineArtCennik from './FineArtCennik.astro';
 import QuoteForm from './QuoteForm.astro';
 import Faq from './Faq.astro';
+import PaperSpec from './PaperSpec.astro';
+import { PAPERS as FA, ROLL } from '../data/fineart-papers.js';
+const MC = FA.find((x) => x.slug === 'fine-art-imprime');
 const { part = 'top' } = Astro.props;
 const P = (s) => cat.products.find((p) => p.slug === s);
 const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').replace(',00', '') + ' zł';
 const pr = (p, v) => fmt(v * (p.promo ? p.promo.k : 1));
 const odb = P('odbitki-drylab'), pow = P('powiekszenia-zdjec'), plotno = P('obraz-plotno');
 const oprawa = ['wydruk-w-ramie', 'wydruk-wystawowy', 'reprodukcja-obrazu', 'wydruk-probny', 'portfolio-box'].map(P).filter(Boolean);
-const more = [['powiekszenia-zdjec', 'Powiększenia 30×40–70×100', 'druk pigmentowy Epson P9500 na matowym papierze ImPrime'], ['fine-art-bawelna', 'Fine art Hahnemühle', 'bawełna muzealna, opcjonalnie certyfikat Digigraphie®'], ['fine-art-imprime', 'Fine art ImPrime mat', 'gruby matowy papier, głęboka czerń, A4–A0'], ['obraz-plotno', 'Zdjęcie na płótnie', 'płótno 300 g na krośnie, gotowe do powieszenia']].map(([sl, t, x]) => [P(sl), t, x]).filter(([q]) => q);
+const more = [['powiekszenia-zdjec', 'Powiększenia 30×40–70×100', 'druk pigmentowy Epson P9500 – ImPrime SM260 satyna albo MC230 mat'], ['fine-art-bawelna', 'Fine art Hahnemühle', 'bawełna muzealna, opcjonalnie certyfikat Digigraphie®'], ['fine-art-imprime', 'Fine art ImPrime mat', 'gruby matowy papier, głęboka czerń, A4–A0'], ['obraz-plotno', 'Zdjęcie na płótnie', 'płótno 300 g na krośnie, gotowe do powieszenia']].map(([sl, t, x]) => [P(sl), t, x]).filter(([q]) => q);
 const tabs = [['odbitki', 'Odbitki Fine Print 10×15–20×30'], ['powiekszenia', 'Powiększenia do 70×100'], ['fine-art', 'Fine art'], ['plotno', 'Płótno'], ['oprawa', 'Oprawa i reprodukcja']];
 const pros = [
   ['Odbitki Fine Print – Epson D1000', 'Suche laboratorium (DryLab) – 6 tuszy, szeroka gama barw, pliki w Adobe RGB bez konwersji, gotowe zwykle w 24 h.'],
   ['Druk pigmentowy Epson P9500', '12 tuszy pigmentowych do 112 cm szerokości – powiększenia i fine art, które nie płowieją latami.'],
   ['Kolor na EIZO ColorEdge', 'Każde zamówienie oglądamy na skalibrowanym monitorze z profilem papieru, zanim trafi do druku.'],
-  ['Papiery z pracowni', 'Hahnemühle, ImPrime, płótno 300 g i papier Epson do odbitek mamy na miejscu – bez czekania na dostawę.'],
+  ['Papiery z pracowni', 'Hahnemühle, ImPrime (satyna, mat), płótno 390 g i papier Epson do odbitek mamy na miejscu – bez czekania na dostawę.'],
 ];
 const howto = [
   ['Wybierz format i papier', 'Odbitka, powiększenie albo fine art – cena jest od razu przy każdym formacie, bez dopłat za papier przy odbitkach.'],
@@ -30,7 +33,7 @@ const prints = [
   ['Gama barw', 'Pliki są zwykle spłaszczane do sRGB – turkusy, zielenie i mocne czerwienie wychodzą blado.', 'Szeroka gama barw; pliki w Adobe RGB, sRGB i Display P3 drukujemy z ich profilem, prosto na profil papieru – bez obcinania kolorów.'],
   ['Szczegół', 'Gładki obraz, ale wyostrzenie i kolor ustawione fabrycznie, jednakowo dla każdego zdjęcia.', '1440×720 dpi i krople od 2,5 pl – ostre włosy, rzęsy i drobny tekst.'],
   ['Kontrola koloru', 'Automat drukuje to, co dostał, albo „poprawia” wszystko jednakowo.', 'Zdjęcia przegląda człowiek na skalibrowanym monitorze EIZO; na życzenie poprawiamy ekspozycję, balans bieli i kadr.'],
-  ['Papier', 'Najczęściej do wyboru połysk albo mat.', 'Błyszczący papier fotograficzny Epson albo matowy; powiększenia na ImPrime, fine art na Hahnemühle i ImPrime.'],
+  ['Papier', 'Najczęściej do wyboru połysk albo mat.', 'Błyszczący papier fotograficzny Epson albo matowy; powiększenia na ImPrime (satyna lub mat), fine art na Hahnemühle i ImPrime.'],
   ['Formaty', 'Kilka standardowych rozmiarów.', '10×15 do 20×30 od ręki; powiększenia do 70×100 i fine art do 112 cm szerokości na Epson P9500.'],
 ];
 const eizo = [
@@ -50,8 +53,9 @@ const steps = [
 const papersHere = [
   ['Hahnemühle Photo Rag Baryta', '315 g/m² · bawełna, barytowy połysk, głęboka czerń. Digigraphie®'],
   ['Hahnemühle German Etching', '310 g/m² · faktura akwafortowa – A4 i A3 od ręki. Digigraphie®'],
-  ['ImPrime MC230 i 260 Bright White', 'matowe papiery do plakatów, ilustracji, fotografii i wydruków próbnych'],
-  ['Płótno 300 g w roli', 'obrazy na krośnie i reprodukcje malarstwa; także zwinięte w tubie, bez krosna'],
+  ['ImPrime Premium SM260 Bright White', '260 g/m² · satyna (semi-gloss), rola 44" – powiększenia zdjęć i plakaty'],
+  ['ImPrime Premium MC230 Matt Coated', '230 g/m² · mat powlekany, rola 44" – powiększenia, plakaty, ilustracje, wydruki próbne'],
+  ['Płótno ImPrime CB390 Canvas Matt', '390 g/m² · poli/bawełna, mat, rola 44" – obrazy na krośnie i reprodukcje; także zwinięte w tubie'],
   ['Papier Epson do odbitek', 'błyszczący i matowy – arkusze do odbitek z D1000 (do 20×30)'],
 ];
 const papersOrder = [
@@ -95,7 +99,7 @@ const faq = [
 <div class="dzPanel" id="powiekszenia" role="tabpanel">
   <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-6">
     <div class="rounded-[32px] bg-white border border-line p-7 md:p-10 grid lg:grid-cols-[1fr_1.3fr] gap-8">
-      <div><b class="font-display text-[30px] leading-tight block">Powiększenia na Epson SureColor P9500</b><p class="text-mute text-[15px] leading-relaxed mt-3">Druk pigmentowy na grubym matowym papierze ImPrime – bez odblasków, dobry do ramy bez szyby. Do ramki, na ścianę, na wystawę.</p>{pow && <a href="powiekszenia-zdjec.html" class="btn btn-ink mt-6 inline-grid">Zamów powiększenie →</a>}</div>
+      <div><b class="font-display text-[30px] leading-tight block">Powiększenia na Epson SureColor P9500</b><p class="text-mute text-[15px] leading-relaxed mt-3">Druk pigmentowy z roli 44" na papierze ImPrime – do wyboru satynowy SM260 Bright White (żywe kolory, lekki połysk) albo matowy MC230 Matt Coated (bez odblasków, dobry do ramy bez szyby). Ta sama cena dla obu. Do ramki, na ścianę, na wystawę.</p>{pow && <a href="powiekszenia-zdjec.html" class="btn btn-ink mt-6 inline-grid">Zamów powiększenie →</a>}<PaperSpec paper={ROLL.sm260} /><PaperSpec paper={MC} /></div>
       {pow && <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-2.5 text-[16px] content-start">{pow.tiers.map((t) => <li class="flex justify-between border-b border-line/70 pb-2"><span>{t.k} cm</span><b>{pr(pow, t.p)}</b></li>)}</ul>}
     </div>
   </section>
@@ -106,8 +110,8 @@ const faq = [
 <div class="dzPanel" id="plotno" role="tabpanel">
   <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-6">
     <div class="rounded-[32px] bg-white border border-line p-7 md:p-10 grid lg:grid-cols-[1fr_1fr] gap-8 items-center">
-      <div><b class="font-display text-[30px] leading-tight block">Wydruk na płótnie 300 g</b><p class="text-mute text-[15px] leading-relaxed mt-3">Płótno w roli mamy w pracowni. Drukujemy pigmentowo na Epson P9500 i naciągamy na drewniane krosno – gotowe do powieszenia. Reprodukcję obrazu albo zdjęcie możemy też wydrukować na płótnie bez krosna i wysłać zwinięte w tubie, np. do oprawy u ramiarza.</p>
-        <div class="flex flex-wrap gap-3 mt-6">{plotno && <a href="obraz-plotno.html" class="btn btn-ink">Obraz na płótnie ze zdjęciem – {plotno.priceText} →</a>}<a href="#wycena-fine-art" class="btn border border-line">Płótno bez krosna – wycena</a></div></div>
+      <div><b class="font-display text-[30px] leading-tight block">Wydruk na płótnie 390 g</b><p class="text-mute text-[15px] leading-relaxed mt-3">Płótno ImPrime CB390 Canvas Matt (poli/bawełna, 390 g/m², mat) w roli 44" mamy w pracowni. Drukujemy pigmentowo na Epson P9500 i naciągamy na drewniane krosno – gotowe do powieszenia. Reprodukcję obrazu albo zdjęcie możemy też wydrukować na płótnie bez krosna i wysłać zwinięte w tubie, np. do oprawy u ramiarza.</p>
+        <div class="flex flex-wrap gap-3 mt-6">{plotno && <a href="obraz-plotno.html" class="btn btn-ink">Obraz na płótnie ze zdjęciem – {plotno.priceText} →</a>}<a href="#wycena-fine-art" class="btn border border-line">Płótno bez krosna – wycena</a></div><PaperSpec paper={ROLL.cb390} /></div>
       {plotno?.img && <a href="obraz-plotno.html" class="block rounded-[24px] overflow-hidden aspect-[4/3] bg-paper"><img src={plotno.img} alt="Wydruk zdjęcia na płótnie na krośnie" loading="lazy" class="w-full h-full object-cover" /></a>}
     </div>
   </section>
