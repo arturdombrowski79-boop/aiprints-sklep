@@ -57,7 +57,6 @@ export const CAT_SEO = {
   'sesje-i-zdjecia': { t: 'Zdjęcia do dokumentów i sesje zdjęciowe – Chorzów', d: 'Zdjęcia do dokumentów od ręki, sesje portretowe, rodzinne i plenerowe, fotografia produktowa i zdjęcia z drona. Pracownia przy ul. Okrężnej 98B w Chorzowie.' },
   'druk-wielkoformatowy': { t: 'Druk wielkoformatowy: banery, płyty PCV, Dibond – Chorzów', h: 'Wydruki wielkoformatowe', d: 'Banery, płyty PCV z nadrukiem, druk na Dibondzie i plexi, fototapety na wymiar, plakaty, naklejki i folie. HP Latex i druk UV w Chorzowie, blisko Katowic.' },
   'koszulki-kubki-gadzety': { t: 'Koszulki, bluzy, kubki i fartuchy z nadrukiem – Chorzów', h: 'Koszulki, kubki i gadżety', d: 'Bluza z własnym nadrukiem, koszulki z logo lub imieniem, fartuchy z nadrukiem, kubki ze zdjęciem, zawieszki zapachowe z nadrukiem. Kreator online, Chorzów.' },
-  'dla-fotografow': { t: 'Wydruki fine art i druk pigmentowy (giclée) – Chorzów', h: 'Druk fine art i fotografia', d: 'Wydruki fine art – druk pigmentowy (giclée) na papierach Hahnemühle i ImPrime: Epson SureColor P9500, soft proof na EIZO, edycje Digigraphie®. Cennik A4–A0 online.' },
 };
 
 // Strony „Prezenty dla …” (RECIPIENTS w preview.js)

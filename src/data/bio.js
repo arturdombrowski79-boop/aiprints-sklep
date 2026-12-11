@@ -13,7 +13,7 @@ export const BIO = [
   { t: 'Nowości z grawera', sub: 'wizytówki metalowe, kryształy, medale od 29 zł', date: '28.11', link: 'grawer-laserowy',
     slugs: ['wizytowki-metalowe', 'moneta-pamiatkowa', 'otwieracz-karta', 'zawieszka-krysztal-choinka', 'krysztal-pupil', 'krysztal-slub', 'niesmiertelnik', 'medale-grawer'] },
   { t: 'Druk 3D z Twojego pliku', sub: 'wgraj plik – cena od razu, odbiór w paczkomacie', date: '26.11', link: 'druk-3d', slugs: [] },
-  { t: 'Fine art i odbitki', sub: 'Epson P9500 · Hahnemühle · EIZO', date: '27.11', link: 'druk-dla-artystow',
+  { t: 'Fine art i odbitki', sub: 'Epson P9500 · Hahnemühle · EIZO', date: '27.11', link: 'odbitki-zdjec',
     slugs: ['fine-art-imprime', 'fine-art-bawelna', 'odbitki-drylab', 'powiekszenia-zdjec'] },
   { t: 'Pamięć i pogrzeb', sub: 'tabliczki, zdjęcia na porcelanie, klepsydry', date: '25.11', link: 'cmentarz-i-pogrzeb',
     slugs: ['tabliczka-krzyz-pleksi', 'zdjecie-nagrobne-porcelana', 'klepsydry', 'obrazki-pamiatkowe-pogrzeb'] },

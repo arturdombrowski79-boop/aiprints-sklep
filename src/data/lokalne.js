@@ -88,7 +88,7 @@ export const LOKALNE = [
     ],
     tables: [{ h: 'Cennik odbitek', note: 'Cena za sztukę, ta sama dla każdego rodzaju papieru.', s: ['odbitki-drylab', 'powiekszenia-zdjec'], suf: ' cm' }],
     prods: ['odbitki-drylab', 'powiekszenia-zdjec', 'odbitki-polaroid', 'fotopanel-aluminium'],
-    more: [['odbitki-zdjec.html', 'Odbitki i wydruki zdjęć', 'Zamów online i wgraj zdjęcia'], ['dla-fotografow.html', 'Fine art i Digigraphie®', 'Wydruki muzealne na papierze bawełnianym']],
+    more: [['odbitki-zdjec.html', 'Druk zdjęć i fine art', 'Zamów online i wgraj zdjęcia'], ['odbitki-zdjec.html#fine-art', 'Fine art i Digigraphie®', 'Wydruki muzealne na papierze bawełnianym']],
     sibs: ['zdjecia-do-dowodu-chorzow', 'druk-fine-art-chorzow', 'ksero-chorzow'],
     faq: [
       ['Ile kosztuje wywołanie zdjęć 10×15?', `Odbitka 10×15 kosztuje ${zl(low('odbitki-drylab'))} za sztukę. Większe formaty i powiększenia znajdziesz w cenniku wyżej – od 30×40 do 70×100 cm.`],
@@ -195,8 +195,8 @@ export const LOKALNE = [
       ['Digigraphie®', 'Limitowane edycje dla artystów z certyfikatem Digigraphie® by Epson – numerowane i opisane.'],
     ],
     tables: [{ h: 'Cennik wydruków fine art', note: 'Ceny brutto za wydruk z gotowego pliku. Pełny opis papierów – w cenniku dla fotografów.', s: ['fine-art-imprime', 'fine-art-bawelna', 'fine-art-german-etching', 'fine-art-photo-rag'], cols: true }],
-    prods: ['fine-art-bawelna', 'fine-art-imprime', 'fine-art-german-etching', 'digigraphie-edycja'],
-    more: [['druk-dla-artystow.html', 'Druk dla artystów', 'Proces, Digigraphie®, kalibracja EIZO'], ['dla-fotografow.html', 'Cennik papierów fine art', '10 papierów, ceny A4–A0']],
+    prods: ['fine-art-bawelna', 'fine-art-imprime', 'fine-art-german-etching', 'reprodukcja-obrazu'],
+    more: [['odbitki-zdjec.html#digigraphie', 'Jak drukujemy fine art', 'Proces, Digigraphie®, kalibracja EIZO'], ['odbitki-zdjec.html#fine-art', 'Cennik papierów fine art', 'Hahnemühle i ImPrime, ceny A4–A0']],
     sibs: ['odbitki-zdjec-chorzow', 'druk-wielkoformatowy-chorzow', 'zdjecia-do-dowodu-chorzow'],
     faq: [
       ['Czym jest druk fine art (giclée)?', 'To druk pigmentowy na papierach artystycznych – najczęściej bawełnianych lub barytowych – drukarką z wieloma tuszami. Taki wydruk ma szeroką gamę barw i przy właściwym przechowywaniu zachowuje kolory przez dziesięciolecia.'],
