@@ -1500,9 +1500,15 @@
  },
  "reprodukcja-obrazu": {
   "gallery": [
-   "img/hf/reprodukcja-obrazu-1.jpg"
+   "img/hf/reprodukcja-obrazu-1.jpg",
+   "img/hf/reprodukcja-obrazu-2.jpg",
+   "img/hf/reprodukcja-obrazu-3.jpg"
   ],
-  "card": "img/hf/reprodukcja-obrazu-1.jpg"
+  "card": "img/hf/reprodukcja-obrazu-1.jpg",
+  "caps": {
+   "img/hf/reprodukcja-obrazu-1.jpg": "Wizualizacja poglądowa stanowiska reprodukcji",
+   "img/hf/reprodukcja-obrazu-2.jpg": "Wizualizacja poglądowa – obraz fotografowany na stole"
+  }
  },
  "kalendarz-scienny-zdjecia": {
   "gallery": [
