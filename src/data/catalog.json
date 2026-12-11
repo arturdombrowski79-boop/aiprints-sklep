@@ -53,7 +53,7 @@
 {
 "slug": "dla-fotografow",
 "name": "Fine art i Digigraphie®",
-"lead": "Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i Canson – Epson P9500, 12 tuszów, soft proof na EIZO, edycje certyfikowane Digigraphie®.",
+"lead": "Druk pigmentowy fine art (giclée) na papierach bawełnianych Hahnemühle i Canson – Epson P9500, 12 tuszy, soft proof na EIZO, edycje certyfikowane Digigraphie®.",
 "color": "#3b3a36",
 "subs": [
 "Fine art"
@@ -3666,7 +3666,7 @@
 "name": "Wydruk fine art na Hahnemühle Photo Rag Baryta",
 "cat": "dla-fotografow",
 "sub": "Fine art",
-"variants": "100% bawełna, 315 g, powierzchnia barytowa – papier certyfikowany Digigraphie; 12 tuszów pigmentowych, A4–A0",
+"variants": "100% bawełna, 315 g, powierzchnia barytowa – papier certyfikowany Digigraphie; 12 tuszy pigmentowych, A4–A0",
 "priceText": "od 29 zł",
 "price": 29.0,
 "tiers": [
@@ -5068,7 +5068,7 @@
 "name": "Wydruk fine art na papierze matowym ImPrime",
 "cat": "dla-fotografow",
 "sub": "Fine art",
-"variants": "ImPrime Premium MC230 (mat) lub ImPrime 260 Bright White; 12 tuszów pigmentowych, A4–A0",
+"variants": "ImPrime Premium MC230 (mat) lub ImPrime 260 Bright White; 12 tuszy pigmentowych, A4–A0",
 "priceText": "od 15 zł",
 "price": 15.0,
 "tiers": [
@@ -10056,16 +10056,18 @@
 "machine": "Sony a7R V + Epson SureColor P9500",
 "score": 1085.0,
 "xmas": false,
-"img": "img/hf/reprodukcja-obrazu-1.jpg",
+"img": "img/hf/reprodukcja-obrazu-4.jpg",
 "fields": [],
 "quote": false,
 "unit": false,
 "gallery": [
+"img/hf/reprodukcja-obrazu-4.jpg",
 "img/hf/reprodukcja-obrazu-1.jpg",
 "img/hf/reprodukcja-obrazu-2.jpg",
 "img/hf/reprodukcja-obrazu-3.jpg"
 ],
 "caps": {
+"img/hf/reprodukcja-obrazu-4.jpg": "Nasza pracownia w Chorzowie – wizualizacja stanowiska na zdjęciu pracowni",
 "img/hf/reprodukcja-obrazu-1.jpg": "Wizualizacja poglądowa stanowiska reprodukcji",
 "img/hf/reprodukcja-obrazu-2.jpg": "Wizualizacja poglądowa – obraz fotografowany na stole"
 },
@@ -14003,7 +14005,7 @@
 "name": "Wydruk fine art na Hahnemühle Photo Rag 308",
 "cat": "dla-fotografow",
 "sub": "Fine art",
-"variants": "100% bawełna, 308 g, gładki mat – najpopularniejszy papier fine art · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; 12 tuszów pigmentowych, A4–A0",
+"variants": "100% bawełna, 308 g, gładki mat – najpopularniejszy papier fine art · papier sprowadzamy na zamówienie (+2–4 dni); Digigraphie; 12 tuszy pigmentowych, A4–A0",
 "priceText": "od 35 zł",
 "price": 35.0,
 "tiers": [
