@@ -11275,17 +11275,17 @@
 "name": "Moneta pamiątkowa z grawerem",
 "cat": "prezenty-z-grawerem",
 "sub": "Grawer",
-"variants": "Ø ok. 40 mm, w przezroczystej kapsule, grawer z dwóch stron: imiona, data, logo; na ślub, chrzest, jubileusz firmy, dla klubu. Dla firm od 20 szt. – 19 zł/szt. (cynk), zapytaj o wycenę",
-"priceText": "od 39 zł",
-"price": 39.0,
+"variants": "Ø ok. 40 mm, w przezroczystej kapsule, grawer laserowy płaski (nie relief 3D) z dwóch stron: imiona, data, logo; na ślub, chrzest, jubileusz firmy, dla klubu. Dla firm od 20 szt. – 25 zł/szt. (cynk), zapytaj o wycenę",
+"priceText": "od 49 zł",
+"price": 49.0,
 "tiers": [
 {
 "k": "Cynkowa",
-"p": 39.0
+"p": 49.0
 },
 {
 "k": "Cynkowa + stojak",
-"p": 48.0
+"p": 58.0
 },
 {
 "k": "Mosiężna",
