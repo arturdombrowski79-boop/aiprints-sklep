@@ -12,6 +12,8 @@ function cfg(string $k, $def = null) {
 }
 // Kody rabatowe: 'codes' z config.php + api/data/codes.json (zmieniane z panelu albo workflow „Kody rabatowe”). Klucze WIELKIMI literami.
 const CODES_FILE = API . '/data/codes.json';
+// 10.12: produkty, które nie mieszczą się w czarne pudełko premium (max 235×235) – bez dopłaty za pudełko (ta sama lista co NOBOX w src/data/ship.js)
+const NOBOX = ['deska-do-krojenia'];
 function codes(): array {
   $c = [];
   foreach ([(array)cfg('codes', []), is_file(CODES_FILE) ? (array)json_decode((string)file_get_contents(CODES_FILE), true) : []] as $src)
@@ -251,6 +253,20 @@ function remind_candidates(): array {
   }
   return $out;
 }
+// 9.12: pudełko premium i kartka z życzeniami jako pozycje w mailach (wcześniej były tylko w Stripe – suma w mailu się nie zgadzała)
+function order_addons(array $d): array {
+  $add = (array)($d['add'] ?? []); if (empty($add['box']) && empty($add['card'])) return [];
+  $C = catalog(); $boxable = 0; $boxN = 0;
+  foreach ((array)($d['items'] ?? []) as $r) { $p = $C['products'][$r['slug'] ?? ''] ?? null; if (!$p || empty($p['unit'])) { $boxable += (int)($r['qty'] ?? 1); if (!in_array($r['slug'] ?? '', NOBOX, true)) $boxN += (int)($r['qty'] ?? 1); } }
+  if (!$boxable) return [];
+  $out = [];
+  if (!empty($add['box']) && $boxN) $out[] = ['title' => 'Pudełko premium z wkładką', 'qty' => $boxN, 'price' => (float)$C['add']['box']];
+  if (!empty($add['card'])) $out[] = ['title' => 'Kartka z życzeniami', 'qty' => 1, 'price' => (float)$C['add']['card']];
+  return $out;
+}
+function addon_mail_items(array $d): array {
+  return array_map(fn($a) => ['{{item.title}}' => htmlspecialchars($a['title']), '{{item.lines}}' => '', '{{item.qty}}' => (string)$a['qty'], '{{item.price}}' => zl($a['price']), '{{item.sum}}' => zl($a['price'] * $a['qty']), '{{item.pers}}' => ''], order_addons($d));
+}
 function remind_mail(array $o): array {
   $d = json_decode((string)$o['data'], true) ?: []; $base = rtrim((string)cfg('base_url', 'https://aiprints.pl/'), '/');
   $items = [];
@@ -288,4 +304,38 @@ function remind_tick(): ?array {
   if (!is_dir(API . '/data')) @mkdir(API . '/data', 0750, true);
   @touch($lock);
   try { return remind_run(); } catch (Throwable $e) { error_log('remind: ' . $e->getMessage()); return ['error' => true]; }
+}
+// NIP do faktury: 10 cyfr + suma kontrolna (wagi 6,5,7,2,3,4,5,6,7)
+function nip_ok(string $n): bool {
+  if (!preg_match('/^\d{10}$/', $n)) return false;
+  $w = [6, 5, 7, 2, 3, 4, 5, 6, 7]; $s = 0; foreach ($w as $i => $x) $s += $x * (int)$n[$i];
+  return $s % 11 === (int)$n[9];
+}
+// adres z wykazu VAT („UL. OKRĘŻNA 98B, 41-500 CHORZÓW”) → ulica / kod / miasto
+function nip_addr(string $a): array {
+  $a = trim($a);
+  if (preg_match('/^(.*),\s*(\d{2}-\d{3})\s+(.+)$/u', $a, $m)) return ['street' => trim($m[1]), 'zip' => $m[2], 'city' => trim($m[3])];
+  return ['street' => $a, 'zip' => '', 'city' => ''];
+}
+// dane do faktury z kasy → zamówienie (paragon albo faktura na firmę)
+function invoice_in(array $in): array {
+  if (($in['doc'] ?? '') !== 'faktura') return ['doc' => 'paragon', 'nip' => '', 'firm' => ''];
+  $t = fn($k, $n) => trim(mb_substr(preg_replace('/\s+/u', ' ', (string)($in['inv'][$k] ?? '')), 0, $n));
+  $nip = preg_replace('/\D/', '', (string)($in['inv']['nip'] ?? ''));
+  $f = ['doc' => 'faktura', 'nip' => $nip, 'firm' => $t('firm', 200), 'faddr' => ['street' => $t('street', 160), 'zip' => $t('zip', 10), 'city' => $t('city', 80)]];
+  if (!nip_ok($nip)) fail('Sprawdź NIP do faktury – powinien mieć 10 cyfr');
+  if ($f['firm'] === '' || $f['faddr']['street'] === '' || $f['faddr']['city'] === '' || !preg_match('/^\d{2}-\d{3}$/', $f['faddr']['zip'])) fail('Uzupełnij dane do faktury: nazwa firmy, ulica, kod pocztowy (00-000) i miasto');
+  return $f;
+}
+// linijka „Dokument sprzedaży” w mailu do klienta
+function doc_sale(array $d): string {
+  if (empty($d['nip'])) return 'paragon';
+  $a = (array)($d['faddr'] ?? []);
+  return 'faktura VAT na firmę: ' . ($d['firm'] ?? '') . ', NIP ' . $d['nip'] . (!empty($a['street']) ? ', ' . $a['street'] . ', ' . ($a['zip'] ?? '') . ' ' . ($a['city'] ?? '') : '');
+}
+// jedna linijka do maila i panelu
+function invoice_txt(array $d): string {
+  if (empty($d['nip'])) return 'Paragon';
+  $a = (array)($d['faddr'] ?? []);
+  return 'FAKTURA na firmę: ' . ($d['firm'] ?? '') . ', NIP ' . $d['nip'] . (!empty($a['street']) ? ', ' . $a['street'] . ', ' . ($a['zip'] ?? '') . ' ' . ($a['city'] ?? '') : '');
 }

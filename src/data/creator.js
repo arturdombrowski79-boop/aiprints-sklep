@@ -6,17 +6,24 @@ const GARMENT = [
   ['Butelkowa zieleń', '#1f4d3a'], ['Pudrowy róż', '#e8b4b8'], ['Błękitny', '#8ec5e8'], ['Żółty', '#f6c945'],
 ];
 const TUMBLER = [['Biały', '#ffffff'], ['Czarny', '#232325'], ['Granatowy', '#24324f'], ['Miętowy', '#a8dcc8'], ['Różowy', '#f2b8c6'], ['Grafitowy', '#55585c']];
+// 9.12: grawer laserowy na kubkach – tylko kolory, które mamy albo kupujemy w xTool (tumbler 20 oz). Różowego/miętowego/białego nie ma skąd wziąć.
+const TUMBLER_LASER = [['Ceglasty', '#9a4b3d'], ['Czarny', '#232325'], ['Granatowy', '#24324f']];
+const TUMBLER_NOTE = 'Ceglasty mamy od ręki. Czarny i granatowy zamawiamy w xTool – mieszczą się w terminie realizacji.';
 const PLATE = [['Biały akryl', '#ffffff'], ['Czarny akryl', '#151515'], ['Złote lustro', '#d4ab45'], ['Srebrne lustro', '#c3c7cc'], ['Grafit', '#4a4d52']];
 const CASE = [['Biały', '#ffffff'], ['Czarny', '#1d1d1f'], ['Pudrowy róż', '#e8b4b8'], ['Miętowy', '#a8dcc8'], ['Lawendowy', '#c9b8e6'], ['Granatowy', '#24324f']];
-const MUG = [['Biały', '#ffffff'], ['Czarny', '#232325'], ['Różowy', '#f2b8c6'], ['Błękitny', '#9fd0ee'], ['Miętowy', '#a8dcc8']];
+// 9.12 (audyt): na czarnym kubku sublimacja nie wyjdzie – bez czarnego. Kolorowe = białe z zewnątrz, kolorowe wnętrze i ucho (ECO FUNNY, Allegro/Agawa, dostawa 1 dzień); biały i czerwony mamy.
+const MUG = [['Biały', '#ffffff'], ['Czerwony', '#c8102e'], ['Różowy', '#f2b8c6'], ['Niebieski', '#3d7fc4'], ['Granatowy', '#24324f'], ['Zielony', '#6dbb5a']];
+const MUG_NOTE = 'Kubek jest biały z zewnątrz – kolor ma wnętrze i ucho. Biały i czerwony mamy od ręki, pozostałe kupujemy pod Twoje zamówienie (mieści się w terminie).';
+const GARMENT_NOTE = 'Koszulkę lub bluzę w wybranym kolorze i rozmiarze kupujemy pod Twoje zamówienie – mieści się w terminie realizacji.';
+const CASE_NOTE = 'Etui pod Twój model telefonu kupujemy pod zamówienie – dostępne kolory zależą od modelu, potwierdzimy przy projekcie.';
 
-const tee = { mock: true, colors: GARMENT, sizes: ['S', 'M', 'L', 'XL', 'XXL', '3XL'], mode: 'print',
+const tee = { mock: true, colors: GARMENT, colorNote: GARMENT_NOTE, sizes: ['S', 'M', 'L', 'XL', 'XXL', '3XL'], mode: 'print',
   sides: [{ id: 'front', name: 'Przód', img: 'img/mk/koszulka-przod.webp', area: [32, 24, 36, 46], mm: [280, 360] },
           { id: 'back', name: 'Tył', img: 'img/mk/koszulka-tyl.webp', area: [31, 18, 38, 50], mm: [300, 400], extra: 20 }] };
-const hoodie = { mock: true, colors: GARMENT, sizes: ['S', 'M', 'L', 'XL', 'XXL', '3XL'], mode: 'print',
+const hoodie = { mock: true, colors: GARMENT, colorNote: GARMENT_NOTE, sizes: ['S', 'M', 'L', 'XL', 'XXL', '3XL'], mode: 'print',
   sides: [{ id: 'front', name: 'Przód', img: 'img/mk/bluza-przod.webp', area: [35, 29, 30, 25], mm: [250, 210] },
           { id: 'back', name: 'Tył', img: 'img/mk/bluza-tyl.webp', area: [32, 30, 36, 42], mm: [300, 350], extra: 25 }] };
-const tumbler = (mode) => ({ mock: true, colors: TUMBLER, mode, ink: mode === 'laser' ? '#cfd3d7' : null,
+const tumbler = (mode) => ({ mock: true, colors: mode === 'laser' ? TUMBLER_LASER : TUMBLER, colorNote: mode === 'laser' ? TUMBLER_NOTE : 'Kubek termiczny w wybranym kolorze kupujemy pod Twoje zamówienie – mieści się w terminie realizacji.', mode, ink: mode === 'laser' ? '#cfd3d7' : null,
   sides: [{ id: 'front', name: 'Przód', img: 'img/mk/tumbler.webp', area: [35, 24, 30, 54], mm: [70, 130] }] });
 const plate = { mock: true, colors: PLATE, mode: 'print', bg: 'linear-gradient(180deg,#e9eaeb,#d9dadc)',
   sides: [{ id: 'front', name: 'Tabliczka', img: 'img/mk/tabliczka.webp', area: [12, 24, 76, 52], mm: [300, 200] }] };
@@ -28,18 +35,20 @@ const STEEL = '#3d4043', WOOD = '#4a2a12';
 const one = (img, area, mm, o = {}) => ({ bg: BG, mask: true, ...o, sides: [{ id: 'front', name: o.name || 'Przód', img: 'img/mk/' + img + '.webp', area, mm, ...(o.clip ? { clip: o.clip } : {}) }] });
 
 export const CREATOR = {
-  'koszulka-z-nadrukiem': { ...tee, colors: [['Biały', '#ffffff']] }, // 28.11: sublimacja – tylko biała poliestrowa, nadruk do 40×60 cm
+  'koszulka-z-nadrukiem': { ...tee, colors: [['Biały', '#ffffff']], colorNote: null }, // 28.11: sublimacja – tylko biała poliestrowa, nadruk do 40×60 cm
   'bluza-z-nadrukiem': hoodie,
   // 28.11: odzież z folii flex i sublimacja – kreator do własnego projektu (flex = jeden kolor folii; projekt i tak idzie do akceptacji)
   'koszulka-firmowa-flex': tee, 'koszulka-logo-imie-flex': tee, 'bluza-firmowa-flex': hoodie, 'koszulka-sportowa-sublimacja': tee,
-  'kubek-z-nadrukiem': { mock: true, colors: MUG, mode: 'print', sides: [{ id: 'front', name: 'Przód', img: 'img/mk/kubek.webp', area: [13, 28, 46, 42], mm: [90, 80] }] },
+  'kubek-z-nadrukiem': { mock: true, colors: MUG, colorNote: MUG_NOTE, mode: 'print', sides: [{ id: 'front', name: 'Przód', img: 'img/mk/kubek.webp', area: [13, 28, 46, 42], mm: [90, 80] }] },
   'tumbler-uv-kolor': tumbler('print'),
-  'termos-logo': tumbler('laser'),
+  // 9.12: termos = butelka 500 ml (jak na zdjęciach), nie tumbler; matowe butelki bez nadruku kupujemy na Allegro w wybranym kolorze
+  'termos-logo': one('bidon', [37, 32, 25.6, 52], [70, 142], { mock: true, colors: TUMBLER, mode: 'laser', ink: '#cfd3d7', name: 'Termos',
+    colorNote: 'Matową butelkę w wybranym kolorze kupujemy pod Twoje zamówienie – mieści się w terminie realizacji.' }),
   'kubek-termiczny-grawer': tumbler('laser'),
   'tabliczka-drzwi': plate, 'tabliczka-logo-salon': plate, 'tabliczka-adres-dystanse': plate, 'tabliczka-scienna-qr': plate, 'tabliczki-pomieszczenia': plate,
   'szyld-okragly-logo': round, 'szyld-okragly-led': round,
   // etui, foto, drewno, stal (makiety bez tła, projekt przycinany do kształtu produktu)
-  'etui-telefon-uv': one('etui-bialy', [29.8, 8, 40.5, 84], [75, 156], { mock: true, colors: CASE, mode: 'print', name: 'Tył etui' }),
+  'etui-telefon-uv': one('etui-bialy', [29.8, 8, 40.5, 84], [75, 156], { mock: true, colors: CASE, colorNote: CASE_NOTE, mode: 'print', name: 'Tył etui' }),
   'etui-grawer': one('etui-drewno', [28.7, 8, 42.6, 84], [76, 150], { mode: 'laser', ink: WOOD, name: 'Tył etui' }),
   'bidon-dziecko-uv': one('bidon', [37, 32, 25.6, 52], [70, 142], { mock: true, colors: TUMBLER, mode: 'print', name: 'Bidon' }),
   'tabliczka-wc-kwadrat': { ...one('tabliczka-kw', [14, 14, 72, 72], [150, 150], { mock: true, colors: PLATE, mode: 'print', name: 'Tabliczka' }) },
@@ -67,7 +76,7 @@ export const CREATOR = {
 
 // nowe produkty z kreatorem (dokładane do katalogu)
 export const CREATOR_PRODUCTS = [
-  { slug: 'koszulka-z-nadrukiem', name: 'Koszulka z własnym nadrukiem', price: 69, variants: '9 kolorów, S–3XL, nadruk przód i tył', sub: 'Odzież i kubki' },
+  { slug: 'koszulka-z-nadrukiem', name: 'Koszulka z własnym nadrukiem', price: 69, variants: 'biała, S–3XL, nadruk przód i tył', sub: 'Odzież i kubki' },
   { slug: 'bluza-z-nadrukiem', name: 'Bluza z kapturem z własnym nadrukiem', price: 149, variants: '9 kolorów, S–3XL, przód i tył', sub: 'Odzież i kubki' },
-  { slug: 'kubek-z-nadrukiem', name: 'Kubek ceramiczny z nadrukiem', price: 45, variants: '330 ml, 5 kolorów, zdjęcie lub logo', sub: 'Odzież i kubki' },
+  { slug: 'kubek-z-nadrukiem', name: 'Kubek ceramiczny z nadrukiem', price: 45, variants: '330 ml, 6 kolorów, zdjęcie lub logo', sub: 'Odzież i kubki' },
 ];

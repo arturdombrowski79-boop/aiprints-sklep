@@ -37,7 +37,7 @@
 "Pamiątki ze zdjęciem",
 "Prezenty ze zdjęciem"
 ],
-"count": 39
+"count": 37
 },
 {
 "slug": "odbitki-zdjec",
@@ -109,7 +109,7 @@
 "Tekstylia do domu",
 "Gadżety"
 ],
-"count": 33
+"count": 32
 },
 {
 "slug": "wydruki-3d",
@@ -149,7 +149,7 @@
 "Szkoły i kluby",
 "Upominki z logo"
 ],
-"count": 41
+"count": 40
 },
 {
 "slug": "salony-beauty",
@@ -188,7 +188,7 @@
 "Sale i korytarze",
 "Wejście i ogrodzenie"
 ],
-"count": 20
+"count": 19
 },
 {
 "slug": "cmentarz-i-pogrzeb",
@@ -807,65 +807,6 @@
 }
 },
 {
-"slug": "swieca-szklo-imie",
-"name": "Świeca w szkle z imieniem lub zdjęciem",
-"cat": "prezenty-ze-zdjeciem",
-"sub": "Dom i dekoracje",
-"variants": "sojowa, 3 zapachy",
-"priceText": "59 zł",
-"price": 59.0,
-"tiers": null,
-"machine": "GoArt UV A3 (obrotowa)",
-"score": 2709.0,
-"xmas": true,
-"img": "img/hf/swieca-szklo-imie-1.jpg",
-"fields": [
-"photo",
-"text"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/swieca-szklo-imie-1.jpg",
-"img/hf/swieca-szklo-imie-f1.jpg",
-"img/hf/swieca-szklo-imie-f2.jpg",
-"img/hf/swieca-szklo-imie-f3.jpg"
-],
-"also": [],
-"kind": "gift",
-"tags": {
-"okazja": [
-"urodziny",
-"rocznica",
-"walentynki",
-"dzien-mamy"
-],
-"dla": [
-"mama",
-"dla-niej",
-"przyjaciel"
-],
-"pers": [
-"grawer",
-"imie"
-],
-"mat": [
-"szklo"
-],
-"promo": [
-"5"
-]
-},
-"promo": {
-"pct": 5,
-"k": 0.95,
-"until": "2026-12-31",
-"name": "Na koniec roku −5%",
-"low30": 59.0,
-"regular": 59.0
-}
-},
-{
 "slug": "krysztal-pamiatkowy",
 "name": "Kryształ pamiątkowy 3D",
 "cat": "cmentarz-i-pogrzeb",
@@ -1440,21 +1381,32 @@
 "name": "Deska do krojenia z grawerem",
 "cat": "prezenty-z-grawerem",
 "sub": "Grawer",
-"variants": "buk/dąb, 2 rozmiary, imię + motyw",
-"priceText": "79 zł",
+"variants": "bukowa 30×20 cm (gładka, bez otworu) albo bambusowa 32,5×25 cm z metalowym uchwytem; grawer imienia, napisu albo logo do ok. 16 cm",
+"priceText": "od 79 zł",
 "price": 79.0,
-"tiers": null,
+"tiers": [
+{
+"k": "Buk 30×20 cm",
+"p": 79.0
+},
+{
+"k": "Bambus 32,5×25 cm z metalowym uchwytem",
+"p": 79.0
+}
+],
 "machine": "xTool X1 (CO₂)",
 "score": 2657.0,
 "xmas": true,
 "img": "img/hf/deska-do-krojenia-sq.jpg",
 "fields": [
+"logo",
 "text"
 ],
 "quote": false,
 "unit": false,
 "gallery": [
 "img/hf/deska-do-krojenia-1.jpg",
+"img/hf/deska-do-krojenia-3.jpg",
 "img/hf/deska-do-krojenia-2.jpg",
 "img/hf/deska-do-krojenia-f1.jpg",
 "img/hf/deska-do-krojenia-f2.jpg",
@@ -2532,7 +2484,7 @@
 "name": "Kryształ zimowy 3D + LED",
 "cat": "na-swieta",
 "sub": "Kryształy",
-"variants": "5×5×8 / 6×6×10, podstawka LED",
+"variants": "5×5×8, podstawka LED",
 "priceText": "259 zł",
 "price": 259.0,
 "tiers": null,
@@ -2980,7 +2932,7 @@
 "name": "Tablica z numerem domu i nazwą zarządcy",
 "cat": "wspolnoty-i-spoldzielnie",
 "sub": "Tablice",
-"variants": "PCV 30×40 + tabliczka 30×8, PCV 40×60 + tabliczka 40×10, LED 230 V 30×40, Solarna 30×40, LED 230 V 40×60, Solarna 40×60",
+"variants": "PCV 30×40 + tabliczka 30×8, PCV 40×60 + tabliczka 40×10",
 "priceText": "od 147,60 zł",
 "price": 147.6,
 "tiers": [
@@ -2991,22 +2943,6 @@
 {
 "k": "PCV 40×60 + tabliczka 40×10",
 "p": 221.4
-},
-{
-"k": "LED 230 V 30×40",
-"p": 356.7
-},
-{
-"k": "Solarna 30×40",
-"p": 393.6
-},
-{
-"k": "LED 230 V 40×60",
-"p": 479.7
-},
-{
-"k": "Solarna 40×60",
-"p": 516.6
 }
 ],
 "machine": "GoArt UV A3",
@@ -7375,51 +7311,6 @@
 }
 },
 {
-"slug": "zawieszka-zapachowa-auto",
-"name": "Zawieszka zapachowa do auta ze zdjęciem lub logo",
-"cat": "koszulki-kubki-gadzety",
-"sub": "Gadżety",
-"variants": "filc zapachowy z nadrukiem dwustronnym, prostokąt, serce lub koło, kilka zapachów – na prezent i jako gadżet firmowy",
-"priceText": "19 zł (10+ 12, 50+ 8, 100+ 6)",
-"price": 19.0,
-"tiers": null,
-"machine": "Epson SureColor F500 + prasa",
-"score": 1125.0,
-"xmas": false,
-"img": "img/hf/zawieszka-zapachowa-auto-1.jpg",
-"fields": [
-"photo",
-"logo",
-"text"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/zawieszka-zapachowa-auto-1.jpg",
-"img/hf/zawieszka-zapachowa-auto-f1.jpg",
-"img/hf/zawieszka-zapachowa-auto-f2.jpg",
-"img/hf/zawieszka-zapachowa-auto-f3.jpg"
-],
-"also": [
-"prezenty-ze-zdjeciem",
-"dla-firm"
-],
-"alsoSub": {
-"prezenty-ze-zdjeciem": "Prezenty ze zdjęciem",
-"dla-firm": "Upominki z logo"
-},
-"kind": "gift",
-"tags": {
-"okazja": [],
-"dla": [],
-"pers": [
-"imie",
-"logo"
-],
-"mat": []
-}
-},
-{
 "slug": "napis-scienny",
 "name": "Napis na ścianę (HOME lub dowolne słowo)",
 "cat": "prezenty-z-grawerem",
@@ -7722,23 +7613,10 @@
 "name": "Fotoblok ze zdjęciem na stojąco",
 "cat": "koszulki-kubki-gadzety",
 "sub": "Gadżety",
-"variants": "płyta MDF 6 mm z połyskiem, czarne krawędzie, podpórka: 13×18 / 20×25 / 30×40 cm",
-"priceText": "od 49 zł",
+"variants": "płyta MDF 6 mm z połyskiem, czarne krawędzie, podpórka: 13×18 cm",
+"priceText": "49 zł",
 "price": 49.0,
-"tiers": [
-{
-"k": "13×18",
-"p": 49.0
-},
-{
-"k": "20×25",
-"p": 69.0
-},
-{
-"k": "30×40",
-"p": 99.0
-}
-],
+"tiers": null,
 "machine": "Epson SureColor F500 + prasa",
 "score": 1120.0,
 "xmas": false,
@@ -8369,7 +8247,7 @@
 "name": "Miś z koszulką ze zdjęciem lub imieniem",
 "cat": "koszulki-kubki-gadzety",
 "sub": "Gadżety",
-"variants": "pluszowy miś 25 cm, koszulka z nadrukiem do zdjęcia",
+"variants": "pluszowy miś ok. 20 cm, koszulka z nadrukiem do zdjęcia",
 "priceText": "69 zł",
 "price": 69.0,
 "tiers": null,
@@ -8664,41 +8542,6 @@
 "mat": [
 "druk"
 ]
-}
-},
-{
-"slug": "przypinki-buttony",
-"name": "Przypinki (buttony) z własnym projektem",
-"cat": "szkoly-i-przedszkola",
-"sub": "Sale i korytarze",
-"variants": "średnica 38 lub 58 mm, agrafka lub magnes, od 25 szt.",
-"priceText": "od 99 zł",
-"price": 99.0,
-"tiers": null,
-"machine": "Epson SureLab D1000 (DryLab)",
-"score": 1102.0,
-"xmas": false,
-"img": "img/hf/przypinki-buttony-1.jpg",
-"fields": [
-"text"
-],
-"quote": false,
-"unit": false,
-"gallery": [
-"img/hf/przypinki-buttony-1.jpg"
-],
-"also": [],
-"kind": "b2b",
-"tags": {
-"okazja": [
-"firma"
-],
-"dla": [],
-"pers": [
-"imie",
-"logo"
-],
-"mat": []
 }
 },
 {
@@ -9129,7 +8972,7 @@
 "name": "Kamień pamięci dla zwierzaka",
 "cat": "cmentarz-i-pogrzeb",
 "sub": "Pamiątki",
-"variants": "łupek 20×15 cm z grawerem imienia i łapki, do ogrodu",
+"variants": "łupek ok. 17×17 cm z grawerem imienia i łapki, do ogrodu",
 "priceText": "69 zł",
 "price": 69.0,
 "tiers": null,
@@ -13329,7 +13172,7 @@
 "name": "Figurka 3D Twojego pupila ze zdjęcia",
 "cat": "prezenty-ze-zdjeciem",
 "sub": "Dla dzieci",
-"variants": "10 / 15 cm, malowana wielokolorowo",
+"variants": "10 / 15 cm, drukowana wielokolorowo",
 "priceText": "129 zł",
 "price": 129.0,
 "tiers": null,

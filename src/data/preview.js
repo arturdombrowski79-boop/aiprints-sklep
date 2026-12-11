@@ -31,7 +31,9 @@ export const RECIPIENTS = [
 ];
 const T = (x, y, size, o = {}) => ({ x, y, size, color: '#5a3a1c', blend: 'multiply', font: 'script', ...o });
 Object.assign(PREVIEW, {
-  'deska-do-krojenia': { img: 'img/hf/deska-do-krojenia-1.jpg', ratio: '4/3', text: T(50.5, 50, 3.6, { ph: 'Kuchnia Babci Basi', color: '#4a2c12' }) },
+  // 10.12: dwie deski, które naprawdę kupujemy – buk 30×20 (Allegro) i bambus 32,5×25 z metalowym uchwytem (Action); ta sama kuchnia, skala 28,65 px/cm
+  'deska-do-krojenia': { img: 'img/hf/deska-do-krojenia-1.jpg', ratio: '4/3', text: T(50.5, 50, 3.6, { ph: 'Kuchnia Babci Basi', color: '#4a2c12' }),
+    vars: [{ re: 'Bambus', img: 'img/hf/deska-do-krojenia-bambus.jpg', tx: [50, 53] }, { re: 'Buk', img: 'img/hf/deska-do-krojenia-1.jpg', tx: [50.5, 50] }] },
   'numer-domu': { img: 'img/hf/numer-domu-1.jpg', ratio: '4/3', text: T(44.5, 55, 9, { ph: '24', color: '#1a1a1a', blend: 'normal', font: 'sans', weight: 700, shadow: 'none' }) },
   'niesmiertelnik': { img: 'img/hf/niesmiertelnik-1.jpg', ratio: '4/3', text: T(44, 47, 2.8, { ph: 'Tata', color: '#3c3c3c', font: 'serif', rotate: 22 }) },
   'naszyjnik-grawer': { img: 'img/hf/naszyjnik-grawer-1.jpg', ratio: '4/3', text: T(46.8, 58.5, 3.2, { ph: 'Zosia', color: '#6d5210' }) },
