@@ -77,7 +77,7 @@ def fields(r):
 HIDDEN={'bluza-z-nadrukiem','koc-ze-zdjeciem','recznik-ze-zdjeciem','fartuch-z-nadrukiem','koszulka-sportowa-sublimacja','szarfa-na-wieniec','portret-na-pogrzeb','flaga-szal-kibica','szklo-ramka-zdjecie','wianek-na-drzwi-wesolych-swiat','akryl-polaroid','przypinki-buttony','swieca-szklo-imie','zawieszka-zapachowa-auto'}  # 9.12: świeca w szkle i zawieszka zapachowa – usunięte (Artur, audyt 48 h)  # 9.12: przypinki – brak maszyny do buttonów (wraca po zakupie, 302)  # 8.12: wianek – Artur nie ma kokardy/gałązek ze zdjęć, usunięty  # 28.11: flaga i szklana ramka – Artur ich nie robi  # 8.12: akryl-polaroid dublował akryl-plakat-filmowy (Artur)
 seen=set(HIDDEN); prods=[]
 order={r['slug']:i for i,r in enumerate(rows)}
-KEEP_ORDER={'ulotki-reklamowe','wizytowki-firmowe'}  # warianty w kolejności z CSV (format → nakład), pierwszy = najtańszy
+KEEP_ORDER={'ulotki-reklamowe','wizytowki-firmowe','reprodukcja-obrazu'}  # warianty w kolejności z CSV (format → nakład), pierwszy = najtańszy
 for r in sorted(rows,key=lambda r:(r['kategoria']!='Wspólnoty i spółdzielnie')):
     if r['slug'] in seen: continue
     seen.add(r['slug'])
@@ -273,6 +273,7 @@ for p in prods:
     else: p['kind']='gift'
     if s_ in MANY: p['many']=MANY[s_]
     if s_ in DIGITAL: p['digital']=True
+    if s_=='reprodukcja-obrazu': p['repro']=True; p['fields']=[]  # klient przynosi obraz – bez wgrywania plików
 for p in prods:
     p['tags']=tag(p)
     if p.get('kind')=='ready': p['tags']['pers']=[]  # gotowe – bez personalizacji
