@@ -6690,7 +6690,7 @@
 "name": "Powiększenia zdjęć 30×40–70×100",
 "cat": "odbitki-zdjec",
 "sub": "Odbitki i powiększenia",
-"variants": "papier fotograficzny Epson (błyszczący, satynowy, matowy) lub matowy ImPrime, przycięte do formatu",
+"variants": "druk pigmentowy na matowym papierze ImPrime, przycięte do formatu",
 "priceText": "od 24 zł",
 "price": 24.0,
 "tiers": [
@@ -6742,12 +6742,6 @@
 "unit": false,
 "gallery": [
 "img/hf/powiekszenia-zdjec-1.jpg"
-],
-"papers": [
-"Epson błyszczący",
-"Epson satynowy",
-"Epson matowy",
-"ImPrime matowy"
 ],
 "also": [],
 "kind": "files",

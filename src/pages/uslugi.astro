@@ -25,7 +25,7 @@ const U = [
 const pick = (rx, n = 6) => cat.products.filter((p) => rx.test(p.machine || '') && p.cat !== 'na-swieta').sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, n);
 const MACH = [
   { id: 'drylab', t: 'Epson SureLab D1000 (DryLab)', sub: 'Minilab fotograficzny · odbitki na papierze fotograficznym', img: 'img/hf/odbitki-drylab-1.jpg', href: 'odbitki-zdjec.html',
-    lead: 'Szybkie, trwałe odbitki fotograficzne – od jednej sztuki po setki zdjęć z wesela czy wycieczki. Papier błyszczący, satynowy lub matowy.',
+    lead: 'Szybkie, trwałe odbitki fotograficzne – od jednej sztuki po setki zdjęć z wesela czy wycieczki. Papier błyszczący lub matowy.',
     can: ['Odbitki z telefonu i aparatu – od 10×15 do 20×30 cm', 'Zdjęcia w stylu polaroid, magnesy ze zdjęciami', 'Zdjęcia do dokumentów', 'Kalendarze i obrazki pamiątkowe', 'Przypinki (buttony), dyplomy ze zdjęciem grupy', 'Klepsydry i zdjęcia pamiątkowe'] },
   { id: 'fineart', t: 'Epson SureColor P9500 + EIZO CG319X', sub: 'Druk 12-kolorowy do 44 cali · Digigraphie® by Epson', img: 'img/hf/fine-art-bawelna-1.jpg', href: 'odbitki-zdjec.html#fine-art',
     lead: 'Najwyższa jakość druku fotograficznego i artystycznego. Kolor przygotowujemy na monitorze EIZO ColorEdge CG319X z kalibracją sprzętową, a dla artystów wydajemy certyfikowane edycje Digigraphie®.',
