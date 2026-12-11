@@ -1831,14 +1831,12 @@
  },
  "moneta-pamiatkowa": {
   "gallery": [
-   "img/hf/moneta-pamiatkowa-1.jpg",
    "img/hf/moneta-pamiatkowa-f1.jpg",
    "img/hf/moneta-pamiatkowa-f2.jpg",
    "img/hf/moneta-pamiatkowa-f3.jpg"
   ],
-  "card": "img/hf/moneta-pamiatkowa-1.jpg",
+  "card": "img/hf/moneta-pamiatkowa-f1.jpg",
   "caps": {
-   "img/hf/moneta-pamiatkowa-1.jpg": "Na zdjęciu z opcją: stojak",
    "img/hf/moneta-pamiatkowa-f1.jpg": "Na zdjęciu z opcją: stojak",
    "img/hf/moneta-pamiatkowa-f2.jpg": "Na zdjęciu z opcją: stojak"
   }
@@ -2227,5 +2225,18 @@
    "img/hf/fine-art-german-etching-f2.jpg"
   ],
   "card": "img/hf/fine-art-german-etching-1.jpg"
+ },
+ "moneta-relief-3d": {
+  "gallery": [
+   "img/hf/moneta-relief-3d-1.jpg",
+   "img/hf/moneta-relief-3d-2.jpg",
+   "img/hf/moneta-relief-3d-3.jpg",
+   "img/hf/moneta-relief-3d-4.jpg"
+  ],
+  "card": "img/hf/moneta-relief-3d-1.jpg",
+  "caps": {
+   "img/hf/moneta-relief-3d-3.jpg": "Na zdjęciu przykładowa moneta mosiężna w kapsule na stojaku – stojak niewliczony",
+   "img/hf/moneta-relief-3d-4.jpg": "Na zdjęciu przykładowa moneta mosiężna w kapsule na stojaku – stojak niewliczony"
+  }
  }
 }
