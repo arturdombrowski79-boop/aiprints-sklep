@@ -85,7 +85,7 @@
 "Zegary ścienne",
 "Zwierzaki"
 ],
-"count": 52
+"count": 53
 },
 {
 "slug": "slub-i-okazje",
@@ -11275,7 +11275,7 @@
 "name": "Moneta pamiątkowa z grawerem",
 "cat": "prezenty-z-grawerem",
 "sub": "Grawer",
-"variants": "Ø ok. 40 mm, w przezroczystej kapsule, grawer laserowy płaski (nie relief 3D) z dwóch stron: imiona, data, logo; na ślub, chrzest, jubileusz firmy, dla klubu. Dla firm od 20 szt. – 25 zł/szt. (cynk), zapytaj o wycenę",
+"variants": "Coś w rodzaju medalu pamiątkowego: metalowy krążek Ø ok. 40 mm w przezroczystej kapsule z płaskim grawerem laserowym z dwóch stron – imiona, data, krótka dedykacja, logo. Na ślub, chrzest, jubileusz firmy, dla klubu. Grawer jest płaski (jak na medalu), nie wypukły. Chcesz monetę z wypukłym reliefem 3D – portret, zwierzę, herb? Zobacz Moneta z reliefem 3D. Dla firm od 20 szt. – 25 zł/szt. (cynk), zapytaj o wycenę",
 "priceText": "od 49 zł",
 "price": 49.0,
 "tiers": [
@@ -11299,7 +11299,7 @@
 "machine": "xTool X1 (MOPA 60 W)",
 "score": 1065.0,
 "xmas": false,
-"img": "img/hf/moneta-pamiatkowa-1.jpg",
+"img": "img/hf/moneta-pamiatkowa-f1.jpg",
 "fields": [
 "logo",
 "text"
@@ -11307,13 +11307,11 @@
 "quote": false,
 "unit": false,
 "gallery": [
-"img/hf/moneta-pamiatkowa-1.jpg",
 "img/hf/moneta-pamiatkowa-f1.jpg",
 "img/hf/moneta-pamiatkowa-f2.jpg",
 "img/hf/moneta-pamiatkowa-f3.jpg"
 ],
 "caps": {
-"img/hf/moneta-pamiatkowa-1.jpg": "Na zdjęciu z opcją: stojak",
 "img/hf/moneta-pamiatkowa-f1.jpg": "Na zdjęciu z opcją: stojak",
 "img/hf/moneta-pamiatkowa-f2.jpg": "Na zdjęciu z opcją: stojak"
 },
@@ -11681,6 +11679,63 @@
 "imie"
 ],
 "mat": []
+}
+},
+{
+"slug": "moneta-relief-3d",
+"name": "Moneta z reliefem 3D – głęboki grawer MOPA",
+"cat": "prezenty-z-grawerem",
+"sub": "Grawer",
+"variants": "Kolekcjonerska moneta Ø ok. 40 mm ze stali albo mosiądzu z wypukłym, trójwymiarowym reliefem – portret, głowa zwierzęcia, herb, logo w 3D. Laser MOPA zdejmuje metal warstwa po warstwie (setki przejść), dlatego jedna strona to kilka godzin pracy lasera. Z Twojej grafiki lub zdjęcia przygotowujemy model 3D i podgląd do akceptacji; produkcja dopiero po akceptacji, realizacja ok. 5–7 dni roboczych. Druga strona: relief albo płaski grawer (imiona, data). W kapsule. Bardzo szczegółowe projekty, większe nakłady – wycena indywidualna",
+"priceText": "od 249 zł",
+"price": 249.0,
+"tiers": [
+{
+"k": "Relief jednostronny",
+"p": 249.0
+},
+{
+"k": "Relief jednostronny, rewers z grawerem płaskim",
+"p": 279.0
+},
+{
+"k": "Relief dwustronny",
+"p": 399.0
+}
+],
+"machine": "xTool X1 (MOPA 60 W)",
+"score": 1060.0,
+"xmas": false,
+"img": "img/hf/moneta-relief-3d-1.jpg",
+"fields": [
+"photo",
+"logo",
+"text"
+],
+"quote": false,
+"unit": false,
+"gallery": [
+"img/hf/moneta-relief-3d-1.jpg",
+"img/hf/moneta-relief-3d-2.jpg",
+"img/hf/moneta-relief-3d-3.jpg",
+"img/hf/moneta-relief-3d-4.jpg"
+],
+"caps": {
+"img/hf/moneta-relief-3d-3.jpg": "Na zdjęciu przykładowa moneta mosiężna w kapsule na stojaku – stojak niewliczony",
+"img/hf/moneta-relief-3d-4.jpg": "Na zdjęciu przykładowa moneta mosiężna w kapsule na stojaku – stojak niewliczony"
+},
+"also": [],
+"kind": "gift",
+"tags": {
+"okazja": [],
+"dla": [],
+"pers": [
+"grawer",
+"imie"
+],
+"mat": [
+"3d"
+]
 }
 },
 {
