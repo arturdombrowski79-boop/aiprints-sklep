@@ -1,0 +1,181 @@
+---
+// Jedna strona druku zdjęć (11.12.2026, decyzja Artura „jak Fotosilesia”): odbitki D1000, powiększenia P9500, fine art,
+// płótno, oprawa i reprodukcja – jeden cennik w zakładkach (#odbitki #powiekszenia #fine-art #plotno #oprawa).
+// part="top" – zalety, cennik, jak zamówić (przed listą produktów); part="bottom" – porównanie, EIZO, Digigraphie, papiery, wycena, FAQ.
+import cat from '../data/catalog.json';
+import FineArtCennik from './FineArtCennik.astro';
+import QuoteForm from './QuoteForm.astro';
+import Faq from './Faq.astro';
+const { part = 'top' } = Astro.props;
+const P = (s) => cat.products.find((p) => p.slug === s);
+const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').replace(',00', '') + ' zł';
+const pr = (p, v) => fmt(v * (p.promo ? p.promo.k : 1));
+const odb = P('odbitki-drylab'), pow = P('powiekszenia-zdjec'), plotno = P('obraz-plotno');
+const oprawa = ['wydruk-w-ramie', 'wydruk-wystawowy', 'reprodukcja-obrazu', 'wydruk-probny', 'portfolio-box'].map(P).filter(Boolean);
+const tabs = [['odbitki', 'Odbitki 10×15–20×30'], ['powiekszenia', 'Powiększenia do 70×100'], ['fine-art', 'Fine art'], ['plotno', 'Płótno'], ['oprawa', 'Oprawa i reprodukcja']];
+const pros = [
+  ['Laboratorium Epson SureLab D1000', 'Odbitki drukujemy na suchym laboratorium (DryLab) – 6 tuszy, bez chemii, gotowe zwykle w 24 h.'],
+  ['Druk pigmentowy Epson P9500', '12 tuszy pigmentowych do 112 cm szerokości – powiększenia i fine art, które nie płowieją latami.'],
+  ['Kolor na EIZO ColorEdge', 'Każde zamówienie oglądamy na skalibrowanym monitorze z profilem papieru, zanim trafi do druku.'],
+  ['Papiery z pracowni', 'Hahnemühle, ImPrime, płótno 300 g i papiery Epson mamy na miejscu – bez czekania na dostawę.'],
+];
+const howto = [
+  ['Wybierz format i papier', 'Odbitka, powiększenie albo fine art – cena jest od razu przy każdym formacie, bez dopłat za papier przy odbitkach.'],
+  ['Wgraj zdjęcia', 'Prosto z telefonu albo aparatu, choćby kilkaset plików. W uwagach napisz, ile kopii i czy przyciąć do formatu.'],
+  ['Sprawdzamy i drukujemy', 'Każdy plik oglądamy przed drukiem – gdy zdjęcie ma za małą rozdzielczość, odezwiemy się. Odbiór w Chorzowie albo Paczkomat.'],
+];
+const prints = [
+  ['Kolory', 'Zwykle 3 barwniki z taśmy (żółty, purpurowy, niebieskozielony) + warstwa ochronna.', '6 tuszy Epson UltraChrome, w tym jasny cyjan i jasna magenta – gładsze przejścia na skórze, niebie i w cieniach.'],
+  ['Szczegół', 'Gładki obraz, ale wyostrzenie i kolor ustawione fabrycznie, jednakowo dla każdego zdjęcia.', '1440×720 dpi i krople od 2,5 pl – ostre włosy, rzęsy i drobny tekst.'],
+  ['Kontrola koloru', 'Automat drukuje to, co dostał, albo „poprawia” wszystko jednakowo.', 'Zdjęcia przegląda człowiek na skalibrowanym monitorze EIZO; na życzenie poprawiamy ekspozycję, balans bieli i kadr.'],
+  ['Papier', 'Najczęściej do wyboru połysk albo mat.', 'Błyszczący papier fotograficzny Epson albo matowy; powiększenia i fine art także na Hahnemühle i ImPrime.'],
+  ['Formaty', 'Kilka standardowych rozmiarów.', '10×15 do 20×30 od ręki; powiększenia do 70×100 i fine art do 112 cm szerokości na Epson P9500.'],
+];
+const eizo = [
+  ['31,1″ 4K', 'rozdzielczość 4096×2160 – widać każdy detal i ziarno'],
+  ['99% Adobe RGB', 'pełna przestrzeń barw druku fine art, 98% DCI-P3'],
+  ['Samokalibracja', 'wbudowany czujnik pilnuje koloru bez udziału człowieka'],
+  ['Soft proof', 'podgląd na profilu ICC wybranego papieru przed wydrukiem'],
+];
+const steps = [
+  ['Konsultacja', 'Rozmawiamy o pracy, nakładzie, papierze i formacie. Możesz przyjść z oryginałem albo przysłać plik.'],
+  ['Plik lub reprodukcja', 'Przyjmujemy pliki w pełnej rozdzielczości (TIFF, PSD, PDF). Obrazy i grafiki fotografujemy w pracowni.'],
+  ['Soft proof na EIZO', 'Widzisz na ekranie, jak praca wyjdzie na wybranym papierze – z jego profilem ICC.'],
+  ['Wydruk próbny', 'Przed całą edycją drukujemy próbkę na docelowym papierze. Poprawiamy, aż zaakceptujesz.'],
+  ['Druk', 'Epson SureColor P9500 z tuszami pigmentowymi. Każdy egzemplarz sprawdzamy w świetle o stałej temperaturze barwowej.'],
+  ['Certyfikat Digigraphie® (za dopłatą)', 'Numeracja i podpis artysty, tłoczona pieczęć i certyfikat autentyczności – +29 zł do egzemplarza na papierze Hahnemühle.'],
+];
+const papersHere = [
+  ['Hahnemühle Photo Rag Baryta', '315 g/m² · bawełna, barytowy połysk, głęboka czerń. Digigraphie®'],
+  ['Hahnemühle German Etching', '310 g/m² · faktura akwafortowa – A4 i A3 od ręki. Digigraphie®'],
+  ['ImPrime MC230 i 260 Bright White', 'matowe papiery do plakatów, ilustracji, fotografii i wydruków próbnych'],
+  ['Płótno 300 g w roli', 'obrazy na krośnie i reprodukcje malarstwa; także zwinięte w tubie, bez krosna'],
+  ['Papiery Epson', 'błyszczący i matowy do odbitek z D1000; błyszczący, satynowy i matowy do powiększeń'],
+];
+const papersOrder = [
+  ['Hahnemühle Photo Rag', '308 g/m² · bawełna, gładki mat – klasyk do fotografii i grafiki. Digigraphie®'],
+  ['Hahnemühle William Turner', '310 g/m² · bawełna, faktura akwareli – reprodukcje malarstwa. Digigraphie®'],
+];
+const faq = [
+  ['Czym różni się odbitka od wydruku fine art?', 'Odbitka (10×15–20×30) i powiększenie to zdjęcie na papierze fotograficznym – do albumu, ramki, na ścianę. Fine art to druk pigmentowy na bawełnianym papierze muzealnym Hahnemühle lub ImPrime: grubszy papier, faktura, trwałość na dziesięciolecia – dla fotografów, artystów i na wystawy.'],
+  ['Jakie zdjęcie nadaje się do druku?', 'Do odbitek wystarczy zdjęcie z telefonu. Na powiększenia i fine art najlepiej plik w pełnej rozdzielczości – ok. 240–300 dpi w docelowym rozmiarze (np. 3600×2400 px na 30×20 cm). Nie wyostrzaj pod druk i nie zmieniaj na CMYK. Jeśli plik będzie za mały, napiszemy przed drukiem.'],
+  ['Czy mogę wysłać zdjęcia z telefonu?', 'Tak – wgrywasz je przy zamówieniu prosto z telefonu, nawet kilkaset naraz. Przy dużych plikach możesz też podać link do Dysku Google albo WeTransfer.'],
+  ['Błyszczący czy matowy?', 'Błyszczący daje żywe, nasycone kolory i głęboką czerń. Matowy nie odbija światła i nie zbiera odcisków palców – lepszy za szkłem i w jasnych wnętrzach. Cena odbitki jest taka sama.'],
+  ['Co to jest druk pigmentowy (giclée)?', 'To druk atramentowy tuszami pigmentowymi zamiast barwnikowych. Drobiny pigmentu są dużo odporniejsze na światło, dlatego wydruki pigmentowe na papierach muzealnych zachowują kolor przez dziesięciolecia. Giclée to nazwa, której galerie używają dla takiego wydruku fine art.'],
+  ['Czym różni się Photo Rag Baryta od papieru matowego?', 'Baryta ma lekki połysk i najgłębszą czerń – wygląda jak klasyczna odbitka z ciemni. Mat bawełniany nie odbija światła, daje miękkie przejścia i dobrze wygląda za szkłem i w jasnych wnętrzach.'],
+  ['Co to jest Digigraphie® i ile kosztuje certyfikat?', 'Digigraphie® by Epson to standard limitowanych edycji: druk na certyfikowanej drukarce Epson, tuszami pigmentowymi, na papierze z listy zatwierdzonych (u nas Hahnemühle). Egzemplarz jest numerowany i podpisany, dostaje tłoczoną pieczęć i certyfikat autentyczności. Certyfikat to dopłata 29 zł do każdego egzemplarza – zaznaczasz go przy zamówieniu wydruku.'],
+  ['Czy mogę najpierw zobaczyć próbkę?', 'Tak. Wydruk próbny (A4 lub fragment 1:1 na docelowym papierze) kosztuje 39 zł. Możesz też przyjść do pracowni w Chorzowie i obejrzeć papiery oraz swój plik na monitorze EIZO.'],
+  ['Czy zrobicie reprodukcję obrazu?', 'Tak – przynosisz obraz do pracowni, fotografujemy go aparatem Sony a7R V w świetle spolaryzowanym, ze wzornikiem kolorów, i drukujemy w wybranym formacie. Fotografia obrazu do 45 cm z plikami TIFF i JPG kosztuje od 49 zł, z wydrukiem 30×40 na papierze ImPrime 79 zł.'],
+  ['Ile to trwa i jak odbiorę wydruki?', 'Odbitki są zwykle gotowe w 24 h, powiększenia i fine art w 2–4 dni robocze (papiery na zamówienie +2–4 dni). Odbierzesz je w pracowni przy ul. Okrężnej 98B w Chorzowie albo wyślemy Paczkomatem (5 zł, od 149 zł gratis) lub kurierem – duże formaty w sztywnej tubie.'],
+  ['Czy wystawiacie fakturę?', 'Tak – przy zamówieniu wybierz „Faktura na firmę” i wpisz NIP. Dla fotografów, artystów i galerii współpraca stała z fakturą.'],
+];
+---
+{part === 'top' ? (<>
+<section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-10">
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 md:gap-3">{pros.map(([t, x]) => <div class="reveal rounded-[20px] md:rounded-[24px] bg-white border border-line p-4 md:p-6"><b class="block font-display text-[17px] md:text-[22px] leading-tight">{t}</b><p class="hidden md:block text-mute text-[14px] leading-relaxed mt-2">{x}</p></div>)}</div>
+</section>
+
+<section id="cennik" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-12 scroll-mt-24">
+  <p class="text-[12px] tracking-[.2em] uppercase text-gold font-semibold">Cennik</p>
+  <h2 class="font-display text-[36px] md:text-[52px] leading-tight mt-2">Ile kosztuje wydruk zdjęcia?</h2>
+  <div id="dzTabs" role="tablist" class="mt-6 flex gap-2 overflow-x-auto pb-2 -mx-5 px-5 md:mx-0 md:px-0">{tabs.map(([id, t], i) => <a href={`#${id}`} role="tab" data-tab={id} aria-selected={i === 0 ? 'true' : 'false'} class="dzTab shrink-0 h-11 px-5 rounded-full border border-line bg-white grid place-items-center text-[14.5px] font-medium whitespace-nowrap aria-selected:bg-ink aria-selected:text-white aria-selected:border-ink">{t}</a>)}</div>
+</section>
+
+<div class="dzPanel" id="odbitki" role="tabpanel">
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-6">
+    <div class="rounded-[32px] bg-white border border-line p-7 md:p-10 grid lg:grid-cols-[1fr_1.3fr] gap-8">
+      <div><b class="font-display text-[30px] leading-tight block">Odbitki z laboratorium Epson SureLab D1000</b><p class="text-mute text-[15px] leading-relaxed mt-3">Papier fotograficzny błyszczący Epson albo matowy – ta sama cena. Wgrywasz zdjęcia, sprawdzamy je, przycinamy do formatu i drukujemy zwykle w 24 h.</p>{odb && <a href="odbitki-drylab.html" class="btn btn-ink mt-6 inline-grid">Zamów odbitki i wgraj zdjęcia →</a>}</div>
+      {odb && <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-2.5 text-[16px] content-start">{odb.tiers.map((t) => <li class="flex justify-between border-b border-line/70 pb-2"><span>{t.k} cm</span><b>{pr(odb, t.p)}/szt.</b></li>)}</ul>}
+    </div>
+  </section>
+</div>
+
+<div class="dzPanel" id="powiekszenia" role="tabpanel">
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-6">
+    <div class="rounded-[32px] bg-white border border-line p-7 md:p-10 grid lg:grid-cols-[1fr_1.3fr] gap-8">
+      <div><b class="font-display text-[30px] leading-tight block">Powiększenia na Epson SureColor P9500</b><p class="text-mute text-[15px] leading-relaxed mt-3">Druk pigmentowy na papierze fotograficznym Epson (błyszczący, satynowy, matowy) albo na grubym matowym ImPrime – bez dopłaty za papier. Do ramki, na ścianę, na wystawę.</p>{pow && <a href="powiekszenia-zdjec.html" class="btn btn-ink mt-6 inline-grid">Zamów powiększenie →</a>}</div>
+      {pow && <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-2.5 text-[16px] content-start">{pow.tiers.map((t) => <li class="flex justify-between border-b border-line/70 pb-2"><span>{t.k} cm</span><b>{pr(pow, t.p)}</b></li>)}</ul>}
+    </div>
+  </section>
+</div>
+
+<div class="dzPanel" id="fine-art" role="tabpanel"><FineArtCennik faq={false} /></div>
+
+<div class="dzPanel" id="plotno" role="tabpanel">
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-6">
+    <div class="rounded-[32px] bg-white border border-line p-7 md:p-10 grid lg:grid-cols-[1fr_1fr] gap-8 items-center">
+      <div><b class="font-display text-[30px] leading-tight block">Wydruk na płótnie 300 g</b><p class="text-mute text-[15px] leading-relaxed mt-3">Płótno w roli mamy w pracowni. Drukujemy pigmentowo na Epson P9500 i naciągamy na drewniane krosno – gotowe do powieszenia. Reprodukcję obrazu albo zdjęcie możemy też wydrukować na płótnie bez krosna i wysłać zwinięte w tubie, np. do oprawy u ramiarza.</p>
+        <div class="flex flex-wrap gap-3 mt-6">{plotno && <a href="obraz-plotno.html" class="btn btn-ink">Obraz na płótnie ze zdjęciem – {plotno.priceText} →</a>}<a href="#wycena-fine-art" class="btn border border-line">Płótno bez krosna – wycena</a></div></div>
+      {plotno?.img && <a href="obraz-plotno.html" class="block rounded-[24px] overflow-hidden aspect-[4/3] bg-paper"><img src={plotno.img} alt="Wydruk zdjęcia na płótnie na krośnie" loading="lazy" class="w-full h-full object-cover" /></a>}
+    </div>
+  </section>
+</div>
+
+<div class="dzPanel" id="oprawa" role="tabpanel">
+  <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-6">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">{oprawa.map((p) => <a href={`${p.slug}.html`} class="group rounded-[24px] bg-white border border-line overflow-hidden hover:border-ink transition">{p.img && <div class="aspect-[4/3] overflow-hidden bg-paper"><img src={p.img} alt={p.name} loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" /></div>}<div class="p-5"><b class="font-medium text-[15px] leading-snug block">{p.name}</b><span class="text-[13.5px] text-mute">{p.priceText}</span></div></a>)}</div>
+  </section>
+</div>
+
+<section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-16">
+  <h2 class="reveal font-display text-[34px] md:text-[48px] leading-tight">Jak zamówić?</h2>
+  <div class="grid md:grid-cols-3 gap-4 mt-6">{howto.map(([t, x], i) => <div class="reveal rounded-[26px] bg-white border border-line p-6"><span class="font-display text-[44px] leading-none text-gold/60">{i + 1}</span><b class="block text-[18px] mt-2">{t}</b><p class="text-mute text-[14.5px] leading-relaxed mt-2">{x}</p></div>)}</div>
+</section>
+
+<script is:inline>(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.dzTab')),panels=[].slice.call(document.querySelectorAll('.dzPanel'));
+  function show(id,scroll){if(!panels.some(function(p){return p.id===id}))return false;
+    tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false')});
+    panels.forEach(function(p){p.hidden=p.id!==id});
+    if(scroll)setTimeout(function(){var c=document.getElementById('cennik');if(c)c.scrollIntoView({block:'start'});},60);return true;}
+  tabs.forEach(function(t){t.addEventListener('click',function(e){e.preventDefault();show(t.dataset.tab);history.replaceState(null,'','#'+t.dataset.tab);});});
+  function fromHash(){var h=location.hash.slice(1),sub=h&&document.getElementById(h),pan=sub&&sub.closest&&sub.closest('.dzPanel');
+    if(pan){show(pan.id);if(pan.id!==h)setTimeout(function(){sub.scrollIntoView()},50);else show(h,true);return true;}return false;}
+  if(!fromHash())show('odbitki');
+  addEventListener('hashchange',fromHash);
+})()</script>
+</>) : (<>
+<section id="digigraphie" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28 scroll-mt-24 grid lg:grid-cols-[1fr_1.2fr] gap-10 items-start">
+  <div class="reveal rounded-[34px] bg-ink text-white p-8 md:p-10">
+    <p class="font-display text-[40px] leading-none">Digigraphie<sup class="text-[18px]">®</sup> <span class="text-white/60">by Epson</span></p>
+    <p class="text-white/75 leading-relaxed mt-6">Certyfikowany przez Epson standard limitowanych edycji. Egzemplarz drukujemy na certyfikowanej drukarce, tuszami pigmentowymi, na papierze z listy zatwierdzonych. Artysta numeruje i podpisuje odbitkę, a ta dostaje tłoczoną pieczęć i certyfikat autentyczności.</p>
+    <p class="text-white/75 leading-relaxed mt-4">Certyfikat to <b class="text-white">dopłata 29 zł do egzemplarza</b> – zaznaczasz go przy zamówieniu wydruku na papierze Hahnemühle.</p>
+  </div>
+  <div>
+    <h2 class="reveal font-display text-[38px] md:text-[52px] leading-none">Jak drukujemy fine art</h2>
+    <div class="grid sm:grid-cols-2 gap-3 mt-6">{steps.map(([t, x], i) => <article class="reveal rounded-[24px] bg-white border border-line p-5"><span class="font-display text-[34px] leading-none text-gold/60">0{i + 1}</span><b class="block text-[17px] mt-2">{t}</b><p class="text-mute text-[14px] leading-relaxed mt-1.5">{x}</p></article>)}</div>
+  </div>
+</section>
+
+<section id="eizo" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-20">
+  <div class="reveal rounded-[34px] bg-ink text-white p-8 md:p-12 grid lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
+    <div>
+      <p class="text-gold text-[13px] tracking-[0.14em] uppercase">Kolor pod kontrolą</p>
+      <h2 class="font-display text-[36px] md:text-[52px] leading-[1.02] mt-3">Każdy wydruk zaczyna się na EIZO ColorEdge CG319X</h2>
+      <p class="text-white/75 leading-relaxed mt-5">Monitor klasy referencyjnej, na jakim pracują laboratoria fotograficzne. Kalibruje się sam wbudowanym czujnikiem, a z profilem wybranego papieru pokazuje, jak zdjęcie wyjdzie na wydruku, zanim uruchomimy drukarkę. Chcesz zobaczyć swój plik przed drukiem? Umów wizytę: <a class="underline underline-offset-4" href="tel:+48609040274">609 040 274</a>.</p>
+    </div>
+    <div class="grid grid-cols-2 gap-3">{eizo.map(([v, x]) => <div class="rounded-[24px] border border-white/15 p-5"><p class="font-display text-[22px] sm:text-[30px] leading-none">{v}</p><p class="text-white/65 text-[13.5px] leading-snug mt-2">{x}</p></div>)}</div>
+  </div>
+</section>
+
+<section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-20">
+  <p class="reveal text-gold text-[13px] tracking-[0.14em] uppercase">Odbitki Epson SureLab D1000</p>
+  <h2 class="reveal font-display text-[36px] md:text-[52px] leading-[1.02] mt-3 max-w-[900px]">Dlaczego nasze 10×15 wygląda lepiej niż zdjęcie z automatu?</h2>
+  <div class="reveal mt-8 overflow-hidden rounded-[30px] border border-line bg-white">
+    <div class="hidden md:grid grid-cols-[180px_1fr_1fr] text-[13px] tracking-[0.1em] uppercase text-mute border-b border-line"><span class="p-5"></span><span class="p-5">Typowy automat „od ręki”</span><span class="p-5 text-ink font-semibold">AiPrints.pl · Epson D1000</span></div>
+    {prints.map(([t, a, b]) => <div class="grid md:grid-cols-[180px_1fr_1fr] border-b border-line last:border-0 text-[14.5px] leading-relaxed"><b class="p-5 pb-1 md:pb-5 font-semibold">{t}</b><p class="px-5 md:p-5 text-mute"><span class="md:hidden text-[12px] uppercase tracking-[0.08em]">Automat: </span>{a}</p><p class="p-5 pt-2 md:pt-5"><span class="md:hidden text-[12px] uppercase tracking-[0.08em] text-mute">U nas: </span>{b}</p></div>)}
+  </div>
+</section>
+
+<section id="papiery" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-20">
+  <h2 class="reveal font-display text-[38px] md:text-[52px] leading-none">Papiery i płótno</h2>
+  <div class="grid lg:grid-cols-2 gap-4 mt-8">
+    <div class="reveal rounded-[30px] bg-white border border-line p-7"><h3 class="font-display text-[26px] leading-tight">W pracowni – od ręki</h3><ul class="mt-4 space-y-3">{papersHere.map(([t, x]) => <li class="text-[14.5px] leading-relaxed"><b class="font-semibold">{t}</b> <span class="text-mute">– {x}</span></li>)}</ul></div>
+    <div class="reveal rounded-[30px] bg-white border border-line p-7"><h3 class="font-display text-[26px] leading-tight">Na zamówienie · +2–4 dni</h3><ul class="mt-4 space-y-3">{papersOrder.map(([t, x]) => <li class="text-[14.5px] leading-relaxed"><b class="font-semibold">{t}</b> <span class="text-mute">– {x}</span></li>)}</ul><p class="text-mute text-[13px] leading-relaxed mt-5">Inne papiery sprowadzamy na zapytanie. Digigraphie® – papier z listy zatwierdzonej przez Epson do certyfikowanych edycji.</p></div>
+  </div>
+</section>
+
+<section id="wycena-fine-art" class="max-w-[960px] mx-auto px-5 md:px-10 mt-24 scroll-mt-24"><QuoteForm about="Druk zdjęć / fine art / płótno" title="Nietypowy format, płótno, edycja? Zapytaj" hint="Co drukujemy (zdjęcie, obraz, grafika), papier lub płótno, format w cm, liczba egzemplarzy, czy z certyfikatem Digigraphie®. Możesz od razu dołączyć plik." accept="image/*,.tif,.tiff,.psd,.pdf,.zip" /></section>
+
+<Faq items={faq} title="Druk zdjęć – pytania" />
+</>)}

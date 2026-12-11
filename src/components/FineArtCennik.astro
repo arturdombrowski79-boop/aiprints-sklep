@@ -3,25 +3,26 @@
 import cat from '../data/catalog.json';
 import Faq from './Faq.astro';
 import { PAPERS, GROUPS } from '../data/fineart-papers.js';
+const { faq: showFaq = true } = Astro.props;
 const P = (s) => cat.products.find((p) => p.slug === s);
 const zl = (v) => (v == null ? '–' : String(v).replace('.', ',').replace(/,0+$/, '') + ' zł');
 const F = ['A4', 'A3', 'A2', 'A1', 'A0'];
 const tier = (p, k) => p?.tiers?.find((t) => t.k === k)?.p;
 const guide = [
-  ['Czarno-białe i portret klasyczny', 'Photo Rag Baryta albo Platine Fibre Rag – głęboka czerń i charakter odbitki z ciemni.'],
-  ['Krajobraz, przyroda, kolor', 'Photo Rag lub Rag Photographique (mat, bez odblasków) albo Baryta Photographique (satyna, mocniejszy kolor).'],
-  ['Reprodukcja akwareli, grafiki, rysunku', 'William Turner, Arches BFK Rives albo German Etching – faktura papieru jak w oryginale.'],
+  ['Czarno-białe i portret klasyczny', 'Photo Rag Baryta – głęboka czerń i charakter odbitki z ciemni.'],
+  ['Krajobraz, przyroda, kolor', 'Photo Rag (mat, bez odblasków) albo Photo Rag Baryta (lekki połysk, mocniejszy kolor).'],
+  ['Reprodukcja akwareli, grafiki, rysunku', 'William Turner albo German Etching – faktura papieru jak w oryginale.'],
   ['Reprodukcja obrazu olejnego', 'Płótno ImPrime naciągnięte na krosno.'],
   ['Plakat, ilustracja, wydruk próbny', 'ImPrime Premium MC230 – mat w dobrej cenie.'],
 ];
-const extra = [P('digigraphie-edycja'), P('wydruk-probny'), P('reprodukcja-obrazu'), P('wydruk-w-ramie'), P('wydruk-wystawowy')].filter(Boolean);
+const extra = [P('wydruk-probny'), P('reprodukcja-obrazu'), P('wydruk-w-ramie'), P('wydruk-wystawowy')].filter(Boolean);
 const faq = [
   ['Co to jest druk pigmentowy (giclée)?', 'To druk atramentowy tuszami pigmentowymi zamiast barwnikowych. Drobiny pigmentu leżą na powierzchni papieru i są dużo odporniejsze na światło niż barwniki, dlatego wydruki pigmentowe na papierach muzealnych zachowują kolor przez dziesięciolecia. Giclée to nazwa, której galerie używają dla takiego wydruku fine art.'],
   ['Na czym drukujecie fine art?', 'Na Epson SureColor P9500 – 44-calowej drukarce z 12 tuszami pigmentowymi UltraChrome PRO12, z osobną czernią do papierów matowych i błyszczących. Kolor sprawdzamy wcześniej na monitorze EIZO ColorEdge CG319X z profilem wybranego papieru.'],
   ['Jaki plik przygotować?', 'Najlepiej TIFF lub JPG w najwyższej jakości, w Adobe RGB albo sRGB, w rozdzielczości 240–300 dpi w docelowym rozmiarze. Nie wyostrzaj pod druk i nie konwertuj do CMYK – profil papieru nakładamy w pracowni.'],
   ['Czym różni się Photo Rag Baryta od papieru matowego?', 'Baryta ma lekki połysk i najgłębszą czerń – wygląda jak klasyczna odbitka. Mat bawełniany nie odbija światła, daje miękkie przejścia i spokojny charakter, dobrze wygląda za szkłem i w jasnych wnętrzach.'],
   ['Czy mogę najpierw zobaczyć próbkę?', 'Tak. Wydruk próbny (fragment 1:1 lub A4 na docelowym papierze) kosztuje od 39 zł. Możesz też przyjść do pracowni w Chorzowie i obejrzeć papiery oraz swój plik na monitorze EIZO.'],
-  ['Czy drukujecie limitowane edycje z certyfikatem?', 'Tak – edycje Digigraphie® by Epson: numeracja, podpis artysty, tłoczona pieczęć i certyfikat autentyczności dla każdego egzemplarza, na papierze z listy zatwierdzonej przez Epson.'],
+  ['Czy drukujecie limitowane edycje z certyfikatem?', 'Tak – edycje Digigraphie® by Epson: numeracja, podpis artysty, tłoczona pieczęć i certyfikat autentyczności dla każdego egzemplarza, na papierze z listy zatwierdzonej przez Epson. Certyfikat to dopłata 29 zł do egzemplarza.'],
 ];
 ---
 <section id="cennik-fine-art" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-14">
@@ -69,14 +70,14 @@ const faq = [
   <div class="reveal rounded-[30px] bg-white border border-line p-7 md:p-9">
     <h2 class="font-display text-[32px] md:text-[40px] leading-tight">Który papier wybrać?</h2>
     <ul class="mt-5 grid md:grid-cols-2 gap-x-10 gap-y-4">{guide.map(([t, d]) => <li class="text-[14.5px] leading-relaxed"><b class="font-semibold">{t}</b><span class="block text-mute">{d}</span></li>)}</ul>
-    <p class="text-mute text-[13.5px] mt-6">Nie masz pewności? Zamów <a class="underline underline-offset-4 text-ink" href="wydruk-probny.html">wydruk próbny</a> – fragment pracy na dwóch papierach obok siebie. Edycje z certyfikatem: <a class="underline underline-offset-4 text-ink" href="druk-dla-artystow.html">jak drukujemy Digigraphie® →</a></p>
+    <p class="text-mute text-[13.5px] mt-6">Nie masz pewności? Zamów <a class="underline underline-offset-4 text-ink" href="wydruk-probny.html">wydruk próbny</a> – fragment pracy na dwóch papierach obok siebie. Certyfikat Digigraphie® do wydruku na papierze Hahnemühle: +29 zł do egzemplarza – <a class="underline underline-offset-4 text-ink" href="odbitki-zdjec.html#digigraphie">co to daje →</a></p>
   </div>
 </section>
 
 <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-14">
-  <div class="reveal grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+  <div class="reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
     {extra.map((p) => <a href={`${p.slug}.html`} class="rounded-[24px] bg-white border border-line p-5 hover:border-ink transition"><b class="font-medium text-[15px] leading-snug block">{p.name}</b><span class="text-[13.5px] text-mute">{p.priceText}</span></a>)}
   </div>
 </section>
 
-<Faq items={faq} title="Druk pigmentowy – pytania" />
+{showFaq && <Faq items={faq} title="Druk pigmentowy – pytania" />}

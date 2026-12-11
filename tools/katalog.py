@@ -104,7 +104,7 @@ U = [
   ('Pieczątki', 'Firmowe w automatach, imienne, okrągłe, kieszonkowe, datowniki; wymiana gumek.', od(lambda p: p['slug'] == 'pieczatki-firmowe'), 'aiprints.pl/pieczatki-firmowe'),
   ('Druk cyfrowy (Xerox C75)', 'Prace dyplomowe, zaproszenia, wizytówki, ulotki, broszury zszywane – do SRA3.', od(mach('Xerox')), 'aiprints.pl/druk-cyfrowy'),
   ('Druk wielkoformatowy i folie', 'Banery, siatki, fototapety, folie na witryny, naklejki po obrysie, litery z folii.', od(inc('druk-wielkoformatowy')), 'aiprints.pl/druk-wielkoformatowy'),
-  ('Fine art i Digigraphie®', 'Wydruki muzealne, reprodukcje, edycje limitowane z certyfikatem.', od(lambda p: inc('dla-fotografow')(p) and re.search('fine-art|digigraphie|wydruk', p['slug'])), 'aiprints.pl/druk-dla-artystow'),
+  ('Fine art i Digigraphie®', 'Wydruki muzealne, reprodukcje, edycje limitowane z certyfikatem.', od(lambda p: inc('odbitki-zdjec')(p) and re.search('fine-art|wydruk', p['slug'])), 'aiprints.pl/odbitki-zdjec'),
   ('Koszulki, kubki i gadżety', 'Koszulki z logo i imieniem, kubki, poduszki – nadruk, który nie schodzi.', od(inc('koszulki-kubki-gadzety')), 'aiprints.pl/koszulki-kubki-gadzety'),
   ('Druk 3D na zamówienie', 'Części zamienne, prototypy, figurki i gadżety z 6 materiałów.', od(inc('wydruki-3d')), 'aiprints.pl/druk-3d'),
   ('Szyldy i oznakowanie firm', 'Szyldy z plexi i lustra, logo na ścianę, tabliczki, stojaki QR, upominki z logo.', od(inc('dla-firm')), 'aiprints.pl/dla-firm'),

@@ -16,7 +16,7 @@ const price = p.price ? (/^od/.test(p.priceText) ? p.priceText : (p.tiers ? `od 
     {alt2 && <img src={alt2} alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100" />}
     {p.promo && <span class="promo-on absolute right-3 top-3 rounded-full bg-[#c8102e] text-white px-2.5 py-1 text-[11.5px] font-semibold">−{p.promo.pct}%</span>}
     {p.quote && <span class="absolute left-3 top-3 rounded-full bg-white/90 backdrop-blur px-2.5 py-1 text-[11px] font-semibold">Wycena indywidualna</span>}
-    <span class="absolute left-3 right-3 bottom-3 h-11 rounded-full bg-white/95 backdrop-blur text-[13.5px] font-semibold grid place-items-center opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition duration-500 shadow-[0_10px_30px_rgba(0,0,0,.12)]">{p.quote || !p.price ? 'Zapytaj o wycenę →' : p.kind === 'ready' ? 'Zobacz →' : 'Personalizuj →'}</span>
+    <span class="absolute left-3 right-3 bottom-3 h-11 rounded-full bg-white/95 backdrop-blur text-[13.5px] font-semibold grid place-items-center opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition duration-500 shadow-[0_10px_30px_rgba(0,0,0,.12)]">{p.quote || !p.price ? 'Zapytaj o wycenę →' : p.kind === 'ready' ? 'Zobacz →' : p.kind === 'files' ? 'Wgraj pliki →' : 'Personalizuj →'}</span>
   </div>
   <div class="pt-3.5 px-1 flex flex-col gap-1">
     <span class="min-w-0"><b class="block font-medium text-[15px] leading-snug">{p.name}</b><span class="block text-[12.5px] text-mute mt-0.5 truncate">{p.variants}</span></span>
