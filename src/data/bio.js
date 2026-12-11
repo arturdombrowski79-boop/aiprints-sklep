@@ -2,6 +2,7 @@
 // Po każdej nowej rolce dopisz NA GÓRZE listy temat z produktami z filmu (slugi z catalog.json).
 // link: strona usługi z opisem; slugs: produkty do kupienia od razu.
 export const BIO = [
+  { t: 'Jak zamówić krok po kroku', sub: 'film-przewodnik: wybór prezentu, tekst do graweru, zdjęcie, koszyk i płatność – albo zadzwoń: 609 040 274', date: '9.12', link: 'prezenty-ze-zdjeciem', slugs: ['niesmiertelnik'] },
   { t: 'Montaż filmu z wakacji', sub: 'przyślij nagrania – film z muzyką, mapą trasy i lektorem; rolka 60 s od 99 zł, film 10 min od 499 zł', date: '8.12', link: 'montaz-filmu', slugs: ['montaz-filmu'] },
   { t: 'Kalkulator druku online', sub: 'ulotki od 55 zł, wizytówki od 25 zł, teczki A4 – cena od razu', date: '7.12', link: 'dla-firm',
     slugs: ['ulotki-reklamowe', 'wizytowki-firmowe', 'teczki-firmowe-a4'] },
