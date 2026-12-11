@@ -225,7 +225,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
             {p.papers && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Papier</b>
                 <div class="flex flex-wrap gap-2 mt-3">{p.papers.map((o, i) => <button class="seg pap h-12 px-5 rounded-2xl border border-line bg-white text-[14px] font-medium" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o}>{o}</button>)}</div>
-                <p class="text-[12.5px] text-mute mt-1.5">Ta sama cena dla każdego papieru. {p.slug === 'odbitki-drylab' ? 'Błyszczący – żywe, nasycone kolory; matowy – bez odblasków i odcisków palców.' : 'Epson – papiery fotograficzne 250–260 g, ImPrime – gruby matowy papier bez połysku, dobry do ramy bez szyby.'}</p></div>)}
+                <p class="text-[12.5px] text-mute mt-1.5">Ta sama cena dla każdego papieru. {p.slug === 'odbitki-drylab' ? 'Błyszczący – żywe, nasycone kolory; matowy – bez odblasków i odcisków palców. Większy format albo papier Hahnemühle – zobacz niżej.' : 'Epson – papiery fotograficzne 250–260 g, ImPrime – gruby matowy papier bez połysku, dobry do ramy bez szyby.'}</p></div>)}
             {(p.fields.includes('text') || pv?.text) && (
               <div><label for="txt" class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Tekst do personalizacji</label>
                 <input id="txt" maxlength={pv ? 28 : 60} data-req={(p.kind === 'gift' && !pv?.photo) ? '1' : ''} placeholder={pv?.text ? 'np. ' + pv.text.ph : /numer|lokal/.test(p.slug) ? 'np. 12A' : /firm|logo|szyld/.test(p.slug) ? 'Nazwa firmy lub hasło' : 'np. Zosia 2026'} class="inp mt-3 w-full text-[17px]" />
@@ -299,6 +299,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
     </div>
   </section>
 
+  {p.slug === 'odbitki-drylab' && <DrukZdjec part="odbitki" />}
   {d.rel.length > 0 && (
   <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28">
     <h2 class="reveal font-display text-[40px] md:text-[52px] leading-none">Z tej samej kategorii</h2>

@@ -6477,10 +6477,10 @@
 },
 {
 "slug": "odbitki-drylab",
-"name": "Odbitki zdjęć 10×15–20×30",
+"name": "Odbitki Fine Print 10×15–20×30 z laboratorium Epson",
 "cat": "odbitki-zdjec",
 "sub": "Odbitki i powiększenia",
-"variants": "papier fotograficzny błyszczący Epson lub matowy, od 1 szt., zwykle gotowe w 24 h",
+"variants": "Epson SureLab D1000, 6 tuszy, pliki w Adobe RGB bez konwersji, papier błyszczący lub matowy, od 1 szt., zwykle gotowe w 24 h",
 "priceText": "od 1,80 zł/szt",
 "price": 1.8,
 "tiers": [
