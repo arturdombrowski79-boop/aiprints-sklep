@@ -42,6 +42,7 @@ async function init() {
   const ctl = { borderColor: '#d1196f', cornerColor: '#ffffff', cornerStrokeColor: '#d1196f', cornerStyle: 'circle', cornerSize: 12, transparentCorners: false, borderScaleFactor: 1.5, padding: 6 };
   cv.on('object:added', (e) => { e.target.set(ctl); snapshot(); });
   ['object:modified', 'object:removed', 'text:changed'].forEach((ev) => cv.on(ev, snapshot));
+  cv.on('text:changed', (e) => { const t = $('crProps').querySelector('#pTxt'); if (t && document.activeElement !== t) t.value = e.target.text; });
   ['selection:created', 'selection:updated', 'selection:cleared'].forEach((ev) => cv.on(ev, props));
   cv.on('object:scaling', props); cv.on('object:moving', snap); cv.on('mouse:up', () => { $('crGv').classList.remove('on'); $('crGh').classList.remove('on'); });
   // ui
@@ -118,6 +119,13 @@ function snap(e) {
   $('crGv').classList.toggle('on', nx); $('crGh').classList.toggle('on', ny);
 }
 
+// iOS otwiera klawiaturę tylko przy focus() wywołanym od razu w kliknięciu – addText czeka na czcionkę,
+// więc najpierw ustawiamy focus na niewidocznym polu, a po dodaniu tekstu przenosimy go do pola „Twój tekst”
+function kb() {
+  if (innerWidth >= 1024) return;
+  let k = $('crKb'); if (!k) { k = document.createElement('input'); k.id = 'crKb'; k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; k.style.cssText = 'position:fixed;top:30%;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0'; el.appendChild(k); }
+  k.focus();
+}
 // ——— dodawanie elementów ———
 async function addText(t = 'Twój tekst') {
   const [Lw] = sizeOf(side());
@@ -127,6 +135,7 @@ async function addText(t = 'Twój tekst') {
   const s = Math.min(1, (Lw * .86) / tw); o.set({ ...center(), originX: 'center', originY: 'center', scaleX: s, scaleY: s });
   cv.add(o); cv.setActiveObject(o); cv.requestRenderAll(); $('crHint').style.display = 'none';
   if (innerWidth >= 1024) { o.enterEditing(); o.selectAll(); }
+  else { tab(null); const t = $('crProps').querySelector('#pTxt'); if (t) { t.focus(); t.select(); } } // telefon: chowamy panel, otwieramy klawiaturę w polu tekstu
 }
 async function addSvg(body, w, h, kind, color) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${body}</svg>`;
@@ -156,7 +165,7 @@ function tab(k) {
   const H = {
     tekst: () => `<div class="crsec"><h3>Tekst</h3><button id="pAddT" class="btn btn-ink w-full h-12">+ Dodaj tekst</button>
       <p class="text-[12.5px] text-mute mt-3 mb-2">Szybki start:</p><div class="flex flex-wrap gap-2">${QUICK.map((q) => `<button class="crchip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-      <p class="text-[12.5px] text-mute mt-5">Kliknij dwa razy w tekst na produkcie, aby go edytować. Czcionkę i kolor zmienisz na pasku pod produktem.</p></div>`,
+      <p class="text-[12.5px] text-mute mt-5">Treść napisu wpisujesz w polu „Twój tekst” pod produktem (zaznacz napis, aby je pokazać). Tam też zmienisz czcionkę i kolor.</p></div>`,
     obraz: () => `<div class="crsec"><h3>Logo lub zdjęcie</h3>
       <button id="pUp" class="w-full rounded-2xl border-2 border-dashed border-line hover:border-ink p-6 text-center"><b class="block">Wgraj plik</b><span class="text-[12.5px] text-mute">PNG, JPG, WEBP lub SVG · do 25 MB<br>albo przeciągnij go na produkt</span></button>
       <ul class="text-[12.5px] text-mute mt-4 grid gap-1.5"><li>• Logo najlepiej jako SVG lub PNG z przezroczystym tłem.</li><li>• Białe tło usuniesz jednym kliknięciem po zaznaczeniu obrazu.</li><li>• Pokażemy ostrzeżenie, jeśli zdjęcie ma za małą rozdzielczość do druku.</li>${mono() ? '<li>• Grawer jest jednokolorowy – zdjęcia zamieniamy na odcienie.</li>' : ''}</ul></div>`,
@@ -168,8 +177,8 @@ function tab(k) {
   };
   p.innerHTML = H[k]();
   p.querySelectorAll('[data-opt]').forEach((b) => b.onclick = () => { S.opt = b.dataset.opt; price(); persist(); tab('produkt'); });
-  p.querySelector('#pAddT') && (p.querySelector('#pAddT').onclick = () => addText());
-  p.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => addText(b.dataset.q));
+  p.querySelector('#pAddT') && (p.querySelector('#pAddT').onclick = () => { kb(); addText(); });
+  p.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => { kb(); addText(b.dataset.q); });
   p.querySelector('#pUp') && (p.querySelector('#pUp').onclick = () => $('crFile').click());
   p.querySelectorAll('[data-emo]').forEach((b) => b.onclick = () => addSvg(assets.emoji[b.dataset.emo], 32, 32, 'emoji'));
   p.querySelectorAll('[data-clip]').forEach((b) => b.onclick = () => addSvg(assets.clip[b.dataset.clip], assets.clipW, assets.clipH, 'clip', mono() ? '#000000' : (cfg.mock && lum(S.color) < .45 ? '#ffffff' : '#121110')));
@@ -187,7 +196,8 @@ function props() {
   let warn = '';
   if (isImg && cfg.mode === 'print') { const mm = o.getScaledWidth() / UNIT; const dpi = Math.round(o.width / (mm / 25.4)); if (dpi < 150) warn = `<span class="crwarn">Niska jakość do druku: ${dpi} DPI – zmniejsz obraz lub wgraj większy plik</span>`; }
   const sw = (cur) => mono() ? '' : `<div class="crprop">${COLORS.map((c) => `<button class="crsw !w-7 !h-7" style="background:${c}" data-fc="${c}" aria-label="Kolor ${c}" aria-pressed="${String(cur).toLowerCase() === c}"></button>`).join('')}<label class="crsw !w-7 !h-7 cursor-pointer overflow-hidden relative" title="Inny kolor" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)"><input type="color" id="pFcC" class="absolute inset-0 opacity-0 cursor-pointer" value="${typeof cur === 'string' && cur.startsWith('#') ? cur : '#121110'}"></label></div>`;
-  box.innerHTML = `<div class="flex items-center gap-3 min-w-max">
+  // pole z treścią napisu – na telefonie podwójne stuknięcie w tekst na płótnie nie otwiera klawiatury, więc edycja jest tutaj (też na komputerze)
+  box.innerHTML = `${isT ? `<label class="crtxt"><span>Twój tekst</span><textarea id="pTxt" rows="${Math.min(3, String(o.text).split('\n').length)}" enterkeyhint="done" autocomplete="off" aria-label="Treść napisu">${esc(o.text)}</textarea></label>` : ''}<div class="flex items-center gap-3 min-w-max">
     ${isT ? `<div class="crprop"><select id="pFont" aria-label="Czcionka">${FONTS.map(([f, n, w]) => `<option value="${f}|${w}" ${o.fontFamily === f ? 'selected' : ''} style="font-family:'${f}';font-weight:${w}">${n}</option>`).join('')}</select>
       <button class="crb border border-line ${o.fontStyle === 'italic' ? 'bg-paper' : ''}" id="pIt" aria-label="Kursywa"><i class="font-serif text-[17px]">I</i></button>
       ${['left', 'center', 'right'].map((a) => `<button class="crb border border-line ${o.textAlign === a ? 'bg-paper' : ''}" data-al="${a}" aria-label="Wyrównaj ${a}"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="${a === 'left' ? 'M4 6h16M4 12h10M4 18h14' : a === 'center' ? 'M4 6h16M7 12h10M5 18h14' : 'M4 6h16M10 12h10M6 18h14'}"/></svg></button>`).join('')}
@@ -202,7 +212,13 @@ function props() {
       <button class="crb border border-line" id="pDel" aria-label="Usuń" title="Usuń (Delete)"><svg width="16" height="16" fill="none" stroke="#c8102e" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
     </div></div>`;
   const q = (s) => box.querySelector(s); const upd = () => { cv.requestRenderAll(); snapshot(); };
-  q('#pFont') && (q('#pFont').onchange = async (e) => { const [f, w] = e.target.value.split('|'); await document.fonts.load(`${w} 60px "${f}"`); o.set({ fontFamily: f, fontWeight: +w, width: 4000 }); o.initDimensions(); o.set({ width: Math.ceil(o.calcTextWidth()) + 8 }); o.setCoords(); upd(); });
+  const fit = () => { o.set({ width: 4000 }); o.initDimensions(); o.set({ width: Math.ceil(o.calcTextWidth()) + 8 }); o.setCoords(); };
+  // dłuższy napis zmniejszamy, żeby mieścił się w polu nadruku (nie większy niż skala sprzed edycji)
+  q('#pTxt') && (q('#pTxt').onfocus = () => { o._s0 = o.scaleX; });
+  q('#pTxt') && (q('#pTxt').oninput = (e) => { const t = e.target; if (o.isEditing) o.exitEditing(); o.set('text', t.value || ' '); fit();
+    const [Lw, Lh] = sizeOf(side()), sc = Math.min(o._s0 || o.scaleX, (Lw * .92) / o.width, (Lh * .92) / o.height); o.set({ scaleX: sc, scaleY: sc }); o.setCoords(); t.rows = Math.min(3, t.value.split('\n').length); cv.requestRenderAll(); });
+  q('#pTxt') && (q('#pTxt').onchange = snapshot);
+  q('#pFont') && (q('#pFont').onchange = async (e) => { const [f, w] = e.target.value.split('|'); await document.fonts.load(`${w} 60px "${f}"`); o.set({ fontFamily: f, fontWeight: +w }); fit(); upd(); });
   q('#pIt') && (q('#pIt').onclick = () => { o.set('fontStyle', o.fontStyle === 'italic' ? 'normal' : 'italic'); upd(); props(); });
   box.querySelectorAll('[data-al]').forEach((b) => b.onclick = () => { o.set('textAlign', b.dataset.al); upd(); props(); });
   q('#pSp') && (q('#pSp').oninput = (e) => { o.set('charSpacing', +e.target.value); cv.requestRenderAll(); }); q('#pSp') && (q('#pSp').onchange = snapshot);
