@@ -26,7 +26,7 @@ export const PROD_T = {
   'pieczatki-firmowe': 'Pieczątka firmowa, imienna lub okrągła',
   'magnesy-zdjecia': 'Zdjęcia na magnesach – 9 magnesów',
   'butelka-personalizacja': 'Etykiety na butelki (druk UV) lub grawer',
-  'odbitki-drylab': 'Odbitki zdjęć 10×15, 13×18, 15×21, 20×30',
+  'odbitki-drylab': 'Odbitki zdjęć Fine Print 10×15–20×30, Epson',
   'druk-cyfrowy-arkusz': 'Ksero i druk cyfrowy A4, A3, SRA3',
   'plakat-wielkoformatowy': 'Plakaty wielkoformatowe A2–B0',
   'zdjecia-do-dokumentow': 'Zdjęcia do dokumentów w Chorzowie',

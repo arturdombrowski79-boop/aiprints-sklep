@@ -7,6 +7,7 @@ export const machineText = (m) => {
   if (/Latex/.test(m)) t.push(['HP Latex + ploter Summa', 'Druk wielkoformatowy farbami lateksowymi – bez zapachu, odporny na słońce i deszcz. Docinamy na ploterze Summa S3.']);
   if (/Bambu/.test(m)) t.push(['Druk 3D', 'Drukujemy na drukarkach Bambu Lab, także w kilku kolorach naraz. Każdy wydruk sprawdzamy i wykańczamy ręcznie.']);
   if (/Sony a7R/.test(m)) t.push(['Fotografia reprodukcyjna Sony a7R V', 'Obraz fotografujemy aparatem 61 Mpx z obiektywem makro na statywie, ustawionym idealnie równolegle do płótna. Dwie lampy pod kątem 45° z filtrami polaryzacyjnymi (polaryzacja krzyżowa) gaszą odblaski farby i werniksu, a wzornik kolorów w kadrze pozwala odtworzyć barwy obiektywnie, a nie „na oko”.'], ['Kalibracja na EIZO', 'Plik wywołujemy z RAW na skalibrowanym monitorze EIZO z profilem aparatu zbudowanym na wzorniku. Kolory porównujemy z oryginałem obok monitora, w świetle dziennym 5000 K.']);
+  if (/D1000/.test(m)) t.push(['Laboratorium Epson SureLab D1000', 'Suchy minilab (DryLab) z 6 tuszami Epson UltraChrome, 1440×720 dpi i kroplą od 2,5 pl. Bez chemii, z profilem ICC dla każdego papieru – kolory jak z laboratorium, nie z automatu.']);
   if (/Epson|P9500|D1000|F500/.test(m)) t.push(['Druk fotograficzny Epson', 'Profesjonalne drukarki fotograficzne i monitor Eizo z kalibracją – kolor na wydruku zgadza się z tym, co widzisz w projekcie.']);
   if (/Xerox/.test(m)) t.push(['Druk cyfrowy Xerox', 'Druk na papierach do 350 g z wykończeniem: bigowanie, zszywanie, broszurowanie.']);
   if (/Mac Studio|farma AI/.test(m)) t.push(['Montaż na Macu Studio', 'Wybieramy najlepsze ujęcia, wyrównujemy kolory i jasność, dodajemy muzykę, napisy i mapę trasy z GPS. Lektor to sztuczny głos (AI) czytający przygotowany przez nas tekst.'], ['Gotowy film linkiem', 'Nic nie wysyłamy pocztą – film w MP4 (do 4K) dostajesz linkiem do pobrania w mailu. Poprawki po obejrzeniu są w cenie.']);
@@ -16,6 +17,19 @@ export const machineText = (m) => {
 export const B2B = ['dla-firm', 'wspolnoty-i-spoldzielnie', 'salony-beauty', 'druk-wielkoformatowy', 'szkoly-i-przedszkola'];
 // Dłuższe opisy wybranych produktów (akapity między nazwą a informacją o realizacji).
 const EXTRA = {
+  'odbitki-drylab': [
+    'Odbitki Fine Print to zdjęcia drukowane tak, jak w laboratorium fotograficznym, a nie w automacie przy kasie. Drukujemy je na suchym laboratorium Epson SureLab D1000 (DryLab), a każde zdjęcie przed drukiem ogląda człowiek na skalibrowanym monitorze EIZO.',
+    '## Czym różnią się od odbitek z marketu',
+    'Automat w markecie drukuje to, co dostanie: bez korekty, z domyślnym profilem i zwykle na trzech barwnikach. U nas laboratorium ma 6 tuszy – oprócz cyjanu, magenty, żółtego i czarnego także jasny cyjan i jasną magentę – i drukuje w rozdzielczości 1440×720 dpi kroplą od 2,5 pikolitra. Dzięki temu przejścia na niebie i skórze są gładkie, bez schodków, a cienie mają rysunek zamiast czarnej plamy. Każdy plik dostaje profil ICC konkretnego papieru, więc odbitka wygląda tak samo dziś i przy dodruku za rok.',
+    '## Szeroka gama barw i pliki w Adobe RGB',
+    'Fotografujesz w Adobe RGB? Nie musisz konwertować zdjęć do sRGB. Pliki w Adobe RGB, sRGB i Display P3 (zdjęcia z iPhone’a) drukujemy z ich własnym profilem i przeliczamy prosto na profil papieru. Szeroka gama barw laboratorium Epson oddaje turkusy morza, soczyste zielenie i nasycone czerwienie, które w automacie wychodzą płasko i szaro.',
+    '## Papier fotograficzny Epson',
+    'Do wyboru błyszczący Epson – żywe kolory i głęboka czerń, do albumu i ramki – albo matowy, bez odblasków i odcisków palców, dobry za szybą i w jasnym pokoju. Cena jest ta sama. Formaty 10×15, 13×18, 15×21 i 20×30 cm.',
+    '## Co sprawdzamy przed drukiem',
+    'Kadr do formatu (nic ważnego nie zostanie ucięte – jeśli zdjęcie ma inne proporcje, zapytamy o kadr albo zostawimy biały margines), rozdzielczość, ekspozycję i balans bieli. Korekty robimy tylko, gdy prosisz albo gdy zdjęcie jest wyraźnie za ciemne – fotografom drukujemy bez zmian, dokładnie z pliku. Możesz wgrać nawet kilkaset zdjęć; zwykle są gotowe w 24 h.',
+    '## Większy format albo inny papier',
+    'Powiększenia od 30×40 do 70×100 cm drukujemy pigmentowo na Epson SureColor P9500 na grubym matowym papierze ImPrime. Na wystawę, do sprzedaży albo na prezent – wydruki fine art na bawełnianych papierach Hahnemühle z opcjonalnym certyfikatem Digigraphie®, a także zdjęcia na płótnie. Wszystkie znajdziesz niżej na tej stronie.',
+  ],
   'reprodukcja-obrazu': [
     'Obraz to nie plik. Ma fakturę pędzla, werniks, który łapie światło, i kolory, które rano wyglądają trochę inaczej niż wieczorem. Dobra reprodukcja nie ma go „ładnie sfotografować” – ma go wiernie przenieść na papier albo płótno: z tą samą głębią czerni, tym samym ciepłem ochry i fakturą, którą widać z bliska. Tak do tego podchodzimy w naszej pracowni w Chorzowie.',
     'Robimy to dla artystów, którzy chcą sprzedawać wydruki swoich prac w limitowanych edycjach, i dla rodzin – kiedy obraz babci ma trafić do każdego z wnuków, a oryginał spokojnie zostać w domu.',

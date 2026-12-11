@@ -28,7 +28,7 @@ const faq = [
 <section id="cennik-fine-art" class="max-w-[1360px] mx-auto px-5 md:px-10 mt-14">
   <div class="reveal rounded-[34px] bg-ink text-white p-8 md:p-12">
     <p class="text-gold text-[13px] tracking-[0.14em] uppercase">Druk pigmentowy fine art · giclée</p>
-    <h2 class="font-display text-[40px] md:text-[60px] leading-[1.02] mt-3 max-w-[900px]">Papiery, na których drukujemy – z ceną od razu</h2>
+    <h2 class="font-display text-[40px] md:text-[60px] leading-[1.02] mt-3 max-w-[900px]">Wydruki fine art na papierach muzealnych</h2>
     <p class="text-white/75 leading-relaxed mt-5 max-w-[780px]">Drukujemy na Epson SureColor P9500 12 tuszami pigmentowymi UltraChrome PRO12. Każdy plik oglądamy na skalibrowanym monitorze EIZO ColorEdge CG319X z profilem ICC wybranego papieru. Cena dotyczy jednego wydruku z Twojego pliku, z przygotowaniem koloru – bez dopłat za profil i bez minimalnego zamówienia.</p>
     <div class="mt-6 grid md:grid-cols-2 gap-3 max-w-[980px] text-[14.5px]">
       <div class="rounded-2xl bg-white/10 p-4"><b class="text-[#9fdcb2]">✓ Od ręki w pracowni</b><p class="text-white/80 mt-1">{PAPERS.filter((x) => !x.order || x.stock).map((x) => x.name + (x.stock ? ` (${x.stock.join(', ')})` : '')).join(' · ')}</p></div>
