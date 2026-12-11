@@ -2,6 +2,7 @@
 // Druk pigmentowy fine art: cennik papierów (ceny z catalog.json – te same, które liczy serwer), przewodnik po papierach, FAQ pod frazy SEO.
 import cat from '../data/catalog.json';
 import Faq from './Faq.astro';
+import PaperSpec from './PaperSpec.astro';
 import { PAPERS, GROUPS } from '../data/fineart-papers.js';
 const { faq: showFaq = true } = Astro.props;
 const P = (s) => cat.products.find((p) => p.slug === s);
@@ -12,8 +13,8 @@ const guide = [
   ['Czarno-białe i portret klasyczny', 'Photo Rag Baryta – głęboka czerń i charakter odbitki z ciemni.'],
   ['Krajobraz, przyroda, kolor', 'Photo Rag (mat, bez odblasków) albo Photo Rag Baryta (lekki połysk, mocniejszy kolor).'],
   ['Reprodukcja akwareli, grafiki, rysunku', 'William Turner albo German Etching – faktura papieru jak w oryginale.'],
-  ['Reprodukcja obrazu olejnego', 'Płótno ImPrime naciągnięte na krosno.'],
-  ['Plakat, ilustracja, wydruk próbny', 'ImPrime Premium MC230 – mat w dobrej cenie.'],
+  ['Reprodukcja obrazu olejnego', 'Płótno ImPrime CB390 (390 g, mat) naciągnięte na krosno.'],
+  ['Plakat, ilustracja, wydruk próbny', 'ImPrime Premium MC230 Matt Coated – mat w dobrej cenie.'],
 ];
 const extra = [P('wydruk-probny'), P('reprodukcja-obrazu'), P('wydruk-w-ramie'), P('wydruk-wystawowy')].filter(Boolean);
 const faq = [
@@ -55,6 +56,7 @@ const faq = [
               <div><dt class="text-mute">Odcień</dt><dd>{x.white}</dd></div>
               <div class="col-span-2"><dt class="text-mute">Najlepszy do</dt><dd>{x.best}</dd></div>
             </dl>
+            <PaperSpec paper={x} />
             <div class="mt-auto pt-6">
               <div class="grid grid-cols-5 gap-1 rounded-2xl bg-paper border border-line p-3 text-center">{F.map((f) => { const now = !x.order || x.stock?.includes(f); return <div><span class="block text-mute text-[11px]">{f}</span><span class="block text-[15px] font-semibold tabular-nums mt-0.5">{zl(tier(p, f))}</span><span class={`block text-[10.5px] mt-0.5 ${now ? 'text-[#2f6b45]' : 'text-mute'}`}>{now ? 'od ręki' : '+2–4 dni'}</span></div>; })}</div>
               <a href={`${x.slug}.html`} class="mt-3 grid place-items-center h-11 rounded-full bg-ink text-white font-semibold">Zamów wydruk na {x.name.split(' (')[0]}</a>

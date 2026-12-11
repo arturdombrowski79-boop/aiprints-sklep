@@ -28,7 +28,7 @@ const EXTRA = {
     '## Co sprawdzamy przed drukiem',
     'Kadr do formatu (nic ważnego nie zostanie ucięte – jeśli zdjęcie ma inne proporcje, zapytamy o kadr albo zostawimy biały margines), rozdzielczość, ekspozycję i balans bieli. Korekty robimy tylko, gdy prosisz albo gdy zdjęcie jest wyraźnie za ciemne – fotografom drukujemy bez zmian, dokładnie z pliku. Możesz wgrać nawet kilkaset zdjęć; zwykle są gotowe w 24 h.',
     '## Większy format albo inny papier',
-    'Powiększenia od 30×40 do 70×100 cm drukujemy pigmentowo na Epson SureColor P9500 na grubym matowym papierze ImPrime. Na wystawę, do sprzedaży albo na prezent – wydruki fine art na bawełnianych papierach Hahnemühle z opcjonalnym certyfikatem Digigraphie®, a także zdjęcia na płótnie. Wszystkie znajdziesz niżej na tej stronie.',
+    'Powiększenia od 30×40 do 70×100 cm drukujemy pigmentowo na Epson SureColor P9500 na papierach ImPrime z roli – satynowym SM260 Bright White albo matowym MC230 Matt Coated. Na wystawę, do sprzedaży albo na prezent – wydruki fine art na bawełnianych papierach Hahnemühle z opcjonalnym certyfikatem Digigraphie®, a także zdjęcia na płótnie. Wszystkie znajdziesz niżej na tej stronie.',
   ],
   'reprodukcja-obrazu': [
     'Obraz to nie plik. Ma fakturę pędzla, werniks, który łapie światło, i kolory, które rano wyglądają trochę inaczej niż wieczorem. Dobra reprodukcja nie ma go „ładnie sfotografować” – ma go wiernie przenieść na papier albo płótno: z tą samą głębią czerni, tym samym ciepłem ochry i fakturą, którą widać z bliska. Tak do tego podchodzimy w naszej pracowni w Chorzowie.',

@@ -14,6 +14,8 @@ import Pakiety from '../components/Pakiety.astro';
 import DrukZdjec from '../components/DrukZdjec.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import DrukCalc from '../components/DrukCalc.astro';
+import PaperSpec from '../components/PaperSpec.astro';
+import { PAPERS as FA_PAPERS, ROLL } from '../data/fineart-papers.js';
 import { machineText, describe, optionsOf, qtyTiers, B2B, isM2 } from '../data/copy.js';
 import { SCENES } from '../data/przymierz.js';
 const PZ = new Set(SCENES.map((s) => s.slug));
@@ -134,7 +136,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
 
   <section class="max-w-[68ch] mx-auto px-6 mt-24 text-mute leading-relaxed text-[15px]">
     <h2 class="font-display text-[34px] text-ink leading-tight">{c.name} z pracowni AiPrints.pl</h2>
-    {c.slug === 'odbitki-zdjec' ? <p class="mt-4">Odbitki do formatu 20×30 drukujemy na laboratoryjnej drukarce Epson SureLab D1000 (DryLab) na papierze fotograficznym – błyszczącym Epson albo matowym. Powiększenia od 30×40 do 70×100 cm i wydruki fine art robimy techniką pigmentową (giclée) na Epson SureColor P9500 z 12 tuszami – na matowym papierze ImPrime, bawełnianych Hahnemühle (Photo Rag Baryta, German Etching, Photo Rag, William Turner) i na płótnie 300 g. Każdy plik oglądamy na skalibrowanym monitorze EIZO z profilem papieru, a na życzenie robimy wydruk próbny. Do wydruku na papierze Hahnemühle dołączymy certyfikat Digigraphie® by Epson (dopłata 29 zł do egzemplarza). Wgrywasz zdjęcia przy zamówieniu – nawet kilkaset – a my sprawdzamy je przed drukiem. Odbitki są zwykle gotowe w 24 h. Odbierzesz je w pracowni przy ul. Okrężnej 98B w Chorzowie, 10 minut od Katowic, albo wyślemy Paczkomatem InPost lub kurierem. Jesteś z okolicy? <a class="underline" href="odbitki-zdjec-chorzow.html">Odbitki zdjęć w Chorzowie</a> i <a class="underline" href="druk-fine-art-chorzow.html">druk fine art w Chorzowie</a>.</p> : <p class="mt-4">{c.lead} Każdy produkt z tej kategorii robimy w naszej pracowni przy ul. Okrężnej 98B w Chorzowie – grawerujemy laserem, drukujemy w technologii UV i w 3D. Przed produkcją dostajesz projekt do akceptacji, a gotowe zamówienie wysyłamy Paczkomatem InPost lub kurierem w całej Polsce. Możesz też odebrać je osobiście.</p>}
+    {c.slug === 'odbitki-zdjec' ? <p class="mt-4">Odbitki do formatu 20×30 drukujemy na laboratoryjnej drukarce Epson SureLab D1000 (DryLab) na papierze fotograficznym – błyszczącym Epson albo matowym. Powiększenia od 30×40 do 70×100 cm i wydruki fine art robimy techniką pigmentową (giclée) na Epson SureColor P9500 z 12 tuszami – na papierach ImPrime z roli (satyna SM260, mat MC230), bawełnianych Hahnemühle (Photo Rag Baryta, German Etching, Photo Rag, William Turner) i na płótnie ImPrime CB390 390 g. Każdy plik oglądamy na skalibrowanym monitorze EIZO z profilem papieru, a na życzenie robimy wydruk próbny. Do wydruku na papierze Hahnemühle dołączymy certyfikat Digigraphie® by Epson (dopłata 29 zł do egzemplarza). Wgrywasz zdjęcia przy zamówieniu – nawet kilkaset – a my sprawdzamy je przed drukiem. Odbitki są zwykle gotowe w 24 h. Odbierzesz je w pracowni przy ul. Okrężnej 98B w Chorzowie, 10 minut od Katowic, albo wyślemy Paczkomatem InPost lub kurierem. Jesteś z okolicy? <a class="underline" href="odbitki-zdjec-chorzow.html">Odbitki zdjęć w Chorzowie</a> i <a class="underline" href="druk-fine-art-chorzow.html">druk fine art w Chorzowie</a>.</p> : <p class="mt-4">{c.lead} Każdy produkt z tej kategorii robimy w naszej pracowni przy ul. Okrężnej 98B w Chorzowie – grawerujemy laserem, drukujemy w technologii UV i w 3D. Przed produkcją dostajesz projekt do akceptacji, a gotowe zamówienie wysyłamy Paczkomatem InPost lub kurierem w całej Polsce. Możesz też odebrać je osobiście.</p>}
   </section>
 
 </Base>
@@ -225,7 +227,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
             {p.papers && (
               <div><b class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Papier</b>
                 <div class="flex flex-wrap gap-2 mt-3">{p.papers.map((o, i) => <button class="seg pap h-12 px-5 rounded-2xl border border-line bg-white text-[14px] font-medium" aria-pressed={i === 0 ? 'true' : 'false'} data-k={o}>{o}</button>)}</div>
-                <p class="text-[12.5px] text-mute mt-1.5">Ta sama cena dla każdego papieru. {p.slug === 'odbitki-drylab' ? 'Błyszczący – żywe, nasycone kolory; matowy – bez odblasków i odcisków palców. Większy format albo papier Hahnemühle – zobacz niżej.' : 'ImPrime – gruby matowy papier bez połysku, dobry do ramy bez szyby.'}</p></div>)}
+                <p class="text-[12.5px] text-mute mt-1.5">Ta sama cena dla każdego papieru. {p.slug === 'odbitki-drylab' ? 'Błyszczący – żywe, nasycone kolory; matowy – bez odblasków i odcisków palców. Większy format albo papier Hahnemühle – zobacz niżej.' : 'SM260 – satyna 260 g, żywe kolory i lekki połysk; MC230 – mat 230 g bez odblasków, dobry do ramy bez szyby. Pełne parametry niżej.'}</p></div>)}
             {(p.fields.includes('text') || pv?.text) && (
               <div><label for="txt" class="text-[13px] tracking-[.12em] uppercase text-mute font-semibold">Tekst do personalizacji</label>
                 <input id="txt" maxlength={pv ? 28 : 60} data-req={(p.kind === 'gift' && !pv?.photo) ? '1' : ''} placeholder={pv?.text ? 'np. ' + pv.text.ph : /numer|lokal/.test(p.slug) ? 'np. 12A' : /firm|logo|szyld/.test(p.slug) ? 'Nazwa firmy lub hasło' : 'np. Zosia 2026'} class="inp mt-3 w-full text-[17px]" />
@@ -299,6 +301,7 @@ const fmt = (v) => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').repl
     </div>
   </section>
 
+  {p && (() => { const fa = FA_PAPERS.find((x) => x.slug === p.slug); const list = fa ? [fa] : p.slug === 'powiekszenia-zdjec' ? [ROLL.sm260, FA_PAPERS.find((x) => x.slug === 'fine-art-imprime')] : p.slug === 'obraz-plotno' ? [ROLL.cb390] : []; return list.length > 0 && <section class="max-w-[1100px] mx-auto px-5 md:px-10 mt-14"><h2 class="font-display text-[30px] md:text-[38px] leading-tight">{list.length > 1 ? 'Papiery – pełny opis i parametry' : fa ? 'Papier – pełny opis i parametry' : 'Płótno – pełny opis i parametry'}</h2>{list.map((x) => <PaperSpec paper={x} open={list.length === 1} />)}</section>; })()}
   {p.slug === 'odbitki-drylab' && <DrukZdjec part="odbitki" />}
   {d.rel.length > 0 && (
   <section class="max-w-[1360px] mx-auto px-5 md:px-10 mt-28">

@@ -24,8 +24,8 @@ NADRUK='koszulki-kubki-gadzety'
 ODB={'odbitki-polaroid','magnesy-zdjecia'}
 # styl obrazu (7.12.2026) – pole „Styl” → uwagi zamówienia, cena bez zmian
 STYLES={'zdjecie-jako-obraz':['Obraz olejny','Akwarela','Szkic ołówkiem','Pop-art','Plakat retro']}
-PAPERS={'odbitki-drylab':['Błyszczący (Epson)','Matowy']}
-# 11.12 Artur: papiery Epson mamy tylko w arkuszach do A4 (nie z roli) – powiększenia P9500 tylko na ImPrime mat, pełna lista papierów od Artura później
+PAPERS={'odbitki-drylab':['Błyszczący (Epson)','Matowy'],'powiekszenia-zdjec':['ImPrime SM260 satyna','ImPrime MC230 mat']}
+# 11.12 Artur: papiery Epson mamy tylko w arkuszach do A4 (nie z roli); role 44": ImPrime SM260 (satyna), MC230 (mat), płótno CB390, Hahnemühle Photo Rag Baryta
 # 11.12 Artur: na DryLabie tylko błyszczący Epson i matowy (bez satynowego)
 NSUBS=['Koszulki i odzież','Kubki','Tekstylia do domu','Gadżety']
 def nsub(sl):
