@@ -16,7 +16,7 @@ for (const p of cat.products) {
   if (!p.price || p.quote || (!SEASON && p.cat === 'na-swieta')) continue;
   const base = p.tiers ? p.tiers[0].p : p.price; const m2 = /\/\s*m²/.test(p.priceText || '');
   const promo = p.promo && today <= p.promo.until ? p.promo : null;
-  const d = describe(p, CN[p.cat]).join(' ').replace(/\s+/g, ' ').trim();
+  const d = describe(p, CN[p.cat]).join(' ').replace(/## /g, '').replace(/\s+/g, ' ').trim();
   rows.push({
     id: p.slug, title: (p.name + (m2 ? ' – cena za 1 m²' : '')).slice(0, 150), description: (d + ' Wykonanie w pracowni AiPrints.pl w Chorzowie, wysyłka w całej Polsce.').slice(0, 4900),
     link: S + p.slug, image: S + (p.img || ''), extra: (p.gallery || []).slice(1, 6).map((g) => S + g),
