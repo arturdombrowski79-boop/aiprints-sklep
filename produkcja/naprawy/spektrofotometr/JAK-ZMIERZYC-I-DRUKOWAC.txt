@@ -1,0 +1,21 @@
+ZACZEP CZUJNIKA KOLORU HP LATEX (obudowa B4H70-67106, glowica Q6651-80017)
+
+Pliki
+- zaczep-A-nakladka.stl / .step – nakladka w ksztalcie U nasuwana na krawedz scianki w miejscu zlamania (wklejana), z nowym ramieniem i haczykiem.
+- zaczep-B-szyna.stl / .step – plaska latka do wklejenia, gdy przyklejasz ORYGINALNY odlamek (wzmocnienie spoiny).
+- zaczep.py – model parametryczny (CadQuery). Popraw liczby w P = dict(...) i uruchom: python3 zaczep.py
+- podglad.png – podglad.
+
+Wymiary sa SZACUNKOWE (z proporcji na zdjeciach). Zmierz suwmiarka:
+1. sciana_grubosc – grubosc scianki obudowy przy zlamaniu
+2. dl_nakladki – ile mm wzdluz krawedzi jest miejsca na nakladke (nie moze zaslonic otworu ani prowadnic)
+3. ramie_szer, ramie_grub – szerokosc i grubosc ramienia na odlamku
+4. ramie_dl – od krawedzi obudowy do czubka haczyka
+5. hak_wysuniecie, hak_wys – o ile i na jakiej wysokosci haczyk wystaje
+6. Zdjecie odlamka z linijka z 3 stron + zdjecie gniazda w karetce, w ktore wchodzi haczyk.
+Wyslij wymiary w watku – przegeneruje pliki.
+
+Druk
+- Material: PETG albo ASA/ABS (nie PLA – kareta sie nagrzewa od suszenia latexu, PLA mieknie ~55 C).
+- Wariant A drukuj na boku (ramie poziomo na stole) – warstwy wzdluz ramienia, inaczej pęknie na warstwie. 100% wypelnienia, 0,12–0,16 mm warstwa, 4 obrysy.
+- Wklejanie: oczyscic, przeszlifowac, klej 2-skladnikowy epoksyd lub CA + aktywator. Sprawdzic na sucho, czy modul wchodzi do karetki.
