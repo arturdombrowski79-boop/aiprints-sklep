@@ -10056,16 +10056,18 @@
 "machine": "Sony a7R V + Epson SureColor P9500",
 "score": 1085.0,
 "xmas": false,
-"img": "img/hf/reprodukcja-obrazu-1.jpg",
+"img": "img/hf/reprodukcja-obrazu-4.jpg",
 "fields": [],
 "quote": false,
 "unit": false,
 "gallery": [
+"img/hf/reprodukcja-obrazu-4.jpg",
 "img/hf/reprodukcja-obrazu-1.jpg",
 "img/hf/reprodukcja-obrazu-2.jpg",
 "img/hf/reprodukcja-obrazu-3.jpg"
 ],
 "caps": {
+"img/hf/reprodukcja-obrazu-4.jpg": "Nasza pracownia w Chorzowie – wizualizacja stanowiska na zdjęciu pracowni",
 "img/hf/reprodukcja-obrazu-1.jpg": "Wizualizacja poglądowa stanowiska reprodukcji",
 "img/hf/reprodukcja-obrazu-2.jpg": "Wizualizacja poglądowa – obraz fotografowany na stole"
 },
